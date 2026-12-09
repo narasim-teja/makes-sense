@@ -68,13 +68,14 @@ def test_edit_kind_names_the_slip_a_finger_makes():
 def test_choose_fix_keeps_a_word_unless_the_slip_outweighs_the_prior():
     # The model likes "then" 8x more than the typed "thwn": with a slip rate of 1/10 and five likely kinds, a near-key
     # slip has prior odds of 0.1/5 against 0.9 to keep, so 8x evidence is not enough; 1000x is.
+    rule = {"slip_rate": 0.1, "sure": 0.8}
     weak, strong = [math.log(1.0), math.log(8.0)], [math.log(1.0), math.log(1000.0)]
-    assert choose_fix("thwn", ["then"], weak) == "thwn"
-    assert choose_fix("Thwn", ["then"], strong) == "Then"
-    assert choose_fix("thwn", ["then"], strong, sure=1.0) == "thwn"  # never sure enough
+    assert choose_fix("thwn", ["then"], weak, **rule) == "thwn"
+    assert choose_fix("Thwn", ["then"], strong, **rule) == "Then"
+    assert choose_fix("thwn", ["then"], strong, slip_rate=0.1, sure=1.0) == "thwn"  # never sure enough
     # A far-key slip needs more evidence than a near one: the same odds fix "thwn" but not "thpn".
-    assert choose_fix("thpn", ["then"], [math.log(1.0), math.log(300.0)]) == "thpn"
-    assert choose_fix("thwn", ["then"], [math.log(1.0), math.log(300.0)]) == "then"
+    assert choose_fix("thpn", ["then"], [math.log(1.0), math.log(300.0)], **rule) == "thpn"
+    assert choose_fix("thwn", ["then"], [math.log(1.0), math.log(300.0)], **rule) == "then"
 
 
 def test_choose_completion_offers_the_best_expected_prefix():

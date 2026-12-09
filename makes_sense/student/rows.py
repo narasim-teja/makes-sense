@@ -4,6 +4,7 @@
         --out student/rows-A.jsonl
     python -m makes_sense.student.rows --student C --inputs student/inputs.jsonl --lines student/lines.jsonl \
         --preds student/preds-tuned.jsonl --out student/rows-C.jsonl
+    python -m makes_sense.student.rows --student LM --lines student/lines.jsonl --out student/rows-LM.jsonl
 
 Row shapes (Halo's text mode adds the end-of-text symbol after each row):
   language model  <s>line, or the end of a longer line with no <s>, so a slid window is familiar
@@ -13,7 +14,8 @@ Row shapes (Halo's text mode adds the end-of-text symbol after each row):
 
 Students A, B and C share everything but the answer after the control symbol: A answers with the truth of the
 text and the datasets' own labels (no teacher), B and C with base and tuned Gemma's answers (`--preds`, written
-by predict.py on the same inputs).
+by predict.py on the same inputs). Student LM is the plain language model the keyboard runs: its lines alone,
+with no control symbol; it completes and fixes through predict.py's --mode lm.
 """
 
 from __future__ import annotations
@@ -87,17 +89,19 @@ def truth_answer(item) -> str | None:
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
-    parser.add_argument("--student", choices=("A", "B", "C"), required=True)
-    parser.add_argument("--inputs", type=Path, required=True)
+    parser.add_argument("--student", choices=("A", "B", "C", "LM"), required=True)
+    parser.add_argument("--inputs", type=Path, help="the student's inputs; not read for student LM")
     parser.add_argument("--lines", type=Path, required=True)
     parser.add_argument("--preds", type=Path, help="the teacher's answers on --inputs; required for B and C")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
-    if (args.student == "A") != (args.preds is None):
-        parser.error("student A takes no --preds; students B and C need the teacher's --preds")
+    if (args.student in ("A", "LM")) != (args.preds is None):
+        parser.error("students A and LM take no --preds; students B and C need the teacher's --preds")
+    if args.student != "LM" and args.inputs is None:
+        parser.error("students A, B and C need --inputs")
 
-    items = read_items(args.inputs)
+    items = [] if args.student == "LM" else read_items(args.inputs)
     answers = read_preds(args.preds) if args.preds else {item.id: truth_answer(item) for item in items}
     rows = []
     for item in items:

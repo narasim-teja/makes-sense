@@ -30,7 +30,7 @@ from makes_sense.eval.items import Item, read_items
 from makes_sense.eval.score import DEFAULT_PENALTY
 from makes_sense.student.edits import DOUBLED, EDIT_KINDS, EXTRA_NEAR, MISSING, NEAR_KEY, SWAPPED, edit_kind, one_edit
 from makes_sense.student.rows import MAX_ANSWER, window
-from makes_sense.student.symbols import COMPLETE, CONTEXT, EOS, FIX, GUARD, HOLD, NOTHING, UNK
+from makes_sense.student.symbols import BOS, COMPLETE, CONTEXT, EOS, FIX, GUARD, HOLD, NOTHING, PAD, UNK
 from makes_sense.tasks import COMPLETE as COMPLETE_TASK
 from makes_sense.tasks import FIX as FIX_TASK
 from makes_sense.tasks import HOLD as HOLD_DECISION
@@ -43,11 +43,11 @@ HOLD_AT = 0.5
 # SLIP_KIND_ODDS, and is fixed when the best candidate holds at least FIX_AT of the posterior. complete_lm offers
 # the prefix with the best expected keystrokes when they exceed MIN_GAIN and, with WHOLE_WORDS, only a prefix that
 # ends where a word does. All five were tuned on held-out lines with student/tune.py.
-SLIP_RATE = 0.1
+SLIP_RATE = 0.01
 LIKELY_SLIPS = (NEAR_KEY, SWAPPED, MISSING, DOUBLED, EXTRA_NEAR)
 FAR_ODDS = 0.03  # a far key, or an extra one touching neither letter beside it, against each likely slip's 1
 SLIP_KIND_ODDS = MappingProxyType({kind: 1.0 if kind in LIKELY_SLIPS else FAR_ODDS for kind in EDIT_KINDS})
-FIX_AT = 0.8
+FIX_AT = 0.9
 MIN_GAIN = 0.0
 WHOLE_WORDS = False
 _IN_WORD = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'")
@@ -116,10 +116,10 @@ class Student:
         self.tok = AutoTokenizer.from_pretrained(path)
         self.model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.float32).eval()
         self.words = words
-        self.id = {s: self.tok.convert_tokens_to_ids(s) for s in (COMPLETE, FIX, GUARD, NOTHING, HOLD, EOS, UNK)}
-        self.stop = {self.id[s] for s in (COMPLETE, FIX, GUARD, NOTHING, HOLD, UNK)} | {
-            self.tok.convert_tokens_to_ids("0")
-        }
+        controls = (PAD, BOS, COMPLETE, FIX, GUARD, NOTHING, HOLD, UNK)
+        self.id = {s: self.tok.convert_tokens_to_ids(s) for s in (*controls, EOS)}
+        # A suggestion holds only typed characters: any other symbol ends it, as end-of-text does.
+        self.stop = {self.id[s] for s in controls} | {self.tok.convert_tokens_to_ids("0")}
 
     def _ids(self, text: str) -> list[int]:
         return self.tok(text, add_special_tokens=False)["input_ids"]
