@@ -1,0 +1,160 @@
+#include "ms_qmk.h"
+
+#include <math.h>
+#include <string.h>
+
+#include "keyboard.h"
+#include "model.h"
+
+extern const uint8_t ms_model_data[];  // written by makes_sense/student/firmware_data.py
+
+// A key the computer starts repeating after it has been down this long (macOS waits about 375 ms) puts text on
+// screen the keyboard never sees, so the line is forgotten.
+#define HELD_MS 300
+
+static bool ready;
+static uint8_t letter_led[26], tab_led = NO_LED, enter_led = NO_LED;
+static uint16_t last_key;
+static uint32_t last_press;
+static bool last_down;
+
+static char typed_char(uint16_t keycode, bool shift) {
+    switch (keycode) {
+        case KC_A ... KC_Z: return (shift ? 'A' : 'a') + (keycode - KC_A);
+        case KC_1 ... KC_0: return (shift ? "!@#$%^&*()" : "1234567890")[keycode - KC_1];
+        case KC_SPC: return ' ';
+        case KC_MINS: return shift ? '_' : '-';
+        case KC_EQL: return shift ? '+' : '=';
+        case KC_LBRC: return shift ? '{' : '[';
+        case KC_RBRC: return shift ? '}' : ']';
+        case KC_BSLS: return shift ? '|' : '\\';
+        case KC_SCLN: return shift ? ':' : ';';
+        case KC_QUOT: return shift ? '"' : '\'';
+        case KC_GRV: return shift ? '~' : '`';
+        case KC_COMM: return shift ? '<' : ',';
+        case KC_DOT: return shift ? '>' : '.';
+        case KC_SLSH: return shift ? '?' : '/';
+    }
+    return 0;
+}
+
+// Type what the keyboard asks, with the user's modifiers out of the way.
+static void drain(void) {
+    kb_out_t out;
+    while (kb_output(&out)) {
+        uint8_t mods = get_mods();
+        clear_mods();
+        send_keyboard_report();
+        switch (out.kind) {
+            case KB_OUT_TEXT:
+                send_string(out.text);
+                break;
+            case KB_OUT_SELECT_BACK:
+                register_code(KC_LSFT);
+                for (uint8_t i = 0; i < out.count; i++) tap_code(KC_LEFT);
+                unregister_code(KC_LSFT);
+                break;
+            case KB_OUT_RIGHT:
+                tap_code(KC_RGHT);
+                break;
+            case KB_OUT_BACKSPACE:
+                tap_code(KC_BSPC);
+                break;
+        }
+        set_mods(mods);
+        send_keyboard_report();
+    }
+}
+
+void ms_qmk_init(void) {
+    ready = kb_open(ms_model_data);
+    memset(letter_led, NO_LED, sizeof letter_led);
+    for (uint8_t row = 0; row < MATRIX_ROWS; row++) {
+        for (uint8_t col = 0; col < MATRIX_COLS; col++) {
+            uint8_t led = g_led_config.matrix_co[row][col];
+            if (led == NO_LED) continue;
+            uint16_t keycode = keymap_key_to_keycode(0, (keypos_t){.row = row, .col = col});
+            if (keycode >= KC_A && keycode <= KC_Z) letter_led[keycode - KC_A] = led;
+            if (keycode == KC_TAB) tab_led = led;
+            if (keycode == KC_ENT) enter_led = led;
+        }
+    }
+}
+
+// Type out how long 64 model steps take on this chip.
+static void type_stats(void) {
+    float next[MS_SYMBOLS];
+    kb_key_other(timer_read32());  // the text on screen is about to change
+    ms_truncate(0);
+    uint32_t start = timer_read32();
+    for (uint8_t i = 0; i < 64; i++) ms_step(17 + i % 26, next);
+    uint32_t took = timer_elapsed32(start);
+    ms_truncate(0);
+    send_string("makes-sense: 64 model steps in ");
+    send_string(get_u16_str((uint16_t)took, '0'));
+    send_string(" ms\n");
+}
+
+static bool repeated(void) {
+    return (typed_char(last_key, false) || last_key == KC_BSPC) && timer_elapsed32(last_press) > HELD_MS;
+}
+
+bool ms_qmk_key(uint16_t keycode, keyrecord_t *record) {
+    bool ours = keycode == MS_TOGG || keycode == MS_STAT;
+    uint32_t now = timer_read32();
+    if (!record->event.pressed) {
+        if (keycode == last_key && last_down) {
+            last_down = false;
+            if (ready && repeated()) kb_key_other(now);
+        }
+        return !ours;
+    }
+    if (ready && last_down && repeated()) kb_key_other(now);
+    last_key = keycode, last_press = now, last_down = true;
+    if (keycode == MS_TOGG) {
+        if (ready) kb_enable(!kb_enabled());
+        return false;
+    }
+    if (keycode == MS_STAT) {
+        if (ready) type_stats();
+        return false;
+    }
+    if (!ready || !kb_enabled()) return true;
+    if (keycode == KC_LSFT || keycode == KC_RSFT || IS_QK_MOMENTARY(keycode)) return true;  // part of typing
+    kb_verdict_t verdict;
+    uint8_t mods = get_mods();
+    if ((mods & ~MOD_MASK_SHIFT) || host_keyboard_led_state().caps_lock) {
+        verdict = kb_key_other(now);  // a shortcut, or text the keyboard cannot follow
+    } else if (keycode == KC_BSPC) {
+        verdict = kb_key_backspace(now);
+    } else if (keycode == KC_TAB) {
+        verdict = kb_key_tab(now);
+    } else if (keycode == KC_ENT) {
+        verdict = kb_key_enter(now);
+    } else {
+        char c = typed_char(keycode, mods & MOD_MASK_SHIFT);
+        verdict = c ? kb_key_char(c, now) : kb_key_other(now);
+    }
+    drain();  // before the key itself: Enter must not land before the suggestion it removes
+    return verdict == KB_PASS;
+}
+
+void ms_qmk_work(void) {
+    if (!ready || !kb_enabled()) return;
+    kb_work(timer_read32());
+    drain();
+}
+
+void ms_qmk_light(uint8_t led_min, uint8_t led_max) {
+    if (!ready || !kb_enabled()) return;
+    float p[26];
+    kb_light(p);
+    for (uint8_t i = 0; i < 26; i++) {
+        uint8_t led = letter_led[i];
+        if (led == NO_LED || led < led_min || led >= led_max || p[i] <= 0) continue;
+        uint8_t v = (uint8_t)(255 * sqrtf(p[i]));  // the square root keeps the second and third choices visible
+        rgb_matrix_set_color(led, v, v, v);
+    }
+    if (kb_showing() && tab_led >= led_min && tab_led < led_max) rgb_matrix_set_color(tab_led, 0, 200, 255);
+    if (kb_holding() && enter_led >= led_min && enter_led < led_max) rgb_matrix_set_color(enter_led, 255, 0, 0);
+}

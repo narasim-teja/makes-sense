@@ -1,0 +1,5 @@
+# Fetched or built here, never committed: QMK, ARM's compiler, and build output (firmware images, packed models).
+qmk_firmware/
+toolchain/
+build/
+*.bin

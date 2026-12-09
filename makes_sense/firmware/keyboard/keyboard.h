@@ -1,0 +1,61 @@
+// The keyboard's jobs, on top of the model engine: suggest (shown as selected ghost text), light the likely next
+// keys, and guard Enter. Plain C with no QMK in it, so the same code runs in the firmware and in tests on a computer.
+//
+// The caller (the QMK glue, or a test) reports each key and calls kb_work() between keys. A key handler says
+// whether the key goes on to the computer (KB_PASS) or is taken by the keyboard (KB_SWALLOW). What the keyboard
+// types itself comes out of kb_output(), in order.
+//
+// Ghost text: after a pause the keyboard types its suggestion and selects it (Shift+Left). Tab accepts it (one
+// Right arrow); a typed key replaces it, as typing over a selection does; Backspace removes it; any other key
+// removes it first. The keyboard cannot see the mouse: a click while a suggestion is shown leaves it in place.
+#pragma once
+#include <stdbool.h>
+#include <stdint.h>
+
+#define KB_MAX_SUGGESTION 16
+#define KB_PAUSE_MS 350   // how long typing stops before a suggestion is worked out
+#define KB_HOLD_MS 3000   // a second Enter within this long after a hold sends the message anyway
+
+typedef enum { KB_PASS, KB_SWALLOW } kb_verdict_t;
+
+typedef enum {
+    KB_OUT_TEXT,         // type `text`
+    KB_OUT_SELECT_BACK,  // Shift+Left, `count` times
+    KB_OUT_RIGHT,        // Right arrow once: collapse a selection at its end
+    KB_OUT_BACKSPACE,    // Backspace once: delete a selection
+} kb_out_kind_t;
+
+typedef struct {
+    kb_out_kind_t kind;
+    uint8_t count;
+    char text[KB_MAX_SUGGESTION + 1];
+} kb_out_t;
+
+// Point the keyboard at a packed model. False if the engine cannot run it.
+bool kb_open(const uint8_t *packed_model);
+
+// Turn every job on or off (Fn + Space). Off, every key passes and nothing is typed.
+void kb_enable(bool on);
+bool kb_enabled(void);
+
+// Keys, with the time in milliseconds. `c` is the printable ASCII character the key types (Shift applied).
+kb_verdict_t kb_key_char(char c, uint32_t now);
+kb_verdict_t kb_key_backspace(uint32_t now);
+kb_verdict_t kb_key_tab(uint32_t now);
+kb_verdict_t kb_key_enter(uint32_t now);
+kb_verdict_t kb_key_other(uint32_t now);  // arrows, shortcuts, anything that moves the cursor or the text
+
+// One small piece of work (at most one model step). Call it often between keys.
+void kb_work(uint32_t now);
+
+// The next thing to type to the computer, if any.
+bool kb_output(kb_out_t *out);
+
+// The probability of each letter a to z coming next, for lighting the keys; all 0 when nothing is known.
+void kb_light(float letters[26]);
+
+// True while a message is held at Enter.
+bool kb_holding(void);
+
+// True while a suggestion is shown on screen.
+bool kb_showing(void);

@@ -1,0 +1,9 @@
+# A device the student is built for: what build.sh compiles and the budget its fit-check holds the firmware to.
+# Adding a keyboard is a folder like this one: this file and a keymap/ for its QMK target.
+
+name = "Keychron V1, US layout with knob"
+qmk_keyboard = "keychron/v1/ansi_encoder"
+chip = "STM32L432KB (Cortex-M4F, 80 MHz)"
+flash_bytes = 131072
+usable_flash_bytes = 126976   # QMK keeps the last 4 KB for settings
+ram_bytes = 65536
