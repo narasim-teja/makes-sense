@@ -8,6 +8,8 @@ complete: stay silent at a sentence start (the student cannot know the capital) 
 fix: a listed word is left alone; otherwise the student weighs keeping the word (<n> after <f>) against each
   listed word one edit away that shares its first letter, and fixes only when one is at least SURE likely.
 guard: hold when <h> after <g> is at least HOLD_AT likely.
+--mode lm completes and fixes through the language model alone (complete_lm, fix_lm), by the rules
+choose_completion and choose_fix, whose values were tuned on held-out lines (student/tune.py).
 The student reads lower case; capitals are put back from what was typed, as the firmware does.
 """
 
@@ -17,14 +19,16 @@ import argparse
 import json
 import math
 import sys
+from collections.abc import Mapping, Sequence
 from pathlib import Path
+from types import MappingProxyType
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from makes_sense.eval.items import Item, read_items
 from makes_sense.eval.score import DEFAULT_PENALTY
-from makes_sense.student.edits import one_edit
+from makes_sense.student.edits import DOUBLED, EDIT_KINDS, EXTRA_NEAR, MISSING, NEAR_KEY, SWAPPED, edit_kind, one_edit
 from makes_sense.student.rows import MAX_ANSWER, window
 from makes_sense.student.symbols import COMPLETE, CONTEXT, EOS, FIX, GUARD, HOLD, NOTHING, UNK
 from makes_sense.tasks import COMPLETE as COMPLETE_TASK
@@ -35,6 +39,18 @@ from makes_sense.tasks import SEND, last_word
 SKIP_AT = 0.5  # stay silent when <n> after <c> is at least this likely
 SURE = 0.5
 HOLD_AT = 0.5
+# fix_lm, a noisy channel: an unlisted typed word is a slip with chance SLIP_RATE, of each kind with its share of
+# SLIP_KIND_ODDS, and is fixed when the best candidate holds at least FIX_AT of the posterior. complete_lm offers
+# the prefix with the best expected keystrokes when they exceed MIN_GAIN and, with WHOLE_WORDS, only a prefix that
+# ends where a word does. All five were tuned on held-out lines with student/tune.py.
+SLIP_RATE = 0.1
+LIKELY_SLIPS = (NEAR_KEY, SWAPPED, MISSING, DOUBLED, EXTRA_NEAR)
+FAR_ODDS = 0.03  # a far key, or an extra one touching neither letter beside it, against each likely slip's 1
+SLIP_KIND_ODDS = MappingProxyType({kind: 1.0 if kind in LIKELY_SLIPS else FAR_ODDS for kind in EDIT_KINDS})
+FIX_AT = 0.8
+MIN_GAIN = 0.0
+WHOLE_WORDS = False
+_IN_WORD = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'")
 
 
 def recase(word: str, like: str) -> str:
@@ -42,6 +58,57 @@ def recase(word: str, like: str) -> str:
     if len(like) > 1 and like.isupper():
         return word.upper()
     return word[:1].upper() + word[1:] if like[:1].isupper() else word
+
+
+def choose_fix(
+    typed: str,
+    candidates: Sequence[str],
+    logps: Sequence[float],
+    slip_rate: float = SLIP_RATE,
+    kind_odds: Mapping[str, float] = SLIP_KIND_ODDS,
+    sure: float = FIX_AT,
+) -> str:
+    """`typed` as typed, or the candidate it is a slip of, in its capitals, when that candidate holds at least
+    `sure` of the posterior.
+
+    `logps` are the language model's log-probabilities of `typed` in lower case and then of each candidate, each
+    with the space after it. Keeping weighs in 1 - `slip_rate`; a candidate weighs in `slip_rate` times its kind's
+    share of `kind_odds`, the kind being the slip that turns it into `typed`.
+    """
+    total = sum(kind_odds.values())
+    scores = [logps[0] + math.log1p(-slip_rate)]
+    scores += [
+        logp + math.log(slip_rate * kind_odds[edit_kind(word, typed.lower())] / total)
+        for word, logp in zip(candidates, logps[1:], strict=True)
+    ]
+    top = max(scores)
+    shares = [math.exp(score - top) for score in scores]
+    best = max(range(len(shares)), key=shares.__getitem__)
+    return typed if best == 0 or shares[best] / sum(shares) < sure else recase(candidates[best - 1], typed)
+
+
+def ends_word(text: str, after: str) -> bool:
+    """Whether `text`, followed by `after` (empty at the end of the line), stops where a word stops."""
+    return text[-1:] not in _IN_WORD or after[:1] not in _IN_WORD
+
+
+def choose_completion(
+    steps: Sequence[tuple[str, float, bool]], min_gain: float = MIN_GAIN, whole_words: bool = WHOLE_WORDS
+) -> str | None:
+    """The prefix to offer from a greedy rollout, or None for silence.
+
+    `steps` holds each prefix with its chance of being right and whether it ends a word. A prefix is worth its
+    chance times (its length less one) minus the chance it is wrong times DEFAULT_PENALTY, score.py's rule; the
+    best one is offered when it is worth more than `min_gain`.
+    """
+    best, best_value = None, min_gain
+    for text, chance, at_word_end in steps:
+        if whole_words and not at_word_end:
+            continue
+        value = chance * (len(text) - 1) - (1 - chance) * DEFAULT_PENALTY
+        if value > best_value:
+            best, best_value = text, value
+    return best
 
 
 class Student:
@@ -113,47 +180,52 @@ class Student:
             return typed
         return recase(candidates[best - 1], typed)
 
-    def complete_lm(self, context: str) -> str | None:
-        """Without <c>: the language model's own greedy continuation, offered where its expected keystrokes are
-        positive. The chance is the model's probability of the continuation, ending included, not renormalised."""
+    def rollout(self, context: str) -> list[tuple[str, float, bool]]:
+        """The language model's greedy continuation of `context`, without <c>: each prefix, its chance (the
+        model's probability of it, not renormalised) and whether it ends a word. Empty at a sentence start."""
         before = context.rstrip()
         if not before or (context.endswith(" ") and before[-1] in ".?!"):
-            return None
+            return []
         ids = self._ids(window(context, CONTEXT - 1 - MAX_ANSWER))
-        out, chance, best, best_value = [], 1.0, None, 0.0
-        for _ in range(MAX_ANSWER):
+        out, chances = [], [1.0]
+        for _ in range(MAX_ANSWER + 1):  # one more step reads what follows the longest prefix
             probs = self._next(ids + out)
             token = int(torch.argmax(probs))
-            if token == self.id[EOS] or token in self.stop:
+            if token == self.id[EOS] or token in self.stop or len(out) == MAX_ANSWER:
                 break
-            chance *= float(probs[token])
+            chances.append(chances[-1] * float(probs[token]))
             out.append(token)
-            text = self.tok.decode(out)
-            value = chance * (len(text) - 1) - (1 - chance) * DEFAULT_PENALTY
-            if value > best_value:
-                best, best_value = text, value
-        return best
+        texts = [self.tok.decode(out[:k]) for k in range(1, len(out) + 1)]
+        follows = [self.tok.decode([t]) for t in [*out, token][1:]]
+        return [
+            (text, chance, ends_word(text, follow))
+            for text, chance, follow in zip(texts, chances[1:], follows, strict=True)
+        ]
 
-    def fix_lm(self, context: str) -> str:
-        """Without <f>: weigh the typed word against each listed word one edit away by the language model's
-        probability of the word and the space after it, following the text before it."""
+    def complete_lm(self, context: str) -> str | None:
+        return choose_completion(self.rollout(context))
+
+    def fix_candidates(self, context: str) -> tuple[list[str], list[float]] | None:
+        """Without <f>: the listed words one edit away from the typed word that share its first letter, and the
+        language model's log-probabilities of the typed word in lower case and of each candidate, with the space
+        after it, following the text before it. None when the typed word is listed, not all letters, or has no
+        candidate."""
         typed = last_word(context)
         low = typed.lower()
         if low in self.words or not low.isalpha():
-            return typed
+            return None
         candidates = sorted(w for w in one_edit(low) if w in self.words and w[:1] == low[:1])
         if not candidates:
-            return typed
+            return None
         before = context[: len(context.rstrip(" ")) - len(typed)]
         words = [low, *candidates]
         ids = self._ids(window(before, CONTEXT - 2 - max(map(len, words))))
-        scores = [self._logp(ids, self._ids(w + " ")) for w in words]
-        top = max(scores)
-        shares = [math.exp(s - top) for s in scores]
-        best = max(range(len(shares)), key=shares.__getitem__)
-        if best == 0 or shares[best] / sum(shares) < SURE:
-            return typed
-        return recase(words[best], typed)
+        return candidates, [self._logp(ids, self._ids(w + " ")) for w in words]
+
+    def fix_lm(self, context: str) -> str:
+        typed = last_word(context)
+        found = self.fix_candidates(context)
+        return typed if found is None else choose_fix(typed, *found)
 
     def guard(self, message: str) -> str:
         ids = self._ids(window(message, CONTEXT - 3) + GUARD)
