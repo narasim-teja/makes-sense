@@ -6,7 +6,8 @@
 #include "keyboard.h"
 #include "model.h"
 
-extern const uint8_t ms_model_data[];  // written by makes_sense/student/firmware_data.py
+// Written by makes_sense/firmware/build.py: the packed student, word list and guard, read in place from flash.
+extern const uint8_t ms_model_data[], ms_words_data[], ms_guard_data[];
 
 // A key the computer starts repeating after it has been down this long (macOS waits about 375 ms) puts text on
 // screen the keyboard never sees, so the line is forgotten.
@@ -58,7 +59,7 @@ static void drain(void) {
                 tap_code(KC_RGHT);
                 break;
             case KB_OUT_BACKSPACE:
-                tap_code(KC_BSPC);
+                for (uint8_t i = 0; i < out.count; i++) tap_code(KC_BSPC);
                 break;
         }
         set_mods(mods);
@@ -67,7 +68,7 @@ static void drain(void) {
 }
 
 void ms_qmk_init(void) {
-    ready = kb_open(ms_model_data);
+    ready = kb_open(ms_model_data, ms_words_data, ms_guard_data);
     memset(letter_led, NO_LED, sizeof letter_led);
     for (uint8_t row = 0; row < MATRIX_ROWS; row++) {
         for (uint8_t col = 0; col < MATRIX_COLS; col++) {

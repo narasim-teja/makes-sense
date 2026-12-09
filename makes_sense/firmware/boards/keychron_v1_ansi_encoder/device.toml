@@ -7,3 +7,4 @@ chip = "STM32L432KB (Cortex-M4F, 80 MHz)"
 flash_bytes = 131072
 usable_flash_bytes = 126976   # QMK keeps the last 4 KB for settings
 ram_bytes = 65536
+words = 15000                 # the most frequent words of the list, as many as leave at least 3 KB of flash spare

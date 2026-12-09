@@ -5,13 +5,14 @@
         --out rows-B.jsonl
     python -m makes_sense.student.hashed_guard train --rows rows-A.jsonl --out guard-A.json
     python -m makes_sense.student.hashed_guard predict --model guard-A.json --items <set>.jsonl --out <preds>.jsonl
+    python -m makes_sense.student.hashed_guard pack --model guard-A.json --hold-at 0.8553 --out guard.bin
 
 A message is lower-cased; each word (a run of letters, digits and apostrophes) and each 4-character window of the
 message padded with a space at both ends is hashed (FNV-1a, 32 bits) into one of BUCKETS weights. The score is the
 logistic of the bias plus the weight of every feature occurrence. Training rows are {"text", "target"}, the target a
 hold probability: a dataset label (0 or 1) or a teacher's P(HOLD). Weights are fitted with an L1 penalty, then
-stored as int8 with one scale, the form the firmware reads. The regex secret scanner runs beside it on the keyboard;
-`predict` scores the two together, holding what the scanner finds a secret in.
+stored as int8 with one scale, the form the firmware reads (`pack`). The regex secret scanner runs beside it on the
+keyboard; `predict` scores the two together, holding what the scanner finds a secret in.
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ import argparse
 import json
 import math
 import re
+import struct
 import sys
 from collections.abc import Sequence
 from pathlib import Path
@@ -133,6 +135,18 @@ def hold_score(model: dict, text: str) -> float:
     return 1 / (1 + math.exp(-max(-60.0, min(60.0, logit))))
 
 
+def pack(model: dict, hold_at: float) -> bytes:
+    """The classifier as firmware/keyboard/guard.c reads it, holding a message at `hold_at` or above.
+
+    Layout ("MKG1"), little-endian: magic; buckets (u16); gram (u8); a zero byte; bias, scale and hold_at
+    (f32 each); then the weights, one signed byte each.
+    """
+    if model["buckets"] != BUCKETS or model["gram"] != GRAM or len(model["weights"]) != BUCKETS:
+        raise ValueError(f"the firmware hashes into {BUCKETS} buckets with {GRAM}-character grams")
+    header = b"MKG1" + struct.pack("<HBxfff", BUCKETS, GRAM, model["bias"], model["scale"], hold_at)
+    return header + struct.pack(f"<{BUCKETS}b", *model["weights"])
+
+
 def _jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
@@ -165,6 +179,10 @@ def main(argv: list[str] | None = None) -> None:
     run.add_argument("--items", type=Path, required=True)
     run.add_argument("--hold-at", type=float, default=0.5)
     run.add_argument("--out", type=Path, required=True)
+    flash = steps.add_parser("pack", help="write the classifier and its hold threshold for the firmware")
+    flash.add_argument("--model", type=Path, required=True)
+    flash.add_argument("--hold-at", type=float, required=True)
+    flash.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     if args.step == "rows":
         rows = training_rows(args.labelled, args.items, args.preds)
@@ -177,6 +195,9 @@ def main(argv: list[str] | None = None) -> None:
         sys.stdout.write(json.dumps(model["trials"]) + "\n")
         return
     model = json.loads(args.model.read_text())
+    if args.step == "pack":
+        args.out.write_bytes(pack(model, args.hold_at))
+        return
     with args.out.open("w") as out:
         for item in read_items(args.items):
             score = 1.0 if has_secret(item.context) else hold_score(model, item.context)

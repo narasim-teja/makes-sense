@@ -5,12 +5,14 @@
 #define KB_SYMBOLS 43
 #define KB_CONTEXT 64
 #define KB_BOS 1
+#define KB_EOS 2
 #define KB_COMPLETE 3
 #define KB_FIX 4
 #define KB_GUARD 5
 #define KB_NOTHING 6
 #define KB_HOLD 7
 #define KB_UNK 8
+#define KB_ZERO 16  // every digit
 #define KB_FIRST_LETTER 17  // a to z follow in order
 
 // The symbol of each printable ASCII character, from ' ' (32) to '~' (126).
