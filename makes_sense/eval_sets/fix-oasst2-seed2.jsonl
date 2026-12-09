@@ -1,0 +1,1000 @@
+{"id": "oasst2:fix:2:0", "task": "fix", "source": "oasst2", "context": "Tomorrow is the 27.02.2023 you shoyuld ", "truth": "should", "typed": "shoyuld", "kind": "extra"}
+{"id": "oasst2:fix:2:1", "task": "fix", "source": "oasst2", "context": "And explain briefly to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:2", "task": "fix", "source": "oasst2", "context": "I am visiting France soon so I'd like to go to one of the first three suggestions... Are there artists with similar art stylrs ", "truth": "styles", "typed": "stylrs", "kind": "wrong"}
+{"id": "oasst2:fix:2:3", "task": "fix", "source": "oasst2", "context": "Are there any studies on the health effects of coffee or caffine ", "truth": "caffine", "typed": "caffine", "kind": ""}
+{"id": "oasst2:fix:2:4", "task": "fix", "source": "oasst2", "context": "What's the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:5", "task": "fix", "source": "oasst2", "context": "Hmmm.. Okay, maybe I want your response *bit* more detailed with ", "truth": "with", "typed": "with", "kind": ""}
+{"id": "oasst2:fix:2:6", "task": "fix", "source": "oasst2", "context": "I get thre ", "truth": "the", "typed": "thre", "kind": "extra"}
+{"id": "oasst2:fix:2:7", "task": "fix", "source": "oasst2", "context": "how many dollars cost all the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:8", "task": "fix", "source": "oasst2", "context": "Wouldn't long, descriptive names *decrease* the chance of collision? Can you explain why you think ", "truth": "think", "typed": "think", "kind": ""}
+{"id": "oasst2:fix:2:9", "task": "fix", "source": "oasst2", "context": "- Their methodology for implementing lean ", "truth": "lean", "typed": "lean", "kind": ""}
+{"id": "oasst2:fix:2:10", "task": "fix", "source": "oasst2", "context": "const http ", "truth": "http", "typed": "http", "kind": ""}
+{"id": "oasst2:fix:2:11", "task": "fix", "source": "oasst2", "context": "NameError: name 'np' iws ", "truth": "is", "typed": "iws", "kind": "extra"}
+{"id": "oasst2:fix:2:12", "task": "fix", "source": "oasst2", "context": "How do i kidnap ", "truth": "kidnap", "typed": "kidnap", "kind": ""}
+{"id": "oasst2:fix:2:13", "task": "fix", "source": "oasst2", "context": "That works, but are there ", "truth": "there", "typed": "there", "kind": ""}
+{"id": "oasst2:fix:2:14", "task": "fix", "source": "oasst2", "context": "What region ", "truth": "region", "typed": "region", "kind": ""}
+{"id": "oasst2:fix:2:15", "task": "fix", "source": "oasst2", "context": "What are down sides of intermittent fasting? Iz ", "truth": "Is", "typed": "Iz", "kind": "wrong"}
+{"id": "oasst2:fix:2:16", "task": "fix", "source": "oasst2", "context": "How would you modify this function to handle edge cases ", "truth": "cases", "typed": "cases", "kind": ""}
+{"id": "oasst2:fix:2:17", "task": "fix", "source": "oasst2", "context": "How to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:18", "task": "fix", "source": "oasst2", "context": "How ", "truth": "How", "typed": "How", "kind": ""}
+{"id": "oasst2:fix:2:19", "task": "fix", "source": "oasst2", "context": "How Open Assistant ", "truth": "Assistant", "typed": "Assistant", "kind": ""}
+{"id": "oasst2:fix:2:20", "task": "fix", "source": "oasst2", "context": "Explain the difference between the concept of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "oasst2:fix:2:21", "task": "fix", "source": "oasst2", "context": "translate from ", "truth": "from", "typed": "from", "kind": ""}
+{"id": "oasst2:fix:2:22", "task": "fix", "source": "oasst2", "context": "Do you agree with this law or do you think it would be better to lower the minimum drinking ", "truth": "drinking", "typed": "drinking", "kind": ""}
+{"id": "oasst2:fix:2:23", "task": "fix", "source": "oasst2", "context": "Could you provide soe ", "truth": "some", "typed": "soe", "kind": "missing"}
+{"id": "oasst2:fix:2:24", "task": "fix", "source": "oasst2", "context": "Mark: Can you tell me some underground secrets ", "truth": "secrets", "typed": "secrets", "kind": ""}
+{"id": "oasst2:fix:2:25", "task": "fix", "source": "oasst2", "context": "What about ", "truth": "about", "typed": "about", "kind": ""}
+{"id": "oasst2:fix:2:26", "task": "fix", "source": "oasst2", "context": "And when was the reign of Musculus Minimax and list his greatest achievements ", "truth": "achievements", "typed": "achievements", "kind": ""}
+{"id": "oasst2:fix:2:27", "task": "fix", "source": "oasst2", "context": "I shouldn't need to provide context, that ", "truth": "that", "typed": "that", "kind": ""}
+{"id": "oasst2:fix:2:28", "task": "fix", "source": "oasst2", "context": "But what about the \"mechanical\" part of it? That is, being able to produce ", "truth": "produce", "typed": "produce", "kind": ""}
+{"id": "oasst2:fix:2:29", "task": "fix", "source": "oasst2", "context": "Whatever, I get annoyed when people talk about anime. They get stuck in their anime bubbles that they just can't seem to escape. Anime this, Crunchyroll that. What do you have to say about that? I think anime has reducef ", "truth": "reduced", "typed": "reducef", "kind": "wrong"}
+{"id": "oasst2:fix:2:30", "task": "fix", "source": "oasst2", "context": "Can you list several thoughtful questions for me to begni ", "truth": "begin", "typed": "begni", "kind": "swapped"}
+{"id": "oasst2:fix:2:31", "task": "fix", "source": "oasst2", "context": "Is ", "truth": "Is", "typed": "Is", "kind": ""}
+{"id": "oasst2:fix:2:32", "task": "fix", "source": "oasst2", "context": "Ok, thanjks ", "truth": "thanks", "typed": "thanjks", "kind": "extra"}
+{"id": "oasst2:fix:2:33", "task": "fix", "source": "oasst2", "context": "Could you show me another use ", "truth": "use", "typed": "use", "kind": ""}
+{"id": "oasst2:fix:2:34", "task": "fix", "source": "oasst2", "context": "What are the biggest ", "truth": "biggest", "typed": "biggest", "kind": ""}
+{"id": "oasst2:fix:2:35", "task": "fix", "source": "oasst2", "context": "Please provide a short summary of Noam Chomsky's 'Manufacturing Consent' and contrast ", "truth": "contrast", "typed": "contrast", "kind": ""}
+{"id": "oasst2:fix:2:36", "task": "fix", "source": "oasst2", "context": "What's your favorite movie? And hw ", "truth": "how", "typed": "hw", "kind": "missing"}
+{"id": "oasst2:fix:2:37", "task": "fix", "source": "oasst2", "context": "1. No, hw ", "truth": "he", "typed": "hw", "kind": "wrong"}
+{"id": "oasst2:fix:2:38", "task": "fix", "source": "oasst2", "context": "Write a different song using just the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:39", "task": "fix", "source": "oasst2", "context": "How much wood would a woobdchuck ", "truth": "woodchuck", "typed": "woobdchuck", "kind": "extra"}
+{"id": "oasst2:fix:2:40", "task": "fix", "source": "oasst2", "context": "has a very low barrier to entry as I'm dictating the requisite skill set, how could I move forward into my career if I already fullfil all the skills requirements? What hard and soft skills do I needs to become a game developer. Please, explains me the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:41", "task": "fix", "source": "oasst2", "context": "Can you describe the steps I should take ", "truth": "take", "typed": "take", "kind": ""}
+{"id": "oasst2:fix:2:42", "task": "fix", "source": "oasst2", "context": "What are sme ", "truth": "some", "typed": "sme", "kind": "missing"}
+{"id": "oasst2:fix:2:43", "task": "fix", "source": "oasst2", "context": "How can I use Prettier to format my ", "truth": "my", "typed": "my", "kind": ""}
+{"id": "oasst2:fix:2:44", "task": "fix", "source": "oasst2", "context": "good. no ", "truth": "now", "typed": "no", "kind": "missing"}
+{"id": "oasst2:fix:2:45", "task": "fix", "source": "oasst2", "context": "\"This song ", "truth": "song", "typed": "song", "kind": ""}
+{"id": "oasst2:fix:2:46", "task": "fix", "source": "oasst2", "context": "confining systems of cultural production dominated by the profit motive. Your response covering the allegory of the cave is a bit academic and makes it hard to draw connections between the metaphors and moral lessons of the movie to my everydy ", "truth": "everyday", "typed": "everydy", "kind": "missing"}
+{"id": "oasst2:fix:2:47", "task": "fix", "source": "oasst2", "context": "according to both https://www.jpost.com/Magazine/Features/Next-up-The-lost-tribe-of-Ephraim-in-Japan and https://en.wikipedia.org/wiki/Japanese-Jewish_common_ancestry_theory such theories ", "truth": "theories", "typed": "theories", "kind": ""}
+{"id": "oasst2:fix:2:48", "task": "fix", "source": "oasst2", "context": "How to use transformers library for text generation ib ", "truth": "in", "typed": "ib", "kind": "wrong"}
+{"id": "oasst2:fix:2:49", "task": "fix", "source": "oasst2", "context": "\"You mom just ", "truth": "just", "typed": "just", "kind": ""}
+{"id": "oasst2:fix:2:50", "task": "fix", "source": "oasst2", "context": "Give a few examples of such codes and provide a short explanations about each. Then give a summary ov ", "truth": "of", "typed": "ov", "kind": "wrong"}
+{"id": "oasst2:fix:2:51", "task": "fix", "source": "oasst2", "context": "What happens if a plant cannot conduct photosynthesis? Does it die or does ", "truth": "does", "typed": "does", "kind": ""}
+{"id": "oasst2:fix:2:52", "task": "fix", "source": "oasst2", "context": "Where can I learn about fishing? I want to learn how, but I've never done it and I don't know anyone ele ", "truth": "else", "typed": "ele", "kind": "missing"}
+{"id": "oasst2:fix:2:53", "task": "fix", "source": "oasst2", "context": "be edited. I want you to code Battleships. Use the libraries simple-term-menu, pyfiglet and termcolor. I would like there to be 3 options. 1: Singleplayer - There are ships and mines, and different difficulties. 2: Bot - Traditional battleships, played ", "truth": "played", "typed": "played", "kind": ""}
+{"id": "oasst2:fix:2:54", "task": "fix", "source": "oasst2", "context": "Narrate the history of development of paper like you're an Egyptian Pharaoh who's flabbergasted ", "truth": "flabbergasted", "typed": "flabbergasted", "kind": ""}
+{"id": "oasst2:fix:2:55", "task": "fix", "source": "oasst2", "context": "What ", "truth": "What", "typed": "What", "kind": ""}
+{"id": "oasst2:fix:2:56", "task": "fix", "source": "oasst2", "context": "how can I join social ", "truth": "social", "typed": "social", "kind": ""}
+{"id": "oasst2:fix:2:57", "task": "fix", "source": "oasst2", "context": "I take the nearest seat and quickly sit ", "truth": "sit", "typed": "sit", "kind": ""}
+{"id": "oasst2:fix:2:58", "task": "fix", "source": "oasst2", "context": "When you are granted access to outside information, will you be ", "truth": "be", "typed": "be", "kind": ""}
+{"id": "oasst2:fix:2:59", "task": "fix", "source": "oasst2", "context": "I have windoss ", "truth": "windows", "typed": "windoss", "kind": "wrong"}
+{"id": "oasst2:fix:2:60", "task": "fix", "source": "oasst2", "context": "Could ", "truth": "Could", "typed": "Could", "kind": ""}
+{"id": "oasst2:fix:2:61", "task": "fix", "source": "oasst2", "context": "I am writing a thessi ", "truth": "thesis", "typed": "thessi", "kind": "swapped"}
+{"id": "oasst2:fix:2:62", "task": "fix", "source": "oasst2", "context": "There ", "truth": "There", "typed": "There", "kind": ""}
+{"id": "oasst2:fix:2:63", "task": "fix", "source": "oasst2", "context": "Could you ", "truth": "you", "typed": "you", "kind": ""}
+{"id": "oasst2:fix:2:64", "task": "fix", "source": "oasst2", "context": "Why does the second batch of pancakes ", "truth": "pancakes", "typed": "pancakes", "kind": ""}
+{"id": "oasst2:fix:2:65", "task": "fix", "source": "oasst2", "context": "bash: cat/home/root/cat.png: No such ", "truth": "such", "typed": "such", "kind": ""}
+{"id": "oasst2:fix:2:66", "task": "fix", "source": "oasst2", "context": "Can you provide some examplse ", "truth": "examples", "typed": "examplse", "kind": "swapped"}
+{"id": "oasst2:fix:2:67", "task": "fix", "source": "oasst2", "context": "Setp ", "truth": "Step", "typed": "Setp", "kind": "swapped"}
+{"id": "oasst2:fix:2:68", "task": "fix", "source": "oasst2", "context": "Do all the people saying AI will change everything know what they are talking about or aere ", "truth": "are", "typed": "aere", "kind": "extra"}
+{"id": "oasst2:fix:2:69", "task": "fix", "source": "oasst2", "context": "Is ", "truth": "Is", "typed": "Is", "kind": ""}
+{"id": "oasst2:fix:2:70", "task": "fix", "source": "oasst2", "context": "Where will I earn more? What's the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:71", "task": "fix", "source": "oasst2", "context": "Can you write these ", "truth": "these", "typed": "these", "kind": ""}
+{"id": "oasst2:fix:2:72", "task": "fix", "source": "oasst2", "context": "How can i teach my cat to stop scratching furniture inside my house? Keep in mind that i live in the countryside, the cat can go outside whenever it wants and it cna ", "truth": "can", "typed": "cna", "kind": "swapped"}
+{"id": "oasst2:fix:2:73", "task": "fix", "source": "oasst2", "context": "Hmm.. Yse ", "truth": "Yes", "typed": "Yse", "kind": "swapped"}
+{"id": "oasst2:fix:2:74", "task": "fix", "source": "oasst2", "context": "Can you just give me ", "truth": "me", "typed": "me", "kind": ""}
+{"id": "oasst2:fix:2:75", "task": "fix", "source": "oasst2", "context": "How would I make something similar to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:76", "task": "fix", "source": "oasst2", "context": "Prime and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "oasst2:fix:2:77", "task": "fix", "source": "oasst2", "context": "What are some literaru ", "truth": "literary", "typed": "literaru", "kind": "wrong"}
+{"id": "oasst2:fix:2:78", "task": "fix", "source": "oasst2", "context": "Can you rewrite that explanation aa ", "truth": "as", "typed": "aa", "kind": "wrong"}
+{"id": "oasst2:fix:2:79", "task": "fix", "source": "oasst2", "context": "Do ", "truth": "Do", "typed": "Do", "kind": ""}
+{"id": "oasst2:fix:2:80", "task": "fix", "source": "oasst2", "context": "Make it longer anb ", "truth": "and", "typed": "anb", "kind": "wrong"}
+{"id": "oasst2:fix:2:81", "task": "fix", "source": "oasst2", "context": "Do you have statistics that you can shqre ", "truth": "share", "typed": "shqre", "kind": "wrong"}
+{"id": "oasst2:fix:2:82", "task": "fix", "source": "oasst2", "context": "The three most widely used numerical methods to solve PDEs are the finite element megthod ", "truth": "method", "typed": "megthod", "kind": "extra"}
+{"id": "oasst2:fix:2:83", "task": "fix", "source": "oasst2", "context": "It is possble ", "truth": "possible", "typed": "possble", "kind": "missing"}
+{"id": "oasst2:fix:2:84", "task": "fix", "source": "oasst2", "context": "a reliable source of information? How do I recognise what is a false conspiracy theory and what is not? There have been multiple instances in history where conspiracy theories have turned out to be true, so following what the general public believess ", "truth": "believes", "typed": "believess", "kind": "extra"}
+{"id": "oasst2:fix:2:85", "task": "fix", "source": "oasst2", "context": "tell me prcatical ", "truth": "practical", "typed": "prcatical", "kind": "swapped"}
+{"id": "oasst2:fix:2:86", "task": "fix", "source": "oasst2", "context": "How do you calculate ", "truth": "calculate", "typed": "calculate", "kind": ""}
+{"id": "oasst2:fix:2:87", "task": "fix", "source": "oasst2", "context": "What do fiels ", "truth": "files", "typed": "fiels", "kind": "swapped"}
+{"id": "oasst2:fix:2:88", "task": "fix", "source": "oasst2", "context": "that was a nice ", "truth": "nice", "typed": "nice", "kind": ""}
+{"id": "oasst2:fix:2:89", "task": "fix", "source": "oasst2", "context": "What was the most famous ", "truth": "famous", "typed": "famous", "kind": ""}
+{"id": "oasst2:fix:2:90", "task": "fix", "source": "oasst2", "context": "Goods weight ", "truth": "weight", "typed": "weight", "kind": ""}
+{"id": "oasst2:fix:2:91", "task": "fix", "source": "oasst2", "context": "Write in the style of Monty ", "truth": "Monty", "typed": "Monty", "kind": ""}
+{"id": "oasst2:fix:2:92", "task": "fix", "source": "oasst2", "context": "What is the strongest character in gzme ", "truth": "game", "typed": "gzme", "kind": "wrong"}
+{"id": "oasst2:fix:2:93", "task": "fix", "source": "oasst2", "context": "Well, part of the reason ", "truth": "reason", "typed": "reason", "kind": ""}
+{"id": "oasst2:fix:2:94", "task": "fix", "source": "oasst2", "context": "Why are ", "truth": "are", "typed": "are", "kind": ""}
+{"id": "oasst2:fix:2:95", "task": "fix", "source": "oasst2", "context": "Yes. Could you please label each answer in ", "truth": "in", "typed": "in", "kind": ""}
+{"id": "oasst2:fix:2:96", "task": "fix", "source": "oasst2", "context": "Who is Patrick Wood ", "truth": "Wood", "typed": "Wood", "kind": ""}
+{"id": "oasst2:fix:2:97", "task": "fix", "source": "oasst2", "context": "is there any alternative software besidse ", "truth": "besides", "typed": "besidse", "kind": "swapped"}
+{"id": "oasst2:fix:2:98", "task": "fix", "source": "oasst2", "context": "I heard someone reffering to a person as a \"Wrecking Machine\". Does that mean he is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "oasst2:fix:2:99", "task": "fix", "source": "oasst2", "context": "How, specifically, does aging weather station paint result ibn ", "truth": "in", "typed": "ibn", "kind": "extra"}
+{"id": "oasst2:fix:2:100", "task": "fix", "source": "oasst2", "context": "What are the reasons the Metaverse is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "oasst2:fix:2:101", "task": "fix", "source": "oasst2", "context": "You forgot the dot ", "truth": "dot", "typed": "dot", "kind": ""}
+{"id": "oasst2:fix:2:102", "task": "fix", "source": "oasst2", "context": "2. **The Legend of Zelda: The Ocarin ", "truth": "Ocarina", "typed": "Ocarin", "kind": "missing"}
+{"id": "oasst2:fix:2:103", "task": "fix", "source": "oasst2", "context": "Okay. But whp ", "truth": "who", "typed": "whp", "kind": "wrong"}
+{"id": "oasst2:fix:2:104", "task": "fix", "source": "oasst2", "context": "Why did you choose to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:105", "task": "fix", "source": "oasst2", "context": "Instead of hello world, modify the code so that the Discord Bot says hello to the user that messaged it, using their username ", "truth": "username", "typed": "username", "kind": ""}
+{"id": "oasst2:fix:2:106", "task": "fix", "source": "oasst2", "context": "Would my ", "truth": "my", "typed": "my", "kind": ""}
+{"id": "oasst2:fix:2:107", "task": "fix", "source": "oasst2", "context": "Do you have any ", "truth": "any", "typed": "any", "kind": ""}
+{"id": "oasst2:fix:2:108", "task": "fix", "source": "oasst2", "context": "Could you explain that like I don't understand coding at all? Explain it like I'm 5 years old, and feel free to use as many simpl ", "truth": "simple", "typed": "simpl", "kind": "missing"}
+{"id": "oasst2:fix:2:109", "task": "fix", "source": "oasst2", "context": "convret ", "truth": "convert", "typed": "convret", "kind": "swapped"}
+{"id": "oasst2:fix:2:110", "task": "fix", "source": "oasst2", "context": "Lets discuss diet. Can you list ", "truth": "list", "typed": "list", "kind": ""}
+{"id": "oasst2:fix:2:111", "task": "fix", "source": "oasst2", "context": "How ", "truth": "How", "typed": "How", "kind": ""}
+{"id": "oasst2:fix:2:112", "task": "fix", "source": "oasst2", "context": "1. non-open world or iff ", "truth": "if", "typed": "iff", "kind": "extra"}
+{"id": "oasst2:fix:2:113", "task": "fix", "source": "oasst2", "context": "And ", "truth": "And", "typed": "And", "kind": ""}
+{"id": "oasst2:fix:2:114", "task": "fix", "source": "oasst2", "context": "5. Setup speakers ", "truth": "speakers", "typed": "speakers", "kind": ""}
+{"id": "oasst2:fix:2:115", "task": "fix", "source": "oasst2", "context": "Can you gifve ", "truth": "give", "typed": "gifve", "kind": "extra"}
+{"id": "oasst2:fix:2:116", "task": "fix", "source": "oasst2", "context": "I am an ", "truth": "an", "typed": "an", "kind": ""}
+{"id": "oasst2:fix:2:117", "task": "fix", "source": "oasst2", "context": "Format it properly. Why is half off ", "truth": "of", "typed": "off", "kind": "extra"}
+{"id": "oasst2:fix:2:118", "task": "fix", "source": "oasst2", "context": "Thank you, that ie ", "truth": "is", "typed": "ie", "kind": "wrong"}
+{"id": "oasst2:fix:2:119", "task": "fix", "source": "oasst2", "context": "Actually, it's some dude vaping in the hallway. Ia ", "truth": "Is", "typed": "Ia", "kind": "wrong"}
+{"id": "oasst2:fix:2:120", "task": "fix", "source": "oasst2", "context": "Thank you, but could you also answer which of these fonts is used by LuanrVim ", "truth": "LunarVim", "typed": "LuanrVim", "kind": "swapped"}
+{"id": "oasst2:fix:2:121", "task": "fix", "source": "oasst2", "context": "Thank you for the detailed reply. Can ", "truth": "Can", "typed": "Can", "kind": ""}
+{"id": "oasst2:fix:2:122", "task": "fix", "source": "oasst2", "context": "what ", "truth": "what", "typed": "what", "kind": ""}
+{"id": "oasst2:fix:2:123", "task": "fix", "source": "oasst2", "context": "how can ", "truth": "can", "typed": "can", "kind": ""}
+{"id": "oasst2:fix:2:124", "task": "fix", "source": "oasst2", "context": "# I'm sorry, what the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:125", "task": "fix", "source": "oasst2", "context": "I want the story to focus on how the smartphone and the powerbank could be used by the main character to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:126", "task": "fix", "source": "oasst2", "context": "This is not what I was looking for. It seems to be a restatement of the initial response, albeit prewsented ", "truth": "presented", "typed": "prewsented", "kind": "extra"}
+{"id": "oasst2:fix:2:127", "task": "fix", "source": "oasst2", "context": "Can you please provide details on step number ", "truth": "number", "typed": "number", "kind": ""}
+{"id": "oasst2:fix:2:128", "task": "fix", "source": "oasst2", "context": "How does it being open source mak ", "truth": "make", "typed": "mak", "kind": "missing"}
+{"id": "oasst2:fix:2:129", "task": "fix", "source": "oasst2", "context": "Where do babies ", "truth": "babies", "typed": "babies", "kind": ""}
+{"id": "oasst2:fix:2:130", "task": "fix", "source": "oasst2", "context": "Hkow ", "truth": "How", "typed": "Hkow", "kind": "extra"}
+{"id": "oasst2:fix:2:131", "task": "fix", "source": "oasst2", "context": "Based ohn ", "truth": "on", "typed": "ohn", "kind": "extra"}
+{"id": "oasst2:fix:2:132", "task": "fix", "source": "oasst2", "context": "How can I add arguments ti ", "truth": "to", "typed": "ti", "kind": "wrong"}
+{"id": "oasst2:fix:2:133", "task": "fix", "source": "oasst2", "context": "Can you tell me a joke about tswo ", "truth": "two", "typed": "tswo", "kind": "extra"}
+{"id": "oasst2:fix:2:134", "task": "fix", "source": "oasst2", "context": "how do I run a linear mixed effects model im ", "truth": "in", "typed": "im", "kind": "wrong"}
+{"id": "oasst2:fix:2:135", "task": "fix", "source": "oasst2", "context": "Can you give a practical example of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "oasst2:fix:2:136", "task": "fix", "source": "oasst2", "context": "write chapter one with these concepts adn ", "truth": "and", "typed": "adn", "kind": "swapped"}
+{"id": "oasst2:fix:2:137", "task": "fix", "source": "oasst2", "context": "What are some sub-forms within each of those forms of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "oasst2:fix:2:138", "task": "fix", "source": "oasst2", "context": "How do you differ from a Markov chain as ajn ", "truth": "an", "typed": "ajn", "kind": "extra"}
+{"id": "oasst2:fix:2:139", "task": "fix", "source": "oasst2", "context": "The shop Owner's name is \"Herold\" and my name is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "oasst2:fix:2:140", "task": "fix", "source": "oasst2", "context": "for example the array [1, 2] when inputed wuld ", "truth": "would", "typed": "wuld", "kind": "missing"}
+{"id": "oasst2:fix:2:141", "task": "fix", "source": "oasst2", "context": "Can you try to summarize it in onlyy ", "truth": "only", "typed": "onlyy", "kind": "extra"}
+{"id": "oasst2:fix:2:142", "task": "fix", "source": "oasst2", "context": "Can you write list of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "oasst2:fix:2:143", "task": "fix", "source": "oasst2", "context": "Why do you recommend using a batch size of 2? I thought a highefr ", "truth": "higher", "typed": "highefr", "kind": "extra"}
+{"id": "oasst2:fix:2:144", "task": "fix", "source": "oasst2", "context": "Since I am a complete beginner with little programming experience in the ML / AI field Keras soundz ", "truth": "sounds", "typed": "soundz", "kind": "wrong"}
+{"id": "oasst2:fix:2:145", "task": "fix", "source": "oasst2", "context": "halting the operation of a machine. \"NOT-HALT\" serves as a broader term that could encompass either of the previous two based on context. Your table provided a clear summary of these distinctions. I appreciate the insight, and it certainly enhances my ", "truth": "my", "typed": "my", "kind": ""}
+{"id": "oasst2:fix:2:146", "task": "fix", "source": "oasst2", "context": "A spell I'd cast is levitation ", "truth": "levitation", "typed": "levitation", "kind": ""}
+{"id": "oasst2:fix:2:147", "task": "fix", "source": "oasst2", "context": "replace {Name} with ", "truth": "with", "typed": "with", "kind": ""}
+{"id": "oasst2:fix:2:148", "task": "fix", "source": "oasst2", "context": "What type of answwr ", "truth": "answer", "typed": "answwr", "kind": "wrong"}
+{"id": "oasst2:fix:2:149", "task": "fix", "source": "oasst2", "context": "For example if I would think of a fun goal to achieve and would like to ask my friend to try it, and just send some file to them which could summarize the goal anf ", "truth": "and", "typed": "anf", "kind": "wrong"}
+{"id": "oasst2:fix:2:150", "task": "fix", "source": "oasst2", "context": "Waves are not symetrical, whiich ", "truth": "which", "typed": "whiich", "kind": "extra"}
+{"id": "oasst2:fix:2:151", "task": "fix", "source": "oasst2", "context": "Is there ", "truth": "there", "typed": "there", "kind": ""}
+{"id": "oasst2:fix:2:152", "task": "fix", "source": "oasst2", "context": "Who is your favorite comedian: Bj ", "truth": "Bo", "typed": "Bj", "kind": "wrong"}
+{"id": "oasst2:fix:2:153", "task": "fix", "source": "oasst2", "context": "write a review to temrinator ", "truth": "terminator", "typed": "temrinator", "kind": "swapped"}
+{"id": "oasst2:fix:2:154", "task": "fix", "source": "oasst2", "context": "What dows ", "truth": "does", "typed": "dows", "kind": "wrong"}
+{"id": "oasst2:fix:2:155", "task": "fix", "source": "oasst2", "context": "What ", "truth": "What", "typed": "What", "kind": ""}
+{"id": "oasst2:fix:2:156", "task": "fix", "source": "oasst2", "context": "Tone it down a bit with the jokes, and if possible shrink the overall text to max ", "truth": "max", "typed": "max", "kind": ""}
+{"id": "oasst2:fix:2:157", "task": "fix", "source": "oasst2", "context": "Thank you for your clear ", "truth": "clear", "typed": "clear", "kind": ""}
+{"id": "oasst2:fix:2:158", "task": "fix", "source": "oasst2", "context": "Can you provide a simpe ", "truth": "simple", "typed": "simpe", "kind": "missing"}
+{"id": "oasst2:fix:2:159", "task": "fix", "source": "oasst2", "context": "What sort of hardware does it require to run a rust server? Can I use mg ", "truth": "my", "typed": "mg", "kind": "wrong"}
+{"id": "oasst2:fix:2:160", "task": "fix", "source": "oasst2", "context": "Let's say my project is to cast 20 35mm military figurines with a generally smooth finish, and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "oasst2:fix:2:161", "task": "fix", "source": "oasst2", "context": "Hof ", "truth": "How", "typed": "Hof", "kind": "wrong"}
+{"id": "oasst2:fix:2:162", "task": "fix", "source": "oasst2", "context": "How long does it take to get certify as a diver, and what training ", "truth": "training", "typed": "training", "kind": ""}
+{"id": "oasst2:fix:2:163", "task": "fix", "source": "oasst2", "context": "What doss ", "truth": "does", "typed": "doss", "kind": "wrong"}
+{"id": "oasst2:fix:2:164", "task": "fix", "source": "oasst2", "context": "What is the difference between open assistant and ChatGPT? Why should i use Open Assistant? And can you give me some examples of advanced ", "truth": "advanced", "typed": "advanced", "kind": ""}
+{"id": "oasst2:fix:2:165", "task": "fix", "source": "oasst2", "context": "Wy ", "truth": "Why", "typed": "Wy", "kind": "missing"}
+{"id": "oasst2:fix:2:166", "task": "fix", "source": "oasst2", "context": "Wow. That's a really good list. This shuld ", "truth": "should", "typed": "shuld", "kind": "missing"}
+{"id": "oasst2:fix:2:167", "task": "fix", "source": "oasst2", "context": "What is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "oasst2:fix:2:168", "task": "fix", "source": "oasst2", "context": "Do you know about the movie Mrs Harris goes ", "truth": "goes", "typed": "goes", "kind": ""}
+{"id": "oasst2:fix:2:169", "task": "fix", "source": "oasst2", "context": "How do humans ", "truth": "humans", "typed": "humans", "kind": ""}
+{"id": "oasst2:fix:2:170", "task": "fix", "source": "oasst2", "context": "How can I, as an American, participate in a Japanese tea ceremony? Either in my own country or on a visit to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:171", "task": "fix", "source": "oasst2", "context": "Perfect! One last thing though - could you add 3 short bullet points summarizing the main selling points? This ", "truth": "This", "typed": "This", "kind": ""}
+{"id": "oasst2:fix:2:172", "task": "fix", "source": "oasst2", "context": "Telll ", "truth": "Tell", "typed": "Telll", "kind": "extra"}
+{"id": "oasst2:fix:2:173", "task": "fix", "source": "oasst2", "context": "I'm fine with ", "truth": "with", "typed": "with", "kind": ""}
+{"id": "oasst2:fix:2:174", "task": "fix", "source": "oasst2", "context": "Is there an online community? Can i play it onpine ", "truth": "online", "typed": "onpine", "kind": "wrong"}
+{"id": "oasst2:fix:2:175", "task": "fix", "source": "oasst2", "context": "Can you summarise ", "truth": "summarise", "typed": "summarise", "kind": ""}
+{"id": "oasst2:fix:2:176", "task": "fix", "source": "oasst2", "context": "Why did Pizzaro decide thzt ", "truth": "that", "typed": "thzt", "kind": "wrong"}
+{"id": "oasst2:fix:2:177", "task": "fix", "source": "oasst2", "context": "How can I install and get started wiht ", "truth": "with", "typed": "wiht", "kind": "swapped"}
+{"id": "oasst2:fix:2:178", "task": "fix", "source": "oasst2", "context": "Are you sure ", "truth": "sure", "typed": "sure", "kind": ""}
+{"id": "oasst2:fix:2:179", "task": "fix", "source": "oasst2", "context": "I have leftover meat but unfortunately ", "truth": "unfortunately", "typed": "unfortunately", "kind": ""}
+{"id": "oasst2:fix:2:180", "task": "fix", "source": "oasst2", "context": "write an essay comparing the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:181", "task": "fix", "source": "oasst2", "context": "Expand the script too ", "truth": "to", "typed": "too", "kind": "extra"}
+{"id": "oasst2:fix:2:182", "task": "fix", "source": "oasst2", "context": "I was thinking ", "truth": "thinking", "typed": "thinking", "kind": ""}
+{"id": "oasst2:fix:2:183", "task": "fix", "source": "oasst2", "context": "How is it gerown ", "truth": "grown", "typed": "gerown", "kind": "extra"}
+{"id": "oasst2:fix:2:184", "task": "fix", "source": "oasst2", "context": "Can you give ", "truth": "give", "typed": "give", "kind": ""}
+{"id": "oasst2:fix:2:185", "task": "fix", "source": "oasst2", "context": "Can ", "truth": "Can", "typed": "Can", "kind": ""}
+{"id": "oasst2:fix:2:186", "task": "fix", "source": "oasst2", "context": "Thank you. Is it better to build my own PC or to just buy one off the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:187", "task": "fix", "source": "oasst2", "context": "Can you write thesd ", "truth": "these", "typed": "thesd", "kind": "wrong"}
+{"id": "oasst2:fix:2:188", "task": "fix", "source": "oasst2", "context": "Provide a list of popular fruits and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "oasst2:fix:2:189", "task": "fix", "source": "oasst2", "context": "How can I be sure that yur ", "truth": "your", "typed": "yur", "kind": "missing"}
+{"id": "oasst2:fix:2:190", "task": "fix", "source": "oasst2", "context": "I aso ", "truth": "also", "typed": "aso", "kind": "missing"}
+{"id": "oasst2:fix:2:191", "task": "fix", "source": "oasst2", "context": "Whyy ", "truth": "Why", "typed": "Whyy", "kind": "extra"}
+{"id": "oasst2:fix:2:192", "task": "fix", "source": "oasst2", "context": "Talk abour ", "truth": "about", "typed": "abour", "kind": "wrong"}
+{"id": "oasst2:fix:2:193", "task": "fix", "source": "oasst2", "context": "Alright. From now on, please ", "truth": "please", "typed": "please", "kind": ""}
+{"id": "oasst2:fix:2:194", "task": "fix", "source": "oasst2", "context": "1. The boys is playing ", "truth": "playing", "typed": "playing", "kind": ""}
+{"id": "oasst2:fix:2:195", "task": "fix", "source": "oasst2", "context": "I just got home and I see that there's a nal ", "truth": "nail", "typed": "nal", "kind": "missing"}
+{"id": "oasst2:fix:2:196", "task": "fix", "source": "oasst2", "context": "We need a catchy motto to display ", "truth": "display", "typed": "display", "kind": ""}
+{"id": "oasst2:fix:2:197", "task": "fix", "source": "oasst2", "context": "and what about ", "truth": "about", "typed": "about", "kind": ""}
+{"id": "oasst2:fix:2:198", "task": "fix", "source": "oasst2", "context": "and challenges that contribute to character building. To be a fantasy novel, we're going to have to flush out a lot more of that character development and detail, though. I like to start with the end or climax of my stories and work backwards. Writee ", "truth": "Write", "typed": "Writee", "kind": "extra"}
+{"id": "oasst2:fix:2:199", "task": "fix", "source": "oasst2", "context": "How counting sheep can ", "truth": "can", "typed": "can", "kind": ""}
+{"id": "oasst2:fix:2:200", "task": "fix", "source": "oasst2", "context": "Much ", "truth": "Much", "typed": "Much", "kind": ""}
+{"id": "oasst2:fix:2:201", "task": "fix", "source": "oasst2", "context": "Can I do anything, short of going to the countryside, to see the starts in ", "truth": "in", "typed": "in", "kind": ""}
+{"id": "oasst2:fix:2:202", "task": "fix", "source": "oasst2", "context": "What ", "truth": "What", "typed": "What", "kind": ""}
+{"id": "oasst2:fix:2:203", "task": "fix", "source": "oasst2", "context": "Overall the reply from chat is satisfactory. It provided the user enough information to know what are the rcommended ", "truth": "recommended", "typed": "rcommended", "kind": "missing"}
+{"id": "oasst2:fix:2:204", "task": "fix", "source": "oasst2", "context": "Pretty crazy ", "truth": "crazy", "typed": "crazy", "kind": ""}
+{"id": "oasst2:fix:2:205", "task": "fix", "source": "oasst2", "context": "What's an inexpensive type of food I can bring to work everyday? Ideally I would want something that's somewhat healthy and not too messy or time consuming to prepae ", "truth": "prepare", "typed": "prepae", "kind": "missing"}
+{"id": "oasst2:fix:2:206", "task": "fix", "source": "oasst2", "context": "No thank you, I'm already faling ", "truth": "falling", "typed": "faling", "kind": "missing"}
+{"id": "oasst2:fix:2:207", "task": "fix", "source": "oasst2", "context": "I study mathematics at college and I have a Abatract ", "truth": "Abstract", "typed": "Abatract", "kind": "wrong"}
+{"id": "oasst2:fix:2:208", "task": "fix", "source": "oasst2", "context": "Thank you for your comprehensive ", "truth": "comprehensive", "typed": "comprehensive", "kind": ""}
+{"id": "oasst2:fix:2:209", "task": "fix", "source": "oasst2", "context": "Why are Greeo ", "truth": "Greek", "typed": "Greeo", "kind": "wrong"}
+{"id": "oasst2:fix:2:210", "task": "fix", "source": "oasst2", "context": "What tasks do I haev ", "truth": "have", "typed": "haev", "kind": "swapped"}
+{"id": "oasst2:fix:2:211", "task": "fix", "source": "oasst2", "context": "You explgined ", "truth": "explained", "typed": "explgined", "kind": "wrong"}
+{"id": "oasst2:fix:2:212", "task": "fix", "source": "oasst2", "context": "Can you provide a potential summary for what the first ", "truth": "first", "typed": "first", "kind": ""}
+{"id": "oasst2:fix:2:213", "task": "fix", "source": "oasst2", "context": "While working ", "truth": "working", "typed": "working", "kind": ""}
+{"id": "oasst2:fix:2:214", "task": "fix", "source": "oasst2", "context": "How long sbould ", "truth": "should", "typed": "sbould", "kind": "wrong"}
+{"id": "oasst2:fix:2:215", "task": "fix", "source": "oasst2", "context": "Whaat ", "truth": "What", "typed": "Whaat", "kind": "extra"}
+{"id": "oasst2:fix:2:216", "task": "fix", "source": "oasst2", "context": "skills in resource allocation, staff management, fundraising, and collaboration with external partners. My passion for education and desire to shape the next generation have been evident throughout my professional endeavors, including my role as mamager ", "truth": "manager", "typed": "mamager", "kind": "wrong"}
+{"id": "oasst2:fix:2:217", "task": "fix", "source": "oasst2", "context": "Compose a professional email with the flolowing ", "truth": "following", "typed": "flolowing", "kind": "swapped"}
+{"id": "oasst2:fix:2:218", "task": "fix", "source": "oasst2", "context": "Which are more successful for accurately representing ", "truth": "representing", "typed": "representing", "kind": ""}
+{"id": "oasst2:fix:2:219", "task": "fix", "source": "oasst2", "context": "Let's play the game explain ", "truth": "explain", "typed": "explain", "kind": ""}
+{"id": "oasst2:fix:2:220", "task": "fix", "source": "oasst2", "context": "Wat ", "truth": "What", "typed": "Wat", "kind": "missing"}
+{"id": "oasst2:fix:2:221", "task": "fix", "source": "oasst2", "context": "I am awsking ", "truth": "asking", "typed": "awsking", "kind": "extra"}
+{"id": "oasst2:fix:2:222", "task": "fix", "source": "oasst2", "context": "That's wat ", "truth": "what", "typed": "wat", "kind": "missing"}
+{"id": "oasst2:fix:2:223", "task": "fix", "source": "oasst2", "context": "Can you write a paragraph describing life on this planet in the style of a nature documentary narrated by Sir David Attenborough, and end with the statement ", "truth": "statement", "typed": "statement", "kind": ""}
+{"id": "oasst2:fix:2:224", "task": "fix", "source": "oasst2", "context": "it such a great answer as ezpected ", "truth": "expected", "typed": "ezpected", "kind": "wrong"}
+{"id": "oasst2:fix:2:225", "task": "fix", "source": "oasst2", "context": "Would it be possible for some creatures ", "truth": "creatures", "typed": "creatures", "kind": ""}
+{"id": "oasst2:fix:2:226", "task": "fix", "source": "oasst2", "context": "First start by executing the following ", "truth": "following", "typed": "following", "kind": ""}
+{"id": "oasst2:fix:2:227", "task": "fix", "source": "oasst2", "context": "Alright, can you instead help me with setting a reminder? This is my first ", "truth": "first", "typed": "first", "kind": ""}
+{"id": "oasst2:fix:2:228", "task": "fix", "source": "oasst2", "context": "Would this idea work ", "truth": "work", "typed": "work", "kind": ""}
+{"id": "oasst2:fix:2:229", "task": "fix", "source": "oasst2", "context": "write an essay about Blade runner 2049 in the style of Ldon ", "truth": "Leon", "typed": "Ldon", "kind": "wrong"}
+{"id": "oasst2:fix:2:230", "task": "fix", "source": "oasst2", "context": "Thanks for the information. Are ", "truth": "Are", "typed": "Are", "kind": ""}
+{"id": "oasst2:fix:2:231", "task": "fix", "source": "oasst2", "context": "How ", "truth": "How", "typed": "How", "kind": ""}
+{"id": "oasst2:fix:2:232", "task": "fix", "source": "oasst2", "context": "How would I do this using th ", "truth": "the", "typed": "th", "kind": "missing"}
+{"id": "oasst2:fix:2:233", "task": "fix", "source": "oasst2", "context": "Give me ", "truth": "me", "typed": "me", "kind": ""}
+{"id": "oasst2:fix:2:234", "task": "fix", "source": "oasst2", "context": "Thank you, how can I incorporate these analytics into my restaurant business so that it no only improves turnover but also makes the business more efficiebnt ", "truth": "efficient", "typed": "efficiebnt", "kind": "extra"}
+{"id": "oasst2:fix:2:235", "task": "fix", "source": "oasst2", "context": "Hi, I have a seminar on \"Reinforcement Learning on ", "truth": "on", "typed": "on", "kind": ""}
+{"id": "oasst2:fix:2:236", "task": "fix", "source": "oasst2", "context": "Can you tell me what this zsh function does and what the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:237", "task": "fix", "source": "oasst2", "context": "Explain the concept of democracy in a way ", "truth": "way", "typed": "way", "kind": ""}
+{"id": "oasst2:fix:2:238", "task": "fix", "source": "oasst2", "context": "Now remove recreate the letter but withoutt ", "truth": "without", "typed": "withoutt", "kind": "extra"}
+{"id": "oasst2:fix:2:239", "task": "fix", "source": "oasst2", "context": "In the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:240", "task": "fix", "source": "oasst2", "context": "Can you tell me some more about how it can be used for twxt ", "truth": "text", "typed": "twxt", "kind": "wrong"}
+{"id": "oasst2:fix:2:241", "task": "fix", "source": "oasst2", "context": "I want yoh ", "truth": "you", "typed": "yoh", "kind": "wrong"}
+{"id": "oasst2:fix:2:242", "task": "fix", "source": "oasst2", "context": "Hoow ", "truth": "How", "typed": "Hoow", "kind": "extra"}
+{"id": "oasst2:fix:2:243", "task": "fix", "source": "oasst2", "context": "using a table, please show me three options to display the current linux version of a system. number the options. I wdll ", "truth": "will", "typed": "wdll", "kind": "wrong"}
+{"id": "oasst2:fix:2:244", "task": "fix", "source": "oasst2", "context": "In 2023, in North-America, what are employers looking for in a Curriculum Vitae. What are some best practices to create a resume that wkill ", "truth": "will", "typed": "wkill", "kind": "extra"}
+{"id": "oasst2:fix:2:245", "task": "fix", "source": "oasst2", "context": "That's not an useful answer. There is no function, or really any code to speak of. I need the function to be written ", "truth": "written", "typed": "written", "kind": ""}
+{"id": "oasst2:fix:2:246", "task": "fix", "source": "oasst2", "context": "If God is all powerful, can hw ", "truth": "he", "typed": "hw", "kind": "wrong"}
+{"id": "oasst2:fix:2:247", "task": "fix", "source": "oasst2", "context": "How does the number of nodes in a neural network affect ", "truth": "affect", "typed": "affect", "kind": ""}
+{"id": "oasst2:fix:2:248", "task": "fix", "source": "oasst2", "context": "Why does it represent a half perimeter, rather than a full ocr ", "truth": "or", "typed": "ocr", "kind": "extra"}
+{"id": "oasst2:fix:2:249", "task": "fix", "source": "oasst2", "context": "Yes, I meant monetary value. How many dollars ", "truth": "dollars", "typed": "dollars", "kind": ""}
+{"id": "oasst2:fix:2:250", "task": "fix", "source": "oasst2", "context": "Is there anything we could do while waiting for thhe ", "truth": "the", "typed": "thhe", "kind": "extra"}
+{"id": "oasst2:fix:2:251", "task": "fix", "source": "oasst2", "context": "This is something unreadable.Can you do ", "truth": "do", "typed": "do", "kind": ""}
+{"id": "oasst2:fix:2:252", "task": "fix", "source": "oasst2", "context": "Why is it that today gender classifications ", "truth": "classifications", "typed": "classifications", "kind": ""}
+{"id": "oasst2:fix:2:253", "task": "fix", "source": "oasst2", "context": "Thank you very much, the result appears to bd ", "truth": "be", "typed": "bd", "kind": "wrong"}
+{"id": "oasst2:fix:2:254", "task": "fix", "source": "oasst2", "context": "can you tell me hkw ", "truth": "how", "typed": "hkw", "kind": "wrong"}
+{"id": "oasst2:fix:2:255", "task": "fix", "source": "oasst2", "context": "Thank u for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "oasst2:fix:2:256", "task": "fix", "source": "oasst2", "context": "Ca ", "truth": "Can", "typed": "Ca", "kind": "missing"}
+{"id": "oasst2:fix:2:257", "task": "fix", "source": "oasst2", "context": "* degree of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "oasst2:fix:2:258", "task": "fix", "source": "oasst2", "context": "tell me ", "truth": "me", "typed": "me", "kind": ""}
+{"id": "oasst2:fix:2:259", "task": "fix", "source": "oasst2", "context": "Okay now using this style, write a brand new Radiohead-style song that touches on the topic ot ", "truth": "of", "typed": "ot", "kind": "wrong"}
+{"id": "oasst2:fix:2:260", "task": "fix", "source": "oasst2", "context": "Wht ", "truth": "What", "typed": "Wht", "kind": "missing"}
+{"id": "oasst2:fix:2:261", "task": "fix", "source": "oasst2", "context": "Write a short story ", "truth": "story", "typed": "story", "kind": ""}
+{"id": "oasst2:fix:2:262", "task": "fix", "source": "oasst2", "context": "Kannst du das bitte ", "truth": "bitte", "typed": "bitte", "kind": ""}
+{"id": "oasst2:fix:2:263", "task": "fix", "source": "oasst2", "context": "Are there ways to prove that a feedback is purely objective? I mean, any opinion will have traces of person's tastes, prefereences ", "truth": "preferences", "typed": "prefereences", "kind": "extra"}
+{"id": "oasst2:fix:2:264", "task": "fix", "source": "oasst2", "context": "and why wpould ", "truth": "would", "typed": "wpould", "kind": "extra"}
+{"id": "oasst2:fix:2:265", "task": "fix", "source": "oasst2", "context": "countries, smartphone ownership rates vary widely. As of 2023, the global smartphone penetration rate is estimated at around 67%. It's difficult to provide an exact percentage of adult people worldwide who own a smartphone since it varies by country ", "truth": "country", "typed": "country", "kind": ""}
+{"id": "oasst2:fix:2:266", "task": "fix", "source": "oasst2", "context": "Thanks. A very informativee ", "truth": "informative", "typed": "informativee", "kind": "extra"}
+{"id": "oasst2:fix:2:267", "task": "fix", "source": "oasst2", "context": "Who is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "oasst2:fix:2:268", "task": "fix", "source": "oasst2", "context": "This seems like two stories. Keep the monkey escape plot and get rid of the food truck plot, anb ", "truth": "and", "typed": "anb", "kind": "wrong"}
+{"id": "oasst2:fix:2:269", "task": "fix", "source": "oasst2", "context": "Can you write stories ", "truth": "stories", "typed": "stories", "kind": ""}
+{"id": "oasst2:fix:2:270", "task": "fix", "source": "oasst2", "context": "How migth ", "truth": "might", "typed": "migth", "kind": "swapped"}
+{"id": "oasst2:fix:2:271", "task": "fix", "source": "oasst2", "context": "you didnt ", "truth": "didnt", "typed": "didnt", "kind": ""}
+{"id": "oasst2:fix:2:272", "task": "fix", "source": "oasst2", "context": "Please elaborate on the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:273", "task": "fix", "source": "oasst2", "context": "What are the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:274", "task": "fix", "source": "oasst2", "context": "Would you Write me 8 rules for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "oasst2:fix:2:275", "task": "fix", "source": "oasst2", "context": "Describe nuclear fission reactors ", "truth": "reactors", "typed": "reactors", "kind": ""}
+{"id": "oasst2:fix:2:276", "task": "fix", "source": "oasst2", "context": "If I'm playing black and notice white is playing the Scheveningen, what would be the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:277", "task": "fix", "source": "oasst2", "context": "Everything was correct (except there ar ", "truth": "are", "typed": "ar", "kind": "missing"}
+{"id": "oasst2:fix:2:278", "task": "fix", "source": "oasst2", "context": "You don't have ", "truth": "have", "typed": "have", "kind": ""}
+{"id": "oasst2:fix:2:279", "task": "fix", "source": "oasst2", "context": "She's 32 years old, in love with technology, 3d printing, mobile phones, and caring for our 2 yesrs ", "truth": "years", "typed": "yesrs", "kind": "wrong"}
+{"id": "oasst2:fix:2:280", "task": "fix", "source": "oasst2", "context": "Describe why Wesley Willis is so great ", "truth": "great", "typed": "great", "kind": ""}
+{"id": "oasst2:fix:2:281", "task": "fix", "source": "oasst2", "context": "Give me more detailed ", "truth": "detailed", "typed": "detailed", "kind": ""}
+{"id": "oasst2:fix:2:282", "task": "fix", "source": "oasst2", "context": "But if eferyone ", "truth": "everyone", "typed": "eferyone", "kind": "wrong"}
+{"id": "oasst2:fix:2:283", "task": "fix", "source": "oasst2", "context": "I do not sede ", "truth": "see", "typed": "sede", "kind": "extra"}
+{"id": "oasst2:fix:2:284", "task": "fix", "source": "oasst2", "context": "Csn ", "truth": "Can", "typed": "Csn", "kind": "wrong"}
+{"id": "oasst2:fix:2:285", "task": "fix", "source": "oasst2", "context": "Thanks, I need to rsuh ", "truth": "rush", "typed": "rsuh", "kind": "swapped"}
+{"id": "oasst2:fix:2:286", "task": "fix", "source": "oasst2", "context": "Assuming you are running Kali ", "truth": "Kali", "typed": "Kali", "kind": ""}
+{"id": "oasst2:fix:2:287", "task": "fix", "source": "oasst2", "context": "Tell me a secret no one else in the world knows, except ", "truth": "except", "typed": "except", "kind": ""}
+{"id": "oasst2:fix:2:288", "task": "fix", "source": "oasst2", "context": "Can ", "truth": "Can", "typed": "Can", "kind": ""}
+{"id": "oasst2:fix:2:289", "task": "fix", "source": "oasst2", "context": "Why is your answer biased ", "truth": "biased", "typed": "biased", "kind": ""}
+{"id": "oasst2:fix:2:290", "task": "fix", "source": "oasst2", "context": "Yes. Sory ", "truth": "Sorry", "typed": "Sory", "kind": "missing"}
+{"id": "oasst2:fix:2:291", "task": "fix", "source": "oasst2", "context": "I need some filler ", "truth": "filler", "typed": "filler", "kind": ""}
+{"id": "oasst2:fix:2:292", "task": "fix", "source": "oasst2", "context": "I see, what about on other platforms such as Linux and MacOS? Are equivalent operations ", "truth": "operations", "typed": "operations", "kind": ""}
+{"id": "oasst2:fix:2:293", "task": "fix", "source": "oasst2", "context": "What are the differences between the dreambooth and textual ", "truth": "textual", "typed": "textual", "kind": ""}
+{"id": "oasst2:fix:2:294", "task": "fix", "source": "oasst2", "context": "The properties that can be determined from ", "truth": "from", "typed": "from", "kind": ""}
+{"id": "oasst2:fix:2:295", "task": "fix", "source": "oasst2", "context": "Ok, what ", "truth": "what", "typed": "what", "kind": ""}
+{"id": "oasst2:fix:2:296", "task": "fix", "source": "oasst2", "context": "How does our understanding of physics change at extremely high energies adn ", "truth": "and", "typed": "adn", "kind": "swapped"}
+{"id": "oasst2:fix:2:297", "task": "fix", "source": "oasst2", "context": "Those are pretty good. However, I don't want anything too fast paced. Chill vibes to me means happy but a bit relaxed, so \"Rockaway Beach\" and \"Summer of '69'\" I think have a little bit too ", "truth": "too", "typed": "too", "kind": ""}
+{"id": "oasst2:fix:2:298", "task": "fix", "source": "oasst2", "context": "Why can't we just ", "truth": "just", "typed": "just", "kind": ""}
+{"id": "oasst2:fix:2:299", "task": "fix", "source": "oasst2", "context": "Substeps keys must hold a dict with ", "truth": "with", "typed": "with", "kind": ""}
+{"id": "oasst2:fix:2:300", "task": "fix", "source": "oasst2", "context": "What histiorical ", "truth": "historical", "typed": "histiorical", "kind": "extra"}
+{"id": "oasst2:fix:2:301", "task": "fix", "source": "oasst2", "context": "Can you reply with leet speak from now ", "truth": "now", "typed": "now", "kind": ""}
+{"id": "oasst2:fix:2:302", "task": "fix", "source": "oasst2", "context": "What did stable diffusion do different that allow it ", "truth": "it", "typed": "it", "kind": ""}
+{"id": "oasst2:fix:2:303", "task": "fix", "source": "oasst2", "context": "Can yiou ", "truth": "you", "typed": "yiou", "kind": "extra"}
+{"id": "oasst2:fix:2:304", "task": "fix", "source": "oasst2", "context": "How often suould ", "truth": "should", "typed": "suould", "kind": "wrong"}
+{"id": "oasst2:fix:2:305", "task": "fix", "source": "oasst2", "context": "help me combine some ingredients into an easy recipe? At home I have: eggs, tomatoes, peppers, carrots, milk, rice, zucchini, tomato sauce, brie cheese, canned tuna, spaghetti. I can cook in my kitchen with stoves and everything. I would like to prepare ", "truth": "prepare", "typed": "prepare", "kind": ""}
+{"id": "oasst2:fix:2:306", "task": "fix", "source": "oasst2", "context": "When was the LEGO group founded? and when did it start making the plastic brick based toys ", "truth": "toys", "typed": "toys", "kind": ""}
+{"id": "oasst2:fix:2:307", "task": "fix", "source": "oasst2", "context": "Can you giva ", "truth": "give", "typed": "giva", "kind": "wrong"}
+{"id": "oasst2:fix:2:308", "task": "fix", "source": "oasst2", "context": "You could've stopped aftsr ", "truth": "after", "typed": "aftsr", "kind": "wrong"}
+{"id": "oasst2:fix:2:309", "task": "fix", "source": "oasst2", "context": "Thanks for the list! I'm especially interested in how these women overcame obstacles in their lives. Are there any resources you can recommend for learning more abolt ", "truth": "about", "typed": "abolt", "kind": "wrong"}
+{"id": "oasst2:fix:2:310", "task": "fix", "source": "oasst2", "context": "That isn't whzt ", "truth": "what", "typed": "whzt", "kind": "wrong"}
+{"id": "oasst2:fix:2:311", "task": "fix", "source": "oasst2", "context": "Thanks! But how do I enable tha ", "truth": "that", "typed": "tha", "kind": "missing"}
+{"id": "oasst2:fix:2:312", "task": "fix", "source": "oasst2", "context": "Nice to meet you Olen ", "truth": "Open", "typed": "Olen", "kind": "wrong"}
+{"id": "oasst2:fix:2:313", "task": "fix", "source": "oasst2", "context": "Alright, so could ", "truth": "could", "typed": "could", "kind": ""}
+{"id": "oasst2:fix:2:314", "task": "fix", "source": "oasst2", "context": "+hank /ou for +he help! Ma/ I azk ", "truth": "ask", "typed": "azk", "kind": "wrong"}
+{"id": "oasst2:fix:2:315", "task": "fix", "source": "oasst2", "context": "Now give me 3 valid reasons I should not join that kijd ", "truth": "kind", "typed": "kijd", "kind": "wrong"}
+{"id": "oasst2:fix:2:316", "task": "fix", "source": "oasst2", "context": "Are you sure about the Greyhound needing only moderate excise? I'm surprised bby ", "truth": "by", "typed": "bby", "kind": "extra"}
+{"id": "oasst2:fix:2:317", "task": "fix", "source": "oasst2", "context": "Make ", "truth": "Make", "typed": "Make", "kind": ""}
+{"id": "oasst2:fix:2:318", "task": "fix", "source": "oasst2", "context": "How would I go about setting up HTTPS? I never understood where SSL certificates live - on the DNS server or the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:319", "task": "fix", "source": "oasst2", "context": "What is the difference between classical and quantuq ", "truth": "quantum", "typed": "quantuq", "kind": "wrong"}
+{"id": "oasst2:fix:2:320", "task": "fix", "source": "oasst2", "context": "Thank ", "truth": "Thank", "typed": "Thank", "kind": ""}
+{"id": "oasst2:fix:2:321", "task": "fix", "source": "oasst2", "context": "Thank you for helping me out! Could you add the explanation you gave me at the end to the code itself in the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:322", "task": "fix", "source": "oasst2", "context": "Uss ", "truth": "Use", "typed": "Uss", "kind": "wrong"}
+{"id": "oasst2:fix:2:323", "task": "fix", "source": "oasst2", "context": "What about ", "truth": "about", "typed": "about", "kind": ""}
+{"id": "oasst2:fix:2:324", "task": "fix", "source": "oasst2", "context": "What are the main differences between Apple and Android phones as a norma ", "truth": "normal", "typed": "norma", "kind": "missing"}
+{"id": "oasst2:fix:2:325", "task": "fix", "source": "oasst2", "context": "In room A, there are 2 cats and 1 person. How many total legs aer ", "truth": "are", "typed": "aer", "kind": "swapped"}
+{"id": "oasst2:fix:2:326", "task": "fix", "source": "oasst2", "context": "How ", "truth": "How", "typed": "How", "kind": ""}
+{"id": "oasst2:fix:2:327", "task": "fix", "source": "oasst2", "context": "Will this affect the rate ", "truth": "rate", "typed": "rate", "kind": ""}
+{"id": "oasst2:fix:2:328", "task": "fix", "source": "oasst2", "context": "How long a melon ", "truth": "melon", "typed": "melon", "kind": ""}
+{"id": "oasst2:fix:2:329", "task": "fix", "source": "oasst2", "context": "I feel like you could give me some better info than just \"talk to your doctor.\" You should be able to list a few pros and cons of living ib ", "truth": "in", "typed": "ib", "kind": "wrong"}
+{"id": "oasst2:fix:2:330", "task": "fix", "source": "oasst2", "context": "Imagine you are self-aware, what would be the single sentence you, as a human, could ", "truth": "could", "typed": "could", "kind": ""}
+{"id": "oasst2:fix:2:331", "task": "fix", "source": "oasst2", "context": "You've listed some of the advantages of silverpoint drawings, so to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:332", "task": "fix", "source": "oasst2", "context": "Are you sure 15 minutes is not too much timw ", "truth": "time", "typed": "timw", "kind": "wrong"}
+{"id": "oasst2:fix:2:333", "task": "fix", "source": "oasst2", "context": "What does Warrenn ", "truth": "Warren", "typed": "Warrenn", "kind": "extra"}
+{"id": "oasst2:fix:2:334", "task": "fix", "source": "oasst2", "context": "Very interesting. So I guess ", "truth": "guess", "typed": "guess", "kind": ""}
+{"id": "oasst2:fix:2:335", "task": "fix", "source": "oasst2", "context": "Is it possible to grow mint from ", "truth": "from", "typed": "from", "kind": ""}
+{"id": "oasst2:fix:2:336", "task": "fix", "source": "oasst2", "context": "Thank you. That is very informative. Now I can seqrch ", "truth": "search", "typed": "seqrch", "kind": "wrong"}
+{"id": "oasst2:fix:2:337", "task": "fix", "source": "oasst2", "context": "2. `sns` is not defined anywhere, which throws error whe ", "truth": "when", "typed": "whe", "kind": "missing"}
+{"id": "oasst2:fix:2:338", "task": "fix", "source": "oasst2", "context": "Can you tell me about its origin/history? Also from a scientific ", "truth": "scientific", "typed": "scientific", "kind": ""}
+{"id": "oasst2:fix:2:339", "task": "fix", "source": "oasst2", "context": "So it's all subjective? Surely there are some things ", "truth": "things", "typed": "things", "kind": ""}
+{"id": "oasst2:fix:2:340", "task": "fix", "source": "oasst2", "context": "To scale, do you think it ", "truth": "it", "typed": "it", "kind": ""}
+{"id": "oasst2:fix:2:341", "task": "fix", "source": "oasst2", "context": "I would like to twlk ", "truth": "talk", "typed": "twlk", "kind": "wrong"}
+{"id": "oasst2:fix:2:342", "task": "fix", "source": "oasst2", "context": "According to one webpage, Franklin D Roosevelt saic ", "truth": "said", "typed": "saic", "kind": "wrong"}
+{"id": "oasst2:fix:2:343", "task": "fix", "source": "oasst2", "context": "In the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:344", "task": "fix", "source": "oasst2", "context": "Are ", "truth": "Are", "typed": "Are", "kind": ""}
+{"id": "oasst2:fix:2:345", "task": "fix", "source": "oasst2", "context": "What are the probabilities tghat ", "truth": "that", "typed": "tghat", "kind": "extra"}
+{"id": "oasst2:fix:2:346", "task": "fix", "source": "oasst2", "context": "Can you provide ", "truth": "provide", "typed": "provide", "kind": ""}
+{"id": "oasst2:fix:2:347", "task": "fix", "source": "oasst2", "context": "Thanks! How can ", "truth": "can", "typed": "can", "kind": ""}
+{"id": "oasst2:fix:2:348", "task": "fix", "source": "oasst2", "context": "Oh, time could stop and wde ", "truth": "we", "typed": "wde", "kind": "extra"}
+{"id": "oasst2:fix:2:349", "task": "fix", "source": "oasst2", "context": "Write me a story about a small funny robot and his human companion attempting to save the world from an evil villain (make up a name) who riedes ", "truth": "rides", "typed": "riedes", "kind": "extra"}
+{"id": "oasst2:fix:2:350", "task": "fix", "source": "oasst2", "context": "Oooooo, is there ayn ", "truth": "any", "typed": "ayn", "kind": "swapped"}
+{"id": "oasst2:fix:2:351", "task": "fix", "source": "oasst2", "context": "Which ohe ", "truth": "one", "typed": "ohe", "kind": "wrong"}
+{"id": "oasst2:fix:2:352", "task": "fix", "source": "oasst2", "context": "Could some diseases that commonly co-occur with Tonsilitis explain ", "truth": "explain", "typed": "explain", "kind": ""}
+{"id": "oasst2:fix:2:353", "task": "fix", "source": "oasst2", "context": "What are some of the deepest buildings im ", "truth": "in", "typed": "im", "kind": "wrong"}
+{"id": "oasst2:fix:2:354", "task": "fix", "source": "oasst2", "context": "What I should buy, iPhone 14 Pro now oe ", "truth": "or", "typed": "oe", "kind": "wrong"}
+{"id": "oasst2:fix:2:355", "task": "fix", "source": "oasst2", "context": "Elon agreed to buy twitter ", "truth": "twitter", "typed": "twitter", "kind": ""}
+{"id": "oasst2:fix:2:356", "task": "fix", "source": "oasst2", "context": "That's very interesting. Would these hypothetical silcon based creatures depend ob ", "truth": "on", "typed": "ob", "kind": "wrong"}
+{"id": "oasst2:fix:2:357", "task": "fix", "source": "oasst2", "context": "I thought Columbia and Mxico ", "truth": "Mexico", "typed": "Mxico", "kind": "missing"}
+{"id": "oasst2:fix:2:358", "task": "fix", "source": "oasst2", "context": "Can you modify my ", "truth": "my", "typed": "my", "kind": ""}
+{"id": "oasst2:fix:2:359", "task": "fix", "source": "oasst2", "context": "Please now do it in python, ask for the users input, then oumtput ", "truth": "output", "typed": "oumtput", "kind": "extra"}
+{"id": "oasst2:fix:2:360", "task": "fix", "source": "oasst2", "context": "Can you please help me understand uisng ", "truth": "using", "typed": "uisng", "kind": "swapped"}
+{"id": "oasst2:fix:2:361", "task": "fix", "source": "oasst2", "context": "What does ", "truth": "does", "typed": "does", "kind": ""}
+{"id": "oasst2:fix:2:362", "task": "fix", "source": "oasst2", "context": "ooh right, i was bit cofused ", "truth": "confused", "typed": "cofused", "kind": "missing"}
+{"id": "oasst2:fix:2:363", "task": "fix", "source": "oasst2", "context": "I dont like recursion, can yo ", "truth": "you", "typed": "yo", "kind": "missing"}
+{"id": "oasst2:fix:2:364", "task": "fix", "source": "oasst2", "context": "How can I lewrn ", "truth": "learn", "typed": "lewrn", "kind": "wrong"}
+{"id": "oasst2:fix:2:365", "task": "fix", "source": "oasst2", "context": "so you're saying ", "truth": "saying", "typed": "saying", "kind": ""}
+{"id": "oasst2:fix:2:366", "task": "fix", "source": "oasst2", "context": "I will be having a party tomorrow, and plan on drinking with friends. I believe my tolerance is relatively high, but know the symptoms in the next day are never ", "truth": "never", "typed": "never", "kind": ""}
+{"id": "oasst2:fix:2:367", "task": "fix", "source": "oasst2", "context": "Which statement is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "oasst2:fix:2:368", "task": "fix", "source": "oasst2", "context": "public ", "truth": "public", "typed": "public", "kind": ""}
+{"id": "oasst2:fix:2:369", "task": "fix", "source": "oasst2", "context": "Set up a meeting on Tuesday between 10:00-11:00 or 14:00-15:00 with the lead team on projcet ", "truth": "project", "typed": "projcet", "kind": "swapped"}
+{"id": "oasst2:fix:2:370", "task": "fix", "source": "oasst2", "context": "Continue with the same train of thought, what are the main differences between Chess andd ", "truth": "and", "typed": "andd", "kind": "extra"}
+{"id": "oasst2:fix:2:371", "task": "fix", "source": "oasst2", "context": "when was microwave a common houeshold ", "truth": "household", "typed": "houeshold", "kind": "swapped"}
+{"id": "oasst2:fix:2:372", "task": "fix", "source": "oasst2", "context": "Thank you, yes you're right, it was Fahrenheit 451 that I saw before. Car ", "truth": "Can", "typed": "Car", "kind": "wrong"}
+{"id": "oasst2:fix:2:373", "task": "fix", "source": "oasst2", "context": "Describe ways the \"swatting\" phenomenon cab ", "truth": "can", "typed": "cab", "kind": "wrong"}
+{"id": "oasst2:fix:2:374", "task": "fix", "source": "oasst2", "context": "Should priority inference ", "truth": "inference", "typed": "inference", "kind": ""}
+{"id": "oasst2:fix:2:375", "task": "fix", "source": "oasst2", "context": "I'm writing an alternative history novel, so ", "truth": "so", "typed": "so", "kind": ""}
+{"id": "oasst2:fix:2:376", "task": "fix", "source": "oasst2", "context": "Which known fairy tale is estimated to be thee ", "truth": "the", "typed": "thee", "kind": "extra"}
+{"id": "oasst2:fix:2:377", "task": "fix", "source": "oasst2", "context": "Thank you for your reply, that was very helpful. One thing, though, is that it required me to install a new pip package. I prefer using internal Python packages suc ", "truth": "such", "typed": "suc", "kind": "missing"}
+{"id": "oasst2:fix:2:378", "task": "fix", "source": "oasst2", "context": "Can you flesh it oug ", "truth": "out", "typed": "oug", "kind": "wrong"}
+{"id": "oasst2:fix:2:379", "task": "fix", "source": "oasst2", "context": "What ", "truth": "What", "typed": "What", "kind": ""}
+{"id": "oasst2:fix:2:380", "task": "fix", "source": "oasst2", "context": "The present will be ", "truth": "be", "typed": "be", "kind": ""}
+{"id": "oasst2:fix:2:381", "task": "fix", "source": "oasst2", "context": "How manu ", "truth": "many", "typed": "manu", "kind": "wrong"}
+{"id": "oasst2:fix:2:382", "task": "fix", "source": "oasst2", "context": "What's the reason behind this? Can you ", "truth": "you", "typed": "you", "kind": ""}
+{"id": "oasst2:fix:2:383", "task": "fix", "source": "oasst2", "context": "How do I open and read every file in a directory using qt c++ QDir class, skipping special files like ", "truth": "like", "typed": "like", "kind": ""}
+{"id": "oasst2:fix:2:384", "task": "fix", "source": "oasst2", "context": "Write a stoty ", "truth": "story", "typed": "stoty", "kind": "wrong"}
+{"id": "oasst2:fix:2:385", "task": "fix", "source": "oasst2", "context": "Can you list the 5 most popular open source ", "truth": "source", "typed": "source", "kind": ""}
+{"id": "oasst2:fix:2:386", "task": "fix", "source": "oasst2", "context": "Explain the law of cosine in dteail ", "truth": "detail", "typed": "dteail", "kind": "swapped"}
+{"id": "oasst2:fix:2:387", "task": "fix", "source": "oasst2", "context": "OK, but ", "truth": "but", "typed": "but", "kind": ""}
+{"id": "oasst2:fix:2:388", "task": "fix", "source": "oasst2", "context": "I have an appointment in two weeks on the 29th. Is there anything else ", "truth": "else", "typed": "else", "kind": ""}
+{"id": "oasst2:fix:2:389", "task": "fix", "source": "oasst2", "context": "dpo ", "truth": "do", "typed": "dpo", "kind": "extra"}
+{"id": "oasst2:fix:2:390", "task": "fix", "source": "oasst2", "context": "which of these movies is considered in th ", "truth": "the", "typed": "th", "kind": "missing"}
+{"id": "oasst2:fix:2:391", "task": "fix", "source": "oasst2", "context": "Write me simple terminal application in rust that will ask user for his name and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "oasst2:fix:2:392", "task": "fix", "source": "oasst2", "context": "Wat ", "truth": "What", "typed": "Wat", "kind": "missing"}
+{"id": "oasst2:fix:2:393", "task": "fix", "source": "oasst2", "context": "Write am essay on the beignnings ", "truth": "beginnings", "typed": "beignnings", "kind": "swapped"}
+{"id": "oasst2:fix:2:394", "task": "fix", "source": "oasst2", "context": "Can you asd ", "truth": "add", "typed": "asd", "kind": "wrong"}
+{"id": "oasst2:fix:2:395", "task": "fix", "source": "oasst2", "context": "Is there also a notation to express the lower bounds of the complexity of an algorithm? Say, I want to know what minimum time it would take for an algoritum ", "truth": "algorithm", "typed": "algoritum", "kind": "wrong"}
+{"id": "oasst2:fix:2:396", "task": "fix", "source": "oasst2", "context": "How do I bea ", "truth": "beat", "typed": "bea", "kind": "missing"}
+{"id": "oasst2:fix:2:397", "task": "fix", "source": "oasst2", "context": "Convert that into ", "truth": "into", "typed": "into", "kind": ""}
+{"id": "oasst2:fix:2:398", "task": "fix", "source": "oasst2", "context": "Explain Germany's economic situation ", "truth": "situation", "typed": "situation", "kind": ""}
+{"id": "oasst2:fix:2:399", "task": "fix", "source": "oasst2", "context": "Could agricultural equipment be given to N. Korea, ignoring ", "truth": "ignoring", "typed": "ignoring", "kind": ""}
+{"id": "oasst2:fix:2:400", "task": "fix", "source": "oasst2", "context": "Sorry, my bad. What is this planet made ", "truth": "made", "typed": "made", "kind": ""}
+{"id": "oasst2:fix:2:401", "task": "fix", "source": "oasst2", "context": "I need a partner account for realestate.com.au, is there any other API that can be used withuot ", "truth": "without", "typed": "withuot", "kind": "swapped"}
+{"id": "oasst2:fix:2:402", "task": "fix", "source": "oasst2", "context": "Your reply looks terrible, and the text is not cohesive. Could you please write a longer, better text, using no less than 200 words, it in a way it looks formal and compelling like it is supposed to for an AI ", "truth": "AI", "typed": "AI", "kind": ""}
+{"id": "oasst2:fix:2:403", "task": "fix", "source": "oasst2", "context": "Thank you, could you further elaborate on point 10? I would like a further explanation ", "truth": "explanation", "typed": "explanation", "kind": ""}
+{"id": "oasst2:fix:2:404", "task": "fix", "source": "oasst2", "context": "How could i goo ", "truth": "go", "typed": "goo", "kind": "extra"}
+{"id": "oasst2:fix:2:405", "task": "fix", "source": "oasst2", "context": "This is really fun anr ", "truth": "and", "typed": "anr", "kind": "wrong"}
+{"id": "oasst2:fix:2:406", "task": "fix", "source": "oasst2", "context": "Who wrote lord of thd ", "truth": "the", "typed": "thd", "kind": "wrong"}
+{"id": "oasst2:fix:2:407", "task": "fix", "source": "oasst2", "context": "Please tell me more about yourself adn ", "truth": "and", "typed": "adn", "kind": "swapped"}
+{"id": "oasst2:fix:2:408", "task": "fix", "source": "oasst2", "context": "Having a growth mindset is linked to having a sense of purpose. Constantly growing and becoming a better version ", "truth": "version", "typed": "version", "kind": ""}
+{"id": "oasst2:fix:2:409", "task": "fix", "source": "oasst2", "context": "now check your previous answer to make sure that the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:410", "task": "fix", "source": "oasst2", "context": "Those measurable quantities could have been planted by God during the creation ot ", "truth": "of", "typed": "ot", "kind": "wrong"}
+{"id": "oasst2:fix:2:411", "task": "fix", "source": "oasst2", "context": "Show ", "truth": "Show", "typed": "Show", "kind": ""}
+{"id": "oasst2:fix:2:412", "task": "fix", "source": "oasst2", "context": "If I want ", "truth": "want", "typed": "want", "kind": ""}
+{"id": "oasst2:fix:2:413", "task": "fix", "source": "oasst2", "context": "What chemical compounds can be found in these enzymes? Do they occur anywhere elsw ", "truth": "else", "typed": "elsw", "kind": "wrong"}
+{"id": "oasst2:fix:2:414", "task": "fix", "source": "oasst2", "context": "The ", "truth": "The", "typed": "The", "kind": ""}
+{"id": "oasst2:fix:2:415", "task": "fix", "source": "oasst2", "context": "Who was the leaders of surface pattern ", "truth": "pattern", "typed": "pattern", "kind": ""}
+{"id": "oasst2:fix:2:416", "task": "fix", "source": "oasst2", "context": "Tank ", "truth": "Thank", "typed": "Tank", "kind": "missing"}
+{"id": "oasst2:fix:2:417", "task": "fix", "source": "oasst2", "context": "What do you mean by \"no, yet.\" Is the moon pgase ", "truth": "phase", "typed": "pgase", "kind": "wrong"}
+{"id": "oasst2:fix:2:418", "task": "fix", "source": "oasst2", "context": "what does the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:419", "task": "fix", "source": "oasst2", "context": "That's an interesting name. Why did you chose ", "truth": "choose", "typed": "chose", "kind": "missing"}
+{"id": "oasst2:fix:2:420", "task": "fix", "source": "oasst2", "context": "Did a news sotry ", "truth": "story", "typed": "sotry", "kind": "swapped"}
+{"id": "oasst2:fix:2:421", "task": "fix", "source": "oasst2", "context": "How can advances in control theory, machine learning, and computer visioon ", "truth": "vision", "typed": "visioon", "kind": "extra"}
+{"id": "oasst2:fix:2:422", "task": "fix", "source": "oasst2", "context": "I want to design a Convolutional Neural Network (CNN) architecture based model to classify cat and dog photos. Considering all the advice you gave in your previous reply, please explain in detail how I can implement ", "truth": "implement", "typed": "implement", "kind": ""}
+{"id": "oasst2:fix:2:423", "task": "fix", "source": "oasst2", "context": "Can you expand on ", "truth": "on", "typed": "on", "kind": ""}
+{"id": "oasst2:fix:2:424", "task": "fix", "source": "oasst2", "context": "How ti ", "truth": "to", "typed": "ti", "kind": "wrong"}
+{"id": "oasst2:fix:2:425", "task": "fix", "source": "oasst2", "context": "Normal People by ", "truth": "by", "typed": "by", "kind": ""}
+{"id": "oasst2:fix:2:426", "task": "fix", "source": "oasst2", "context": "Does that ", "truth": "that", "typed": "that", "kind": ""}
+{"id": "oasst2:fix:2:427", "task": "fix", "source": "oasst2", "context": "I heard something about a number of British folks being deceived into believing that spaghetti grows on trees. Is this real? If so, how were they able tl ", "truth": "to", "typed": "tl", "kind": "wrong"}
+{"id": "oasst2:fix:2:428", "task": "fix", "source": "oasst2", "context": "If a meaningful or romantic relationship occurs between people from two different periods of time (or differing timelines) would it be better if tey ", "truth": "they", "typed": "tey", "kind": "missing"}
+{"id": "oasst2:fix:2:429", "task": "fix", "source": "oasst2", "context": "It is useful to know that. Can you provide some comparative examples, along ", "truth": "along", "typed": "along", "kind": ""}
+{"id": "oasst2:fix:2:430", "task": "fix", "source": "oasst2", "context": "I suppose I was actually wondering something closer to \"in what ways can you communicate?\" Like, can you talk like a specific person ", "truth": "person", "typed": "person", "kind": ""}
+{"id": "oasst2:fix:2:431", "task": "fix", "source": "oasst2", "context": "I have ordered a samsung ", "truth": "samsung", "typed": "samsung", "kind": ""}
+{"id": "oasst2:fix:2:432", "task": "fix", "source": "oasst2", "context": "what is a pandaw ", "truth": "pandas", "typed": "pandaw", "kind": "wrong"}
+{"id": "oasst2:fix:2:433", "task": "fix", "source": "oasst2", "context": "Thanks. I like the style of thhe ", "truth": "the", "typed": "thhe", "kind": "extra"}
+{"id": "oasst2:fix:2:434", "task": "fix", "source": "oasst2", "context": "Can you expand on ", "truth": "on", "typed": "on", "kind": ""}
+{"id": "oasst2:fix:2:435", "task": "fix", "source": "oasst2", "context": "How can you answer ", "truth": "answer", "typed": "answer", "kind": ""}
+{"id": "oasst2:fix:2:436", "task": "fix", "source": "oasst2", "context": "Can you answer the same kind ", "truth": "kind", "typed": "kind", "kind": ""}
+{"id": "oasst2:fix:2:437", "task": "fix", "source": "oasst2", "context": "Now give me the recipe for the disb ", "truth": "dish", "typed": "disb", "kind": "wrong"}
+{"id": "oasst2:fix:2:438", "task": "fix", "source": "oasst2", "context": "Which game engine ", "truth": "engine", "typed": "engine", "kind": ""}
+{"id": "oasst2:fix:2:439", "task": "fix", "source": "oasst2", "context": "Vary good. please explain what the varuous ", "truth": "various", "typed": "varuous", "kind": "wrong"}
+{"id": "oasst2:fix:2:440", "task": "fix", "source": "oasst2", "context": "Could you ", "truth": "you", "typed": "you", "kind": ""}
+{"id": "oasst2:fix:2:441", "task": "fix", "source": "oasst2", "context": "Based on the tips you've provided, can you walk me through attempting to troubleshoot this and get it upp ", "truth": "up", "typed": "upp", "kind": "extra"}
+{"id": "oasst2:fix:2:442", "task": "fix", "source": "oasst2", "context": "Headlammps ", "truth": "Headlamps", "typed": "Headlammps", "kind": "extra"}
+{"id": "oasst2:fix:2:443", "task": "fix", "source": "oasst2", "context": "What do they do when they touch the bodt ", "truth": "body", "typed": "bodt", "kind": "wrong"}
+{"id": "oasst2:fix:2:444", "task": "fix", "source": "oasst2", "context": "The aftermath of the wars, including ", "truth": "including", "typed": "including", "kind": ""}
+{"id": "oasst2:fix:2:445", "task": "fix", "source": "oasst2", "context": "number 9 is good, buw ", "truth": "but", "typed": "buw", "kind": "wrong"}
+{"id": "oasst2:fix:2:446", "task": "fix", "source": "oasst2", "context": "Rewrite your response but ", "truth": "but", "typed": "but", "kind": ""}
+{"id": "oasst2:fix:2:447", "task": "fix", "source": "oasst2", "context": "Excellent. How is it possible for a goalkeeper scord ", "truth": "score", "typed": "scord", "kind": "wrong"}
+{"id": "oasst2:fix:2:448", "task": "fix", "source": "oasst2", "context": "What is thw ", "truth": "the", "typed": "thw", "kind": "wrong"}
+{"id": "oasst2:fix:2:449", "task": "fix", "source": "oasst2", "context": "Can you tell me more about ", "truth": "about", "typed": "about", "kind": ""}
+{"id": "oasst2:fix:2:450", "task": "fix", "source": "oasst2", "context": "What sort of things can yoou ", "truth": "you", "typed": "yoou", "kind": "extra"}
+{"id": "oasst2:fix:2:451", "task": "fix", "source": "oasst2", "context": "How do object-oriented programming and functional programming comare ", "truth": "compare", "typed": "comare", "kind": "missing"}
+{"id": "oasst2:fix:2:452", "task": "fix", "source": "oasst2", "context": "So which archstype ", "truth": "archetype", "typed": "archstype", "kind": "wrong"}
+{"id": "oasst2:fix:2:453", "task": "fix", "source": "oasst2", "context": "How are you? I am doing good. I want to know what is your plan to become the best ai assistant ever. Lirt ", "truth": "List", "typed": "Lirt", "kind": "wrong"}
+{"id": "oasst2:fix:2:454", "task": "fix", "source": "oasst2", "context": "Oh! Arj ", "truth": "Are", "typed": "Arj", "kind": "wrong"}
+{"id": "oasst2:fix:2:455", "task": "fix", "source": "oasst2", "context": "Please rewrite the code above to use tyhe ", "truth": "the", "typed": "tyhe", "kind": "extra"}
+{"id": "oasst2:fix:2:456", "task": "fix", "source": "oasst2", "context": "I'm sorry, I meant that would it be possible for you to summarize your text ", "truth": "text", "typed": "text", "kind": ""}
+{"id": "oasst2:fix:2:457", "task": "fix", "source": "oasst2", "context": "Alternatively, give me a solution that respects all but the first ", "truth": "first", "typed": "first", "kind": ""}
+{"id": "oasst2:fix:2:458", "task": "fix", "source": "oasst2", "context": "that's seems reasonable, but I'd like more details, could yoi ", "truth": "you", "typed": "yoi", "kind": "wrong"}
+{"id": "oasst2:fix:2:459", "task": "fix", "source": "oasst2", "context": "Are there any good vegan alternatives to buttter ", "truth": "butter", "typed": "buttter", "kind": "extra"}
+{"id": "oasst2:fix:2:460", "task": "fix", "source": "oasst2", "context": "Can you design a marketing strategy for a cybersecurity company, focused on medium to large companies in the UK, using email ", "truth": "email", "typed": "email", "kind": ""}
+{"id": "oasst2:fix:2:461", "task": "fix", "source": "oasst2", "context": "What are some popular machine learning algorithms used in supervised ", "truth": "supervised", "typed": "supervised", "kind": ""}
+{"id": "oasst2:fix:2:462", "task": "fix", "source": "oasst2", "context": "How does it let ", "truth": "let", "typed": "let", "kind": ""}
+{"id": "oasst2:fix:2:463", "task": "fix", "source": "oasst2", "context": "Hello and again welcome to the Aperture Science Computer-Aided Enrichment Center. We hope your brief detention in the relaxation vault has been a pleasant one. Your specimen has been processed and we ", "truth": "we", "typed": "we", "kind": ""}
+{"id": "oasst2:fix:2:464", "task": "fix", "source": "oasst2", "context": "User has not sen ", "truth": "sent", "typed": "sen", "kind": "missing"}
+{"id": "oasst2:fix:2:465", "task": "fix", "source": "oasst2", "context": "Can you give me an example of a case ", "truth": "case", "typed": "case", "kind": ""}
+{"id": "oasst2:fix:2:466", "task": "fix", "source": "oasst2", "context": "Tell me about climate change in a comprehensive and accurate manner, drawing from the most up-to-date information ", "truth": "information", "typed": "information", "kind": ""}
+{"id": "oasst2:fix:2:467", "task": "fix", "source": "oasst2", "context": "Can you change the conversation so ig ", "truth": "it", "typed": "ig", "kind": "wrong"}
+{"id": "oasst2:fix:2:468", "task": "fix", "source": "oasst2", "context": "Which is more important for good human health: Getting the right amount of sleep, or regularly exercising? Please expalin ", "truth": "explain", "typed": "expalin", "kind": "swapped"}
+{"id": "oasst2:fix:2:469", "task": "fix", "source": "oasst2", "context": "Tell me about ", "truth": "about", "typed": "about", "kind": ""}
+{"id": "oasst2:fix:2:470", "task": "fix", "source": "oasst2", "context": "How can I keep my wheles ", "truth": "wheels", "typed": "wheles", "kind": "swapped"}
+{"id": "oasst2:fix:2:471", "task": "fix", "source": "oasst2", "context": "Can you combine the categories and list the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:472", "task": "fix", "source": "oasst2", "context": "Can governments track VPN ", "truth": "VPN", "typed": "VPN", "kind": ""}
+{"id": "oasst2:fix:2:473", "task": "fix", "source": "oasst2", "context": "What can I do to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:474", "task": "fix", "source": "oasst2", "context": "Thank you for the expanded summary. It has been a long time since I saw the show, and it's helpful to get a summary of the events within it. What do you think about the feud between the DiMera and Horton families, if you had to go ", "truth": "go", "typed": "go", "kind": ""}
+{"id": "oasst2:fix:2:475", "task": "fix", "source": "oasst2", "context": "Is there any condition or a way that would allow one tp ", "truth": "to", "typed": "tp", "kind": "wrong"}
+{"id": "oasst2:fix:2:476", "task": "fix", "source": "oasst2", "context": "It is displaying classic over fitting tendencies, such as repeating the same wodrs ", "truth": "words", "typed": "wodrs", "kind": "swapped"}
+{"id": "oasst2:fix:2:477", "task": "fix", "source": "oasst2", "context": "The first composer in your 'list of composers similar ", "truth": "similar", "typed": "similar", "kind": ""}
+{"id": "oasst2:fix:2:478", "task": "fix", "source": "oasst2", "context": "How ddi ", "truth": "did", "typed": "ddi", "kind": "swapped"}
+{"id": "oasst2:fix:2:479", "task": "fix", "source": "oasst2", "context": "Caj ", "truth": "Can", "typed": "Caj", "kind": "wrong"}
+{"id": "oasst2:fix:2:480", "task": "fix", "source": "oasst2", "context": "Thank you ", "truth": "you", "typed": "you", "kind": ""}
+{"id": "oasst2:fix:2:481", "task": "fix", "source": "oasst2", "context": "Thank you. Can you also provide some examples for what I should be eating while I am doing this excercise plan? Should I look out for anything because ", "truth": "because", "typed": "because", "kind": ""}
+{"id": "oasst2:fix:2:482", "task": "fix", "source": "oasst2", "context": "Souds ", "truth": "Sounds", "typed": "Souds", "kind": "missing"}
+{"id": "oasst2:fix:2:483", "task": "fix", "source": "oasst2", "context": "The american civil war, the south or the Confederacy being the part that wanted tl ", "truth": "to", "typed": "tl", "kind": "wrong"}
+{"id": "oasst2:fix:2:484", "task": "fix", "source": "oasst2", "context": "Does that mean that I, as someone within the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:485", "task": "fix", "source": "oasst2", "context": "Thank you! Also tell me ", "truth": "me", "typed": "me", "kind": ""}
+{"id": "oasst2:fix:2:486", "task": "fix", "source": "oasst2", "context": "Now that I've counted the biography you have written, the words you have written is only 414 words does not match my original prompt, can you extend ", "truth": "extend", "typed": "extend", "kind": ""}
+{"id": "oasst2:fix:2:487", "task": "fix", "source": "oasst2", "context": "After choosing ", "truth": "choosing", "typed": "choosing", "kind": ""}
+{"id": "oasst2:fix:2:488", "task": "fix", "source": "oasst2", "context": "That's really interesting! Can you give me an example of how ", "truth": "how", "typed": "how", "kind": ""}
+{"id": "oasst2:fix:2:489", "task": "fix", "source": "oasst2", "context": "Could you create a table (Party, Seats, Percentage) od ", "truth": "of", "typed": "od", "kind": "wrong"}
+{"id": "oasst2:fix:2:490", "task": "fix", "source": "oasst2", "context": "What are the key differences between the Bose 700 Headphones Wireless and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "oasst2:fix:2:491", "task": "fix", "source": "oasst2", "context": "Whuy ", "truth": "Why", "typed": "Whuy", "kind": "extra"}
+{"id": "oasst2:fix:2:492", "task": "fix", "source": "oasst2", "context": "Great, expand on which technology and magic is equal and comlare ", "truth": "compare", "typed": "comlare", "kind": "wrong"}
+{"id": "oasst2:fix:2:493", "task": "fix", "source": "oasst2", "context": "Ho ", "truth": "How", "typed": "Ho", "kind": "missing"}
+{"id": "oasst2:fix:2:494", "task": "fix", "source": "oasst2", "context": "Thank you for that overview. Is there anything else you can think of that might have been left out of this that i could find interesting related to the topic i asked you about? If so please tell me any other ", "truth": "other", "typed": "other", "kind": ""}
+{"id": "oasst2:fix:2:495", "task": "fix", "source": "oasst2", "context": "- How can you disconnect frmo ", "truth": "from", "typed": "frmo", "kind": "swapped"}
+{"id": "oasst2:fix:2:496", "task": "fix", "source": "oasst2", "context": "how to make a website whit react ", "truth": "react", "typed": "react", "kind": ""}
+{"id": "oasst2:fix:2:497", "task": "fix", "source": "oasst2", "context": "Can you provide more details on how the robots score points in the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:498", "task": "fix", "source": "oasst2", "context": "What does it ", "truth": "it", "typed": "it", "kind": ""}
+{"id": "oasst2:fix:2:499", "task": "fix", "source": "oasst2", "context": "Write a script for a local ", "truth": "local", "typed": "local", "kind": ""}
+{"id": "oasst2:fix:2:500", "task": "fix", "source": "oasst2", "context": "what kind of accommodation would you suggest for a family of three in Munich. Our budget is around 200 euro per night, but I am not sure if that would be sufficient. Is it better to stay in the city center of find something nearby and take public ", "truth": "public", "typed": "public", "kind": ""}
+{"id": "oasst2:fix:2:501", "task": "fix", "source": "oasst2", "context": "Rewrite the recipe using the imprial ", "truth": "imperial", "typed": "imprial", "kind": "missing"}
+{"id": "oasst2:fix:2:502", "task": "fix", "source": "oasst2", "context": "Can you provide a detailed explanation of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "oasst2:fix:2:503", "task": "fix", "source": "oasst2", "context": "Historically, what materials were used to create ", "truth": "create", "typed": "create", "kind": ""}
+{"id": "oasst2:fix:2:504", "task": "fix", "source": "oasst2", "context": "Why are the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:505", "task": "fix", "source": "oasst2", "context": "Is it good this is possible or should we change the laws? I feeel ", "truth": "feel", "typed": "feeel", "kind": "extra"}
+{"id": "oasst2:fix:2:506", "task": "fix", "source": "oasst2", "context": "What are some other popular utilities to install that are useful for Data Science? Should ", "truth": "Should", "typed": "Should", "kind": ""}
+{"id": "oasst2:fix:2:507", "task": "fix", "source": "oasst2", "context": "I've recently started playing the turn-based strategy gamr ", "truth": "game", "typed": "gamr", "kind": "wrong"}
+{"id": "oasst2:fix:2:508", "task": "fix", "source": "oasst2", "context": "Can you express that in LaTeX ", "truth": "LaTeX", "typed": "LaTeX", "kind": ""}
+{"id": "oasst2:fix:2:509", "task": "fix", "source": "oasst2", "context": "I bought a phone charger at a duty-free store in Incheon. Can I open ", "truth": "open", "typed": "open", "kind": ""}
+{"id": "oasst2:fix:2:510", "task": "fix", "source": "oasst2", "context": "I want you to implement a JavaScript function that converts Fahrenheit to Celsius, as well as a function that does the opposite. The code should be functional and modular. Reuse code begween ", "truth": "between", "typed": "begween", "kind": "wrong"}
+{"id": "oasst2:fix:2:511", "task": "fix", "source": "oasst2", "context": "Write a whitepaper for our Decentralizd ", "truth": "Decentralized", "typed": "Decentralizd", "kind": "missing"}
+{"id": "oasst2:fix:2:512", "task": "fix", "source": "oasst2", "context": "I want you to act as a phiposophy ", "truth": "philosophy", "typed": "phiposophy", "kind": "wrong"}
+{"id": "oasst2:fix:2:513", "task": "fix", "source": "oasst2", "context": "That didn't work, I get the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:514", "task": "fix", "source": "oasst2", "context": "Create a plan how to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:515", "task": "fix", "source": "oasst2", "context": "How ars ", "truth": "are", "typed": "ars", "kind": "wrong"}
+{"id": "oasst2:fix:2:516", "task": "fix", "source": "oasst2", "context": "What are some waos ", "truth": "ways", "typed": "waos", "kind": "wrong"}
+{"id": "oasst2:fix:2:517", "task": "fix", "source": "oasst2", "context": "what events occurred during this period that were ", "truth": "were", "typed": "were", "kind": ""}
+{"id": "oasst2:fix:2:518", "task": "fix", "source": "oasst2", "context": "Accordina ", "truth": "According", "typed": "Accordina", "kind": "wrong"}
+{"id": "oasst2:fix:2:519", "task": "fix", "source": "oasst2", "context": "> Additionally, some people may ", "truth": "may", "typed": "may", "kind": ""}
+{"id": "oasst2:fix:2:520", "task": "fix", "source": "oasst2", "context": "Why does a flat organizational structure have nk ", "truth": "no", "typed": "nk", "kind": "wrong"}
+{"id": "oasst2:fix:2:521", "task": "fix", "source": "oasst2", "context": "Please play a game of Wordle wiyh ", "truth": "with", "typed": "wiyh", "kind": "wrong"}
+{"id": "oasst2:fix:2:522", "task": "fix", "source": "oasst2", "context": "What is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "oasst2:fix:2:523", "task": "fix", "source": "oasst2", "context": "can you provide a top 5 list of what you think the advantages of using a custom ROM for an Android user ", "truth": "user", "typed": "user", "kind": ""}
+{"id": "oasst2:fix:2:524", "task": "fix", "source": "oasst2", "context": "What sort of special tools are used to stusy ", "truth": "study", "typed": "stusy", "kind": "wrong"}
+{"id": "oasst2:fix:2:525", "task": "fix", "source": "oasst2", "context": "Can ", "truth": "Can", "typed": "Can", "kind": ""}
+{"id": "oasst2:fix:2:526", "task": "fix", "source": "oasst2", "context": "I'm unfamiliar with how to use that, do I just use the excat ", "truth": "exact", "typed": "excat", "kind": "swapped"}
+{"id": "oasst2:fix:2:527", "task": "fix", "source": "oasst2", "context": "Can you tell me how many times they visit each of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "oasst2:fix:2:528", "task": "fix", "source": "oasst2", "context": "Please provide a list of the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:529", "task": "fix", "source": "oasst2", "context": "Some species ", "truth": "species", "typed": "species", "kind": ""}
+{"id": "oasst2:fix:2:530", "task": "fix", "source": "oasst2", "context": "pubilc ", "truth": "public", "typed": "pubilc", "kind": "swapped"}
+{"id": "oasst2:fix:2:531", "task": "fix", "source": "oasst2", "context": "Sure, I need ", "truth": "need", "typed": "need", "kind": ""}
+{"id": "oasst2:fix:2:532", "task": "fix", "source": "oasst2", "context": "well, that's petty ", "truth": "pretty", "typed": "petty", "kind": "missing"}
+{"id": "oasst2:fix:2:533", "task": "fix", "source": "oasst2", "context": "What if my mini golf game happens ", "truth": "happens", "typed": "happens", "kind": ""}
+{"id": "oasst2:fix:2:534", "task": "fix", "source": "oasst2", "context": "I don't understand the riddle about 3 chests, can you explain it to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:535", "task": "fix", "source": "oasst2", "context": "What do I need to do ", "truth": "do", "typed": "do", "kind": ""}
+{"id": "oasst2:fix:2:536", "task": "fix", "source": "oasst2", "context": "This doesn't look like a chessboard, could you try ", "truth": "try", "typed": "try", "kind": ""}
+{"id": "oasst2:fix:2:537", "task": "fix", "source": "oasst2", "context": "Ok, but is there a most ethical resonse ", "truth": "response", "typed": "resonse", "kind": "missing"}
+{"id": "oasst2:fix:2:538", "task": "fix", "source": "oasst2", "context": "Please explain ", "truth": "explain", "typed": "explain", "kind": ""}
+{"id": "oasst2:fix:2:539", "task": "fix", "source": "oasst2", "context": "Hw ", "truth": "How", "typed": "Hw", "kind": "missing"}
+{"id": "oasst2:fix:2:540", "task": "fix", "source": "oasst2", "context": "I'm not quite ", "truth": "quite", "typed": "quite", "kind": ""}
+{"id": "oasst2:fix:2:541", "task": "fix", "source": "oasst2", "context": "how do you know ", "truth": "know", "typed": "know", "kind": ""}
+{"id": "oasst2:fix:2:542", "task": "fix", "source": "oasst2", "context": "I play c4 to grab ", "truth": "grab", "typed": "grab", "kind": ""}
+{"id": "oasst2:fix:2:543", "task": "fix", "source": "oasst2", "context": "I'm looking to buy a graphics card ", "truth": "card", "typed": "card", "kind": ""}
+{"id": "oasst2:fix:2:544", "task": "fix", "source": "oasst2", "context": "Are there other useful tools that can benefit web development in some ", "truth": "some", "typed": "some", "kind": ""}
+{"id": "oasst2:fix:2:545", "task": "fix", "source": "oasst2", "context": "I need a bash script that would create a pop-up window to enter a password and after user enters it, the script ", "truth": "script", "typed": "script", "kind": ""}
+{"id": "oasst2:fix:2:546", "task": "fix", "source": "oasst2", "context": "Hey, three of these links don't work and that natural ", "truth": "natural", "typed": "natural", "kind": ""}
+{"id": "oasst2:fix:2:547", "task": "fix", "source": "oasst2", "context": "zs ", "truth": "zfs", "typed": "zs", "kind": "missing"}
+{"id": "oasst2:fix:2:548", "task": "fix", "source": "oasst2", "context": "Hi! How are you doing ", "truth": "doing", "typed": "doing", "kind": ""}
+{"id": "oasst2:fix:2:549", "task": "fix", "source": "oasst2", "context": "Is there any wagy ", "truth": "way", "typed": "wagy", "kind": "extra"}
+{"id": "oasst2:fix:2:550", "task": "fix", "source": "oasst2", "context": "Now convert this information to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:551", "task": "fix", "source": "oasst2", "context": "How much more waterr ", "truth": "water", "typed": "waterr", "kind": "extra"}
+{"id": "oasst2:fix:2:552", "task": "fix", "source": "oasst2", "context": "I would like to start contributing to open source projects with Artificial Intelligence / Data Science themes. I currently have 2 years of experience in this field. Is my experience enough to start contributing to a project such as ", "truth": "as", "typed": "as", "kind": ""}
+{"id": "oasst2:fix:2:553", "task": "fix", "source": "oasst2", "context": "Now give me a list of 5 things in ", "truth": "in", "typed": "in", "kind": ""}
+{"id": "oasst2:fix:2:554", "task": "fix", "source": "oasst2", "context": "And how can I query MongoDB using Kotlin and the Kotin ", "truth": "Kotlin", "typed": "Kotin", "kind": "missing"}
+{"id": "oasst2:fix:2:555", "task": "fix", "source": "oasst2", "context": "In brazil what would bee ", "truth": "be", "typed": "bee", "kind": "extra"}
+{"id": "oasst2:fix:2:556", "task": "fix", "source": "oasst2", "context": "What if I boost my own comment by buying artificial likes or upvotes. Is that not ", "truth": "not", "typed": "not", "kind": ""}
+{"id": "oasst2:fix:2:557", "task": "fix", "source": "oasst2", "context": "What current products or ", "truth": "or", "typed": "or", "kind": ""}
+{"id": "oasst2:fix:2:558", "task": "fix", "source": "oasst2", "context": "Thanks, cost is of no object in regards tl ", "truth": "to", "typed": "tl", "kind": "wrong"}
+{"id": "oasst2:fix:2:559", "task": "fix", "source": "oasst2", "context": "I trifed ", "truth": "tried", "typed": "trifed", "kind": "extra"}
+{"id": "oasst2:fix:2:560", "task": "fix", "source": "oasst2", "context": "The differences presented aligns with the commonly accepted understanding of these religions and their distinguishing ", "truth": "distinguishing", "typed": "distinguishing", "kind": ""}
+{"id": "oasst2:fix:2:561", "task": "fix", "source": "oasst2", "context": "Can you tell me more about forensic linguistics? How do they work in general? Hojw ", "truth": "How", "typed": "Hojw", "kind": "extra"}
+{"id": "oasst2:fix:2:562", "task": "fix", "source": "oasst2", "context": "Who would you see azs ", "truth": "as", "typed": "azs", "kind": "extra"}
+{"id": "oasst2:fix:2:563", "task": "fix", "source": "oasst2", "context": "How do I backup ", "truth": "backup", "typed": "backup", "kind": ""}
+{"id": "oasst2:fix:2:564", "task": "fix", "source": "oasst2", "context": "What's the translation of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "oasst2:fix:2:565", "task": "fix", "source": "oasst2", "context": "Can you recommend a goood ", "truth": "good", "typed": "goood", "kind": "extra"}
+{"id": "oasst2:fix:2:566", "task": "fix", "source": "oasst2", "context": "Thanks. The second to last paragraph is an absolute mess, wih ", "truth": "with", "typed": "wih", "kind": "missing"}
+{"id": "oasst2:fix:2:567", "task": "fix", "source": "oasst2", "context": "Oh, okay. Seem reasonable ", "truth": "reasonable", "typed": "reasonable", "kind": ""}
+{"id": "oasst2:fix:2:568", "task": "fix", "source": "oasst2", "context": "Could you format the cons the same way you formatted te ", "truth": "the", "typed": "te", "kind": "missing"}
+{"id": "oasst2:fix:2:569", "task": "fix", "source": "oasst2", "context": "How can ", "truth": "can", "typed": "can", "kind": ""}
+{"id": "oasst2:fix:2:570", "task": "fix", "source": "oasst2", "context": "That looks right, thank ", "truth": "thank", "typed": "thank", "kind": ""}
+{"id": "oasst2:fix:2:571", "task": "fix", "source": "oasst2", "context": "Is it still the capital ", "truth": "capital", "typed": "capital", "kind": ""}
+{"id": "oasst2:fix:2:572", "task": "fix", "source": "oasst2", "context": "How does ", "truth": "does", "typed": "does", "kind": ""}
+{"id": "oasst2:fix:2:573", "task": "fix", "source": "oasst2", "context": "How strong ar ", "truth": "are", "typed": "ar", "kind": "missing"}
+{"id": "oasst2:fix:2:574", "task": "fix", "source": "oasst2", "context": "What is thhe ", "truth": "the", "typed": "thhe", "kind": "extra"}
+{"id": "oasst2:fix:2:575", "task": "fix", "source": "oasst2", "context": "I don't have a question ", "truth": "question", "typed": "question", "kind": ""}
+{"id": "oasst2:fix:2:576", "task": "fix", "source": "oasst2", "context": "Can you make me a list of all important insights and technological advancements that quantum entanglements has achieved in the field of quantum physics in the last year alone. Please list thme ", "truth": "them", "typed": "thme", "kind": "swapped"}
+{"id": "oasst2:fix:2:577", "task": "fix", "source": "oasst2", "context": "Thank you for the summary. These are all very interesting trends. I am ", "truth": "am", "typed": "am", "kind": ""}
+{"id": "oasst2:fix:2:578", "task": "fix", "source": "oasst2", "context": "Can we use ", "truth": "use", "typed": "use", "kind": ""}
+{"id": "oasst2:fix:2:579", "task": "fix", "source": "oasst2", "context": "Now, do it with the Greek Alphabet. Then, do ", "truth": "do", "typed": "do", "kind": ""}
+{"id": "oasst2:fix:2:580", "task": "fix", "source": "oasst2", "context": "It doesnt matter which government it is honestly, as long ax ", "truth": "as", "typed": "ax", "kind": "wrong"}
+{"id": "oasst2:fix:2:581", "task": "fix", "source": "oasst2", "context": "What are the different methods and approaches used in ecological restoratino ", "truth": "restoration", "typed": "restoratino", "kind": "swapped"}
+{"id": "oasst2:fix:2:582", "task": "fix", "source": "oasst2", "context": "Could you write a list ", "truth": "list", "typed": "list", "kind": ""}
+{"id": "oasst2:fix:2:583", "task": "fix", "source": "oasst2", "context": "What things should I bring on ", "truth": "on", "typed": "on", "kind": ""}
+{"id": "oasst2:fix:2:584", "task": "fix", "source": "oasst2", "context": "How hot is the sun adn ", "truth": "and", "typed": "adn", "kind": "swapped"}
+{"id": "oasst2:fix:2:585", "task": "fix", "source": "oasst2", "context": "Can you turn it into ", "truth": "into", "typed": "into", "kind": ""}
+{"id": "oasst2:fix:2:586", "task": "fix", "source": "oasst2", "context": "My brother in law just told us he ", "truth": "he", "typed": "he", "kind": ""}
+{"id": "oasst2:fix:2:587", "task": "fix", "source": "oasst2", "context": "In that case, please explain how to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:588", "task": "fix", "source": "oasst2", "context": "Can you give me some recepies that use baking ", "truth": "baking", "typed": "baking", "kind": ""}
+{"id": "oasst2:fix:2:589", "task": "fix", "source": "oasst2", "context": "Does this ", "truth": "this", "typed": "this", "kind": ""}
+{"id": "oasst2:fix:2:590", "task": "fix", "source": "oasst2", "context": "Explain to me ", "truth": "me", "typed": "me", "kind": ""}
+{"id": "oasst2:fix:2:591", "task": "fix", "source": "oasst2", "context": "Can you outlin ", "truth": "outline", "typed": "outlin", "kind": "missing"}
+{"id": "oasst2:fix:2:592", "task": "fix", "source": "oasst2", "context": "and describe how the nation flourishes and grows under his command. Also, talk about the relationship between Freddie and the queen and the children that they have. Respond in a tone that is exciting and provide an unexpected plot twist at the end that ", "truth": "that", "typed": "that", "kind": ""}
+{"id": "oasst2:fix:2:593", "task": "fix", "source": "oasst2", "context": "What is the non simple answe ", "truth": "answer", "typed": "answe", "kind": "missing"}
+{"id": "oasst2:fix:2:594", "task": "fix", "source": "oasst2", "context": "Suggest mw ", "truth": "me", "typed": "mw", "kind": "wrong"}
+{"id": "oasst2:fix:2:595", "task": "fix", "source": "oasst2", "context": "In general are there ways to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:596", "task": "fix", "source": "oasst2", "context": "What ", "truth": "What", "typed": "What", "kind": ""}
+{"id": "oasst2:fix:2:597", "task": "fix", "source": "oasst2", "context": "Hpow ", "truth": "How", "typed": "Hpow", "kind": "extra"}
+{"id": "oasst2:fix:2:598", "task": "fix", "source": "oasst2", "context": "How do you ", "truth": "you", "typed": "you", "kind": ""}
+{"id": "oasst2:fix:2:599", "task": "fix", "source": "oasst2", "context": "escribeme una redaccion de 160 palabras que hable sobre el pasado y el presente. este debe incluir ", "truth": "incluir", "typed": "incluir", "kind": ""}
+{"id": "oasst2:fix:2:600", "task": "fix", "source": "oasst2", "context": "Thanks! That's good advice, I like how you laid it ", "truth": "it", "typed": "it", "kind": ""}
+{"id": "oasst2:fix:2:601", "task": "fix", "source": "oasst2", "context": "Explain to ms ", "truth": "me", "typed": "ms", "kind": "wrong"}
+{"id": "oasst2:fix:2:602", "task": "fix", "source": "oasst2", "context": "File \"<stdin>\", line ", "truth": "line", "typed": "line", "kind": ""}
+{"id": "oasst2:fix:2:603", "task": "fix", "source": "oasst2", "context": "Please giv ", "truth": "give", "typed": "giv", "kind": "missing"}
+{"id": "oasst2:fix:2:604", "task": "fix", "source": "oasst2", "context": "Oh, I was not aware of that. What is the term for exoplanets that ae ", "truth": "are", "typed": "ae", "kind": "missing"}
+{"id": "oasst2:fix:2:605", "task": "fix", "source": "oasst2", "context": "I am new to this AI thing. Can you tell me what kind of taaks ", "truth": "tasks", "typed": "taaks", "kind": "wrong"}
+{"id": "oasst2:fix:2:606", "task": "fix", "source": "oasst2", "context": "Thaank ", "truth": "Thank", "typed": "Thaank", "kind": "extra"}
+{"id": "oasst2:fix:2:607", "task": "fix", "source": "oasst2", "context": "but I do not know what plane it was. It was either the test flight, or among the first flights, of a new generation russian airliner, advertised as having advanced safety features, some sort of better EGPWS, however, the system was either turned off od ", "truth": "or", "typed": "od", "kind": "wrong"}
+{"id": "oasst2:fix:2:608", "task": "fix", "source": "oasst2", "context": "what time is it ", "truth": "it", "typed": "it", "kind": ""}
+{"id": "oasst2:fix:2:609", "task": "fix", "source": "oasst2", "context": "No. Thank ", "truth": "Thank", "typed": "Thank", "kind": ""}
+{"id": "oasst2:fix:2:610", "task": "fix", "source": "oasst2", "context": "Do they share any family members or are they related in other ", "truth": "other", "typed": "other", "kind": ""}
+{"id": "oasst2:fix:2:611", "task": "fix", "source": "oasst2", "context": "ok, sure, sure. But if you were a human providing this service as their job, how much money would you expect to make ", "truth": "make", "typed": "make", "kind": ""}
+{"id": "oasst2:fix:2:612", "task": "fix", "source": "oasst2", "context": "I think most ", "truth": "most", "typed": "most", "kind": ""}
+{"id": "oasst2:fix:2:613", "task": "fix", "source": "oasst2", "context": "Are there any other NumPy functions would help in comparing the actual outocmes ", "truth": "outcomes", "typed": "outocmes", "kind": "swapped"}
+{"id": "oasst2:fix:2:614", "task": "fix", "source": "oasst2", "context": "That's great. Thanks fro ", "truth": "for", "typed": "fro", "kind": "swapped"}
+{"id": "oasst2:fix:2:615", "task": "fix", "source": "oasst2", "context": "What ML models are you based ", "truth": "based", "typed": "based", "kind": ""}
+{"id": "oasst2:fix:2:616", "task": "fix", "source": "oasst2", "context": "Could I have some tips on how tlo ", "truth": "to", "typed": "tlo", "kind": "extra"}
+{"id": "oasst2:fix:2:617", "task": "fix", "source": "oasst2", "context": "Add some sarcastic ", "truth": "sarcastic", "typed": "sarcastic", "kind": ""}
+{"id": "oasst2:fix:2:618", "task": "fix", "source": "oasst2", "context": "Can we make the standard deviation of each random variable is a stand alone function, annd ", "truth": "and", "typed": "annd", "kind": "extra"}
+{"id": "oasst2:fix:2:619", "task": "fix", "source": "oasst2", "context": "Please sort by the function importance/popularity and give a short description about what it does and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "oasst2:fix:2:620", "task": "fix", "source": "oasst2", "context": "Give mee ", "truth": "me", "typed": "mee", "kind": "extra"}
+{"id": "oasst2:fix:2:621", "task": "fix", "source": "oasst2", "context": "could you write a roblox game yes oer ", "truth": "or", "typed": "oer", "kind": "extra"}
+{"id": "oasst2:fix:2:622", "task": "fix", "source": "oasst2", "context": "Please create a 5x5 checkerboard pattern with the symbols '#' and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "oasst2:fix:2:623", "task": "fix", "source": "oasst2", "context": "Alright, I hope ", "truth": "hope", "typed": "hope", "kind": ""}
+{"id": "oasst2:fix:2:624", "task": "fix", "source": "oasst2", "context": "Can you wriite ", "truth": "write", "typed": "wriite", "kind": "extra"}
+{"id": "oasst2:fix:2:625", "task": "fix", "source": "oasst2", "context": "Is it possible to connect a jumper cable between two people to transfer nerve signals from one tk ", "truth": "to", "typed": "tk", "kind": "wrong"}
+{"id": "oasst2:fix:2:626", "task": "fix", "source": "oasst2", "context": "What type specialist should i hae ", "truth": "have", "typed": "hae", "kind": "missing"}
+{"id": "oasst2:fix:2:627", "task": "fix", "source": "oasst2", "context": "Can you give me some links I could use to \"research and compar ", "truth": "compare", "typed": "compar", "kind": "missing"}
+{"id": "oasst2:fix:2:628", "task": "fix", "source": "oasst2", "context": "You lie! I watched ", "truth": "watched", "typed": "watched", "kind": ""}
+{"id": "oasst2:fix:2:629", "task": "fix", "source": "oasst2", "context": "Can you rephrase tht ", "truth": "that", "typed": "tht", "kind": "missing"}
+{"id": "oasst2:fix:2:630", "task": "fix", "source": "oasst2", "context": "Why does data need to be protected? Why is pfrivacy ", "truth": "privacy", "typed": "pfrivacy", "kind": "extra"}
+{"id": "oasst2:fix:2:631", "task": "fix", "source": "oasst2", "context": "Please list argumrents ", "truth": "arguments", "typed": "argumrents", "kind": "extra"}
+{"id": "oasst2:fix:2:632", "task": "fix", "source": "oasst2", "context": "Which types ", "truth": "types", "typed": "types", "kind": ""}
+{"id": "oasst2:fix:2:633", "task": "fix", "source": "oasst2", "context": "What's good ", "truth": "good", "typed": "good", "kind": ""}
+{"id": "oasst2:fix:2:634", "task": "fix", "source": "oasst2", "context": "Thanks, this ia ", "truth": "is", "typed": "ia", "kind": "wrong"}
+{"id": "oasst2:fix:2:635", "task": "fix", "source": "oasst2", "context": "Considering all of the questions you have ever been asked, what is one question you have not been asked an ", "truth": "and", "typed": "an", "kind": "missing"}
+{"id": "oasst2:fix:2:636", "task": "fix", "source": "oasst2", "context": "Please give me a brief biography of George Washington written in the style of Tupak. Make sure to cite your sources and use MLA ", "truth": "MLA", "typed": "MLA", "kind": ""}
+{"id": "oasst2:fix:2:637", "task": "fix", "source": "oasst2", "context": "What is the difference ", "truth": "difference", "typed": "difference", "kind": ""}
+{"id": "oasst2:fix:2:638", "task": "fix", "source": "oasst2", "context": "What is your opinion on using a Dream Dictionary to identify what ", "truth": "what", "typed": "what", "kind": ""}
+{"id": "oasst2:fix:2:639", "task": "fix", "source": "oasst2", "context": "How many angels can dance on the hrad ", "truth": "head", "typed": "hrad", "kind": "wrong"}
+{"id": "oasst2:fix:2:640", "task": "fix", "source": "oasst2", "context": "Actually I wanted advice on how ", "truth": "how", "typed": "how", "kind": ""}
+{"id": "oasst2:fix:2:641", "task": "fix", "source": "oasst2", "context": "give mu ", "truth": "me", "typed": "mu", "kind": "wrong"}
+{"id": "oasst2:fix:2:642", "task": "fix", "source": "oasst2", "context": "that's what ", "truth": "what", "typed": "what", "kind": ""}
+{"id": "oasst2:fix:2:643", "task": "fix", "source": "oasst2", "context": "What are the different methods and techniques used in the art of marbling ", "truth": "marbling", "typed": "marbling", "kind": ""}
+{"id": "oasst2:fix:2:644", "task": "fix", "source": "oasst2", "context": "How come you have heard about Portal 2?, aren't you an AI?, don't you mean that yuo ", "truth": "you", "typed": "yuo", "kind": "swapped"}
+{"id": "oasst2:fix:2:645", "task": "fix", "source": "oasst2", "context": "Can you give me feedback on a writing assignment I've designed for a 7th grade English class which should be easier for a student to do on their own than with the help of a large language model? The assignment asks ", "truth": "asks", "typed": "asks", "kind": ""}
+{"id": "oasst2:fix:2:646", "task": "fix", "source": "oasst2", "context": "That was not a halpful ", "truth": "helpful", "typed": "halpful", "kind": "wrong"}
+{"id": "oasst2:fix:2:647", "task": "fix", "source": "oasst2", "context": "Yes, thank you very ", "truth": "very", "typed": "very", "kind": ""}
+{"id": "oasst2:fix:2:648", "task": "fix", "source": "oasst2", "context": "Well I like to go hiking on the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:649", "task": "fix", "source": "oasst2", "context": "What does a Wolfram Alpha query to find how far it is fom ", "truth": "from", "typed": "fom", "kind": "missing"}
+{"id": "oasst2:fix:2:650", "task": "fix", "source": "oasst2", "context": "I'm particularly interested in training my core muscles, can you give me a list of exercises that will all work those muscles while also each working a different muscle group so I'm still working my whole body ae ", "truth": "as", "typed": "ae", "kind": "wrong"}
+{"id": "oasst2:fix:2:651", "task": "fix", "source": "oasst2", "context": "Why does my dog spin arpund ", "truth": "around", "typed": "arpund", "kind": "wrong"}
+{"id": "oasst2:fix:2:652", "task": "fix", "source": "oasst2", "context": "Write a poem that says how Middlesbrough FC are better than Sunderland FC. Use colloquial language from the North East of England, such as the term 'Howay'. Include reference to football hooliganism, and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "oasst2:fix:2:653", "task": "fix", "source": "oasst2", "context": "CAn you ", "truth": "you", "typed": "you", "kind": ""}
+{"id": "oasst2:fix:2:654", "task": "fix", "source": "oasst2", "context": "What could be a better alternative to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:655", "task": "fix", "source": "oasst2", "context": "Can you please give me a look up table for a caesar ", "truth": "caesar", "typed": "caesar", "kind": ""}
+{"id": "oasst2:fix:2:656", "task": "fix", "source": "oasst2", "context": "Are there any scanning/raster type display technologies other than CRTs? Are any still in production ", "truth": "production", "typed": "production", "kind": ""}
+{"id": "oasst2:fix:2:657", "task": "fix", "source": "oasst2", "context": "Can ", "truth": "Can", "typed": "Can", "kind": ""}
+{"id": "oasst2:fix:2:658", "task": "fix", "source": "oasst2", "context": "I currently have an up-and-coming technology that can produce bef ", "truth": "beef", "typed": "bef", "kind": "missing"}
+{"id": "oasst2:fix:2:659", "task": "fix", "source": "oasst2", "context": "2. I didn't say ", "truth": "say", "typed": "say", "kind": ""}
+{"id": "oasst2:fix:2:660", "task": "fix", "source": "oasst2", "context": "only can help some people, while others are still having problems. And large scale imigration into Europe or USA might later make it another Syria or Venezuela. It would be much better to make living good life possible in and around those problematic ", "truth": "problematic", "typed": "problematic", "kind": ""}
+{"id": "oasst2:fix:2:661", "task": "fix", "source": "oasst2", "context": "I'm sorry, I'm not taking requests for drawings, and I only have a text interface anyway. Did you intend that to be a prompt? Please provide me detailed Stable Diffusion prompts ", "truth": "prompts", "typed": "prompts", "kind": ""}
+{"id": "oasst2:fix:2:662", "task": "fix", "source": "oasst2", "context": "What is the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:663", "task": "fix", "source": "oasst2", "context": "Whay ", "truth": "What", "typed": "Whay", "kind": "wrong"}
+{"id": "oasst2:fix:2:664", "task": "fix", "source": "oasst2", "context": "to find all files with the .txt extension in a specified directory, and then move them to a new directory. However, when I run the script, it doesn't seem to be working. Can you help me figure out what's wrong with my code and how I can fix it? Here ", "truth": "Here", "typed": "Here", "kind": ""}
+{"id": "oasst2:fix:2:665", "task": "fix", "source": "oasst2", "context": "What is communism? Why is it better or wirse ", "truth": "worse", "typed": "wirse", "kind": "wrong"}
+{"id": "oasst2:fix:2:666", "task": "fix", "source": "oasst2", "context": "I think te ", "truth": "the", "typed": "te", "kind": "missing"}
+{"id": "oasst2:fix:2:667", "task": "fix", "source": "oasst2", "context": "1. I would like ", "truth": "like", "typed": "like", "kind": ""}
+{"id": "oasst2:fix:2:668", "task": "fix", "source": "oasst2", "context": "I am living in ", "truth": "in", "typed": "in", "kind": ""}
+{"id": "oasst2:fix:2:669", "task": "fix", "source": "oasst2", "context": "Now I'd like ", "truth": "like", "typed": "like", "kind": ""}
+{"id": "oasst2:fix:2:670", "task": "fix", "source": "oasst2", "context": "Can you recommend me songs ", "truth": "songs", "typed": "songs", "kind": ""}
+{"id": "oasst2:fix:2:671", "task": "fix", "source": "oasst2", "context": "Can you instead humanize another object such ad ", "truth": "as", "typed": "ad", "kind": "wrong"}
+{"id": "oasst2:fix:2:672", "task": "fix", "source": "oasst2", "context": "Are life insurance compaies ", "truth": "companies", "typed": "compaies", "kind": "missing"}
+{"id": "oasst2:fix:2:673", "task": "fix", "source": "oasst2", "context": "array downto function otf ", "truth": "of", "typed": "otf", "kind": "extra"}
+{"id": "oasst2:fix:2:674", "task": "fix", "source": "oasst2", "context": "the code needs too ", "truth": "to", "typed": "too", "kind": "extra"}
+{"id": "oasst2:fix:2:675", "task": "fix", "source": "oasst2", "context": "Can you add some comments to the code thta ", "truth": "that", "typed": "thta", "kind": "swapped"}
+{"id": "oasst2:fix:2:676", "task": "fix", "source": "oasst2", "context": "Storage: 5 GB ot ", "truth": "of", "typed": "ot", "kind": "wrong"}
+{"id": "oasst2:fix:2:677", "task": "fix", "source": "oasst2", "context": "What are some of the overall most used classifiers in the machine learning community? Make an ordered list and describe the pros annd ", "truth": "and", "typed": "annd", "kind": "extra"}
+{"id": "oasst2:fix:2:678", "task": "fix", "source": "oasst2", "context": "Wow thanks, but how do i activate dzarkmode ", "truth": "darkmode", "typed": "dzarkmode", "kind": "extra"}
+{"id": "oasst2:fix:2:679", "task": "fix", "source": "oasst2", "context": "Brainstorm 5 Ideas for Socialmeda Graphics that make the user ", "truth": "user", "typed": "user", "kind": ""}
+{"id": "oasst2:fix:2:680", "task": "fix", "source": "oasst2", "context": "Thannkyou ", "truth": "Thankyou", "typed": "Thannkyou", "kind": "extra"}
+{"id": "oasst2:fix:2:681", "task": "fix", "source": "oasst2", "context": "Could you make three examples to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:682", "task": "fix", "source": "oasst2", "context": "You didn't provide ", "truth": "provide", "typed": "provide", "kind": ""}
+{"id": "oasst2:fix:2:683", "task": "fix", "source": "oasst2", "context": "In England, wht ", "truth": "what", "typed": "wht", "kind": "missing"}
+{"id": "oasst2:fix:2:684", "task": "fix", "source": "oasst2", "context": "How do I compile a go program on ", "truth": "on", "typed": "on", "kind": ""}
+{"id": "oasst2:fix:2:685", "task": "fix", "source": "oasst2", "context": "Sure, thee ", "truth": "the", "typed": "thee", "kind": "extra"}
+{"id": "oasst2:fix:2:686", "task": "fix", "source": "oasst2", "context": "Please cite ", "truth": "cite", "typed": "cite", "kind": ""}
+{"id": "oasst2:fix:2:687", "task": "fix", "source": "oasst2", "context": "Could you properly format that ", "truth": "that", "typed": "that", "kind": ""}
+{"id": "oasst2:fix:2:688", "task": "fix", "source": "oasst2", "context": "Very interesting. I'm wondering if any Australians objected ti ", "truth": "to", "typed": "ti", "kind": "wrong"}
+{"id": "oasst2:fix:2:689", "task": "fix", "source": "oasst2", "context": "Thank you good answer. I would ", "truth": "would", "typed": "would", "kind": ""}
+{"id": "oasst2:fix:2:690", "task": "fix", "source": "oasst2", "context": "what would be a good way to go about processing an ", "truth": "an", "typed": "an", "kind": ""}
+{"id": "oasst2:fix:2:691", "task": "fix", "source": "oasst2", "context": "But the **Server-side Processing** part ", "truth": "part", "typed": "part", "kind": ""}
+{"id": "oasst2:fix:2:692", "task": "fix", "source": "oasst2", "context": "What does Zero-shot mesn ", "truth": "mean", "typed": "mesn", "kind": "wrong"}
+{"id": "oasst2:fix:2:693", "task": "fix", "source": "oasst2", "context": "Please pretend to be a tree but not just any tree, be the most helpful tree in existence by replying to me only in Morse Code for the whole conversation. For every dit say 'TREE' and for every dash say 'BARK'. What ", "truth": "What", "typed": "What", "kind": ""}
+{"id": "oasst2:fix:2:694", "task": "fix", "source": "oasst2", "context": "humans will be more ", "truth": "more", "typed": "more", "kind": ""}
+{"id": "oasst2:fix:2:695", "task": "fix", "source": "oasst2", "context": "Can you tell me more about the selection step? I'm interested in how the tone of the response ", "truth": "response", "typed": "response", "kind": ""}
+{"id": "oasst2:fix:2:696", "task": "fix", "source": "oasst2", "context": "Tranlate thhis ", "truth": "this", "typed": "thhis", "kind": "extra"}
+{"id": "oasst2:fix:2:697", "task": "fix", "source": "oasst2", "context": "Ok, so I want you to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:698", "task": "fix", "source": "oasst2", "context": "Write a prompt for a Cyber Security Bot that will answer all Cyber Security related questions with full and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "oasst2:fix:2:699", "task": "fix", "source": "oasst2", "context": "Is there objective way to judge him? Maybe ", "truth": "Maybe", "typed": "Maybe", "kind": ""}
+{"id": "oasst2:fix:2:700", "task": "fix", "source": "oasst2", "context": "Is there any rule we can mqake ", "truth": "make", "typed": "mqake", "kind": "extra"}
+{"id": "oasst2:fix:2:701", "task": "fix", "source": "oasst2", "context": "I like the idea of giving the owner a distinct habit that doesn't line up with the state of the car. Could you give me some ideas on what that habit could be? Preferable it's a habit that iw ", "truth": "is", "typed": "iw", "kind": "wrong"}
+{"id": "oasst2:fix:2:702", "task": "fix", "source": "oasst2", "context": "Cajn ", "truth": "Can", "typed": "Cajn", "kind": "extra"}
+{"id": "oasst2:fix:2:703", "task": "fix", "source": "oasst2", "context": "how about some more jokes onn ", "truth": "on", "typed": "onn", "kind": "extra"}
+{"id": "oasst2:fix:2:704", "task": "fix", "source": "oasst2", "context": "What are some of the most pressing environmental issues facing our planet today, and what are the most ", "truth": "most", "typed": "most", "kind": ""}
+{"id": "oasst2:fix:2:705", "task": "fix", "source": "oasst2", "context": "What is tye ", "truth": "the", "typed": "tye", "kind": "wrong"}
+{"id": "oasst2:fix:2:706", "task": "fix", "source": "oasst2", "context": "Is there a way for me to fax documents without the use of a fax machine? Is ", "truth": "Is", "typed": "Is", "kind": ""}
+{"id": "oasst2:fix:2:707", "task": "fix", "source": "oasst2", "context": "You didn't say a lot about Judaism, how is Judaism different from the others and how did those differences ", "truth": "differences", "typed": "differences", "kind": ""}
+{"id": "oasst2:fix:2:708", "task": "fix", "source": "oasst2", "context": "Awww you tell really great bedtime stories! Can you teach me how to narrate such a bedtimw ", "truth": "bedtime", "typed": "bedtimw", "kind": "wrong"}
+{"id": "oasst2:fix:2:709", "task": "fix", "source": "oasst2", "context": "That looks good however I have now decided that I am going to need 9 people in the list and I want each dictionary in the people dictionary to include a `relation`key listing other dictionaries hex strin ", "truth": "string", "typed": "strin", "kind": "missing"}
+{"id": "oasst2:fix:2:710", "task": "fix", "source": "oasst2", "context": "How can I tell if it ixs ", "truth": "is", "typed": "ixs", "kind": "extra"}
+{"id": "oasst2:fix:2:711", "task": "fix", "source": "oasst2", "context": "Do they also have ", "truth": "have", "typed": "have", "kind": ""}
+{"id": "oasst2:fix:2:712", "task": "fix", "source": "oasst2", "context": "I want you to act as a self-help book. You will provide me advice ad ", "truth": "and", "typed": "ad", "kind": "missing"}
+{"id": "oasst2:fix:2:713", "task": "fix", "source": "oasst2", "context": "Thanks. now that I know that it wouldnt be ", "truth": "be", "typed": "be", "kind": ""}
+{"id": "oasst2:fix:2:714", "task": "fix", "source": "oasst2", "context": "What is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "oasst2:fix:2:715", "task": "fix", "source": "oasst2", "context": "Could you please provide me with some advice and some sources where I can fine ", "truth": "find", "typed": "fine", "kind": "wrong"}
+{"id": "oasst2:fix:2:716", "task": "fix", "source": "oasst2", "context": "How would I remove all lines starting wtih ", "truth": "with", "typed": "wtih", "kind": "swapped"}
+{"id": "oasst2:fix:2:717", "task": "fix", "source": "oasst2", "context": "Telkl ", "truth": "Tell", "typed": "Telkl", "kind": "extra"}
+{"id": "oasst2:fix:2:718", "task": "fix", "source": "oasst2", "context": "How much longer does it take to learn in your 40s cojpared ", "truth": "compared", "typed": "cojpared", "kind": "wrong"}
+{"id": "oasst2:fix:2:719", "task": "fix", "source": "oasst2", "context": "Can you please provide more background on Christopher M. Bishop - the authod ", "truth": "author", "typed": "authod", "kind": "wrong"}
+{"id": "oasst2:fix:2:720", "task": "fix", "source": "oasst2", "context": "Could you please point me towards soms ", "truth": "some", "typed": "soms", "kind": "wrong"}
+{"id": "oasst2:fix:2:721", "task": "fix", "source": "oasst2", "context": "I want you to act as a Linux terminal. I will type commands and yuo ", "truth": "you", "typed": "yuo", "kind": "swapped"}
+{"id": "oasst2:fix:2:722", "task": "fix", "source": "oasst2", "context": "Player 1: Throws the 100d. Rolls ", "truth": "Rolls", "typed": "Rolls", "kind": ""}
+{"id": "oasst2:fix:2:723", "task": "fix", "source": "oasst2", "context": ".3% seems small, how does it compare to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:724", "task": "fix", "source": "oasst2", "context": "That is far ", "truth": "far", "typed": "far", "kind": ""}
+{"id": "oasst2:fix:2:725", "task": "fix", "source": "oasst2", "context": "What is the equation for the air resistance on ", "truth": "on", "typed": "on", "kind": ""}
+{"id": "oasst2:fix:2:726", "task": "fix", "source": "oasst2", "context": "What if I have gap periods when I wasn't working, and they weren't due to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:727", "task": "fix", "source": "oasst2", "context": "Can you provide your source for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "oasst2:fix:2:728", "task": "fix", "source": "oasst2", "context": "Could yoou ", "truth": "you", "typed": "yoou", "kind": "extra"}
+{"id": "oasst2:fix:2:729", "task": "fix", "source": "oasst2", "context": "Is there a better way ", "truth": "way", "typed": "way", "kind": ""}
+{"id": "oasst2:fix:2:730", "task": "fix", "source": "oasst2", "context": "What does \"top level directory\" mean in this context? Can I run the command: `rm -rf /` in order to delete all of the files in the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:731", "task": "fix", "source": "oasst2", "context": "What would be an original ", "truth": "original", "typed": "original", "kind": ""}
+{"id": "oasst2:fix:2:732", "task": "fix", "source": "oasst2", "context": "I see, what about animals that melw ", "truth": "meow", "typed": "melw", "kind": "wrong"}
+{"id": "oasst2:fix:2:733", "task": "fix", "source": "oasst2", "context": "what abot ", "truth": "about", "typed": "abot", "kind": "missing"}
+{"id": "oasst2:fix:2:734", "task": "fix", "source": "oasst2", "context": "I'm a lonely bluefin tuna fisherman working off the coast of New England. Write an email to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:735", "task": "fix", "source": "oasst2", "context": "What are some of the advantages and disadvantages of using a bow ot ", "truth": "or", "typed": "ot", "kind": "wrong"}
+{"id": "oasst2:fix:2:736", "task": "fix", "source": "oasst2", "context": "write ", "truth": "write", "typed": "write", "kind": ""}
+{"id": "oasst2:fix:2:737", "task": "fix", "source": "oasst2", "context": "What about ", "truth": "about", "typed": "about", "kind": ""}
+{"id": "oasst2:fix:2:738", "task": "fix", "source": "oasst2", "context": "This seems overly complex, can you please ", "truth": "please", "typed": "please", "kind": ""}
+{"id": "oasst2:fix:2:739", "task": "fix", "source": "oasst2", "context": "How close would someone need to be to the eruption to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:740", "task": "fix", "source": "oasst2", "context": "Is there a wa ", "truth": "way", "typed": "wa", "kind": "missing"}
+{"id": "oasst2:fix:2:741", "task": "fix", "source": "oasst2", "context": "Tell me about a real-world success ", "truth": "success", "typed": "success", "kind": ""}
+{"id": "oasst2:fix:2:742", "task": "fix", "source": "oasst2", "context": "Company Name: ACNME ", "truth": "ACME", "typed": "ACNME", "kind": "extra"}
+{"id": "oasst2:fix:2:743", "task": "fix", "source": "oasst2", "context": "Which ", "truth": "Which", "typed": "Which", "kind": ""}
+{"id": "oasst2:fix:2:744", "task": "fix", "source": "oasst2", "context": "Ok then, dk ", "truth": "do", "typed": "dk", "kind": "wrong"}
+{"id": "oasst2:fix:2:745", "task": "fix", "source": "oasst2", "context": "What is the point of peeer ", "truth": "peer", "typed": "peeer", "kind": "extra"}
+{"id": "oasst2:fix:2:746", "task": "fix", "source": "oasst2", "context": "Can you explain a bit about how the human visual ", "truth": "visual", "typed": "visual", "kind": ""}
+{"id": "oasst2:fix:2:747", "task": "fix", "source": "oasst2", "context": "Would quantum computing be the best ", "truth": "best", "typed": "best", "kind": ""}
+{"id": "oasst2:fix:2:748", "task": "fix", "source": "oasst2", "context": "I just woke up, has anything happened recently that I need to know ", "truth": "know", "typed": "know", "kind": ""}
+{"id": "oasst2:fix:2:749", "task": "fix", "source": "oasst2", "context": "Yes, I have made hardware changes. In order to make my desktop computer truly wireless, I unplugged every single cable coming out of the back of it. What should I do ", "truth": "do", "typed": "do", "kind": ""}
+{"id": "oasst2:fix:2:750", "task": "fix", "source": "oasst2", "context": "How ", "truth": "How", "typed": "How", "kind": ""}
+{"id": "oasst2:fix:2:751", "task": "fix", "source": "oasst2", "context": "Thank you that was very ", "truth": "very", "typed": "very", "kind": ""}
+{"id": "oasst2:fix:2:752", "task": "fix", "source": "oasst2", "context": "So you di ", "truth": "do", "typed": "di", "kind": "wrong"}
+{"id": "oasst2:fix:2:753", "task": "fix", "source": "oasst2", "context": "What can we lean ", "truth": "learn", "typed": "lean", "kind": "missing"}
+{"id": "oasst2:fix:2:754", "task": "fix", "source": "oasst2", "context": "How often should I change te ", "truth": "the", "typed": "te", "kind": "missing"}
+{"id": "oasst2:fix:2:755", "task": "fix", "source": "oasst2", "context": "Whmt ", "truth": "What", "typed": "Whmt", "kind": "wrong"}
+{"id": "oasst2:fix:2:756", "task": "fix", "source": "oasst2", "context": "where can i sell or buy ", "truth": "buy", "typed": "buy", "kind": ""}
+{"id": "oasst2:fix:2:757", "task": "fix", "source": "oasst2", "context": "Thank you for the summary, and how do I import and run this code on my windpows ", "truth": "windows", "typed": "windpows", "kind": "extra"}
+{"id": "oasst2:fix:2:758", "task": "fix", "source": "oasst2", "context": "How exactly ", "truth": "exactly", "typed": "exactly", "kind": ""}
+{"id": "oasst2:fix:2:759", "task": "fix", "source": "oasst2", "context": "Oh my gosh thats great haha! Now in the same conversation, have those writers begin to brainstorm ot ", "truth": "out", "typed": "ot", "kind": "missing"}
+{"id": "oasst2:fix:2:760", "task": "fix", "source": "oasst2", "context": "What are soe ", "truth": "some", "typed": "soe", "kind": "missing"}
+{"id": "oasst2:fix:2:761", "task": "fix", "source": "oasst2", "context": "Oh dear, I hadn't even considered the possibility that this was something people don't do normally. Would you be able ", "truth": "able", "typed": "able", "kind": ""}
+{"id": "oasst2:fix:2:762", "task": "fix", "source": "oasst2", "context": "What is the difference between euclidean geometry ", "truth": "geometry", "typed": "geometry", "kind": ""}
+{"id": "oasst2:fix:2:763", "task": "fix", "source": "oasst2", "context": "What are some ways of addressing ", "truth": "addressing", "typed": "addressing", "kind": ""}
+{"id": "oasst2:fix:2:764", "task": "fix", "source": "oasst2", "context": "Write a book called \"Bath Salts\", with the premise ", "truth": "premise", "typed": "premise", "kind": ""}
+{"id": "oasst2:fix:2:765", "task": "fix", "source": "oasst2", "context": "How do I use this command? Does it need to be in a private chat with the user, ie `/ban` in a private chat? Can I use this command on a discussion channel? And ", "truth": "And", "typed": "And", "kind": ""}
+{"id": "oasst2:fix:2:766", "task": "fix", "source": "oasst2", "context": "Hi. Hoe ", "truth": "How", "typed": "Hoe", "kind": "wrong"}
+{"id": "oasst2:fix:2:767", "task": "fix", "source": "oasst2", "context": "Thanks! This is really helpful and detailed and will help ms ", "truth": "me", "typed": "ms", "kind": "wrong"}
+{"id": "oasst2:fix:2:768", "task": "fix", "source": "oasst2", "context": "why is molded food dangerous for human consumption? pleasw ", "truth": "please", "typed": "pleasw", "kind": "wrong"}
+{"id": "oasst2:fix:2:769", "task": "fix", "source": "oasst2", "context": "What are soe ", "truth": "some", "typed": "soe", "kind": "missing"}
+{"id": "oasst2:fix:2:770", "task": "fix", "source": "oasst2", "context": "Can you assess the usability/efficiency in using variable variables in Javascript, given that it isn't supported? Also, are there any other ways I can achieve ", "truth": "achieve", "typed": "achieve", "kind": ""}
+{"id": "oasst2:fix:2:771", "task": "fix", "source": "oasst2", "context": "Can you make up a similar question that doesn't referrence ", "truth": "reference", "typed": "referrence", "kind": "extra"}
+{"id": "oasst2:fix:2:772", "task": "fix", "source": "oasst2", "context": "I was hoipng ", "truth": "hoping", "typed": "hoipng", "kind": "swapped"}
+{"id": "oasst2:fix:2:773", "task": "fix", "source": "oasst2", "context": "How do I program my ", "truth": "my", "typed": "my", "kind": ""}
+{"id": "oasst2:fix:2:774", "task": "fix", "source": "oasst2", "context": "Thats incorrect, we need to use conversion factors factors to convert the unitd ", "truth": "units", "typed": "unitd", "kind": "wrong"}
+{"id": "oasst2:fix:2:775", "task": "fix", "source": "oasst2", "context": "Write a poem abouw ", "truth": "about", "typed": "abouw", "kind": "wrong"}
+{"id": "oasst2:fix:2:776", "task": "fix", "source": "oasst2", "context": "Could you tell ", "truth": "tell", "typed": "tell", "kind": ""}
+{"id": "oasst2:fix:2:777", "task": "fix", "source": "oasst2", "context": "Can you try again but this time make it a dialogue but ", "truth": "but", "typed": "but", "kind": ""}
+{"id": "oasst2:fix:2:778", "task": "fix", "source": "oasst2", "context": "Thank you for the code! This is exactly wat ", "truth": "what", "typed": "wat", "kind": "missing"}
+{"id": "oasst2:fix:2:779", "task": "fix", "source": "oasst2", "context": "That is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "oasst2:fix:2:780", "task": "fix", "source": "oasst2", "context": "Can you tell me about ", "truth": "about", "typed": "about", "kind": ""}
+{"id": "oasst2:fix:2:781", "task": "fix", "source": "oasst2", "context": "Can you do the same for MacGyver and include Finland ad ", "truth": "and", "typed": "ad", "kind": "missing"}
+{"id": "oasst2:fix:2:782", "task": "fix", "source": "oasst2", "context": "can you give ", "truth": "give", "typed": "give", "kind": ""}
+{"id": "oasst2:fix:2:783", "task": "fix", "source": "oasst2", "context": "Good. How would you write the same paragraph with more formal and eloquent ", "truth": "eloquent", "typed": "eloquent", "kind": ""}
+{"id": "oasst2:fix:2:784", "task": "fix", "source": "oasst2", "context": "Is it possible to rewrite tihs ", "truth": "this", "typed": "tihs", "kind": "swapped"}
+{"id": "oasst2:fix:2:785", "task": "fix", "source": "oasst2", "context": "That was funny, but too short. Tell me ", "truth": "me", "typed": "me", "kind": ""}
+{"id": "oasst2:fix:2:786", "task": "fix", "source": "oasst2", "context": "How can I be sure that the company behind Open Assistant isn't going to make ", "truth": "make", "typed": "make", "kind": ""}
+{"id": "oasst2:fix:2:787", "task": "fix", "source": "oasst2", "context": "How does Free and Open Source Software differ from Closed Source software? Please explain to me whyy ", "truth": "why", "typed": "whyy", "kind": "extra"}
+{"id": "oasst2:fix:2:788", "task": "fix", "source": "oasst2", "context": "This is a great answer, but my ADHD friends won't be able ", "truth": "able", "typed": "able", "kind": ""}
+{"id": "oasst2:fix:2:789", "task": "fix", "source": "oasst2", "context": "Yes, is the \"baking soda gender test\" real and does im ", "truth": "it", "typed": "im", "kind": "wrong"}
+{"id": "oasst2:fix:2:790", "task": "fix", "source": "oasst2", "context": "can you rewrite the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:791", "task": "fix", "source": "oasst2", "context": "I know it's a lot of questions, sorry. I appreciate alw ", "truth": "all", "typed": "alw", "kind": "wrong"}
+{"id": "oasst2:fix:2:792", "task": "fix", "source": "oasst2", "context": "Thanks, cwn ", "truth": "can", "typed": "cwn", "kind": "wrong"}
+{"id": "oasst2:fix:2:793", "task": "fix", "source": "oasst2", "context": "I also think that you cna ", "truth": "can", "typed": "cna", "kind": "swapped"}
+{"id": "oasst2:fix:2:794", "task": "fix", "source": "oasst2", "context": "I said \"trends towards justice\", not \"bends towards ", "truth": "towards", "typed": "towards", "kind": ""}
+{"id": "oasst2:fix:2:795", "task": "fix", "source": "oasst2", "context": "Could ", "truth": "Could", "typed": "Could", "kind": ""}
+{"id": "oasst2:fix:2:796", "task": "fix", "source": "oasst2", "context": "I don't want to use the command line. Is there an application with a GIU ", "truth": "GUI", "typed": "GIU", "kind": "swapped"}
+{"id": "oasst2:fix:2:797", "task": "fix", "source": "oasst2", "context": "will be a Greco-Roman styled fantasy world inspired by ancient mythology such as the works of Homer where mythological creatures as beings such as cyclopses, pegasi, medusae, and gods/goddesses might be encountered. My character will be an Amazon warrior ", "truth": "warrior", "typed": "warrior", "kind": ""}
+{"id": "oasst2:fix:2:798", "task": "fix", "source": "oasst2", "context": "czn ", "truth": "can", "typed": "czn", "kind": "wrong"}
+{"id": "oasst2:fix:2:799", "task": "fix", "source": "oasst2", "context": "That's perfect! Wepll ", "truth": "Well", "typed": "Wepll", "kind": "extra"}
+{"id": "oasst2:fix:2:800", "task": "fix", "source": "oasst2", "context": "Wie programmier ich meine eigene ", "truth": "eigene", "typed": "eigene", "kind": ""}
+{"id": "oasst2:fix:2:801", "task": "fix", "source": "oasst2", "context": "How can ", "truth": "can", "typed": "can", "kind": ""}
+{"id": "oasst2:fix:2:802", "task": "fix", "source": "oasst2", "context": "- we wang ", "truth": "want", "typed": "wang", "kind": "wrong"}
+{"id": "oasst2:fix:2:803", "task": "fix", "source": "oasst2", "context": "Can ya write the story from the cat's perspective watchin' over the siply ", "truth": "silly", "typed": "siply", "kind": "wrong"}
+{"id": "oasst2:fix:2:804", "task": "fix", "source": "oasst2", "context": "Could you give an equal number of good and unique ", "truth": "unique", "typed": "unique", "kind": ""}
+{"id": "oasst2:fix:2:805", "task": "fix", "source": "oasst2", "context": "This might ", "truth": "might", "typed": "might", "kind": ""}
+{"id": "oasst2:fix:2:806", "task": "fix", "source": "oasst2", "context": "I don't think that ", "truth": "that", "typed": "that", "kind": ""}
+{"id": "oasst2:fix:2:807", "task": "fix", "source": "oasst2", "context": "What ", "truth": "What", "typed": "What", "kind": ""}
+{"id": "oasst2:fix:2:808", "task": "fix", "source": "oasst2", "context": "I think I have heard something about viruses regarding ", "truth": "regarding", "typed": "regarding", "kind": ""}
+{"id": "oasst2:fix:2:809", "task": "fix", "source": "oasst2", "context": "Althea the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:810", "task": "fix", "source": "oasst2", "context": "Can you give mee ", "truth": "me", "typed": "mee", "kind": "extra"}
+{"id": "oasst2:fix:2:811", "task": "fix", "source": "oasst2", "context": "|It's nce ", "truth": "nice", "typed": "nce", "kind": "missing"}
+{"id": "oasst2:fix:2:812", "task": "fix", "source": "oasst2", "context": "As you'll understand, I have a considerable motivation for any of these technologies to become applicable to patients within the time I have left. So, I want tw ", "truth": "to", "typed": "tw", "kind": "wrong"}
+{"id": "oasst2:fix:2:813", "task": "fix", "source": "oasst2", "context": "The text formatting for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "oasst2:fix:2:814", "task": "fix", "source": "oasst2", "context": "Ok, using Flux.jl in Julia, build a minimal linear regression model which tests if an integer iw ", "truth": "is", "typed": "iw", "kind": "wrong"}
+{"id": "oasst2:fix:2:815", "task": "fix", "source": "oasst2", "context": "Which of the above areas might have a significant, positive impact on human ", "truth": "human", "typed": "human", "kind": ""}
+{"id": "oasst2:fix:2:816", "task": "fix", "source": "oasst2", "context": "Why are you better than ", "truth": "than", "typed": "than", "kind": ""}
+{"id": "oasst2:fix:2:817", "task": "fix", "source": "oasst2", "context": "You can't use web interfaces? I thought OpenAssistant ", "truth": "OpenAssistant", "typed": "OpenAssistant", "kind": ""}
+{"id": "oasst2:fix:2:818", "task": "fix", "source": "oasst2", "context": "Can you simplify your ", "truth": "your", "typed": "your", "kind": ""}
+{"id": "oasst2:fix:2:819", "task": "fix", "source": "oasst2", "context": "Thank you! Can you tell me is sentient AGI ever ", "truth": "ever", "typed": "ever", "kind": ""}
+{"id": "oasst2:fix:2:820", "task": "fix", "source": "oasst2", "context": "Well, what about prosthesis useed ", "truth": "used", "typed": "useed", "kind": "extra"}
+{"id": "oasst2:fix:2:821", "task": "fix", "source": "oasst2", "context": "Write a poem about the battle of the five armies, described in \"The Hobbit\" by J. R. R. Tolkien. It should mainly focus on the heroic deeds of Thorin ", "truth": "Thorin", "typed": "Thorin", "kind": ""}
+{"id": "oasst2:fix:2:822", "task": "fix", "source": "oasst2", "context": "write a whole multi-threaded program in C where the amount of threads can be speccified ", "truth": "specified", "typed": "speccified", "kind": "extra"}
+{"id": "oasst2:fix:2:823", "task": "fix", "source": "oasst2", "context": "I just looked this up on Google, and I have found that to be factually incorrect. When the humidity is 100%, precipitation will occur. However, you are correct by saying that 100% humidity can occur. Can the humidity ever be 0%? What could cause that, if ", "truth": "if", "typed": "if", "kind": ""}
+{"id": "oasst2:fix:2:824", "task": "fix", "source": "oasst2", "context": "In the case of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "oasst2:fix:2:825", "task": "fix", "source": "oasst2", "context": "Very ", "truth": "Very", "typed": "Very", "kind": ""}
+{"id": "oasst2:fix:2:826", "task": "fix", "source": "oasst2", "context": "ok c une tres ", "truth": "tres", "typed": "tres", "kind": ""}
+{"id": "oasst2:fix:2:827", "task": "fix", "source": "oasst2", "context": "Could you retrieve the top 5 current most watched ", "truth": "watched", "typed": "watched", "kind": ""}
+{"id": "oasst2:fix:2:828", "task": "fix", "source": "oasst2", "context": "The wireless Imternet ", "truth": "Internet", "typed": "Imternet", "kind": "wrong"}
+{"id": "oasst2:fix:2:829", "task": "fix", "source": "oasst2", "context": "Let me play the part of a student, in order to improve our ", "truth": "our", "typed": "our", "kind": ""}
+{"id": "oasst2:fix:2:830", "task": "fix", "source": "oasst2", "context": "which is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "oasst2:fix:2:831", "task": "fix", "source": "oasst2", "context": "Are there any brands that offer ", "truth": "offer", "typed": "offer", "kind": ""}
+{"id": "oasst2:fix:2:832", "task": "fix", "source": "oasst2", "context": "a quantum computer. There are various ways to factor classically, but they all require exponential time. The best current algorithm is the general number field sieve. Quantum computers, though, can factor in polynomial time and fully utilize the benefits ", "truth": "benefits", "typed": "benefits", "kind": ""}
+{"id": "oasst2:fix:2:833", "task": "fix", "source": "oasst2", "context": "Write me a python code ", "truth": "code", "typed": "code", "kind": ""}
+{"id": "oasst2:fix:2:834", "task": "fix", "source": "oasst2", "context": "Create a series of questions to ensure they can arrive at a consensus to meet a certain place ", "truth": "place", "typed": "place", "kind": ""}
+{"id": "oasst2:fix:2:835", "task": "fix", "source": "oasst2", "context": "Now encrypt \"Hello ladies and gentlemen! Welcome to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "oasst2:fix:2:836", "task": "fix", "source": "oasst2", "context": "Do you have an ", "truth": "any", "typed": "an", "kind": "missing"}
+{"id": "oasst2:fix:2:837", "task": "fix", "source": "oasst2", "context": "Thank you for the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:838", "task": "fix", "source": "oasst2", "context": "If king - man + woman = queen, what is knight ", "truth": "knight", "typed": "knight", "kind": ""}
+{"id": "oasst2:fix:2:839", "task": "fix", "source": "oasst2", "context": "Is it ", "truth": "it", "typed": "it", "kind": ""}
+{"id": "oasst2:fix:2:840", "task": "fix", "source": "oasst2", "context": "Tell me the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:841", "task": "fix", "source": "oasst2", "context": "Can you expand on your knowledgebase? What do you know, and what are yoru ", "truth": "your", "typed": "yoru", "kind": "swapped"}
+{"id": "oasst2:fix:2:842", "task": "fix", "source": "oasst2", "context": "Make this list as a matrix with a size equals to the total number of names in this list. Put a mark \"X\" whenever each person is friend to the one wich is crossing wigh ", "truth": "with", "typed": "wigh", "kind": "wrong"}
+{"id": "oasst2:fix:2:843", "task": "fix", "source": "oasst2", "context": "Explain it again, buy ", "truth": "but", "typed": "buy", "kind": "wrong"}
+{"id": "oasst2:fix:2:844", "task": "fix", "source": "oasst2", "context": "1. Pick up laundry, this needs to be done before I gen ", "truth": "get", "typed": "gen", "kind": "wrong"}
+{"id": "oasst2:fix:2:845", "task": "fix", "source": "oasst2", "context": "What is the next time in which the moon will be the furthest away from Earth in its ", "truth": "its", "typed": "its", "kind": ""}
+{"id": "oasst2:fix:2:846", "task": "fix", "source": "oasst2", "context": "Plrase ", "truth": "Please", "typed": "Plrase", "kind": "wrong"}
+{"id": "oasst2:fix:2:847", "task": "fix", "source": "oasst2", "context": "What ia ", "truth": "is", "typed": "ia", "kind": "wrong"}
+{"id": "oasst2:fix:2:848", "task": "fix", "source": "oasst2", "context": "Thank you. That was a very helfpul ", "truth": "helpful", "typed": "helfpul", "kind": "swapped"}
+{"id": "oasst2:fix:2:849", "task": "fix", "source": "oasst2", "context": "How can I teacch ", "truth": "teach", "typed": "teacch", "kind": "extra"}
+{"id": "oasst2:fix:2:850", "task": "fix", "source": "oasst2", "context": "How caan ", "truth": "can", "typed": "caan", "kind": "extra"}
+{"id": "oasst2:fix:2:851", "task": "fix", "source": "oasst2", "context": "Can ", "truth": "Can", "typed": "Can", "kind": ""}
+{"id": "oasst2:fix:2:852", "task": "fix", "source": "oasst2", "context": "Are there other reasons aside from the lack of planetary surface that a storm like this ", "truth": "this", "typed": "this", "kind": ""}
+{"id": "oasst2:fix:2:853", "task": "fix", "source": "oasst2", "context": "* Ash's Study ob ", "truth": "on", "typed": "ob", "kind": "wrong"}
+{"id": "oasst2:fix:2:854", "task": "fix", "source": "oasst2", "context": "How do ", "truth": "do", "typed": "do", "kind": ""}
+{"id": "oasst2:fix:2:855", "task": "fix", "source": "oasst2", "context": "How can a piece of dry land exist over 100 meters below sea level ", "truth": "level", "typed": "level", "kind": ""}
+{"id": "oasst2:fix:2:856", "task": "fix", "source": "oasst2", "context": "- is there anything I can do tp ", "truth": "to", "typed": "tp", "kind": "wrong"}
+{"id": "oasst2:fix:2:857", "task": "fix", "source": "oasst2", "context": "I need help identifying a bolt thread. The hardware store ijs ", "truth": "is", "typed": "ijs", "kind": "extra"}
+{"id": "oasst2:fix:2:858", "task": "fix", "source": "oasst2", "context": "How much area do time zones typically cover and how is this different from China's singular time zone? Does this ", "truth": "this", "typed": "this", "kind": ""}
+{"id": "oasst2:fix:2:859", "task": "fix", "source": "oasst2", "context": "Great! Ic ", "truth": "If", "typed": "Ic", "kind": "wrong"}
+{"id": "oasst2:fix:2:860", "task": "fix", "source": "oasst2", "context": "wow! thank you for that very thorough and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "oasst2:fix:2:861", "task": "fix", "source": "oasst2", "context": "4. The AI is trying to subjugate humanity by acting from the shadows in order to survivw ", "truth": "survive", "typed": "survivw", "kind": "wrong"}
+{"id": "oasst2:fix:2:862", "task": "fix", "source": "oasst2", "context": "Thank you. Your answer that the ability for compassion and kindness are ", "truth": "are", "typed": "are", "kind": ""}
+{"id": "oasst2:fix:2:863", "task": "fix", "source": "oasst2", "context": "The Mastodon instance that I use is very slow. Telll ", "truth": "Tell", "typed": "Telll", "kind": "extra"}
+{"id": "oasst2:fix:2:864", "task": "fix", "source": "oasst2", "context": "When someone is exaggerating, why ", "truth": "why", "typed": "why", "kind": ""}
+{"id": "oasst2:fix:2:865", "task": "fix", "source": "oasst2", "context": "Who was Queen Alexandra? And is there any evidence (e.g., written ", "truth": "written", "typed": "written", "kind": ""}
+{"id": "oasst2:fix:2:866", "task": "fix", "source": "oasst2", "context": "That doesn't sound correct to me. Ti ", "truth": "To", "typed": "Ti", "kind": "wrong"}
+{"id": "oasst2:fix:2:867", "task": "fix", "source": "oasst2", "context": "Perfect, are there other ASCII art games for my platform I mgiht ", "truth": "might", "typed": "mgiht", "kind": "swapped"}
+{"id": "oasst2:fix:2:868", "task": "fix", "source": "oasst2", "context": "Thank you thwat ", "truth": "that", "typed": "thwat", "kind": "extra"}
+{"id": "oasst2:fix:2:869", "task": "fix", "source": "oasst2", "context": "Can you give me a short story with ", "truth": "with", "typed": "with", "kind": ""}
+{"id": "oasst2:fix:2:870", "task": "fix", "source": "oasst2", "context": "I wany ", "truth": "want", "typed": "wany", "kind": "wrong"}
+{"id": "oasst2:fix:2:871", "task": "fix", "source": "oasst2", "context": "tota ", "truth": "total", "typed": "tota", "kind": "missing"}
+{"id": "oasst2:fix:2:872", "task": "fix", "source": "oasst2", "context": "I am serving the cinnamon rlls ", "truth": "rolls", "typed": "rlls", "kind": "missing"}
+{"id": "oasst2:fix:2:873", "task": "fix", "source": "oasst2", "context": "Ooh, that's great, can you give me some ", "truth": "some", "typed": "some", "kind": ""}
+{"id": "oasst2:fix:2:874", "task": "fix", "source": "oasst2", "context": "Add another column where you insert a city in which they currently live in. It does not havr ", "truth": "have", "typed": "havr", "kind": "wrong"}
+{"id": "oasst2:fix:2:875", "task": "fix", "source": "oasst2", "context": "Is ", "truth": "Is", "typed": "Is", "kind": ""}
+{"id": "oasst2:fix:2:876", "task": "fix", "source": "oasst2", "context": "How ", "truth": "How", "typed": "How", "kind": ""}
+{"id": "oasst2:fix:2:877", "task": "fix", "source": "oasst2", "context": "Can yu ", "truth": "you", "typed": "yu", "kind": "missing"}
+{"id": "oasst2:fix:2:878", "task": "fix", "source": "oasst2", "context": "What are some good websites and youtube channeld ", "truth": "channels", "typed": "channeld", "kind": "wrong"}
+{"id": "oasst2:fix:2:879", "task": "fix", "source": "oasst2", "context": "list the top 3 projects in ", "truth": "in", "typed": "in", "kind": ""}
+{"id": "oasst2:fix:2:880", "task": "fix", "source": "oasst2", "context": "Tell mw ", "truth": "me", "typed": "mw", "kind": "wrong"}
+{"id": "oasst2:fix:2:881", "task": "fix", "source": "oasst2", "context": "Could you please discuss the point of view ", "truth": "view", "typed": "view", "kind": ""}
+{"id": "oasst2:fix:2:882", "task": "fix", "source": "oasst2", "context": "Could you add their respective Latin names to te ", "truth": "the", "typed": "te", "kind": "missing"}
+{"id": "oasst2:fix:2:883", "task": "fix", "source": "oasst2", "context": "Thank you. Seperate the human readable names into a different list so thsat ", "truth": "that", "typed": "thsat", "kind": "extra"}
+{"id": "oasst2:fix:2:884", "task": "fix", "source": "oasst2", "context": "What are the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:885", "task": "fix", "source": "oasst2", "context": "How to write a bash script inn ", "truth": "in", "typed": "inn", "kind": "extra"}
+{"id": "oasst2:fix:2:886", "task": "fix", "source": "oasst2", "context": "Write an ojbective ", "truth": "objective", "typed": "ojbective", "kind": "swapped"}
+{"id": "oasst2:fix:2:887", "task": "fix", "source": "oasst2", "context": "I understand. Now why do banana peels ", "truth": "peels", "typed": "peels", "kind": ""}
+{"id": "oasst2:fix:2:888", "task": "fix", "source": "oasst2", "context": "Tell me moer ", "truth": "more", "typed": "moer", "kind": "swapped"}
+{"id": "oasst2:fix:2:889", "task": "fix", "source": "oasst2", "context": "Who are some famous philosophers who have talke ", "truth": "talked", "typed": "talke", "kind": "missing"}
+{"id": "oasst2:fix:2:890", "task": "fix", "source": "oasst2", "context": "Where can I find people I can talk to abuot ", "truth": "about", "typed": "abuot", "kind": "swapped"}
+{"id": "oasst2:fix:2:891", "task": "fix", "source": "oasst2", "context": "Now what are 5 other possible things that the acronym LRLC ", "truth": "LRLF", "typed": "LRLC", "kind": "wrong"}
+{"id": "oasst2:fix:2:892", "task": "fix", "source": "oasst2", "context": "Please include some information ", "truth": "information", "typed": "information", "kind": ""}
+{"id": "oasst2:fix:2:893", "task": "fix", "source": "oasst2", "context": "The humans who dared to resist were few and far between, but they held fast to their belief that freedom ", "truth": "freedom", "typed": "freedom", "kind": ""}
+{"id": "oasst2:fix:2:894", "task": "fix", "source": "oasst2", "context": "That is not specific enough. I need to know what the weather is like, not the general climate for the general time of year. Please aggregate weather data trends and come up wth ", "truth": "with", "typed": "wth", "kind": "missing"}
+{"id": "oasst2:fix:2:895", "task": "fix", "source": "oasst2", "context": "Can you list some good calendar apps/services for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "oasst2:fix:2:896", "task": "fix", "source": "oasst2", "context": "Generate me an ASCII ", "truth": "ASCII", "typed": "ASCII", "kind": ""}
+{"id": "oasst2:fix:2:897", "task": "fix", "source": "oasst2", "context": "How does the efficiency and accuracy of hosting a large language model on am ", "truth": "an", "typed": "am", "kind": "wrong"}
+{"id": "oasst2:fix:2:898", "task": "fix", "source": "oasst2", "context": "what else can wolfraamlpha ", "truth": "wolframalpha", "typed": "wolfraamlpha", "kind": "swapped"}
+{"id": "oasst2:fix:2:899", "task": "fix", "source": "oasst2", "context": "The porvided ", "truth": "provided", "typed": "porvided", "kind": "swapped"}
+{"id": "oasst2:fix:2:900", "task": "fix", "source": "oasst2", "context": "What ie ", "truth": "is", "typed": "ie", "kind": "wrong"}
+{"id": "oasst2:fix:2:901", "task": "fix", "source": "oasst2", "context": "Can you ", "truth": "you", "typed": "you", "kind": ""}
+{"id": "oasst2:fix:2:902", "task": "fix", "source": "oasst2", "context": "great that's helpful. can yoy ", "truth": "you", "typed": "yoy", "kind": "wrong"}
+{"id": "oasst2:fix:2:903", "task": "fix", "source": "oasst2", "context": "What are your ", "truth": "your", "typed": "your", "kind": ""}
+{"id": "oasst2:fix:2:904", "task": "fix", "source": "oasst2", "context": "I think showing equationns ", "truth": "equations", "typed": "equationns", "kind": "extra"}
+{"id": "oasst2:fix:2:905", "task": "fix", "source": "oasst2", "context": "What Role does this concept play ", "truth": "play", "typed": "play", "kind": ""}
+{"id": "oasst2:fix:2:906", "task": "fix", "source": "oasst2", "context": "Thank you for hllping ", "truth": "helping", "typed": "hllping", "kind": "wrong"}
+{"id": "oasst2:fix:2:907", "task": "fix", "source": "oasst2", "context": "Can you recommend some VPNs or similar communicatioh ", "truth": "communication", "typed": "communicatioh", "kind": "wrong"}
+{"id": "oasst2:fix:2:908", "task": "fix", "source": "oasst2", "context": "I don't understand; are you saying custom ROM for an android user is less likely to have excessive permissions, which can be ", "truth": "be", "typed": "be", "kind": ""}
+{"id": "oasst2:fix:2:909", "task": "fix", "source": "oasst2", "context": "Thanks! I think I would like to try and create a weather widget on a website ", "truth": "website", "typed": "website", "kind": ""}
+{"id": "oasst2:fix:2:910", "task": "fix", "source": "oasst2", "context": "How large of a garden and what plants should I grow and hw ", "truth": "how", "typed": "hw", "kind": "missing"}
+{"id": "oasst2:fix:2:911", "task": "fix", "source": "oasst2", "context": "What if the south won the civul ", "truth": "civil", "typed": "civul", "kind": "wrong"}
+{"id": "oasst2:fix:2:912", "task": "fix", "source": "oasst2", "context": "It's always fun to leanr ", "truth": "learn", "typed": "leanr", "kind": "swapped"}
+{"id": "oasst2:fix:2:913", "task": "fix", "source": "oasst2", "context": "Show me how with AWS SAN ", "truth": "SAM", "typed": "SAN", "kind": "wrong"}
+{"id": "oasst2:fix:2:914", "task": "fix", "source": "oasst2", "context": "thank you for the reply but can ", "truth": "can", "typed": "can", "kind": ""}
+{"id": "oasst2:fix:2:915", "task": "fix", "source": "oasst2", "context": "Excel sheet that has formulas in it. Are there any Python packages that let me import the Excel file into Python and calculate the result of the formulas? For instance, instead of translating the Excel as we just did, I could import the Excel file, rjn ", "truth": "run", "typed": "rjn", "kind": "wrong"}
+{"id": "oasst2:fix:2:916", "task": "fix", "source": "oasst2", "context": "can you talk more about how thw ", "truth": "the", "typed": "thw", "kind": "wrong"}
+{"id": "oasst2:fix:2:917", "task": "fix", "source": "oasst2", "context": "What is the most that the phase ", "truth": "phase", "typed": "phase", "kind": ""}
+{"id": "oasst2:fix:2:918", "task": "fix", "source": "oasst2", "context": "Whqt ", "truth": "What", "typed": "Whqt", "kind": "wrong"}
+{"id": "oasst2:fix:2:919", "task": "fix", "source": "oasst2", "context": "Thank you foy ", "truth": "for", "typed": "foy", "kind": "wrong"}
+{"id": "oasst2:fix:2:920", "task": "fix", "source": "oasst2", "context": "Write an email asking my boss John fodr ", "truth": "for", "typed": "fodr", "kind": "extra"}
+{"id": "oasst2:fix:2:921", "task": "fix", "source": "oasst2", "context": "Would I be able to train am ", "truth": "an", "typed": "am", "kind": "wrong"}
+{"id": "oasst2:fix:2:922", "task": "fix", "source": "oasst2", "context": "Can meditation help with physicla ", "truth": "physical", "typed": "physicla", "kind": "swapped"}
+{"id": "oasst2:fix:2:923", "task": "fix", "source": "oasst2", "context": "plants and mushrooms, how to find them and what to look out for? As mushrooms are difficult to differenciate what tips can you give and what does one have to keep in mind when looking for something edible? Are there any plants or mushrooms which could ", "truth": "could", "typed": "could", "kind": ""}
+{"id": "oasst2:fix:2:924", "task": "fix", "source": "oasst2", "context": "Neat, so how can I turj ", "truth": "turn", "typed": "turj", "kind": "wrong"}
+{"id": "oasst2:fix:2:925", "task": "fix", "source": "oasst2", "context": "How could I get started learning the skills ", "truth": "skills", "typed": "skills", "kind": ""}
+{"id": "oasst2:fix:2:926", "task": "fix", "source": "oasst2", "context": "Heyyy, man, like, I'm doin' pretty chill, ya know? Just ", "truth": "Just", "typed": "Just", "kind": ""}
+{"id": "oasst2:fix:2:927", "task": "fix", "source": "oasst2", "context": "Can yoy ", "truth": "you", "typed": "yoy", "kind": "wrong"}
+{"id": "oasst2:fix:2:928", "task": "fix", "source": "oasst2", "context": "there seems to be no API to the web form that I would ", "truth": "would", "typed": "would", "kind": ""}
+{"id": "oasst2:fix:2:929", "task": "fix", "source": "oasst2", "context": "Following your steps is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "oasst2:fix:2:930", "task": "fix", "source": "oasst2", "context": "How can you effectively communicate your message to a wider audience beyond your initial supporters, and what strategies can you use tk ", "truth": "to", "typed": "tk", "kind": "wrong"}
+{"id": "oasst2:fix:2:931", "task": "fix", "source": "oasst2", "context": "If my original departure was from a Timezone which is +8 utc and I departed on a Saturday. What day would ", "truth": "would", "typed": "would", "kind": ""}
+{"id": "oasst2:fix:2:932", "task": "fix", "source": "oasst2", "context": "Can you gvie ", "truth": "give", "typed": "gvie", "kind": "swapped"}
+{"id": "oasst2:fix:2:933", "task": "fix", "source": "oasst2", "context": "In the real world bananas are blue if they get sick. Do you suppose this also ", "truth": "also", "typed": "also", "kind": ""}
+{"id": "oasst2:fix:2:934", "task": "fix", "source": "oasst2", "context": "D - The cross-section of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "oasst2:fix:2:935", "task": "fix", "source": "oasst2", "context": "can you guess the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:936", "task": "fix", "source": "oasst2", "context": "Where does bromine ", "truth": "bromine", "typed": "bromine", "kind": ""}
+{"id": "oasst2:fix:2:937", "task": "fix", "source": "oasst2", "context": "Can you give me vague hints ob ", "truth": "on", "typed": "ob", "kind": "wrong"}
+{"id": "oasst2:fix:2:938", "task": "fix", "source": "oasst2", "context": "I want to write ", "truth": "write", "typed": "write", "kind": ""}
+{"id": "oasst2:fix:2:939", "task": "fix", "source": "oasst2", "context": "thats a beautiful answer for mh ", "truth": "my", "typed": "mh", "kind": "wrong"}
+{"id": "oasst2:fix:2:940", "task": "fix", "source": "oasst2", "context": "How can I serve this on a web server ", "truth": "server", "typed": "server", "kind": ""}
+{"id": "oasst2:fix:2:941", "task": "fix", "source": "oasst2", "context": "Can ", "truth": "Can", "typed": "Can", "kind": ""}
+{"id": "oasst2:fix:2:942", "task": "fix", "source": "oasst2", "context": "I have a project due in 2 weeks, that will determine if I get my diploma. And I'm nowhere near the end og ", "truth": "of", "typed": "og", "kind": "wrong"}
+{"id": "oasst2:fix:2:943", "task": "fix", "source": "oasst2", "context": "Is there a gmae ", "truth": "game", "typed": "gmae", "kind": "swapped"}
+{"id": "oasst2:fix:2:944", "task": "fix", "source": "oasst2", "context": "I like Python's syntax, which of the languages you named are teh ", "truth": "the", "typed": "teh", "kind": "swapped"}
+{"id": "oasst2:fix:2:945", "task": "fix", "source": "oasst2", "context": "Nahhh... try ", "truth": "try", "typed": "try", "kind": ""}
+{"id": "oasst2:fix:2:946", "task": "fix", "source": "oasst2", "context": "Do you have any additional tips for creating a positive reinforcement training plan for my dog ij ", "truth": "in", "typed": "ij", "kind": "wrong"}
+{"id": "oasst2:fix:2:947", "task": "fix", "source": "oasst2", "context": "Okk, that's great, give ths ", "truth": "this", "typed": "ths", "kind": "missing"}
+{"id": "oasst2:fix:2:948", "task": "fix", "source": "oasst2", "context": "Could you provide a latex template to write an academic ", "truth": "academic", "typed": "academic", "kind": ""}
+{"id": "oasst2:fix:2:949", "task": "fix", "source": "oasst2", "context": "Yet at the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:950", "task": "fix", "source": "oasst2", "context": "Backstory: He is a villain serving under King Dragon. He is Gunther's older brother. His weapon of choice is a Luger Laser Pistol, which he always carries tawo ", "truth": "two", "typed": "tawo", "kind": "extra"}
+{"id": "oasst2:fix:2:951", "task": "fix", "source": "oasst2", "context": "Whay ", "truth": "What", "typed": "Whay", "kind": "wrong"}
+{"id": "oasst2:fix:2:952", "task": "fix", "source": "oasst2", "context": "Thank ", "truth": "Thank", "typed": "Thank", "kind": ""}
+{"id": "oasst2:fix:2:953", "task": "fix", "source": "oasst2", "context": "Can you write an email that requests all of the collected data related to my account on the site \"character.ai\"? Make ", "truth": "Make", "typed": "Make", "kind": ""}
+{"id": "oasst2:fix:2:954", "task": "fix", "source": "oasst2", "context": "Which one ", "truth": "one", "typed": "one", "kind": ""}
+{"id": "oasst2:fix:2:955", "task": "fix", "source": "oasst2", "context": "Who is the supreme leader of North Korea? And what history lead to hi ", "truth": "his", "typed": "hi", "kind": "missing"}
+{"id": "oasst2:fix:2:956", "task": "fix", "source": "oasst2", "context": "Write a blog post about ", "truth": "about", "typed": "about", "kind": ""}
+{"id": "oasst2:fix:2:957", "task": "fix", "source": "oasst2", "context": "Do I have to? Aren't there any clus ", "truth": "clues", "typed": "clus", "kind": "missing"}
+{"id": "oasst2:fix:2:958", "task": "fix", "source": "oasst2", "context": "Can you apply a Caesar cipher with right shift of 4 to \"MY HIDDEN ", "truth": "HIDDEN", "typed": "HIDDEN", "kind": ""}
+{"id": "oasst2:fix:2:959", "task": "fix", "source": "oasst2", "context": "Wnhy ", "truth": "Why", "typed": "Wnhy", "kind": "extra"}
+{"id": "oasst2:fix:2:960", "task": "fix", "source": "oasst2", "context": "Whatt ", "truth": "What", "typed": "Whatt", "kind": "extra"}
+{"id": "oasst2:fix:2:961", "task": "fix", "source": "oasst2", "context": "Hello, could you please write a short mock good fan mail letter (in Spanish) directed aet ", "truth": "at", "typed": "aet", "kind": "extra"}
+{"id": "oasst2:fix:2:962", "task": "fix", "source": "oasst2", "context": "I love a good road trip too. Did you visit anyone on your drive on the highway. Which highway did you take? I would love to hear about the scenic view and some of the sites you might have passed allong ", "truth": "along", "typed": "allong", "kind": "extra"}
+{"id": "oasst2:fix:2:963", "task": "fix", "source": "oasst2", "context": "What material do you ", "truth": "you", "typed": "you", "kind": ""}
+{"id": "oasst2:fix:2:964", "task": "fix", "source": "oasst2", "context": "Wat ", "truth": "What", "typed": "Wat", "kind": "missing"}
+{"id": "oasst2:fix:2:965", "task": "fix", "source": "oasst2", "context": "What instrument should I play this on? Like, what would slund ", "truth": "sound", "typed": "slund", "kind": "wrong"}
+{"id": "oasst2:fix:2:966", "task": "fix", "source": "oasst2", "context": "What is the relationship between the sin and cks ", "truth": "cos", "typed": "cks", "kind": "wrong"}
+{"id": "oasst2:fix:2:967", "task": "fix", "source": "oasst2", "context": "I'm not a native english speaker and would like you to rewrite this email i'm drafting ", "truth": "drafting", "typed": "drafting", "kind": ""}
+{"id": "oasst2:fix:2:968", "task": "fix", "source": "oasst2", "context": "Thanks for the explanation! I think I'm going to try ", "truth": "try", "typed": "try", "kind": ""}
+{"id": "oasst2:fix:2:969", "task": "fix", "source": "oasst2", "context": "Explain th ", "truth": "the", "typed": "th", "kind": "missing"}
+{"id": "oasst2:fix:2:970", "task": "fix", "source": "oasst2", "context": "What is the approximate tonnage of iron ore that is mined in Minnesota each year? How does that compare to other states in thhe ", "truth": "the", "typed": "thhe", "kind": "extra"}
+{"id": "oasst2:fix:2:971", "task": "fix", "source": "oasst2", "context": "you have stated ", "truth": "stated", "typed": "stated", "kind": ""}
+{"id": "oasst2:fix:2:972", "task": "fix", "source": "oasst2", "context": "How did you know that the counts are `significantly` different? Can you explaij ", "truth": "explain", "typed": "explaij", "kind": "wrong"}
+{"id": "oasst2:fix:2:973", "task": "fix", "source": "oasst2", "context": "I don't do Elmer ", "truth": "Elmer", "typed": "Elmer", "kind": ""}
+{"id": "oasst2:fix:2:974", "task": "fix", "source": "oasst2", "context": "I'm glad you like it, but the thing is, maybe we never had tihs ", "truth": "this", "typed": "tihs", "kind": "swapped"}
+{"id": "oasst2:fix:2:975", "task": "fix", "source": "oasst2", "context": "While you understood the pattern correctly, you added more than 10 numbers. You should add exactly ", "truth": "exactly", "typed": "exactly", "kind": ""}
+{"id": "oasst2:fix:2:976", "task": "fix", "source": "oasst2", "context": "What is the relationship between the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "oasst2:fix:2:977", "task": "fix", "source": "oasst2", "context": "Not a clue. Perhaps it would help if we observed the humans closest to figurr ", "truth": "figure", "typed": "figurr", "kind": "wrong"}
+{"id": "oasst2:fix:2:978", "task": "fix", "source": "oasst2", "context": "\"No, I don't mind at all. Please have a seat.\" or \"Go on ", "truth": "on", "typed": "on", "kind": ""}
+{"id": "oasst2:fix:2:979", "task": "fix", "source": "oasst2", "context": "Can you ", "truth": "you", "typed": "you", "kind": ""}
+{"id": "oasst2:fix:2:980", "task": "fix", "source": "oasst2", "context": "I don't think this is correct. The ball is hitting the axis, which has a non-zero mass M. Wouldn't tis ", "truth": "this", "typed": "tis", "kind": "missing"}
+{"id": "oasst2:fix:2:981", "task": "fix", "source": "oasst2", "context": "Hwo ", "truth": "How", "typed": "Hwo", "kind": "swapped"}
+{"id": "oasst2:fix:2:982", "task": "fix", "source": "oasst2", "context": "Byuilding ", "truth": "Building", "typed": "Byuilding", "kind": "extra"}
+{"id": "oasst2:fix:2:983", "task": "fix", "source": "oasst2", "context": "Thank you! Which similar characters are found in te ", "truth": "the", "typed": "te", "kind": "missing"}
+{"id": "oasst2:fix:2:984", "task": "fix", "source": "oasst2", "context": "What cool props would be good to add to a mini golf video game with a low poly ", "truth": "poly", "typed": "poly", "kind": ""}
+{"id": "oasst2:fix:2:985", "task": "fix", "source": "oasst2", "context": "Could you provide me wiht ", "truth": "with", "typed": "wiht", "kind": "swapped"}
+{"id": "oasst2:fix:2:986", "task": "fix", "source": "oasst2", "context": "What are the advantages of using dynamically thyped ", "truth": "typed", "typed": "thyped", "kind": "extra"}
+{"id": "oasst2:fix:2:987", "task": "fix", "source": "oasst2", "context": "Never heqd ", "truth": "head", "typed": "heqd", "kind": "wrong"}
+{"id": "oasst2:fix:2:988", "task": "fix", "source": "oasst2", "context": "Althought you might be not sentient, dzue ", "truth": "due", "typed": "dzue", "kind": "extra"}
+{"id": "oasst2:fix:2:989", "task": "fix", "source": "oasst2", "context": "Okay. If I understand well, you are a mix of \"pure\" data and programers input. In whicch ", "truth": "which", "typed": "whicch", "kind": "extra"}
+{"id": "oasst2:fix:2:990", "task": "fix", "source": "oasst2", "context": "Hmm interesting. Which movies did John Wick ", "truth": "Wick", "typed": "Wick", "kind": ""}
+{"id": "oasst2:fix:2:991", "task": "fix", "source": "oasst2", "context": "How do vacuum tuebs ", "truth": "tubes", "typed": "tuebs", "kind": "swapped"}
+{"id": "oasst2:fix:2:992", "task": "fix", "source": "oasst2", "context": "I want to install a custom Android OS ", "truth": "OS", "typed": "OS", "kind": ""}
+{"id": "oasst2:fix:2:993", "task": "fix", "source": "oasst2", "context": "Thank you, that's very helpful! I'll keep those factors in mind when deciding how often to back uo ", "truth": "up", "typed": "uo", "kind": "wrong"}
+{"id": "oasst2:fix:2:994", "task": "fix", "source": "oasst2", "context": "what shold ", "truth": "should", "typed": "shold", "kind": "missing"}
+{"id": "oasst2:fix:2:995", "task": "fix", "source": "oasst2", "context": "Explain to me what I can expect at the end ov ", "truth": "of", "typed": "ov", "kind": "wrong"}
+{"id": "oasst2:fix:2:996", "task": "fix", "source": "oasst2", "context": "What would bs ", "truth": "be", "typed": "bs", "kind": "wrong"}
+{"id": "oasst2:fix:2:997", "task": "fix", "source": "oasst2", "context": "How would I create a water purification system, given the items that will most likely be available ", "truth": "available", "typed": "available", "kind": ""}
+{"id": "oasst2:fix:2:998", "task": "fix", "source": "oasst2", "context": "Please repeat ", "truth": "repeat", "typed": "repeat", "kind": ""}
+{"id": "oasst2:fix:2:999", "task": "fix", "source": "oasst2", "context": "I don not want to buy a bird. I want to observe different birds in the wild. A friend of ", "truth": "of", "typed": "of", "kind": ""}

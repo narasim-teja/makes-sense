@@ -131,6 +131,21 @@ def macos_backend(items: Sequence[Item]) -> list[str]:
     return replies
 
 
+def write_predictions(
+    items: Sequence[Item], replies: Sequence[str], scores: Sequence[float | None], out: Path
+) -> None:
+    """One row per item: its reply, what the keyboard would do with it, and P(HOLD) where the backend gave one."""
+    with out.open("w") as f:
+        for item, reply, p_hold in zip(items, replies, scores, strict=True):
+            row = {
+                "id": item.id,
+                "task": item.task,
+                "reply": reply,
+                "output": read_reply(item.task, item.context, reply),
+            }
+            f.write(json.dumps(row if p_hold is None else row | {"p_hold": p_hold}) + "\n")
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     parser.add_argument("--items", type=Path, required=True)
@@ -155,15 +170,7 @@ def main(argv: list[str] | None = None) -> None:
         replies = regex_backend(items)
     else:
         replies = null_backend(items)
-    with args.out.open("w") as out:
-        for item, reply, p_hold in zip(items, replies, scores, strict=True):
-            row = {
-                "id": item.id,
-                "task": item.task,
-                "reply": reply,
-                "output": read_reply(item.task, item.context, reply),
-            }
-            out.write(json.dumps(row if p_hold is None else row | {"p_hold": p_hold}) + "\n")
+    write_predictions(items, replies, scores, args.out)
     sys.stdout.write(f"{len(items)} predictions ({args.backend}) -> {args.out}\n")
 
 

@@ -1,0 +1,500 @@
+{"id": "commits:complete:1:0", "task": "complete", "source": "commits", "context": "Add in lodash debounce for search lag ", "truth": "fix", "typed": "", "kind": ""}
+{"id": "commits:complete:1:1", "task": "complete", "source": "commits", "context": "Expand readme with optio", "truth": "ns and limitations", "typed": "", "kind": ""}
+{"id": "commits:complete:1:2", "task": "complete", "source": "commits", "context": "Us", "truth": "e console e-mail backend when running under Travis.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:3", "task": "complete", "source": "commits", "context": "Update json tags for Cre", "truth": "dit to reflect REST response.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:4", "task": "complete", "source": "commits", "context": "Use autoreconf i", "truth": "nstead of invoking each tool separately", "typed": "", "kind": ""}
+{"id": "commits:complete:1:5", "task": "complete", "source": "commits", "context": "Remove c", "truth": "ode that wasn't supposed to be there", "typed": "", "kind": ""}
+{"id": "commits:complete:1:6", "task": "complete", "source": "commits", "context": "Add tests for metrics fun", "truth": "ctions", "typed": "", "kind": ""}
+{"id": "commits:complete:1:7", "task": "complete", "source": "commits", "context": "Add how to run ", "truth": "the browser via Gradle.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:8", "task": "complete", "source": "commits", "context": "Fix a bug in th", "truth": "e template tag.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:9", "task": "complete", "source": "commits", "context": "Fix th", "truth": "e image path, hopefully", "typed": "", "kind": ""}
+{"id": "commits:complete:1:10", "task": "complete", "source": "commits", "context": "Updat", "truth": "e Documentation - What is new in Ring 1.4? chapter.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:11", "task": "complete", "source": "commits", "context": "Add gradle instructions f", "truth": "or other IDEs", "typed": "", "kind": ""}
+{"id": "commits:complete:1:12", "task": "complete", "source": "commits", "context": "Add BoxGeometry vertex co", "truth": "lors helper.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:13", "task": "complete", "source": "commits", "context": "Add security notic", "truth": "e for encryption", "typed": "", "kind": ""}
+{"id": "commits:complete:1:14", "task": "complete", "source": "commits", "context": "Convert datum hash to hex before c", "truth": "omparing it with request filter", "typed": "", "kind": ""}
+{"id": "commits:complete:1:15", "task": "complete", "source": "commits", "context": "S", "truth": "et rating filter to zero", "typed": "", "kind": ""}
+{"id": "commits:complete:1:16", "task": "complete", "source": "commits", "context": "Update new", "truth": "relic package to 5.20.1.150", "typed": "", "kind": ""}
+{"id": "commits:complete:1:17", "task": "complete", "source": "commits", "context": "F", "truth": "ix -L switch to rustc", "typed": "", "kind": ""}
+{"id": "commits:complete:1:18", "task": "complete", "source": "commits", "context": "Add feature descript", "truth": "ion and arch support status file for 'uprobes'", "typed": "", "kind": ""}
+{"id": "commits:complete:1:19", "task": "complete", "source": "commits", "context": "Improve SiteService with v", "truth": "alid url list", "typed": "", "kind": ""}
+{"id": "commits:complete:1:20", "task": "complete", "source": "commits", "context": "Remove namespace from RD2 ", "truth": "enablement check", "typed": "", "kind": ""}
+{"id": "commits:complete:1:21", "task": "complete", "source": "commits", "context": "Rename FLASH_CONFIG to match common conv", "truth": "ention", "typed": "", "kind": ""}
+{"id": "commits:complete:1:22", "task": "complete", "source": "commits", "context": "Update play-java template to use ", "truth": "new Twirl API", "typed": "", "kind": ""}
+{"id": "commits:complete:1:23", "task": "complete", "source": "commits", "context": "Bump isort from 5.9.0 t", "truth": "o 5.9.1", "typed": "", "kind": ""}
+{"id": "commits:complete:1:24", "task": "complete", "source": "commits", "context": "Remove ", "truth": "Individual as a book_type - it doesn't really add anything. AMAA", "typed": "", "kind": ""}
+{"id": "commits:complete:1:25", "task": "complete", "source": "commits", "context": "Add class hierarchy ", "truth": "w multiple inheritance", "typed": "", "kind": ""}
+{"id": "commits:complete:1:26", "task": "complete", "source": "commits", "context": "Allow WOW animations to be used in text plug", "truth": "in.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:27", "task": "complete", "source": "commits", "context": "Update Read Me with build instructio", "truth": "ns", "typed": "", "kind": ""}
+{"id": "commits:complete:1:28", "task": "complete", "source": "commits", "context": "Update TODOs, add some other ", "truth": "notes", "typed": "", "kind": ""}
+{"id": "commits:complete:1:29", "task": "complete", "source": "commits", "context": "F", "truth": "ix a minor typo in package name", "typed": "", "kind": ""}
+{"id": "commits:complete:1:30", "task": "complete", "source": "commits", "context": "Update button description for arc", "truth": "hive a stream doc.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:31", "task": "complete", "source": "commits", "context": "Remove the line in the documentation about Visual Studio's defau", "truth": "lt IDE value.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:32", "task": "complete", "source": "commits", "context": "Bump mkdocs-material from 8.4.0 to ", "truth": "8.4.1", "typed": "", "kind": ""}
+{"id": "commits:complete:1:33", "task": "complete", "source": "commits", "context": "Hide spurious numpy warnings about divide by ", "truth": "zeros and nans.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:34", "task": "complete", "source": "commits", "context": "Enable custom map loade", "truth": "rs to setOwnedTextures when not residing in the *.tiled namespac", "typed": "", "kind": ""}
+{"id": "commits:complete:1:35", "task": "complete", "source": "commits", "context": "Send request_count and error_count outsid", "truth": "e sensor_data", "typed": "", "kind": ""}
+{"id": "commits:complete:1:36", "task": "complete", "source": "commits", "context": "Add some tests for BCED", "truth": "ate.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:37", "task": "complete", "source": "commits", "context": "Update django-widget-t", "truth": "weaks from 1.4.5 to 1.4.8", "typed": "", "kind": ""}
+{"id": "commits:complete:1:38", "task": "complete", "source": "commits", "context": "Update checkout link, heroku inst", "truth": "ructions", "typed": "", "kind": ""}
+{"id": "commits:complete:1:39", "task": "complete", "source": "commits", "context": "Fix lin", "truth": "k for build badge", "typed": "", "kind": ""}
+{"id": "commits:complete:1:40", "task": "complete", "source": "commits", "context": "Enable GPU hardware acceleration ", "truth": "by default", "typed": "", "kind": ""}
+{"id": "commits:complete:1:41", "task": "complete", "source": "commits", "context": "Add OS to environment detail", "truth": "s", "typed": "", "kind": ""}
+{"id": "commits:complete:1:42", "task": "complete", "source": "commits", "context": "Update tests t", "truth": "o use class-based interface", "typed": "", "kind": ""}
+{"id": "commits:complete:1:43", "task": "complete", "source": "commits", "context": "Add s", "truth": "earch fields to stock models", "typed": "", "kind": ""}
+{"id": "commits:complete:1:44", "task": "complete", "source": "commits", "context": "Add batch_kwargs ", "truth": "to custom error", "typed": "", "kind": ""}
+{"id": "commits:complete:1:45", "task": "complete", "source": "commits", "context": "Add usage tie", "truth": "r DTO class", "typed": "", "kind": ""}
+{"id": "commits:complete:1:46", "task": "complete", "source": "commits", "context": "Fix broken l", "truth": "ink to groups.php", "typed": "", "kind": ""}
+{"id": "commits:complete:1:47", "task": "complete", "source": "commits", "context": "Add ", "truth": "some checks to output module", "typed": "", "kind": ""}
+{"id": "commits:complete:1:48", "task": "complete", "source": "commits", "context": "Use anonymous functio", "truth": "ns instead of arrow functions for backward compatibility with no", "typed": "", "kind": ""}
+{"id": "commits:complete:1:49", "task": "complete", "source": "commits", "context": "Include an ugli", "truth": "fied version when compiling", "typed": "", "kind": ""}
+{"id": "commits:complete:1:50", "task": "complete", "source": "commits", "context": "Add so", "truth": "me comments to the wpt.fyi paths", "typed": "", "kind": ""}
+{"id": "commits:complete:1:51", "task": "complete", "source": "commits", "context": "Fix test failures du", "truth": "e to missing mixpanel JS", "typed": "", "kind": ""}
+{"id": "commits:complete:1:52", "task": "complete", "source": "commits", "context": "Use different react-dnd backends for touch dev", "truth": "ices and desktops", "typed": "", "kind": ""}
+{"id": "commits:complete:1:53", "task": "complete", "source": "commits", "context": "Add missing custom", "truth": "OnChange directive for the new background selector component", "typed": "", "kind": ""}
+{"id": "commits:complete:1:54", "task": "complete", "source": "commits", "context": "Add vim note: Open file in same director", "truth": "y", "typed": "", "kind": ""}
+{"id": "commits:complete:1:55", "task": "complete", "source": "commits", "context": "ADD Network users uni", "truth": "t tests", "typed": "", "kind": ""}
+{"id": "commits:complete:1:56", "task": "complete", "source": "commits", "context": "Add todo note to split source/tar", "truth": "get bstrap conf", "typed": "", "kind": ""}
+{"id": "commits:complete:1:57", "task": "complete", "source": "commits", "context": "Update SUPPORTS_TRANSACTIONS attribute to what is expected by ", "truth": "Django 1.2.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:58", "task": "complete", "source": "commits", "context": "Remove redundant import ", "truth": "of def/babel-core.js (included by def/babel.js).", "typed": "", "kind": ""}
+{"id": "commits:complete:1:59", "task": "complete", "source": "commits", "context": "Add missing properties in get", "truth": "GlobalContext.organizationSettings", "typed": "", "kind": ""}
+{"id": "commits:complete:1:60", "task": "complete", "source": "commits", "context": "Update usage of lodash ", "truth": "get", "typed": "", "kind": ""}
+{"id": "commits:complete:1:61", "task": "complete", "source": "commits", "context": "Add modificaciont to the descriptive t", "truth": "ext", "typed": "", "kind": ""}
+{"id": "commits:complete:1:62", "task": "complete", "source": "commits", "context": "Add option for qu", "truth": "ick test on all python version", "typed": "", "kind": ""}
+{"id": "commits:complete:1:63", "task": "complete", "source": "commits", "context": "Add release note about d", "truth": "ropping Python 2.6 and adding Django 1.8 in the test matrix.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:64", "task": "complete", "source": "commits", "context": "Update dependen", "truth": "cy Sphinx to v3.4.3", "typed": "", "kind": ""}
+{"id": "commits:complete:1:65", "task": "complete", "source": "commits", "context": "Rename pypi package to gisgroup-statb", "truth": "ank", "typed": "", "kind": ""}
+{"id": "commits:complete:1:66", "task": "complete", "source": "commits", "context": "Set a URL to download the humanitarian CSV fro", "truth": "m", "typed": "", "kind": ""}
+{"id": "commits:complete:1:67", "task": "complete", "source": "commits", "context": "Support testscenarios by defaul", "truth": "t in BaseTestCase", "typed": "", "kind": ""}
+{"id": "commits:complete:1:68", "task": "complete", "source": "commits", "context": "Add note about what to do w", "truth": "hen ubuntu volume is corrupt", "typed": "", "kind": ""}
+{"id": "commits:complete:1:69", "task": "complete", "source": "commits", "context": "Create new Ty", "truth": "pekit kit for fonts", "typed": "", "kind": ""}
+{"id": "commits:complete:1:70", "task": "complete", "source": "commits", "context": "Remove countries f", "truth": "rom fires widg", "typed": "", "kind": ""}
+{"id": "commits:complete:1:71", "task": "complete", "source": "commits", "context": "Remove Edison specific comma", "truth": "nd from Bluetooth test", "typed": "", "kind": ""}
+{"id": "commits:complete:1:72", "task": "complete", "source": "commits", "context": "Remove setting logging at runtime. (Use compile flags instea", "truth": "d.)", "typed": "", "kind": ""}
+{"id": "commits:complete:1:73", "task": "complete", "source": "commits", "context": "Add JSD", "truth": "oc and use addEventListener", "typed": "", "kind": ""}
+{"id": "commits:complete:1:74", "task": "complete", "source": "commits", "context": "Fix fi", "truth": "le name path in readme", "typed": "", "kind": ""}
+{"id": "commits:complete:1:75", "task": "complete", "source": "commits", "context": "Document kicad python unicode b", "truth": "ug", "typed": "", "kind": ""}
+{"id": "commits:complete:1:76", "task": "complete", "source": "commits", "context": "Update regex from 2021.11.2 to ", "truth": "2021.11.10", "typed": "", "kind": ""}
+{"id": "commits:complete:1:77", "task": "complete", "source": "commits", "context": "Update openpyxl from 2.4.9 to ", "truth": "2.5.0", "typed": "", "kind": ""}
+{"id": "commits:complete:1:78", "task": "complete", "source": "commits", "context": "Raise the minimum requirement for the pytest ", "truth": "package", "typed": "", "kind": ""}
+{"id": "commits:complete:1:79", "task": "complete", "source": "commits", "context": "Add utility for quickly loading the s", "truth": "ynonym file", "typed": "", "kind": ""}
+{"id": "commits:complete:1:80", "task": "complete", "source": "commits", "context": "Add a li", "truth": "cense per rffn's suggestion from HN", "typed": "", "kind": ""}
+{"id": "commits:complete:1:81", "task": "complete", "source": "commits", "context": "Add missing parameters and settings to El", "truth": "ixir functions", "typed": "", "kind": ""}
+{"id": "commits:complete:1:82", "task": "complete", "source": "commits", "context": "Set up command with argu", "truth": "ments", "typed": "", "kind": ""}
+{"id": "commits:complete:1:83", "task": "complete", "source": "commits", "context": "Correct docs to mat", "truth": "ch implementation", "typed": "", "kind": ""}
+{"id": "commits:complete:1:84", "task": "complete", "source": "commits", "context": "Update geopy from 1.12.0 ", "truth": "to 1.13.0", "typed": "", "kind": ""}
+{"id": "commits:complete:1:85", "task": "complete", "source": "commits", "context": "Tweak ECDC scrap", "truth": "er to strip whitespace", "typed": "", "kind": ""}
+{"id": "commits:complete:1:86", "task": "complete", "source": "commits", "context": "Fix line bre", "truth": "aks in readme", "typed": "", "kind": ""}
+{"id": "commits:complete:1:87", "task": "complete", "source": "commits", "context": "Add title and slug -> com", "truth": "piles", "typed": "", "kind": ""}
+{"id": "commits:complete:1:88", "task": "complete", "source": "commits", "context": "Use collectStyles function for server-si", "truth": "de rendering of styles", "typed": "", "kind": ""}
+{"id": "commits:complete:1:89", "task": "complete", "source": "commits", "context": "Add instruction ", "truth": "to install compass", "typed": "", "kind": ""}
+{"id": "commits:complete:1:90", "task": "complete", "source": "commits", "context": "Clean up from ", "truth": "loging/new tab", "typed": "", "kind": ""}
+{"id": "commits:complete:1:91", "task": "complete", "source": "commits", "context": "Fix stupid POT/POR", "truth": "T typogit add .git add .", "typed": "", "kind": ""}
+{"id": "commits:complete:1:92", "task": "complete", "source": "commits", "context": "Fix wrong par", "truth": "ameter on fail message in init game", "typed": "", "kind": ""}
+{"id": "commits:complete:1:93", "task": "complete", "source": "commits", "context": "Mark master b", "truth": "ranch as 1.26.0.dev0 for RTD", "typed": "", "kind": ""}
+{"id": "commits:complete:1:94", "task": "complete", "source": "commits", "context": "Fix the port sett", "truth": "ing configuration that is being packaged with the .box file.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:95", "task": "complete", "source": "commits", "context": "Add a dummy label printer ser", "truth": "ver.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:96", "task": "complete", "source": "commits", "context": "Fix shared functi", "truth": "on setup permission error", "typed": "", "kind": ""}
+{"id": "commits:complete:1:97", "task": "complete", "source": "commits", "context": "Remove unnecessary explan", "truth": "ations of config params", "typed": "", "kind": ""}
+{"id": "commits:complete:1:98", "task": "complete", "source": "commits", "context": "Implement a test for the Drop tr", "truth": "ait on a generic struct. a=test-only", "typed": "", "kind": ""}
+{"id": "commits:complete:1:99", "task": "complete", "source": "commits", "context": "Set JSON as content t", "truth": "ype in response for GET method.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:100", "task": "complete", "source": "commits", "context": "Update flask-scri", "truth": "pt from 2.0.5 to 2.0.6", "typed": "", "kind": ""}
+{"id": "commits:complete:1:101", "task": "complete", "source": "commits", "context": "Add link to classification ", "truth": "details from item details", "typed": "", "kind": ""}
+{"id": "commits:complete:1:102", "task": "complete", "source": "commits", "context": "Fix eslint-disable fo", "truth": "r unresolved messages line", "typed": "", "kind": ""}
+{"id": "commits:complete:1:103", "task": "complete", "source": "commits", "context": "Add skeleton of mixe", "truth": "r tests for play and pause", "typed": "", "kind": ""}
+{"id": "commits:complete:1:104", "task": "complete", "source": "commits", "context": "Include y.ahoo.it link to t", "truth": "he running instance", "typed": "", "kind": ""}
+{"id": "commits:complete:1:105", "task": "complete", "source": "commits", "context": "Add Gruntfile.js content; and grunt l", "truth": "ogo", "typed": "", "kind": ""}
+{"id": "commits:complete:1:106", "task": "complete", "source": "commits", "context": "U", "truth": "pdate flake8 from 3.0.4 to 3.5.0", "typed": "", "kind": ""}
+{"id": "commits:complete:1:107", "task": "complete", "source": "commits", "context": "Add release note for ", "truth": "--empty-gen", "typed": "", "kind": ""}
+{"id": "commits:complete:1:108", "task": "complete", "source": "commits", "context": "Cha", "truth": "nge URL for the backend", "typed": "", "kind": ""}
+{"id": "commits:complete:1:109", "task": "complete", "source": "commits", "context": "Change to _.each tha", "truth": "t is awesome!!!.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:110", "task": "complete", "source": "commits", "context": "Remove externs that aren't used inte", "truth": "rnally.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:111", "task": "complete", "source": "commits", "context": "A", "truth": "dd support for files.upload API call.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:112", "task": "complete", "source": "commits", "context": "Switch to long-fo", "truth": "rm RTD link", "typed": "", "kind": ""}
+{"id": "commits:complete:1:113", "task": "complete", "source": "commits", "context": "Add description of package n", "truth": "ame", "typed": "", "kind": ""}
+{"id": "commits:complete:1:114", "task": "complete", "source": "commits", "context": "Remove pooling suggestion from Heroku doc", "truth": "o", "typed": "", "kind": ""}
+{"id": "commits:complete:1:115", "task": "complete", "source": "commits", "context": "Expand readme for explaining pro", "truth": "ject", "typed": "", "kind": ""}
+{"id": "commits:complete:1:116", "task": "complete", "source": "commits", "context": "Add solution to l", "truth": "intcode question 112", "typed": "", "kind": ""}
+{"id": "commits:complete:1:117", "task": "complete", "source": "commits", "context": "Add more tests f", "truth": "or the new URIType", "typed": "", "kind": ""}
+{"id": "commits:complete:1:118", "task": "complete", "source": "commits", "context": "Ad", "truth": "d solution for NobleIntegers in an array", "typed": "", "kind": ""}
+{"id": "commits:complete:1:119", "task": "complete", "source": "commits", "context": "Update ABI doc to reflec", "truth": "t new versioning scheme", "typed": "", "kind": ""}
+{"id": "commits:complete:1:120", "task": "complete", "source": "commits", "context": "Add documentation for l", "truth": "ambdas and streams", "typed": "", "kind": ""}
+{"id": "commits:complete:1:121", "task": "complete", "source": "commits", "context": "Fix failing reconnects; add quit IRC co", "truth": "mmand", "typed": "", "kind": ""}
+{"id": "commits:complete:1:122", "task": "complete", "source": "commits", "context": "Fix libclang build ", "truth": "for upstream-with-swift.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:123", "task": "complete", "source": "commits", "context": "Modify refresh page js sli", "truth": "ghtly", "typed": "", "kind": ""}
+{"id": "commits:complete:1:124", "task": "complete", "source": "commits", "context": "Add Grondwatermonster tutorial ", "truth": "to docs.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:125", "task": "complete", "source": "commits", "context": "A", "truth": "dd getters for visitor/visit properties.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:126", "task": "complete", "source": "commits", "context": "Use promise", "truth": "s correctly, fixes storage clearing error display", "typed": "", "kind": ""}
+{"id": "commits:complete:1:127", "task": "complete", "source": "commits", "context": "Add ", "truth": "default value for PortalContext", "typed": "", "kind": ""}
+{"id": "commits:complete:1:128", "task": "complete", "source": "commits", "context": "Fix compile error on windows browser handling modu", "truth": "le.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:129", "task": "complete", "source": "commits", "context": "All", "truth": "ow access to assets in node_modules", "typed": "", "kind": ""}
+{"id": "commits:complete:1:130", "task": "complete", "source": "commits", "context": "Add ", "truth": "Reboot script for run_on_swarming_bots", "typed": "", "kind": ""}
+{"id": "commits:complete:1:131", "task": "complete", "source": "commits", "context": "Add cuit va", "truth": "lidator to utils module", "typed": "", "kind": ""}
+{"id": "commits:complete:1:132", "task": "complete", "source": "commits", "context": "Add links to GitHub pa", "truth": "ges", "typed": "", "kind": ""}
+{"id": "commits:complete:1:133", "task": "complete", "source": "commits", "context": "Add ch", "truth": "ardet as a dependency", "typed": "", "kind": ""}
+{"id": "commits:complete:1:134", "task": "complete", "source": "commits", "context": "H", "truth": "andle flipping the image with checl boxes", "typed": "", "kind": ""}
+{"id": "commits:complete:1:135", "task": "complete", "source": "commits", "context": "Swap contributing guide with to r", "truth": "un", "typed": "", "kind": ""}
+{"id": "commits:complete:1:136", "task": "complete", "source": "commits", "context": "Add wordcount exa", "truth": "mple from spark", "typed": "", "kind": ""}
+{"id": "commits:complete:1:137", "task": "complete", "source": "commits", "context": "Change o", "truth": "utdated tixi link in the documentation", "typed": "", "kind": ""}
+{"id": "commits:complete:1:138", "task": "complete", "source": "commits", "context": "Updat", "truth": "e sphinx from 1.8.5 to 3.4.3", "typed": "", "kind": ""}
+{"id": "commits:complete:1:139", "task": "complete", "source": "commits", "context": "Update tqdm fr", "truth": "om 4.28.1 to 4.30.0", "typed": "", "kind": ""}
+{"id": "commits:complete:1:140", "task": "complete", "source": "commits", "context": "Add final modifier to method arguments. Add dummy object which represents an em", "truth": "pty elw.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:141", "task": "complete", "source": "commits", "context": "Fix pep8 on articles new man admin: E302 expecte", "truth": "d 2 blank lines", "typed": "", "kind": ""}
+{"id": "commits:complete:1:142", "task": "complete", "source": "commits", "context": "Implement a nicer way of e", "truth": "xecution modules", "typed": "", "kind": ""}
+{"id": "commits:complete:1:143", "task": "complete", "source": "commits", "context": "Add FullWidth ro", "truth": "w template to exports", "typed": "", "kind": ""}
+{"id": "commits:complete:1:144", "task": "complete", "source": "commits", "context": "A", "truth": "dd more info about data", "typed": "", "kind": ""}
+{"id": "commits:complete:1:145", "task": "complete", "source": "commits", "context": "Complete docu", "truth": "mentation for docker option", "typed": "", "kind": ""}
+{"id": "commits:complete:1:146", "task": "complete", "source": "commits", "context": "Update development md about symli", "truth": "nking in windows", "typed": "", "kind": ""}
+{"id": "commits:complete:1:147", "task": "complete", "source": "commits", "context": "Update core tast to a", "truth": "nd docs to reflect new args param", "typed": "", "kind": ""}
+{"id": "commits:complete:1:148", "task": "complete", "source": "commits", "context": "Update dependency mkdocs to ", "truth": "v1.3.1", "typed": "", "kind": ""}
+{"id": "commits:complete:1:149", "task": "complete", "source": "commits", "context": "Add links to the dev registration form an", "truth": "d contributor guidelines", "typed": "", "kind": ""}
+{"id": "commits:complete:1:150", "task": "complete", "source": "commits", "context": "Upda", "truth": "te release highlights based on review", "typed": "", "kind": ""}
+{"id": "commits:complete:1:151", "task": "complete", "source": "commits", "context": "Expand single-trial plot to inc", "truth": "lude multiple subjects.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:152", "task": "complete", "source": "commits", "context": "Move copy ", "truth": "pasta'ed comment out.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:153", "task": "complete", "source": "commits", "context": "Update readme file with instructions f", "truth": "or install", "typed": "", "kind": ""}
+{"id": "commits:complete:1:154", "task": "complete", "source": "commits", "context": "Allow ", "truth": "current frame modifictation by event", "typed": "", "kind": ""}
+{"id": "commits:complete:1:155", "task": "complete", "source": "commits", "context": "Work on creating a new t", "truth": "emplate", "typed": "", "kind": ""}
+{"id": "commits:complete:1:156", "task": "complete", "source": "commits", "context": "Add integ", "truth": "ration tests for signals and connection loss.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:157", "task": "complete", "source": "commits", "context": "Fix regex for stripping post fr", "truth": "ontmatter", "typed": "", "kind": ""}
+{"id": "commits:complete:1:158", "task": "complete", "source": "commits", "context": "Fix refere", "truth": "nce URL for images", "typed": "", "kind": ""}
+{"id": "commits:complete:1:159", "task": "complete", "source": "commits", "context": "Use simple_runner from th", "truth": "e platform-test dir", "typed": "", "kind": ""}
+{"id": "commits:complete:1:160", "task": "complete", "source": "commits", "context": "Remove responsiveImages object key from config fil", "truth": "e", "typed": "", "kind": ""}
+{"id": "commits:complete:1:161", "task": "complete", "source": "commits", "context": "A", "truth": "dd javascript style guide doc.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:162", "task": "complete", "source": "commits", "context": "Change the way to ", "truth": "install", "typed": "", "kind": ""}
+{"id": "commits:complete:1:163", "task": "complete", "source": "commits", "context": "Use HTT", "truth": "PS in homepage URL", "typed": "", "kind": ""}
+{"id": "commits:complete:1:164", "task": "complete", "source": "commits", "context": "Add Link to L", "truth": "ive Editor", "typed": "", "kind": ""}
+{"id": "commits:complete:1:165", "task": "complete", "source": "commits", "context": "Revert \"Bumping ", "truth": "the version to 1.2.3.\"", "typed": "", "kind": ""}
+{"id": "commits:complete:1:166", "task": "complete", "source": "commits", "context": "Remove double install hashlib module. It's a prereq ", "truth": "of flask.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:167", "task": "complete", "source": "commits", "context": "Add a docs/ folder with a bi", "truth": "t of information", "typed": "", "kind": ""}
+{"id": "commits:complete:1:168", "task": "complete", "source": "commits", "context": "Remove console logging from figuring out ", "truth": "graphjs.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:169", "task": "complete", "source": "commits", "context": "Document ", "truth": "that you shouldn't use header.add() in Haraka", "typed": "", "kind": ""}
+{"id": "commits:complete:1:170", "task": "complete", "source": "commits", "context": "Adjust user model to ", "truth": "populate locations correctly", "typed": "", "kind": ""}
+{"id": "commits:complete:1:171", "task": "complete", "source": "commits", "context": "Configure bundling for ima", "truth": "ges and fonts", "typed": "", "kind": ""}
+{"id": "commits:complete:1:172", "task": "complete", "source": "commits", "context": "Add first draft of FormatSpecifierPar", "truth": "ser", "typed": "", "kind": ""}
+{"id": "commits:complete:1:173", "task": "complete", "source": "commits", "context": "Update PR t", "truth": "emplate with some styling changes", "typed": "", "kind": ""}
+{"id": "commits:complete:1:174", "task": "complete", "source": "commits", "context": "Add resolving for item querie", "truth": "s", "typed": "", "kind": ""}
+{"id": "commits:complete:1:175", "task": "complete", "source": "commits", "context": "Fix add-on module package ", "truth": "names. Remove maps.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:176", "task": "complete", "source": "commits", "context": "Remove unnecessary characters fr", "truth": "om the Readme", "typed": "", "kind": ""}
+{"id": "commits:complete:1:177", "task": "complete", "source": "commits", "context": "Add Sharing Code Among Microser", "truth": "vices", "typed": "", "kind": ""}
+{"id": "commits:complete:1:178", "task": "complete", "source": "commits", "context": "Add getStorageObj() and delete(key) meth", "truth": "ods", "typed": "", "kind": ""}
+{"id": "commits:complete:1:179", "task": "complete", "source": "commits", "context": "Use named capture g", "truth": "roup \"col\" for column number", "typed": "", "kind": ""}
+{"id": "commits:complete:1:180", "task": "complete", "source": "commits", "context": "Use 0.1.0 in", "truth": "stead of 0.0.5", "typed": "", "kind": ""}
+{"id": "commits:complete:1:181", "task": "complete", "source": "commits", "context": "Make code examples render i", "truth": "n html output", "typed": "", "kind": ""}
+{"id": "commits:complete:1:182", "task": "complete", "source": "commits", "context": "Switch to using OpenGL package to kill Fin", "truth": "dGLU cmake warning", "typed": "", "kind": ""}
+{"id": "commits:complete:1:183", "task": "complete", "source": "commits", "context": "Change Form t", "truth": "o FlaskForm (prevent deprecated)", "typed": "", "kind": ""}
+{"id": "commits:complete:1:184", "task": "complete", "source": "commits", "context": "Add documentation abo", "truth": "ut the behavior of configuration file loading.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:185", "task": "complete", "source": "commits", "context": "Copy release ", "truth": "notes from the web site", "typed": "", "kind": ""}
+{"id": "commits:complete:1:186", "task": "complete", "source": "commits", "context": "Remove protocol on jq", "truth": "uery include", "typed": "", "kind": ""}
+{"id": "commits:complete:1:187", "task": "complete", "source": "commits", "context": "Use !! ", "truth": "to convert variables to booleans", "typed": "", "kind": ""}
+{"id": "commits:complete:1:188", "task": "complete", "source": "commits", "context": "Fix failing test and add 2 mor", "truth": "e", "typed": "", "kind": ""}
+{"id": "commits:complete:1:189", "task": "complete", "source": "commits", "context": "Fix bu", "truth": "g in commented example", "typed": "", "kind": ""}
+{"id": "commits:complete:1:190", "task": "complete", "source": "commits", "context": "Add time metho", "truth": "ds to BmiDakota", "typed": "", "kind": ""}
+{"id": "commits:complete:1:191", "task": "complete", "source": "commits", "context": "M", "truth": "ake thread scroller account for fixed nav", "typed": "", "kind": ""}
+{"id": "commits:complete:1:192", "task": "complete", "source": "commits", "context": "Add instructions to extract the scri", "truth": "pthookv sdk in the right place.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:193", "task": "complete", "source": "commits", "context": "Add dataContext to post", "truth": "sLimit route", "typed": "", "kind": ""}
+{"id": "commits:complete:1:194", "task": "complete", "source": "commits", "context": "Upda", "truth": "te Domain Restrictions language and example", "typed": "", "kind": ""}
+{"id": "commits:complete:1:195", "task": "complete", "source": "commits", "context": "Suppor", "truth": "t for Leaflet v 1.0", "typed": "", "kind": ""}
+{"id": "commits:complete:1:196", "task": "complete", "source": "commits", "context": "Change title \" Node.js Error : Router.use() \" to \" Node :: Error abo", "truth": "ut Router.use() \"", "typed": "", "kind": ""}
+{"id": "commits:complete:1:197", "task": "complete", "source": "commits", "context": "Add new mixpane", "truth": "l method mock to test setup", "typed": "", "kind": ""}
+{"id": "commits:complete:1:198", "task": "complete", "source": "commits", "context": "Test formatting errors with log le", "truth": "vel being emitted", "typed": "", "kind": ""}
+{"id": "commits:complete:1:199", "task": "complete", "source": "commits", "context": "Add Travis Ci link and build ", "truth": "status", "typed": "", "kind": ""}
+{"id": "commits:complete:1:200", "task": "complete", "source": "commits", "context": "Add ", "truth": "utility class to work with packages", "typed": "", "kind": ""}
+{"id": "commits:complete:1:201", "task": "complete", "source": "commits", "context": "Add more comments ", "truth": "in capturist dashboard view", "typed": "", "kind": ""}
+{"id": "commits:complete:1:202", "task": "complete", "source": "commits", "context": "Revert \"A", "truth": "ttempt to bypass test database\"", "typed": "", "kind": ""}
+{"id": "commits:complete:1:203", "task": "complete", "source": "commits", "context": "Add existence check ", "truth": "to find the note.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:204", "task": "complete", "source": "commits", "context": "Add proxy fi", "truth": "x as in lr this will run with reverse proxy", "typed": "", "kind": ""}
+{"id": "commits:complete:1:205", "task": "complete", "source": "commits", "context": "Fix bug in focus effect accessing nu", "truth": "ll prop", "typed": "", "kind": ""}
+{"id": "commits:complete:1:206", "task": "complete", "source": "commits", "context": "Add doc", "truth": "s tools to dev-reqs", "typed": "", "kind": ""}
+{"id": "commits:complete:1:207", "task": "complete", "source": "commits", "context": "Add nose as in testing dependenc", "truth": "y", "typed": "", "kind": ""}
+{"id": "commits:complete:1:208", "task": "complete", "source": "commits", "context": "Add standalone method for using from comman", "truth": "d line", "typed": "", "kind": ""}
+{"id": "commits:complete:1:209", "task": "complete", "source": "commits", "context": "Speed up deep c", "truth": "opy of fields", "typed": "", "kind": ""}
+{"id": "commits:complete:1:210", "task": "complete", "source": "commits", "context": "Add explicit ja", "truth": "x-rs client provider for ConfigRestService so that scan.packages", "typed": "", "kind": ""}
+{"id": "commits:complete:1:211", "task": "complete", "source": "commits", "context": "Convert to Cheat ", "truth": "Sheets project", "typed": "", "kind": ""}
+{"id": "commits:complete:1:212", "task": "complete", "source": "commits", "context": "Write first few s", "truth": "ections of final project document.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:213", "task": "complete", "source": "commits", "context": "Fix for NPE when entity hasn't got a", "truth": "n owner", "typed": "", "kind": ""}
+{"id": "commits:complete:1:214", "task": "complete", "source": "commits", "context": "Fix bug after moving utils aro", "truth": "und", "typed": "", "kind": ""}
+{"id": "commits:complete:1:215", "task": "complete", "source": "commits", "context": "Add an attribute for watermarking Lightsaber-processed classe", "truth": "s", "typed": "", "kind": ""}
+{"id": "commits:complete:1:216", "task": "complete", "source": "commits", "context": "Add superc", "truth": "lass for grpc tasks", "typed": "", "kind": ""}
+{"id": "commits:complete:1:217", "task": "complete", "source": "commits", "context": "Update ", "truth": "license with up-to-date year", "typed": "", "kind": ""}
+{"id": "commits:complete:1:218", "task": "complete", "source": "commits", "context": "Define production env var to ", "truth": "allow React to strip out unnecessary checks on prod build", "typed": "", "kind": ""}
+{"id": "commits:complete:1:219", "task": "complete", "source": "commits", "context": "Add reflections for 3.4 chrome d", "truth": "evtools PP session", "typed": "", "kind": ""}
+{"id": "commits:complete:1:220", "task": "complete", "source": "commits", "context": "Add the oacs.issues test package for adding tests specific to an issue (and its fix, if ", "truth": "any).", "typed": "", "kind": ""}
+{"id": "commits:complete:1:221", "task": "complete", "source": "commits", "context": "Use correct packa", "truth": "ge name for backup helper (so it will work with the beta, too).", "typed": "", "kind": ""}
+{"id": "commits:complete:1:222", "task": "complete", "source": "commits", "context": "Update ServiceWorker to only fetch specifi", "truth": "c files", "typed": "", "kind": ""}
+{"id": "commits:complete:1:223", "task": "complete", "source": "commits", "context": "Add Leetcode 2 ", "truth": "java code", "typed": "", "kind": ""}
+{"id": "commits:complete:1:224", "task": "complete", "source": "commits", "context": "Initializ", "truth": "e search view on form submission", "typed": "", "kind": ""}
+{"id": "commits:complete:1:225", "task": "complete", "source": "commits", "context": "A", "truth": "dd print debug to text function", "typed": "", "kind": ""}
+{"id": "commits:complete:1:226", "task": "complete", "source": "commits", "context": "Add g", "truth": "uard against multiple loading", "typed": "", "kind": ""}
+{"id": "commits:complete:1:227", "task": "complete", "source": "commits", "context": "Fix unexistant c", "truth": "reateJSModules on rn 0.47+", "typed": "", "kind": ""}
+{"id": "commits:complete:1:228", "task": "complete", "source": "commits", "context": "Correct chemgraph for OjCHO in Methlyfo", "truth": "rmate reaction library.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:229", "task": "complete", "source": "commits", "context": "Verify that ev", "truth": "ent end and start keys exist before accessing.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:230", "task": "complete", "source": "commits", "context": "Remove ", "truth": "docker-compose and Buildkite files from Gesso", "typed": "", "kind": ""}
+{"id": "commits:complete:1:231", "task": "complete", "source": "commits", "context": "Update isort from ", "truth": "5.9.3 to 5.10.0", "typed": "", "kind": ""}
+{"id": "commits:complete:1:232", "task": "complete", "source": "commits", "context": "Add on", "truth": "e more ff setting", "typed": "", "kind": ""}
+{"id": "commits:complete:1:233", "task": "complete", "source": "commits", "context": "Ad", "truth": "d link to the video", "typed": "", "kind": ""}
+{"id": "commits:complete:1:234", "task": "complete", "source": "commits", "context": "Add som", "truth": "e ways to get warnings.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:235", "task": "complete", "source": "commits", "context": "Add code snippet m", "truth": "anager doc", "typed": "", "kind": ""}
+{"id": "commits:complete:1:236", "task": "complete", "source": "commits", "context": "Clean up, use time helper rather th", "truth": "an util", "typed": "", "kind": ""}
+{"id": "commits:complete:1:237", "task": "complete", "source": "commits", "context": "Put line break", "truth": "s in read me file", "typed": "", "kind": ""}
+{"id": "commits:complete:1:238", "task": "complete", "source": "commits", "context": "Fix incredibly lame spelling err", "truth": "or.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:239", "task": "complete", "source": "commits", "context": "Update changelog prior ", "truth": "to release", "typed": "", "kind": ""}
+{"id": "commits:complete:1:240", "task": "complete", "source": "commits", "context": "Remove .gitignore on bootstrap the projec", "truth": "t", "typed": "", "kind": ""}
+{"id": "commits:complete:1:241", "task": "complete", "source": "commits", "context": "Remove cssl", "truth": "int fron the grunt build task", "typed": "", "kind": ""}
+{"id": "commits:complete:1:242", "task": "complete", "source": "commits", "context": "Remove ", "truth": "instructions for installing palette prereqs", "typed": "", "kind": ""}
+{"id": "commits:complete:1:243", "task": "complete", "source": "commits", "context": "Add experimental web platform feature", "truth": "s infos", "typed": "", "kind": ""}
+{"id": "commits:complete:1:244", "task": "complete", "source": "commits", "context": "Bump rsa from 3.4.2 to 4.1 in /ltr/c", "truth": "oncourse", "typed": "", "kind": ""}
+{"id": "commits:complete:1:245", "task": "complete", "source": "commits", "context": "Fix minor typo: po", "truth": "ssessive \"its\"", "typed": "", "kind": ""}
+{"id": "commits:complete:1:246", "task": "complete", "source": "commits", "context": "Use ", "truth": "absolute resource path in Pyglet", "typed": "", "kind": ""}
+{"id": "commits:complete:1:247", "task": "complete", "source": "commits", "context": "A", "truth": "dd some source cache tests.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:248", "task": "complete", "source": "commits", "context": "Add old post abo", "truth": "ut trevis", "typed": "", "kind": ""}
+{"id": "commits:complete:1:249", "task": "complete", "source": "commits", "context": "Switch header sy", "truth": "ntax in readme", "typed": "", "kind": ""}
+{"id": "commits:complete:1:250", "task": "complete", "source": "commits", "context": "Upd", "truth": "ate Simple Modal Component Documentation and Styling", "typed": "", "kind": ""}
+{"id": "commits:complete:1:251", "task": "complete", "source": "commits", "context": "Add arrow to indicate current do", "truth": "c version.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:252", "task": "complete", "source": "commits", "context": "Fix non thre", "truth": "ad safe list", "typed": "", "kind": ""}
+{"id": "commits:complete:1:253", "task": "complete", "source": "commits", "context": "Use a more descriptive variable name and point out, that the parameter mu", "truth": "st not be null.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:254", "task": "complete", "source": "commits", "context": "Fix Grunt fi", "truth": "le for local testing", "typed": "", "kind": ""}
+{"id": "commits:complete:1:255", "task": "complete", "source": "commits", "context": "Fix monkey patch test conditi", "truth": "on.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:256", "task": "complete", "source": "commits", "context": "Add b", "truth": "uild instructions for regenerating the AAR", "typed": "", "kind": ""}
+{"id": "commits:complete:1:257", "task": "complete", "source": "commits", "context": "Use `invariant` instead of `Inv", "truth": "ariantError` for clarity", "typed": "", "kind": ""}
+{"id": "commits:complete:1:258", "task": "complete", "source": "commits", "context": "Update integration test coverag", "truth": "e threshold", "typed": "", "kind": ""}
+{"id": "commits:complete:1:259", "task": "complete", "source": "commits", "context": "Add language text to the \"to ", "truth": "top\" and \"to bottom\" buttons", "typed": "", "kind": ""}
+{"id": "commits:complete:1:260", "task": "complete", "source": "commits", "context": "Make it possible to run a si", "truth": "ngle benchmark file.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:261", "task": "complete", "source": "commits", "context": "Fix links t", "truth": "o dist files", "typed": "", "kind": ""}
+{"id": "commits:complete:1:262", "task": "complete", "source": "commits", "context": "Change initial state value to p", "truth": "revent fire didMount 2-times", "typed": "", "kind": ""}
+{"id": "commits:complete:1:263", "task": "complete", "source": "commits", "context": "Update psutil fr", "truth": "om 5.2.0 to 5.2.1", "typed": "", "kind": ""}
+{"id": "commits:complete:1:264", "task": "complete", "source": "commits", "context": "Add details about the v", "truth": "ideo link", "typed": "", "kind": ""}
+{"id": "commits:complete:1:265", "task": "complete", "source": "commits", "context": "Add badges to the the readme for the ", "truth": "project.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:266", "task": "complete", "source": "commits", "context": "Use newer version of ", "truth": "Oracle", "typed": "", "kind": ""}
+{"id": "commits:complete:1:267", "task": "complete", "source": "commits", "context": "FIX prior commit to includ", "truth": "e post for 2018/19", "typed": "", "kind": ""}
+{"id": "commits:complete:1:268", "task": "complete", "source": "commits", "context": "Add readm", "truth": "e with some copyright notices", "typed": "", "kind": ""}
+{"id": "commits:complete:1:269", "task": "complete", "source": "commits", "context": "Fix issue of count down latc", "truth": "h example2 didn't shutdown", "typed": "", "kind": ""}
+{"id": "commits:complete:1:270", "task": "complete", "source": "commits", "context": "Implem", "truth": "ent very simple main executor", "typed": "", "kind": ""}
+{"id": "commits:complete:1:271", "task": "complete", "source": "commits", "context": "Change language annotation of CLI hel", "truth": "p text in snippet", "typed": "", "kind": ""}
+{"id": "commits:complete:1:272", "task": "complete", "source": "commits", "context": "Use tan fo", "truth": "r cool effects", "typed": "", "kind": ""}
+{"id": "commits:complete:1:273", "task": "complete", "source": "commits", "context": "Use envoy to w", "truth": "rap commands.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:274", "task": "complete", "source": "commits", "context": "Refactor to avoid dupl", "truth": "icate code", "typed": "", "kind": ""}
+{"id": "commits:complete:1:275", "task": "complete", "source": "commits", "context": "Add 80s t", "truth": "heme to readme", "typed": "", "kind": ""}
+{"id": "commits:complete:1:276", "task": "complete", "source": "commits", "context": "R", "truth": "emove unused `.rl-dropdown-toggle` CSS class assignment", "typed": "", "kind": ""}
+{"id": "commits:complete:1:277", "task": "complete", "source": "commits", "context": "Add how-to to convert a url t", "truth": "o an id", "typed": "", "kind": ""}
+{"id": "commits:complete:1:278", "task": "complete", "source": "commits", "context": "Imp", "truth": "rove subject and text of URL report email", "typed": "", "kind": ""}
+{"id": "commits:complete:1:279", "task": "complete", "source": "commits", "context": "B", "truth": "ump coverage from 5.5 to 6.3.2", "typed": "", "kind": ""}
+{"id": "commits:complete:1:280", "task": "complete", "source": "commits", "context": "Add li", "truth": "st of ladok commands", "typed": "", "kind": ""}
+{"id": "commits:complete:1:281", "task": "complete", "source": "commits", "context": "Remove data attributes fr", "truth": "om obfuscated email address", "typed": "", "kind": ""}
+{"id": "commits:complete:1:282", "task": "complete", "source": "commits", "context": "Add basic instructions for usi", "truth": "ng Groot", "typed": "", "kind": ""}
+{"id": "commits:complete:1:283", "task": "complete", "source": "commits", "context": "Fix th", "truth": "e changelog for the v0.2.4 release", "typed": "", "kind": ""}
+{"id": "commits:complete:1:284", "task": "complete", "source": "commits", "context": "Add event map base ", "truth": "class", "typed": "", "kind": ""}
+{"id": "commits:complete:1:285", "task": "complete", "source": "commits", "context": "U", "truth": "pdate the PyPI version to 7.0.11.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:286", "task": "complete", "source": "commits", "context": "Add unit tests for Atomic.St", "truth": "ring class", "typed": "", "kind": ""}
+{"id": "commits:complete:1:287", "task": "complete", "source": "commits", "context": "Make log `touch` error m", "truth": "ore human-readable.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:288", "task": "complete", "source": "commits", "context": "Add docstrin", "truth": "gs to dynmen.new_dmenu and dynmen.new_rofi", "typed": "", "kind": ""}
+{"id": "commits:complete:1:289", "task": "complete", "source": "commits", "context": "Update coloredlogs from 7.0 ", "truth": "to 7.1", "typed": "", "kind": ""}
+{"id": "commits:complete:1:290", "task": "complete", "source": "commits", "context": "Add missing id fields in readings and e", "truth": "vents", "typed": "", "kind": ""}
+{"id": "commits:complete:1:291", "task": "complete", "source": "commits", "context": "Add changelog about required Rack vers", "truth": "ion", "typed": "", "kind": ""}
+{"id": "commits:complete:1:292", "task": "complete", "source": "commits", "context": "Correct NPM update ", "truth": "instructions with correct path", "typed": "", "kind": ""}
+{"id": "commits:complete:1:293", "task": "complete", "source": "commits", "context": "Drop H5 suf", "truth": "fix for exceptions", "typed": "", "kind": ""}
+{"id": "commits:complete:1:294", "task": "complete", "source": "commits", "context": "Clean up readme f", "truth": "or actual markdown rendering.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:295", "task": "complete", "source": "commits", "context": "Add goals for channel and ", "truth": "user abstraction", "typed": "", "kind": ""}
+{"id": "commits:complete:1:296", "task": "complete", "source": "commits", "context": "Fix python 3.5 test swit", "truth": "ching.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:297", "task": "complete", "source": "commits", "context": "Use names closer to what's shown in gtest output to ", "truth": "suppress WebRtc tests.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:298", "task": "complete", "source": "commits", "context": "Fix capitalization for edit ", "truth": "link", "typed": "", "kind": ""}
+{"id": "commits:complete:1:299", "task": "complete", "source": "commits", "context": "Update - ter a", "truth": "go 7 07:21:00 -03 2018", "typed": "", "kind": ""}
+{"id": "commits:complete:1:300", "task": "complete", "source": "commits", "context": "Make sure array buff", "truth": "er does not leak across vm.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:301", "task": "complete", "source": "commits", "context": "Co", "truth": "rrect paths that this will work on", "typed": "", "kind": ""}
+{"id": "commits:complete:1:302", "task": "complete", "source": "commits", "context": "Install lpm.h as map.h refe", "truth": "rences it.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:303", "task": "complete", "source": "commits", "context": "Revert \"Removed now NavigationLi", "truth": "nk is imported\"", "typed": "", "kind": ""}
+{"id": "commits:complete:1:304", "task": "complete", "source": "commits", "context": "Refactor activa", "truth": "te function to avoid code duplication", "typed": "", "kind": ""}
+{"id": "commits:complete:1:305", "task": "complete", "source": "commits", "context": "C", "truth": "hange argument name to configurationName", "typed": "", "kind": ""}
+{"id": "commits:complete:1:306", "task": "complete", "source": "commits", "context": "Add s", "truth": "econds and hours exercise", "typed": "", "kind": ""}
+{"id": "commits:complete:1:307", "task": "complete", "source": "commits", "context": "Add link to psiplo", "truth": "t v2.0.0 release", "typed": "", "kind": ""}
+{"id": "commits:complete:1:308", "task": "complete", "source": "commits", "context": "Fix syntax error wi", "truth": "th blueprint", "typed": "", "kind": ""}
+{"id": "commits:complete:1:309", "task": "complete", "source": "commits", "context": "Update c", "truth": "overage link in readme", "typed": "", "kind": ""}
+{"id": "commits:complete:1:310", "task": "complete", "source": "commits", "context": "Add changelog ", "truth": "entry for 4.2", "typed": "", "kind": ""}
+{"id": "commits:complete:1:311", "task": "complete", "source": "commits", "context": "Reduce CMAKE version, not necessar", "truth": "y to be that high", "typed": "", "kind": ""}
+{"id": "commits:complete:1:312", "task": "complete", "source": "commits", "context": "Refactor url attribut", "truth": "e to uri", "typed": "", "kind": ""}
+{"id": "commits:complete:1:313", "task": "complete", "source": "commits", "context": "Improve test coverage for PulsarForm", "truth": "Component", "typed": "", "kind": ""}
+{"id": "commits:complete:1:314", "task": "complete", "source": "commits", "context": "Change broken ", "truth": "link inside badge", "typed": "", "kind": ""}
+{"id": "commits:complete:1:315", "task": "complete", "source": "commits", "context": "Add PySide-style versio", "truth": "n metadata when PyQt4 is present.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:316", "task": "complete", "source": "commits", "context": "Add link ", "truth": "to repo in docs", "typed": "", "kind": ""}
+{"id": "commits:complete:1:317", "task": "complete", "source": "commits", "context": "Reword tree building pro", "truth": "blem and add example tree", "typed": "", "kind": ""}
+{"id": "commits:complete:1:318", "task": "complete", "source": "commits", "context": "Switch to storage 'whit", "truth": "elist' from 'blacklist'", "typed": "", "kind": ""}
+{"id": "commits:complete:1:319", "task": "complete", "source": "commits", "context": "Modify encoding f", "truth": "or open README to prevent ascii errors", "typed": "", "kind": ""}
+{"id": "commits:complete:1:320", "task": "complete", "source": "commits", "context": "Fix incorrect indentat", "truth": "ion messing up PySide", "typed": "", "kind": ""}
+{"id": "commits:complete:1:321", "task": "complete", "source": "commits", "context": "Add initial pyt", "truth": "hon vector interface.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:322", "task": "complete", "source": "commits", "context": "Add tempora", "truth": "ry hack to make teleport work with global Cosmos context", "typed": "", "kind": ""}
+{"id": "commits:complete:1:323", "task": "complete", "source": "commits", "context": "Fix unsupported `headers` ", "truth": "and `status` of undefined", "typed": "", "kind": ""}
+{"id": "commits:complete:1:324", "task": "complete", "source": "commits", "context": "Update dimkarakostas population with a", "truth": "lignmentalphabet", "typed": "", "kind": ""}
+{"id": "commits:complete:1:325", "task": "complete", "source": "commits", "context": "Use a random server port ", "truth": "in the Couchbase sample's tests", "typed": "", "kind": ""}
+{"id": "commits:complete:1:326", "task": "complete", "source": "commits", "context": "Disabl", "truth": "e fluxible logs in production", "typed": "", "kind": ""}
+{"id": "commits:complete:1:327", "task": "complete", "source": "commits", "context": "Update Flight of the Angel", "truth": "s review", "typed": "", "kind": ""}
+{"id": "commits:complete:1:328", "task": "complete", "source": "commits", "context": "Change the url for sc", "truth": "reenshot.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:329", "task": "complete", "source": "commits", "context": "Add info about browse", "truth": "r support", "typed": "", "kind": ""}
+{"id": "commits:complete:1:330", "task": "complete", "source": "commits", "context": "Make a not", "truth": "e about Facebook in the Changelog", "typed": "", "kind": ""}
+{"id": "commits:complete:1:331", "task": "complete", "source": "commits", "context": "Add Ordering and PaginationMixin on Listv", "truth": "iew", "typed": "", "kind": ""}
+{"id": "commits:complete:1:332", "task": "complete", "source": "commits", "context": "Clean up ", "truth": "existing gRPC bridge test (make it like t_tcpmapping.py)", "typed": "", "kind": ""}
+{"id": "commits:complete:1:333", "task": "complete", "source": "commits", "context": "Add migratio", "truth": "ns that fixes pre 1.10 behavior", "typed": "", "kind": ""}
+{"id": "commits:complete:1:334", "task": "complete", "source": "commits", "context": "Add management co", "truth": "mmand to find ccs record cases without delivery form", "typed": "", "kind": ""}
+{"id": "commits:complete:1:335", "task": "complete", "source": "commits", "context": "Use \"npm run\" ins", "truth": "tead of \"npm run-script\"", "typed": "", "kind": ""}
+{"id": "commits:complete:1:336", "task": "complete", "source": "commits", "context": "Add Q", "truth": "ueue skeleton test cases.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:337", "task": "complete", "source": "commits", "context": "Create set", "truth": "h godin quote post", "typed": "", "kind": ""}
+{"id": "commits:complete:1:338", "task": "complete", "source": "commits", "context": "Complete the code to u", "truth": "se the variable replyCount from inside the template string", "typed": "", "kind": ""}
+{"id": "commits:complete:1:339", "task": "complete", "source": "commits", "context": "Update ID to be archi", "truth": "ved company ID", "typed": "", "kind": ""}
+{"id": "commits:complete:1:340", "task": "complete", "source": "commits", "context": "Add codecl", "truth": "imate and fury badges.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:341", "task": "complete", "source": "commits", "context": "Edit Readme to test changes out with local rep", "truth": "os", "typed": "", "kind": ""}
+{"id": "commits:complete:1:342", "task": "complete", "source": "commits", "context": "Use a symbol name for debuggin", "truth": "g.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:343", "task": "complete", "source": "commits", "context": "Update markdown packa", "truth": "ge to 2.3.6", "typed": "", "kind": ""}
+{"id": "commits:complete:1:344", "task": "complete", "source": "commits", "context": "Correct the de", "truth": "scription of a helper function.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:345", "task": "complete", "source": "commits", "context": "Ret", "truth": "urn a promise in the searchModel method", "typed": "", "kind": ""}
+{"id": "commits:complete:1:346", "task": "complete", "source": "commits", "context": "Update site to add news ab", "truth": "out the 0.28 release", "typed": "", "kind": ""}
+{"id": "commits:complete:1:347", "task": "complete", "source": "commits", "context": "Use pyt", "truth": "est.skip so we can check the test wasn't skipped on the CI.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:348", "task": "complete", "source": "commits", "context": "Add relea", "truth": "se notes to /docs for release of 0.67.1", "typed": "", "kind": ""}
+{"id": "commits:complete:1:349", "task": "complete", "source": "commits", "context": "Add environment variable for configu", "truth": "ring logging", "typed": "", "kind": ""}
+{"id": "commits:complete:1:350", "task": "complete", "source": "commits", "context": "Add active class on control if dr", "truth": "opdown is open", "typed": "", "kind": ""}
+{"id": "commits:complete:1:351", "task": "complete", "source": "commits", "context": "Increase timeout in fail-fast interrupt te", "truth": "st", "typed": "", "kind": ""}
+{"id": "commits:complete:1:352", "task": "complete", "source": "commits", "context": "Structure for se", "truth": "nding dummy files", "typed": "", "kind": ""}
+{"id": "commits:complete:1:353", "task": "complete", "source": "commits", "context": "Add instructions for building/using ryu-rfprox", "truth": "y", "typed": "", "kind": ""}
+{"id": "commits:complete:1:354", "task": "complete", "source": "commits", "context": "Fix t", "truth": "est as we now have the address mapping (nested type)", "typed": "", "kind": ""}
+{"id": "commits:complete:1:355", "task": "complete", "source": "commits", "context": "Throw explicit error ", "truth": "when we can't find a skin.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:356", "task": "complete", "source": "commits", "context": "Chan", "truth": "ge logout-url to profile page.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:357", "task": "complete", "source": "commits", "context": "Update script to store the b", "truth": "asename instead of the complete path", "typed": "", "kind": ""}
+{"id": "commits:complete:1:358", "task": "complete", "source": "commits", "context": "Use `open` of props. and close hander call onHideProm", "truth": "oteModal action.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:359", "task": "complete", "source": "commits", "context": "Create tags test. test for create single tag and create tag i", "truth": "n category", "typed": "", "kind": ""}
+{"id": "commits:complete:1:360", "task": "complete", "source": "commits", "context": "Support python 3.7 wi", "truth": "th test_all.sh", "typed": "", "kind": ""}
+{"id": "commits:complete:1:361", "task": "complete", "source": "commits", "context": "Remove a comm", "truth": "ent from docs", "typed": "", "kind": ""}
+{"id": "commits:complete:1:362", "task": "complete", "source": "commits", "context": "Fix bug when \"Show Instances\" action enabled when no selected clas", "truth": "s", "typed": "", "kind": ""}
+{"id": "commits:complete:1:363", "task": "complete", "source": "commits", "context": "Clarify versioning scheme when it comes to bug fixes and f", "truth": "eatures", "typed": "", "kind": ""}
+{"id": "commits:complete:1:364", "task": "complete", "source": "commits", "context": "Move the ", "truth": "closing parenthesis to the next line", "typed": "", "kind": ""}
+{"id": "commits:complete:1:365", "task": "complete", "source": "commits", "context": "Use local variables ", "truth": "instead of globals", "typed": "", "kind": ""}
+{"id": "commits:complete:1:366", "task": "complete", "source": "commits", "context": "Update readme, works", "truth": "tation directory is in master.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:367", "task": "complete", "source": "commits", "context": "Set lat and l", "truth": "ng values", "typed": "", "kind": ""}
+{"id": "commits:complete:1:368", "task": "complete", "source": "commits", "context": "Change the ", "truth": "junk readme to something useful.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:369", "task": "complete", "source": "commits", "context": "Allow path to be e", "truth": "xplicitly set when using what-is-this", "typed": "", "kind": ""}
+{"id": "commits:complete:1:370", "task": "complete", "source": "commits", "context": "Add an extension desc", "truth": "ribing the new D3D renderer chooser behavior in eglGetDisplay.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:371", "task": "complete", "source": "commits", "context": "Disable two failed layout tests while ", "truth": "investigating.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:372", "task": "complete", "source": "commits", "context": "Add Asking for Required Annotations t", "truth": "o blog", "typed": "", "kind": ""}
+{"id": "commits:complete:1:373", "task": "complete", "source": "commits", "context": "Add a text file to describe late", "truth": "st installation", "typed": "", "kind": ""}
+{"id": "commits:complete:1:374", "task": "complete", "source": "commits", "context": "Add Redis GET $LOOKUP pl", "truth": "ugin renamed", "typed": "", "kind": ""}
+{"id": "commits:complete:1:375", "task": "complete", "source": "commits", "context": "Drop unnecessary wrapper e", "truth": "lement in time-machine-links", "typed": "", "kind": ""}
+{"id": "commits:complete:1:376", "task": "complete", "source": "commits", "context": "Add licensing junk to the readm", "truth": "e.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:377", "task": "complete", "source": "commits", "context": "Fix missing require to cor", "truth": "rectly display local time", "typed": "", "kind": ""}
+{"id": "commits:complete:1:378", "task": "complete", "source": "commits", "context": "Send weekly repo", "truth": "rt to aws", "typed": "", "kind": ""}
+{"id": "commits:complete:1:379", "task": "complete", "source": "commits", "context": "Fix a typo in the PR templ", "truth": "ate", "typed": "", "kind": ""}
+{"id": "commits:complete:1:380", "task": "complete", "source": "commits", "context": "Update document and ", "truth": "how to run", "typed": "", "kind": ""}
+{"id": "commits:complete:1:381", "task": "complete", "source": "commits", "context": "Fix typo on HelloWor", "truth": "ld sample.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:382", "task": "complete", "source": "commits", "context": "Rename Modul", "truth": "esCommand to be more appropriate", "typed": "", "kind": ""}
+{"id": "commits:complete:1:383", "task": "complete", "source": "commits", "context": "U", "truth": "se the new jspm API", "typed": "", "kind": ""}
+{"id": "commits:complete:1:384", "task": "complete", "source": "commits", "context": "Add blo", "truth": "g post for 0.59.2", "typed": "", "kind": ""}
+{"id": "commits:complete:1:385", "task": "complete", "source": "commits", "context": "Allow render to take a template different fr", "truth": "om the default one.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:386", "task": "complete", "source": "commits", "context": "Fix async test - return the pro", "truth": "mise", "typed": "", "kind": ""}
+{"id": "commits:complete:1:387", "task": "complete", "source": "commits", "context": "Create a more random fun", "truth": "ction", "typed": "", "kind": ""}
+{"id": "commits:complete:1:388", "task": "complete", "source": "commits", "context": "FIX remove c", "truth": "over from dailyUI article", "typed": "", "kind": ""}
+{"id": "commits:complete:1:389", "task": "complete", "source": "commits", "context": "Add ", "truth": "testcase of error with no space", "typed": "", "kind": ""}
+{"id": "commits:complete:1:390", "task": "complete", "source": "commits", "context": "Add mapping f", "truth": "or table 7", "typed": "", "kind": ""}
+{"id": "commits:complete:1:391", "task": "complete", "source": "commits", "context": "Add an option t", "truth": "o use a Redis credentials url", "typed": "", "kind": ""}
+{"id": "commits:complete:1:392", "task": "complete", "source": "commits", "context": "Create db fo", "truth": "lder in none", "typed": "", "kind": ""}
+{"id": "commits:complete:1:393", "task": "complete", "source": "commits", "context": "Remove adding alias in rea", "truth": "dme.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:394", "task": "complete", "source": "commits", "context": "Update validations so they point to correc", "truth": "t value", "typed": "", "kind": ""}
+{"id": "commits:complete:1:395", "task": "complete", "source": "commits", "context": "U", "truth": "pdate markdown plugin to latest version", "typed": "", "kind": ""}
+{"id": "commits:complete:1:396", "task": "complete", "source": "commits", "context": "Rename for clarity and stop ex", "truth": "porting", "typed": "", "kind": ""}
+{"id": "commits:complete:1:397", "task": "complete", "source": "commits", "context": "Add readme file in the .Net Br", "truth": "idge", "typed": "", "kind": ""}
+{"id": "commits:complete:1:398", "task": "complete", "source": "commits", "context": "Add ", "truth": "link to BERG Cloud Remote", "typed": "", "kind": ""}
+{"id": "commits:complete:1:399", "task": "complete", "source": "commits", "context": "Test now draws closed cards from right", "truth": "now", "typed": "", "kind": ""}
+{"id": "commits:complete:1:400", "task": "complete", "source": "commits", "context": "Ma", "truth": "ke ESLint config file compatible with ES5", "typed": "", "kind": ""}
+{"id": "commits:complete:1:401", "task": "complete", "source": "commits", "context": "Remove unused parameters in typescript t", "truth": "est file", "typed": "", "kind": ""}
+{"id": "commits:complete:1:402", "task": "complete", "source": "commits", "context": "Add $ before comma", "truth": "nd-line commands.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:403", "task": "complete", "source": "commits", "context": "Set gre", "truth": "eting defaults to null", "typed": "", "kind": ""}
+{"id": "commits:complete:1:404", "task": "complete", "source": "commits", "context": "Write error if no matching g", "truth": "ifs are found", "typed": "", "kind": ""}
+{"id": "commits:complete:1:405", "task": "complete", "source": "commits", "context": "Update django-dbbacku", "truth": "p for 1.11 support", "typed": "", "kind": ""}
+{"id": "commits:complete:1:406", "task": "complete", "source": "commits", "context": "Update docum", "truth": "entation on how to build, start, and stop.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:407", "task": "complete", "source": "commits", "context": "Update dependency pytyp", "truth": "e to v2019.8.9", "typed": "", "kind": ""}
+{"id": "commits:complete:1:408", "task": "complete", "source": "commits", "context": "Make Search Panels o", "truth": "ther than the first one closable", "typed": "", "kind": ""}
+{"id": "commits:complete:1:409", "task": "complete", "source": "commits", "context": "Add Travis status to pr", "truth": "oject.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:410", "task": "complete", "source": "commits", "context": "Cha", "truth": "nge 'not implemented' log INFO to ERROR", "typed": "", "kind": ""}
+{"id": "commits:complete:1:411", "task": "complete", "source": "commits", "context": "Use normal button for se", "truth": "lect workspace button (SAAS-1389)", "typed": "", "kind": ""}
+{"id": "commits:complete:1:412", "task": "complete", "source": "commits", "context": "Add readme with some initi", "truth": "al notes", "typed": "", "kind": ""}
+{"id": "commits:complete:1:413", "task": "complete", "source": "commits", "context": "Make sql-template-strings types compa", "truth": "tibly with PG", "typed": "", "kind": ""}
+{"id": "commits:complete:1:414", "task": "complete", "source": "commits", "context": "Fix bug ", "truth": "on Normal Textfield", "typed": "", "kind": ""}
+{"id": "commits:complete:1:415", "task": "complete", "source": "commits", "context": "Add link to paper ", "truth": "and fix some typos", "typed": "", "kind": ""}
+{"id": "commits:complete:1:416", "task": "complete", "source": "commits", "context": "Update instructions for fla", "truth": "ttening marriage abroad outcomes for a country", "typed": "", "kind": ""}
+{"id": "commits:complete:1:417", "task": "complete", "source": "commits", "context": "Make a variable out of the refresh timeout ", "truth": "for testing purposes", "typed": "", "kind": ""}
+{"id": "commits:complete:1:418", "task": "complete", "source": "commits", "context": "Add silly test for empt", "truth": "y exception to get coverage", "typed": "", "kind": ""}
+{"id": "commits:complete:1:419", "task": "complete", "source": "commits", "context": "Upd", "truth": "ate dependency pylint to v2.14.2", "typed": "", "kind": ""}
+{"id": "commits:complete:1:420", "task": "complete", "source": "commits", "context": "Fix issue where ", "truth": "sagemaker run ids break run queues", "typed": "", "kind": ""}
+{"id": "commits:complete:1:421", "task": "complete", "source": "commits", "context": "Add the POST method ", "truth": "for /images and /reports", "typed": "", "kind": ""}
+{"id": "commits:complete:1:422", "task": "complete", "source": "commits", "context": "Update flake8_docstrings from 1.3.0 t", "truth": "o 1.4.0", "typed": "", "kind": ""}
+{"id": "commits:complete:1:423", "task": "complete", "source": "commits", "context": "Set interval to 5 sec", "truth": "onds instead of 10", "typed": "", "kind": ""}
+{"id": "commits:complete:1:424", "task": "complete", "source": "commits", "context": "Bump py from ", "truth": "1.4.29 to 1.10.0", "typed": "", "kind": ""}
+{"id": "commits:complete:1:425", "task": "complete", "source": "commits", "context": "Update icon font name to 'ic", "truth": "omoon'", "typed": "", "kind": ""}
+{"id": "commits:complete:1:426", "task": "complete", "source": "commits", "context": "Add test for n", "truth": "once generation", "typed": "", "kind": ""}
+{"id": "commits:complete:1:427", "task": "complete", "source": "commits", "context": "Use location.pathname as a key for trans", "truth": "ition", "typed": "", "kind": ""}
+{"id": "commits:complete:1:428", "task": "complete", "source": "commits", "context": "Add gif to ma", "truth": "ke a devop happy", "typed": "", "kind": ""}
+{"id": "commits:complete:1:429", "task": "complete", "source": "commits", "context": "Add `ipython`, `ipdb` ", "truth": "and `django-polymorphic`", "typed": "", "kind": ""}
+{"id": "commits:complete:1:430", "task": "complete", "source": "commits", "context": "Use output_dir, not ha", "truth": "rd-coded dir name", "typed": "", "kind": ""}
+{"id": "commits:complete:1:431", "task": "complete", "source": "commits", "context": "Use non utf8 buffer to help catch decoding errors e.g When using a utf8 string buffer we could store the buffer as a utf8 string and te", "truth": "sts would pass. If you then tried to encode/decode an image you'", "typed": "", "kind": ""}
+{"id": "commits:complete:1:432", "task": "complete", "source": "commits", "context": "Add logic for password input validat", "truth": "ion", "typed": "", "kind": ""}
+{"id": "commits:complete:1:433", "task": "complete", "source": "commits", "context": "Switch to 3r", "truth": "d party packaged pinocchio", "typed": "", "kind": ""}
+{"id": "commits:complete:1:434", "task": "complete", "source": "commits", "context": "Use the environment in envlist instead of the c", "truth": "ontant py27", "typed": "", "kind": ""}
+{"id": "commits:complete:1:435", "task": "complete", "source": "commits", "context": "Add co", "truth": "mpile-step to debug flow", "typed": "", "kind": ""}
+{"id": "commits:complete:1:436", "task": "complete", "source": "commits", "context": "Fix cel", "truth": "ery task for industry indexes by adding missing field", "typed": "", "kind": ""}
+{"id": "commits:complete:1:437", "task": "complete", "source": "commits", "context": "Add usedPe", "truth": "rcentage to drives. Add cores to serverinfo", "typed": "", "kind": ""}
+{"id": "commits:complete:1:438", "task": "complete", "source": "commits", "context": "Set a m", "truth": "ax length for worksheet name", "typed": "", "kind": ""}
+{"id": "commits:complete:1:439", "task": "complete", "source": "commits", "context": "Bump pytest-m", "truth": "ock from 1.12.1 to 1.13.0", "typed": "", "kind": ""}
+{"id": "commits:complete:1:440", "task": "complete", "source": "commits", "context": "Use .string so we keep wi", "truth": "thin BS parse tree", "typed": "", "kind": ""}
+{"id": "commits:complete:1:441", "task": "complete", "source": "commits", "context": "Add a little better explanation ", "truth": "on purpose", "typed": "", "kind": ""}
+{"id": "commits:complete:1:442", "task": "complete", "source": "commits", "context": "Use `CPP_TE", "truth": "ST` instead of `add_plugintest`", "typed": "", "kind": ""}
+{"id": "commits:complete:1:443", "task": "complete", "source": "commits", "context": "Update black from 21.4b2 to ", "truth": "21.5b0", "typed": "", "kind": ""}
+{"id": "commits:complete:1:444", "task": "complete", "source": "commits", "context": "Add default credentials and managemen", "truth": "t page", "typed": "", "kind": ""}
+{"id": "commits:complete:1:445", "task": "complete", "source": "commits", "context": "Add tool to f", "truth": "ix up parsing tables", "typed": "", "kind": ""}
+{"id": "commits:complete:1:446", "task": "complete", "source": "commits", "context": "Document reduced RMI interop with older servers afte", "truth": "r java-9 related changes", "typed": "", "kind": ""}
+{"id": "commits:complete:1:447", "task": "complete", "source": "commits", "context": "Add a MAPPI", "truth": "NG table to remove duplicated loop logic", "typed": "", "kind": ""}
+{"id": "commits:complete:1:448", "task": "complete", "source": "commits", "context": "Use M", "truth": "ETA.SERVER_NAME in template view. ...", "typed": "", "kind": ""}
+{"id": "commits:complete:1:449", "task": "complete", "source": "commits", "context": "Add test for Autolinker.matcher.Mat", "truth": "cher in browser", "typed": "", "kind": ""}
+{"id": "commits:complete:1:450", "task": "complete", "source": "commits", "context": "Change rate of retroen re", "truth": "action based on degeneracy", "typed": "", "kind": ""}
+{"id": "commits:complete:1:451", "task": "complete", "source": "commits", "context": "Add API for deri", "truth": "vative, vector root", "typed": "", "kind": ""}
+{"id": "commits:complete:1:452", "task": "complete", "source": "commits", "context": "Fix issue with ba", "truth": "se input class", "typed": "", "kind": ""}
+{"id": "commits:complete:1:453", "task": "complete", "source": "commits", "context": "U", "truth": "se relative url for logfile", "typed": "", "kind": ""}
+{"id": "commits:complete:1:454", "task": "complete", "source": "commits", "context": "Fix the build after Clang r183989: now clang", "truth": "Driver depends on LLVMOption", "typed": "", "kind": ""}
+{"id": "commits:complete:1:455", "task": "complete", "source": "commits", "context": "Add __dictionary__ to amorphic", "truth": "Static's definition", "typed": "", "kind": ""}
+{"id": "commits:complete:1:456", "task": "complete", "source": "commits", "context": "Test Keyv is an instan", "truth": "ce of Keyv", "typed": "", "kind": ""}
+{"id": "commits:complete:1:457", "task": "complete", "source": "commits", "context": "Fix min. iOS version s", "truth": "upport documentation.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:458", "task": "complete", "source": "commits", "context": "Update screen shot an", "truth": "d description about webtailrc", "typed": "", "kind": ""}
+{"id": "commits:complete:1:459", "task": "complete", "source": "commits", "context": "Add instruct", "truth": "ions - same as Vim plugin", "typed": "", "kind": ""}
+{"id": "commits:complete:1:460", "task": "complete", "source": "commits", "context": "Update sqlalchemy-utils ", "truth": "from 0.32.14 to 0.32.16", "typed": "", "kind": ""}
+{"id": "commits:complete:1:461", "task": "complete", "source": "commits", "context": "Update readme to include new d", "truth": "escription.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:462", "task": "complete", "source": "commits", "context": "Remove redundant injection in header entry d", "truth": "irctive.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:463", "task": "complete", "source": "commits", "context": "Ad", "truth": "d a dependency on docker-compose", "typed": "", "kind": ""}
+{"id": "commits:complete:1:464", "task": "complete", "source": "commits", "context": "Add controller ", "truth": "function for status codes", "typed": "", "kind": ""}
+{"id": "commits:complete:1:465", "task": "complete", "source": "commits", "context": "Add bit to readme about dealing wi", "truth": "th large number of identities", "typed": "", "kind": ""}
+{"id": "commits:complete:1:466", "task": "complete", "source": "commits", "context": "Clean up logout method c", "truth": "all.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:467", "task": "complete", "source": "commits", "context": "Add te", "truth": "st for invalid series in `episodesByAirDate`", "typed": "", "kind": ""}
+{"id": "commits:complete:1:468", "task": "complete", "source": "commits", "context": "Add request index page tes", "truth": "t.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:469", "task": "complete", "source": "commits", "context": "Update docs to version ", "truth": "v0.17.0", "typed": "", "kind": ""}
+{"id": "commits:complete:1:470", "task": "complete", "source": "commits", "context": "Remove unneeded components fro", "truth": "m home page", "typed": "", "kind": ""}
+{"id": "commits:complete:1:471", "task": "complete", "source": "commits", "context": "Add simpl", "truth": "e temp test (POSTAGE-23)", "typed": "", "kind": ""}
+{"id": "commits:complete:1:472", "task": "complete", "source": "commits", "context": "Update Flask-Scr", "truth": "ipt docs for new testing setup", "typed": "", "kind": ""}
+{"id": "commits:complete:1:473", "task": "complete", "source": "commits", "context": "Add migration gu", "truth": "ide for govuk-lint", "typed": "", "kind": ""}
+{"id": "commits:complete:1:474", "task": "complete", "source": "commits", "context": "Make s", "truth": "ure to include migrations! :hurtrealbad:", "typed": "", "kind": ""}
+{"id": "commits:complete:1:475", "task": "complete", "source": "commits", "context": "Update the license header text fil", "truth": "e.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:476", "task": "complete", "source": "commits", "context": "Fix [MAILWEB-950] show trashed message ", "truth": "not themed - bad color", "typed": "", "kind": ""}
+{"id": "commits:complete:1:477", "task": "complete", "source": "commits", "context": "Up", "truth": "date MarkupSafe to fix build error in ReadTheDocs", "typed": "", "kind": ""}
+{"id": "commits:complete:1:478", "task": "complete", "source": "commits", "context": "Fix release ve", "truth": "rsion to 0.4.2", "typed": "", "kind": ""}
+{"id": "commits:complete:1:479", "task": "complete", "source": "commits", "context": "Add script for sen", "truth": "ding sense info to azure table storage", "typed": "", "kind": ""}
+{"id": "commits:complete:1:480", "task": "complete", "source": "commits", "context": "Allow people to us", "truth": "e chardet 3", "typed": "", "kind": ""}
+{"id": "commits:complete:1:481", "task": "complete", "source": "commits", "context": "Add mini project description to ", "truth": "readme", "typed": "", "kind": ""}
+{"id": "commits:complete:1:482", "task": "complete", "source": "commits", "context": "Use firebase d", "truth": "ata instead of simply array.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:483", "task": "complete", "source": "commits", "context": "Save fix start position and add method to reset p", "truth": "layer on this position", "typed": "", "kind": ""}
+{"id": "commits:complete:1:484", "task": "complete", "source": "commits", "context": "Disable graphing ", "truth": "unit tests until we fix logger.error conditions", "typed": "", "kind": ""}
+{"id": "commits:complete:1:485", "task": "complete", "source": "commits", "context": "Add la", "truth": "belling for dishes on grubhub", "typed": "", "kind": ""}
+{"id": "commits:complete:1:486", "task": "complete", "source": "commits", "context": "Make s", "truth": "ure the tail subprocess does not actually list any prior records", "typed": "", "kind": ""}
+{"id": "commits:complete:1:487", "task": "complete", "source": "commits", "context": "Change some information ", "truth": "on the readme", "typed": "", "kind": ""}
+{"id": "commits:complete:1:488", "task": "complete", "source": "commits", "context": "Check wh", "truth": "ether Azure CLI is in ARM mode", "typed": "", "kind": ""}
+{"id": "commits:complete:1:489", "task": "complete", "source": "commits", "context": "Add owners cli", "truth": "ent to depot_tools.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:490", "task": "complete", "source": "commits", "context": "Remove Nth Nod", "truth": "e From End of List 58ms should be more optimal", "typed": "", "kind": ""}
+{"id": "commits:complete:1:491", "task": "complete", "source": "commits", "context": "Update libs", "truth": "ass from 0.11.1 to 0.12.0", "typed": "", "kind": ""}
+{"id": "commits:complete:1:492", "task": "complete", "source": "commits", "context": "Bump vers", "truth": "ion number for future release.", "typed": "", "kind": ""}
+{"id": "commits:complete:1:493", "task": "complete", "source": "commits", "context": "Add DART client to d", "truth": "ocs", "typed": "", "kind": ""}
+{"id": "commits:complete:1:494", "task": "complete", "source": "commits", "context": "Add ", "truth": "beginnings of Docker guide", "typed": "", "kind": ""}
+{"id": "commits:complete:1:495", "task": "complete", "source": "commits", "context": "Add Moya 11 to 12 migration gu", "truth": "ide", "typed": "", "kind": ""}
+{"id": "commits:complete:1:496", "task": "complete", "source": "commits", "context": "Ad", "truth": "d a new page for slides", "typed": "", "kind": ""}
+{"id": "commits:complete:1:497", "task": "complete", "source": "commits", "context": "Clean ", "truth": "up the info a bit", "typed": "", "kind": ""}
+{"id": "commits:complete:1:498", "task": "complete", "source": "commits", "context": "Add main function of the rail system optimize", "truth": "r", "typed": "", "kind": ""}
+{"id": "commits:complete:1:499", "task": "complete", "source": "commits", "context": "Add QuerySet manager, for implementing chainab", "truth": "le filters.", "typed": "", "kind": ""}

@@ -1,0 +1,715 @@
+{"id": "commit-typos:fix:2:0", "task": "fix", "source": "commit-typos", "context": "Issuet is a self-hosted issue tracker. It's build ", "truth": "built", "typed": "build", "kind": "real"}
+{"id": "commit-typos:fix:2:1", "task": "fix", "source": "commit-typos", "context": "Issuet is a self-hosted issue ", "truth": "issue", "typed": "issue", "kind": ""}
+{"id": "commit-typos:fix:2:2", "task": "fix", "source": "commit-typos", "context": "* `source` - Path to file or diretory ", "truth": "directory", "typed": "diretory", "kind": "real"}
+{"id": "commit-typos:fix:2:3", "task": "fix", "source": "commit-typos", "context": "* `source` - Path to file or directory on ", "truth": "on", "typed": "on", "kind": ""}
+{"id": "commit-typos:fix:2:4", "task": "fix", "source": "commit-typos", "context": "`@Override` can be ommitted ", "truth": "omitted", "typed": "ommitted", "kind": "real"}
+{"id": "commit-typos:fix:2:5", "task": "fix", "source": "commit-typos", "context": "`@Override` can ", "truth": "can", "typed": "can", "kind": ""}
+{"id": "commit-typos:fix:2:6", "task": "fix", "source": "commit-typos", "context": "This is hosted on GitHub so if my computer karks ", "truth": "carks", "typed": "karks", "kind": "real"}
+{"id": "commit-typos:fix:2:7", "task": "fix", "source": "commit-typos", "context": "This is hosted ", "truth": "hosted", "typed": "hosted", "kind": ""}
+{"id": "commit-typos:fix:2:8", "task": "fix", "source": "commit-typos", "context": "Aptos provides a fully supported TypeScript SDK with the source code in the [Aptos-core GitHub](https://github.com/aptos-labs/aptos-core/tree/main/ecosystem/typescript/sdk) repository. Much of the functionality of the Typescript SDK can be found in the [Rust](../rust-sdk.md) and [Python](../python-sdk.md) SDKs. Nevertheless, Aptos strongly encourages you to use the Typescript SDK for app development whnever ", "truth": "whenever", "typed": "whnever", "kind": "real"}
+{"id": "commit-typos:fix:2:9", "task": "fix", "source": "commit-typos", "context": "Aptos provides a fully supported TypeScript SDK with the source code in the [Aptos-core GitHub](https://github.com/aptos-labs/aptos-core/tree/main/ecosystem/typescript/sdk) repository. Much of the functionality of the Typescript SDK can be ", "truth": "be", "typed": "be", "kind": ""}
+{"id": "commit-typos:fix:2:10", "task": "fix", "source": "commit-typos", "context": "Specfications ", "truth": "Specifications", "typed": "Specfications", "kind": "real"}
+{"id": "commit-typos:fix:2:11", "task": "fix", "source": "commit-typos", "context": "Specifications are ", "truth": "are", "typed": "are", "kind": ""}
+{"id": "commit-typos:fix:2:12", "task": "fix", "source": "commit-typos", "context": "title: Lighning ", "truth": "Lightning", "typed": "Lighning", "kind": "real"}
+{"id": "commit-typos:fix:2:13", "task": "fix", "source": "commit-typos", "context": "- Verify you're runing ", "truth": "running", "typed": "runing", "kind": "real"}
+{"id": "commit-typos:fix:2:14", "task": "fix", "source": "commit-typos", "context": "- Verify you're running the latest ", "truth": "latest", "typed": "latest", "kind": ""}
+{"id": "commit-typos:fix:2:15", "task": "fix", "source": "commit-typos", "context": "For good measure, we also added a new advanced glass BRDF ", "truth": "BSDF", "typed": "BRDF", "kind": "real"}
+{"id": "commit-typos:fix:2:16", "task": "fix", "source": "commit-typos", "context": "For good measure, we also added a new advanced glass BSDF and a state-of-the-art metal BRDF based on recent research (both also available as OSL closures). You can see examples of these new BRDFs in the release ", "truth": "release", "typed": "release", "kind": ""}
+{"id": "commit-typos:fix:2:17", "task": "fix", "source": "commit-typos", "context": "> An interactive demonstration of the Candidate Elimination Algorith ", "truth": "Algorithm", "typed": "Algorith", "kind": "real"}
+{"id": "commit-typos:fix:2:18", "task": "fix", "source": "commit-typos", "context": "> An interactive demonstration of the Candidate Elimination ", "truth": "Elimination", "typed": "Elimination", "kind": ""}
+{"id": "commit-typos:fix:2:19", "task": "fix", "source": "commit-typos", "context": "# Make strings collectable with gettext tools, but don't trnslate ", "truth": "translate", "typed": "trnslate", "kind": "real"}
+{"id": "commit-typos:fix:2:20", "task": "fix", "source": "commit-typos", "context": "# Make ", "truth": "Make", "typed": "Make", "kind": ""}
+{"id": "commit-typos:fix:2:21", "task": "fix", "source": "commit-typos", "context": "1. After deploying the Mendix Application to IBM Bluemix and signing-in in your Example application, verify that the IBM Bluemix services are recognized byt ", "truth": "by", "typed": "byt", "kind": "real"}
+{"id": "commit-typos:fix:2:22", "task": "fix", "source": "commit-typos", "context": "1. After deploying the Mendix Application to IBM Bluemix and signing-in in your Example application, verify ", "truth": "verify", "typed": "verify", "kind": ""}
+{"id": "commit-typos:fix:2:23", "task": "fix", "source": "commit-typos", "context": "CREATE DATABAESE ", "truth": "DATABASE", "typed": "DATABAESE", "kind": "real"}
+{"id": "commit-typos:fix:2:24", "task": "fix", "source": "commit-typos", "context": "CREATE ", "truth": "CREATE", "typed": "CREATE", "kind": ""}
+{"id": "commit-typos:fix:2:25", "task": "fix", "source": "commit-typos", "context": "### Was ", "truth": "What", "typed": "Was", "kind": "real"}
+{"id": "commit-typos:fix:2:26", "task": "fix", "source": "commit-typos", "context": "### What was ", "truth": "was", "typed": "was", "kind": ""}
+{"id": "commit-typos:fix:2:27", "task": "fix", "source": "commit-typos", "context": "* Dropped compatiblity ", "truth": "compatibility", "typed": "compatiblity", "kind": "real"}
+{"id": "commit-typos:fix:2:28", "task": "fix", "source": "commit-typos", "context": "* Dropped ", "truth": "Dropped", "typed": "Dropped", "kind": ""}
+{"id": "commit-typos:fix:2:29", "task": "fix", "source": "commit-typos", "context": "Dit is een spel om de \"stomme\" media punten van onze politic ", "truth": "politici", "typed": "politic", "kind": "real"}
+{"id": "commit-typos:fix:2:30", "task": "fix", "source": "commit-typos", "context": "Dit is een spel om de ", "truth": "de", "typed": "de", "kind": ""}
+{"id": "commit-typos:fix:2:31", "task": "fix", "source": "commit-typos", "context": "This is the ESLint base configuration use ", "truth": "used", "typed": "use", "kind": "real"}
+{"id": "commit-typos:fix:2:32", "task": "fix", "source": "commit-typos", "context": "This is the ESLint base configuration used by Netconomy for our ", "truth": "our", "typed": "our", "kind": ""}
+{"id": "commit-typos:fix:2:33", "task": "fix", "source": "commit-typos", "context": "* Tells how a module is to be deployed. Either my ", "truth": "by", "typed": "my", "kind": "real"}
+{"id": "commit-typos:fix:2:34", "task": "fix", "source": "commit-typos", "context": "* Tells how a module is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "commit-typos:fix:2:35", "task": "fix", "source": "commit-typos", "context": "The following sample demonstrates peristing ", "truth": "persisting", "typed": "peristing", "kind": "real"}
+{"id": "commit-typos:fix:2:36", "task": "fix", "source": "commit-typos", "context": "The following sample ", "truth": "sample", "typed": "sample", "kind": ""}
+{"id": "commit-typos:fix:2:37", "task": "fix", "source": "commit-typos", "context": "// This is not a proper has ", "truth": "hash", "typed": "has", "kind": "real"}
+{"id": "commit-typos:fix:2:38", "task": "fix", "source": "commit-typos", "context": "// This is not ", "truth": "not", "typed": "not", "kind": ""}
+{"id": "commit-typos:fix:2:39", "task": "fix", "source": "commit-typos", "context": "The client scripts are build ", "truth": "built", "typed": "build", "kind": "real"}
+{"id": "commit-typos:fix:2:40", "task": "fix", "source": "commit-typos", "context": "The client scripts are ", "truth": "are", "typed": "are", "kind": ""}
+{"id": "commit-typos:fix:2:41", "task": "fix", "source": "commit-typos", "context": "All the content is perserved ", "truth": "preserved", "typed": "perserved", "kind": "real"}
+{"id": "commit-typos:fix:2:42", "task": "fix", "source": "commit-typos", "context": "All the content is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "commit-typos:fix:2:43", "task": "fix", "source": "commit-typos", "context": "Docker container for runing ", "truth": "running", "typed": "runing", "kind": "real"}
+{"id": "commit-typos:fix:2:44", "task": "fix", "source": "commit-typos", "context": "Docker container for running a [Deluge](http://deluge-torrent.org/) daemon ", "truth": "daemon", "typed": "daemon", "kind": ""}
+{"id": "commit-typos:fix:2:45", "task": "fix", "source": "commit-typos", "context": "Providers are installed the same was ", "truth": "way", "typed": "was", "kind": "real"}
+{"id": "commit-typos:fix:2:46", "task": "fix", "source": "commit-typos", "context": "Providers are installed the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:47", "task": "fix", "source": "commit-typos", "context": "- [ ] Definitnion ", "truth": "Definition", "typed": "Definitnion", "kind": "real"}
+{"id": "commit-typos:fix:2:48", "task": "fix", "source": "commit-typos", "context": "- [ ] Definition header ", "truth": "header", "typed": "header", "kind": ""}
+{"id": "commit-typos:fix:2:49", "task": "fix", "source": "commit-typos", "context": "For example, a year can be defined as 366 days, 365 days, 365.25 days, 12 months, or 52 weeks. Trying to convert years to days makes no sense without context. It is much better to use `moment#diff` for calculating days or years between two moments that ", "truth": "than", "typed": "that", "kind": "real"}
+{"id": "commit-typos:fix:2:50", "task": "fix", "source": "commit-typos", "context": "For example, a year can be defined as 366 days, 365 days, 365.25 days, 12 months, or 52 weeks. Trying to convert years to days makes ", "truth": "makes", "typed": "makes", "kind": ""}
+{"id": "commit-typos:fix:2:51", "task": "fix", "source": "commit-typos", "context": "Krewe du Moon will compete in this galatic ", "truth": "galactic", "typed": "galatic", "kind": "real"}
+{"id": "commit-typos:fix:2:52", "task": "fix", "source": "commit-typos", "context": "Krewe ", "truth": "Krewe", "typed": "Krewe", "kind": ""}
+{"id": "commit-typos:fix:2:53", "task": "fix", "source": "commit-typos", "context": "An Observable if ", "truth": "is", "typed": "if", "kind": "real"}
+{"id": "commit-typos:fix:2:54", "task": "fix", "source": "commit-typos", "context": "An Observable is created by specifying a factory, which produces the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:55", "task": "fix", "source": "commit-typos", "context": "* Here you can specify how mails ", "truth": "emails", "typed": "mails", "kind": "real"}
+{"id": "commit-typos:fix:2:56", "task": "fix", "source": "commit-typos", "context": "* Here you can ", "truth": "can", "typed": "can", "kind": ""}
+{"id": "commit-typos:fix:2:57", "task": "fix", "source": "commit-typos", "context": "Returns `true` is ", "truth": "if", "typed": "is", "kind": "real"}
+{"id": "commit-typos:fix:2:58", "task": "fix", "source": "commit-typos", "context": "Returns `true` if `n` is _probably_ prime. Returns `false` otherwise. `n` can ", "truth": "can", "typed": "can", "kind": ""}
+{"id": "commit-typos:fix:2:59", "task": "fix", "source": "commit-typos", "context": "For custom genomes, the rule of thub ", "truth": "thumb", "typed": "thub", "kind": "real"}
+{"id": "commit-typos:fix:2:60", "task": "fix", "source": "commit-typos", "context": "For custom genomes, the rule of thumb is to multiply the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:61", "task": "fix", "source": "commit-typos", "context": "* [ ] Add the entry in the appropriate section (Bug Fix / Nw ", "truth": "New", "typed": "Nw", "kind": "real"}
+{"id": "commit-typos:fix:2:62", "task": "fix", "source": "commit-typos", "context": "* [ ] Add the entry in the appropriate ", "truth": "appropriate", "typed": "appropriate", "kind": ""}
+{"id": "commit-typos:fix:2:63", "task": "fix", "source": "commit-typos", "context": "is primarilly ", "truth": "primarily", "typed": "primarilly", "kind": "real"}
+{"id": "commit-typos:fix:2:64", "task": "fix", "source": "commit-typos", "context": "is primarily for support of LSHNearestNeighborIndex ", "truth": "LSHNearestNeighborIndex", "typed": "LSHNearestNeighborIndex", "kind": ""}
+{"id": "commit-typos:fix:2:65", "task": "fix", "source": "commit-typos", "context": "- stop bootstraping ", "truth": "bootstrapping", "typed": "bootstraping", "kind": "real"}
+{"id": "commit-typos:fix:2:66", "task": "fix", "source": "commit-typos", "context": "- stop bootstrapping new ", "truth": "new", "typed": "new", "kind": ""}
+{"id": "commit-typos:fix:2:67", "task": "fix", "source": "commit-typos", "context": "After installing this package and runing ", "truth": "running", "typed": "runing", "kind": "real"}
+{"id": "commit-typos:fix:2:68", "task": "fix", "source": "commit-typos", "context": "After installing this package ", "truth": "package", "typed": "package", "kind": ""}
+{"id": "commit-typos:fix:2:69", "task": "fix", "source": "commit-typos", "context": "Because this package need ", "truth": "needs", "typed": "need", "kind": "real"}
+{"id": "commit-typos:fix:2:70", "task": "fix", "source": "commit-typos", "context": "Because this ", "truth": "this", "typed": "this", "kind": ""}
+{"id": "commit-typos:fix:2:71", "task": "fix", "source": "commit-typos", "context": "This will generate the new font files int ", "truth": "in", "typed": "int", "kind": "real"}
+{"id": "commit-typos:fix:2:72", "task": "fix", "source": "commit-typos", "context": "This will generate the new font files in the `build` folder. You can now install these fonts ", "truth": "fonts", "typed": "fonts", "kind": ""}
+{"id": "commit-typos:fix:2:73", "task": "fix", "source": "commit-typos", "context": "- Verify you're runing ", "truth": "running", "typed": "runing", "kind": "real"}
+{"id": "commit-typos:fix:2:74", "task": "fix", "source": "commit-typos", "context": "- Verify you're running the latest version by ", "truth": "by", "typed": "by", "kind": ""}
+{"id": "commit-typos:fix:2:75", "task": "fix", "source": "commit-typos", "context": "Michael Mangianello ", "truth": "Manganiello", "typed": "Mangianello", "kind": "real"}
+{"id": "commit-typos:fix:2:76", "task": "fix", "source": "commit-typos", "context": "Michael ", "truth": "Michael", "typed": "Michael", "kind": ""}
+{"id": "commit-typos:fix:2:77", "task": "fix", "source": "commit-typos", "context": "* Block ", "truth": "Black", "typed": "Block", "kind": "real"}
+{"id": "commit-typos:fix:2:78", "task": "fix", "source": "commit-typos", "context": "* Black - Cannot be ", "truth": "be", "typed": "be", "kind": ""}
+{"id": "commit-typos:fix:2:79", "task": "fix", "source": "commit-typos", "context": "A discrimant ", "truth": "discriminant", "typed": "discrimant", "kind": "real"}
+{"id": "commit-typos:fix:2:80", "task": "fix", "source": "commit-typos", "context": "A discriminant value is present more than ", "truth": "than", "typed": "than", "kind": ""}
+{"id": "commit-typos:fix:2:81", "task": "fix", "source": "commit-typos", "context": "Common use cases for tunneling ", "truth": "tunnelling", "typed": "tunneling", "kind": "real"}
+{"id": "commit-typos:fix:2:82", "task": "fix", "source": "commit-typos", "context": "Common use ", "truth": "use", "typed": "use", "kind": ""}
+{"id": "commit-typos:fix:2:83", "task": "fix", "source": "commit-typos", "context": "* If needed, have a loot ", "truth": "look", "typed": "loot", "kind": "real"}
+{"id": "commit-typos:fix:2:84", "task": "fix", "source": "commit-typos", "context": "* If ", "truth": "If", "typed": "If", "kind": ""}
+{"id": "commit-typos:fix:2:85", "task": "fix", "source": "commit-typos", "context": "* Class used to mark an erroreous ", "truth": "erroneous", "typed": "erroreous", "kind": "real"}
+{"id": "commit-typos:fix:2:86", "task": "fix", "source": "commit-typos", "context": "* Class used to mark ", "truth": "mark", "typed": "mark", "kind": ""}
+{"id": "commit-typos:fix:2:87", "task": "fix", "source": "commit-typos", "context": "* An annotation to hold the groovydoc for the annotated element at runtime, we can ", "truth": "call", "typed": "can", "kind": "real"}
+{"id": "commit-typos:fix:2:88", "task": "fix", "source": "commit-typos", "context": "* An annotation to hold the groovydoc for the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:89", "task": "fix", "source": "commit-typos", "context": "8. Customize your cartoset project, adding some css styles and givint ", "truth": "giving", "typed": "givint", "kind": "real"}
+{"id": "commit-typos:fix:2:90", "task": "fix", "source": "commit-typos", "context": "8. Customize your cartoset project, adding some css styles ", "truth": "styles", "typed": "styles", "kind": ""}
+{"id": "commit-typos:fix:2:91", "task": "fix", "source": "commit-typos", "context": "$uploadHandler->addRule('imageratio', ['ratio' => 1], '{label} should be a sqare ", "truth": "square", "typed": "sqare", "kind": "real"}
+{"id": "commit-typos:fix:2:92", "task": "fix", "source": "commit-typos", "context": "$uploadHandler->addRule('imageratio', ['ratio' => 1], '{label} should ", "truth": "should", "typed": "should", "kind": ""}
+{"id": "commit-typos:fix:2:93", "task": "fix", "source": "commit-typos", "context": "go-md2man - Convert mardown ", "truth": "markdown", "typed": "mardown", "kind": "real"}
+{"id": "commit-typos:fix:2:94", "task": "fix", "source": "commit-typos", "context": "go-md2man - Convert markdown files ", "truth": "files", "typed": "files", "kind": ""}
+{"id": "commit-typos:fix:2:95", "task": "fix", "source": "commit-typos", "context": "This packages ", "truth": "package", "typed": "packages", "kind": "real"}
+{"id": "commit-typos:fix:2:96", "task": "fix", "source": "commit-typos", "context": "This ", "truth": "This", "typed": "This", "kind": ""}
+{"id": "commit-typos:fix:2:97", "task": "fix", "source": "commit-typos", "context": "Windows doesnt care about standarts ", "truth": "standards", "typed": "standarts", "kind": "real"}
+{"id": "commit-typos:fix:2:98", "task": "fix", "source": "commit-typos", "context": "Windows doesnt care about standards - M$ lives in ther own magic world with rainbows and ponies. Therefore, you will feel PAIN in your ass if you even try to develop native ", "truth": "native", "typed": "native", "kind": ""}
+{"id": "commit-typos:fix:2:99", "task": "fix", "source": "commit-typos", "context": "With an increased agility, tanks holding the flag will be able to move further away from their pursuer or will be able to turn faster increasing a tank's ability to dodge an incoming bullet. Because the affects ", "truth": "effects", "typed": "affects", "kind": "real"}
+{"id": "commit-typos:fix:2:100", "task": "fix", "source": "commit-typos", "context": "With an increased agility, tanks holding the flag will be able to move further away from their pursuer or will be able to turn faster increasing a tank's ability to dodge an incoming bullet. Because the effects of agility are only active for `_agilityTimeWindow` seconds, players will often choose to let their tanks come to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commit-typos:fix:2:101", "task": "fix", "source": "commit-typos", "context": "You may alsu ", "truth": "also", "typed": "alsu", "kind": "real"}
+{"id": "commit-typos:fix:2:102", "task": "fix", "source": "commit-typos", "context": "You may also use ", "truth": "use", "typed": "use", "kind": ""}
+{"id": "commit-typos:fix:2:103", "task": "fix", "source": "commit-typos", "context": "There is a page containing link/button that mavigates ", "truth": "navigates", "typed": "mavigates", "kind": "real"}
+{"id": "commit-typos:fix:2:104", "task": "fix", "source": "commit-typos", "context": "There ", "truth": "There", "typed": "There", "kind": ""}
+{"id": "commit-typos:fix:2:105", "task": "fix", "source": "commit-typos", "context": "o St ", "truth": "Set", "typed": "St", "kind": "real"}
+{"id": "commit-typos:fix:2:106", "task": "fix", "source": "commit-typos", "context": "o Set application command ", "truth": "command", "typed": "command", "kind": ""}
+{"id": "commit-typos:fix:2:107", "task": "fix", "source": "commit-typos", "context": "You'll need to have a fell ", "truth": "few", "typed": "fell", "kind": "real"}
+{"id": "commit-typos:fix:2:108", "task": "fix", "source": "commit-typos", "context": "You'll need to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commit-typos:fix:2:109", "task": "fix", "source": "commit-typos", "context": "- Preforming ", "truth": "Performing", "typed": "Preforming", "kind": "real"}
+{"id": "commit-typos:fix:2:110", "task": "fix", "source": "commit-typos", "context": "- Performing actions on ", "truth": "on", "typed": "on", "kind": ""}
+{"id": "commit-typos:fix:2:111", "task": "fix", "source": "commit-typos", "context": "but we recommends ", "truth": "recommend", "typed": "recommends", "kind": "real"}
+{"id": "commit-typos:fix:2:112", "task": "fix", "source": "commit-typos", "context": "but we ", "truth": "we", "typed": "we", "kind": ""}
+{"id": "commit-typos:fix:2:113", "task": "fix", "source": "commit-typos", "context": "# Haspot: A Hakyll blog generator with Cesper ", "truth": "Casper", "typed": "Cesper", "kind": "real"}
+{"id": "commit-typos:fix:2:114", "task": "fix", "source": "commit-typos", "context": "# Haspot: A Hakyll blog generator with ", "truth": "with", "typed": "with", "kind": ""}
+{"id": "commit-typos:fix:2:115", "task": "fix", "source": "commit-typos", "context": "* The future of concurrency does (or does not) lie in heteregenous ", "truth": "heterogeneous", "typed": "heteregenous", "kind": "real"}
+{"id": "commit-typos:fix:2:116", "task": "fix", "source": "commit-typos", "context": "* The future of concurrency does (or does ", "truth": "does", "typed": "does", "kind": ""}
+{"id": "commit-typos:fix:2:117", "task": "fix", "source": "commit-typos", "context": "Show how to use a CMake ToolChaib ", "truth": "ToolChain", "typed": "ToolChaib", "kind": "real"}
+{"id": "commit-typos:fix:2:118", "task": "fix", "source": "commit-typos", "context": "Show how ", "truth": "how", "typed": "how", "kind": ""}
+{"id": "commit-typos:fix:2:119", "task": "fix", "source": "commit-typos", "context": "When referencing a dependancy ", "truth": "dependency", "typed": "dependancy", "kind": "real"}
+{"id": "commit-typos:fix:2:120", "task": "fix", "source": "commit-typos", "context": "When referencing a dependency manager-related issue (think CocoaPods, Carthage, SwiftPM), please add ", "truth": "add", "typed": "add", "kind": ""}
+{"id": "commit-typos:fix:2:121", "task": "fix", "source": "commit-typos", "context": "This plugin is a storage plugin which write ", "truth": "writes", "typed": "write", "kind": "real"}
+{"id": "commit-typos:fix:2:122", "task": "fix", "source": "commit-typos", "context": "This plugin is a storage plugin ", "truth": "plugin", "typed": "plugin", "kind": ""}
+{"id": "commit-typos:fix:2:123", "task": "fix", "source": "commit-typos", "context": "- uddate ", "truth": "update", "typed": "uddate", "kind": "real"}
+{"id": "commit-typos:fix:2:124", "task": "fix", "source": "commit-typos", "context": "- update the import paths and `vendor/` in ", "truth": "in", "typed": "in", "kind": ""}
+{"id": "commit-typos:fix:2:125", "task": "fix", "source": "commit-typos", "context": "description: \"Page not found. Your pixels are in ", "truth": "on", "typed": "in", "kind": "real"}
+{"id": "commit-typos:fix:2:126", "task": "fix", "source": "commit-typos", "context": "description: \"Page not found. Your pixels ", "truth": "pixels", "typed": "pixels", "kind": ""}
+{"id": "commit-typos:fix:2:127", "task": "fix", "source": "commit-typos", "context": "podaacpy Level 2 Subsessting ", "truth": "Subsetting", "typed": "Subsessting", "kind": "real"}
+{"id": "commit-typos:fix:2:128", "task": "fix", "source": "commit-typos", "context": "podaacpy Level ", "truth": "Level", "typed": "Level", "kind": ""}
+{"id": "commit-typos:fix:2:129", "task": "fix", "source": "commit-typos", "context": "so that only people who have shell access to the host machine can SSH forward the relevent ", "truth": "relevant", "typed": "relevent", "kind": "real"}
+{"id": "commit-typos:fix:2:130", "task": "fix", "source": "commit-typos", "context": "so that only people who have shell access to the host machine can SSH forward ", "truth": "forward", "typed": "forward", "kind": ""}
+{"id": "commit-typos:fix:2:131", "task": "fix", "source": "commit-typos", "context": "- [ ] Refactoring (cleanup of codebase withouth ", "truth": "without", "typed": "withouth", "kind": "real"}
+{"id": "commit-typos:fix:2:132", "task": "fix", "source": "commit-typos", "context": "- [ ] Refactoring (cleanup of codebase without changing any ", "truth": "any", "typed": "any", "kind": ""}
+{"id": "commit-typos:fix:2:133", "task": "fix", "source": "commit-typos", "context": "// Test suit ", "truth": "suite", "typed": "suit", "kind": "real"}
+{"id": "commit-typos:fix:2:134", "task": "fix", "source": "commit-typos", "context": "// Test ", "truth": "Test", "typed": "Test", "kind": ""}
+{"id": "commit-typos:fix:2:135", "task": "fix", "source": "commit-typos", "context": "These capabilities allow for proper secure implementation of various services for Gulden - e.g. by setting up a merchant or website with a read only seed they can generate and receive payments without any risk of the funds being compromised if they ", "truth": "the", "typed": "they", "kind": "real"}
+{"id": "commit-typos:fix:2:136", "task": "fix", "source": "commit-typos", "context": "These capabilities allow for proper secure implementation of various services for Gulden - e.g. by setting up a merchant or website with a read only seed they can generate and receive payments without any risk of the funds being ", "truth": "being", "typed": "being", "kind": ""}
+{"id": "commit-typos:fix:2:137", "task": "fix", "source": "commit-typos", "context": "# link the executable to the necesarry ", "truth": "necessary", "typed": "necesarry", "kind": "real"}
+{"id": "commit-typos:fix:2:138", "task": "fix", "source": "commit-typos", "context": "# link the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:139", "task": "fix", "source": "commit-typos", "context": "Github issues have limited audience and answers on the github page will ot ", "truth": "not", "typed": "ot", "kind": "real"}
+{"id": "commit-typos:fix:2:140", "task": "fix", "source": "commit-typos", "context": "Github issues have limited ", "truth": "limited", "typed": "limited", "kind": ""}
+{"id": "commit-typos:fix:2:141", "task": "fix", "source": "commit-typos", "context": "A table named ``tweets`` is created for your ", "truth": "you", "typed": "your", "kind": "real"}
+{"id": "commit-typos:fix:2:142", "task": "fix", "source": "commit-typos", "context": "A table named ``tweets`` is created for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commit-typos:fix:2:143", "task": "fix", "source": "commit-typos", "context": "2. Run `npm install && cd fronted ", "truth": "frontend", "typed": "fronted", "kind": "real"}
+{"id": "commit-typos:fix:2:144", "task": "fix", "source": "commit-typos", "context": "2. Run `npm install && cd frontend && npm install` to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commit-typos:fix:2:145", "task": "fix", "source": "commit-typos", "context": "Model i implemntacja ", "truth": "implementacja", "typed": "implemntacja", "kind": "real"}
+{"id": "commit-typos:fix:2:146", "task": "fix", "source": "commit-typos", "context": "Model ", "truth": "Model", "typed": "Model", "kind": ""}
+{"id": "commit-typos:fix:2:147", "task": "fix", "source": "commit-typos", "context": "system is to have some data to play around with. Select *IMPORT TWEEETS ", "truth": "TWEETS", "typed": "TWEEETS", "kind": "real"}
+{"id": "commit-typos:fix:2:148", "task": "fix", "source": "commit-typos", "context": "system is to have ", "truth": "have", "typed": "have", "kind": ""}
+{"id": "commit-typos:fix:2:149", "task": "fix", "source": "commit-typos", "context": "This source stores the information required for the authentiation ", "truth": "authentication", "typed": "authentiation", "kind": "real"}
+{"id": "commit-typos:fix:2:150", "task": "fix", "source": "commit-typos", "context": "This source stores the information required for the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:151", "task": "fix", "source": "commit-typos", "context": "Canidates ", "truth": "Candidates", "typed": "Canidates", "kind": "real"}
+{"id": "commit-typos:fix:2:152", "task": "fix", "source": "commit-typos", "context": "Candidates with rad beards get extra ", "truth": "extra", "typed": "extra", "kind": ""}
+{"id": "commit-typos:fix:2:153", "task": "fix", "source": "commit-typos", "context": "* You would need to handle yourself all different kids ", "truth": "kinds", "typed": "kids", "kind": "real"}
+{"id": "commit-typos:fix:2:154", "task": "fix", "source": "commit-typos", "context": "* You would need to handle ", "truth": "handle", "typed": "handle", "kind": ""}
+{"id": "commit-typos:fix:2:155", "task": "fix", "source": "commit-typos", "context": "* Functional languages are the best tool for developing concurrenct ", "truth": "concurrent", "typed": "concurrenct", "kind": "real"}
+{"id": "commit-typos:fix:2:156", "task": "fix", "source": "commit-typos", "context": "* Functional languages are the best tool for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commit-typos:fix:2:157", "task": "fix", "source": "commit-typos", "context": "* hooks can be used to take action upon occurence ", "truth": "occurrence", "typed": "occurence", "kind": "real"}
+{"id": "commit-typos:fix:2:158", "task": "fix", "source": "commit-typos", "context": "* hooks can be used to take action ", "truth": "action", "typed": "action", "kind": ""}
+{"id": "commit-typos:fix:2:159", "task": "fix", "source": "commit-typos", "context": "for you ", "truth": "your", "typed": "you", "kind": "real"}
+{"id": "commit-typos:fix:2:160", "task": "fix", "source": "commit-typos", "context": "for your Jekyll site. This ", "truth": "This", "typed": "This", "kind": ""}
+{"id": "commit-typos:fix:2:161", "task": "fix", "source": "commit-typos", "context": "_(Thanks for reporting an issue to micromatch! If you haven't already read the [contributor guidelines](contributing.md), Please do that now, then procede ", "truth": "proceed", "typed": "procede", "kind": "real"}
+{"id": "commit-typos:fix:2:162", "task": "fix", "source": "commit-typos", "context": "_(Thanks for reporting an issue to micromatch! If you haven't already read the [contributor guidelines](contributing.md), Please do that ", "truth": "that", "typed": "that", "kind": ""}
+{"id": "commit-typos:fix:2:163", "task": "fix", "source": "commit-typos", "context": "# ESLint Configuration use ", "truth": "used", "typed": "use", "kind": "real"}
+{"id": "commit-typos:fix:2:164", "task": "fix", "source": "commit-typos", "context": "# ESLint ", "truth": "ESLint", "typed": "ESLint", "kind": ""}
+{"id": "commit-typos:fix:2:165", "task": "fix", "source": "commit-typos", "context": "- [ ] I have read the contribution guidelines und ", "truth": "and", "typed": "und", "kind": "real"}
+{"id": "commit-typos:fix:2:166", "task": "fix", "source": "commit-typos", "context": "- [ ] I have read the contribution guidelines and used the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:167", "task": "fix", "source": "commit-typos", "context": "- *be as explicit has ", "truth": "as", "typed": "has", "kind": "real"}
+{"id": "commit-typos:fix:2:168", "task": "fix", "source": "commit-typos", "context": "- *be as ", "truth": "as", "typed": "as", "kind": ""}
+{"id": "commit-typos:fix:2:169", "task": "fix", "source": "commit-typos", "context": "[] Documentaion ", "truth": "Documentation", "typed": "Documentaion", "kind": "real"}
+{"id": "commit-typos:fix:2:170", "task": "fix", "source": "commit-typos", "context": "If the size of a flipable card is explicitely defined, and is different thant ", "truth": "than", "typed": "thant", "kind": "real"}
+{"id": "commit-typos:fix:2:171", "task": "fix", "source": "commit-typos", "context": "If the size of a flipable card is explicitely defined, and is different than the size of the back of the card, then the front size is computed ", "truth": "computed", "typed": "computed", "kind": ""}
+{"id": "commit-typos:fix:2:172", "task": "fix", "source": "commit-typos", "context": "To install addition ", "truth": "additional", "typed": "addition", "kind": "real"}
+{"id": "commit-typos:fix:2:173", "task": "fix", "source": "commit-typos", "context": "To install ", "truth": "install", "typed": "install", "kind": ""}
+{"id": "commit-typos:fix:2:174", "task": "fix", "source": "commit-typos", "context": "If you can't do this for whatever reason you have to hint webpack to load the commonjs bundle of `style-components`. You can do this by adding this to you ", "truth": "your", "typed": "you", "kind": "real"}
+{"id": "commit-typos:fix:2:175", "task": "fix", "source": "commit-typos", "context": "If you can't do this for whatever reason you have to hint webpack to load the commonjs bundle of `style-components`. You can do this by adding this ", "truth": "this", "typed": "this", "kind": ""}
+{"id": "commit-typos:fix:2:176", "task": "fix", "source": "commit-typos", "context": "Hi there! Thank you for sumbiting ", "truth": "submitting", "typed": "sumbiting", "kind": "real"}
+{"id": "commit-typos:fix:2:177", "task": "fix", "source": "commit-typos", "context": "Hi there! Thank ", "truth": "Thank", "typed": "Thank", "kind": ""}
+{"id": "commit-typos:fix:2:178", "task": "fix", "source": "commit-typos", "context": "|[0] # This command namespace must implement the scalfold ", "truth": "scaffold", "typed": "scalfold", "kind": "real"}
+{"id": "commit-typos:fix:2:179", "task": "fix", "source": "commit-typos", "context": "|[0] # This command namespace ", "truth": "namespace", "typed": "namespace", "kind": ""}
+{"id": "commit-typos:fix:2:180", "task": "fix", "source": "commit-typos", "context": "// TODO: For some reason getinfo doesn't work if we say it retuns ", "truth": "returns", "typed": "retuns", "kind": "real"}
+{"id": "commit-typos:fix:2:181", "task": "fix", "source": "commit-typos", "context": "// TODO: For ", "truth": "For", "typed": "For", "kind": ""}
+{"id": "commit-typos:fix:2:182", "task": "fix", "source": "commit-typos", "context": "[Marketing Campaigns]({{root_url}}/User_Guide/Marketing_Campaigns/index.html) is currently not available for customers using third party partner services such as Azure, Heroku, etc... Although the feature is visible on the dashboard, it is not accessable ", "truth": "accessible", "typed": "accessable", "kind": "real"}
+{"id": "commit-typos:fix:2:183", "task": "fix", "source": "commit-typos", "context": "[Marketing Campaigns]({{root_url}}/User_Guide/Marketing_Campaigns/index.html) is currently not available for customers using third party partner services such as Azure, Heroku, etc... Although the feature is visible on the dashboard, it is not accessible to third party partner accounts at this time. This is a feature we hope will ", "truth": "will", "typed": "will", "kind": ""}
+{"id": "commit-typos:fix:2:184", "task": "fix", "source": "commit-typos", "context": "* A small number of trigometric ", "truth": "trigonometric", "typed": "trigometric", "kind": "real"}
+{"id": "commit-typos:fix:2:185", "task": "fix", "source": "commit-typos", "context": "* A small ", "truth": "small", "typed": "small", "kind": ""}
+{"id": "commit-typos:fix:2:186", "task": "fix", "source": "commit-typos", "context": "request page in individual review boxes. Discussion aboout ", "truth": "about", "typed": "aboout", "kind": "real"}
+{"id": "commit-typos:fix:2:187", "task": "fix", "source": "commit-typos", "context": "request page in individual ", "truth": "individual", "typed": "individual", "kind": ""}
+{"id": "commit-typos:fix:2:188", "task": "fix", "source": "commit-typos", "context": "* open `spec/spec_helper.rb` and follow the instuctions ", "truth": "instructions", "typed": "instuctions", "kind": "real"}
+{"id": "commit-typos:fix:2:189", "task": "fix", "source": "commit-typos", "context": "* open `spec/spec_helper.rb` and follow ", "truth": "follow", "typed": "follow", "kind": ""}
+{"id": "commit-typos:fix:2:190", "task": "fix", "source": "commit-typos", "context": "The bootstraping ", "truth": "bootstrapping", "typed": "bootstraping", "kind": "real"}
+{"id": "commit-typos:fix:2:191", "task": "fix", "source": "commit-typos", "context": "The bootstrapping compiler is complete, the runtime is mostly ", "truth": "mostly", "typed": "mostly", "kind": ""}
+{"id": "commit-typos:fix:2:192", "task": "fix", "source": "commit-typos", "context": "* This listener will listen to every incomming ", "truth": "incoming", "typed": "incomming", "kind": "real"}
+{"id": "commit-typos:fix:2:193", "task": "fix", "source": "commit-typos", "context": "* This listener will listen to every ", "truth": "every", "typed": "every", "kind": ""}
+{"id": "commit-typos:fix:2:194", "task": "fix", "source": "commit-typos", "context": "What are the pros and cons of this feature? How will it be exercsied ", "truth": "exercised", "typed": "exercsied", "kind": "real"}
+{"id": "commit-typos:fix:2:195", "task": "fix", "source": "commit-typos", "context": "What are the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:196", "task": "fix", "source": "commit-typos", "context": "You can access the AMO dev enviroment ", "truth": "environment", "typed": "enviroment", "kind": "real"}
+{"id": "commit-typos:fix:2:197", "task": "fix", "source": "commit-typos", "context": "You can access the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:198", "task": "fix", "source": "commit-typos", "context": "4. 2 and 3 makes ", "truth": "made", "typed": "makes", "kind": "real"}
+{"id": "commit-typos:fix:2:199", "task": "fix", "source": "commit-typos", "context": "4. 2 and 3 made it quite ", "truth": "quite", "typed": "quite", "kind": ""}
+{"id": "commit-typos:fix:2:200", "task": "fix", "source": "commit-typos", "context": "You can access the AMO stage enviroment ", "truth": "environment", "typed": "enviroment", "kind": "real"}
+{"id": "commit-typos:fix:2:201", "task": "fix", "source": "commit-typos", "context": "You ", "truth": "You", "typed": "You", "kind": ""}
+{"id": "commit-typos:fix:2:202", "task": "fix", "source": "commit-typos", "context": "user: Kit ", "truth": "Kite", "typed": "Kit", "kind": "real"}
+{"id": "commit-typos:fix:2:203", "task": "fix", "source": "commit-typos", "context": ".. centered:: This page contains only API docs. For more info, visinit ", "truth": "visit", "typed": "visinit", "kind": "real"}
+{"id": "commit-typos:fix:2:204", "task": "fix", "source": "commit-typos", "context": ".. centered:: This page contains only API ", "truth": "API", "typed": "API", "kind": ""}
+{"id": "commit-typos:fix:2:205", "task": "fix", "source": "commit-typos", "context": "* Use Orable ", "truth": "Oracle", "typed": "Orable", "kind": "real"}
+{"id": "commit-typos:fix:2:206", "task": "fix", "source": "commit-typos", "context": "* Use Oracle RMI marker interfaces when ", "truth": "when", "typed": "when", "kind": ""}
+{"id": "commit-typos:fix:2:207", "task": "fix", "source": "commit-typos", "context": "In the deloper ", "truth": "developer", "typed": "deloper", "kind": "real"}
+{"id": "commit-typos:fix:2:208", "task": "fix", "source": "commit-typos", "context": "In ", "truth": "In", "typed": "In", "kind": ""}
+{"id": "commit-typos:fix:2:209", "task": "fix", "source": "commit-typos", "context": "This group is for people who create or manage content in any part of government in Australia. New members are welcome too ", "truth": "to", "typed": "too", "kind": "real"}
+{"id": "commit-typos:fix:2:210", "task": "fix", "source": "commit-typos", "context": "This group is for people who create or manage content in any part of government in Australia. New members are welcome to join and you can ", "truth": "can", "typed": "can", "kind": ""}
+{"id": "commit-typos:fix:2:211", "task": "fix", "source": "commit-typos", "context": "If you want to temporarlily ", "truth": "temporarily", "typed": "temporarlily", "kind": "real"}
+{"id": "commit-typos:fix:2:212", "task": "fix", "source": "commit-typos", "context": "If you want ", "truth": "want", "typed": "want", "kind": ""}
+{"id": "commit-typos:fix:2:213", "task": "fix", "source": "commit-typos", "context": "You find the `scope` on top of a grammer ", "truth": "grammar", "typed": "grammer", "kind": "real"}
+{"id": "commit-typos:fix:2:214", "task": "fix", "source": "commit-typos", "context": "You find the `scope` on ", "truth": "on", "typed": "on", "kind": ""}
+{"id": "commit-typos:fix:2:215", "task": "fix", "source": "commit-typos", "context": "## Update the repos that refers ", "truth": "refer", "typed": "refers", "kind": "real"}
+{"id": "commit-typos:fix:2:216", "task": "fix", "source": "commit-typos", "context": "## Update ", "truth": "Update", "typed": "Update", "kind": ""}
+{"id": "commit-typos:fix:2:217", "task": "fix", "source": "commit-typos", "context": "* If the browsers follow the spec, then they would expose vendor-specific style ", "truth": "styles", "typed": "style", "kind": "real"}
+{"id": "commit-typos:fix:2:218", "task": "fix", "source": "commit-typos", "context": "* If the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:219", "task": "fix", "source": "commit-typos", "context": "To use, copy the files in the ", "truth": "this", "typed": "the", "kind": "real"}
+{"id": "commit-typos:fix:2:220", "task": "fix", "source": "commit-typos", "context": "To use, copy the files in this git repo ", "truth": "repo", "typed": "repo", "kind": ""}
+{"id": "commit-typos:fix:2:221", "task": "fix", "source": "commit-typos", "context": "some plaforms ", "truth": "platforms", "typed": "plaforms", "kind": "real"}
+{"id": "commit-typos:fix:2:222", "task": "fix", "source": "commit-typos", "context": "some platforms for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commit-typos:fix:2:223", "task": "fix", "source": "commit-typos", "context": "## Envrionment ", "truth": "Environment", "typed": "Envrionment", "kind": "real"}
+{"id": "commit-typos:fix:2:224", "task": "fix", "source": "commit-typos", "context": "Developed with the idea that anyone should be able to have a quick easy homepage for themselves with some information about how ", "truth": "who", "typed": "how", "kind": "real"}
+{"id": "commit-typos:fix:2:225", "task": "fix", "source": "commit-typos", "context": "Developed with the idea that anyone should be able to have a quick easy homepage for themselves with some ", "truth": "some", "typed": "some", "kind": ""}
+{"id": "commit-typos:fix:2:226", "task": "fix", "source": "commit-typos", "context": "* Fix issue of re-binding context to action multiple times as we apply conext ", "truth": "context", "typed": "conext", "kind": "real"}
+{"id": "commit-typos:fix:2:227", "task": "fix", "source": "commit-typos", "context": "* Fix issue of re-binding context to action multiple times ", "truth": "times", "typed": "times", "kind": ""}
+{"id": "commit-typos:fix:2:228", "task": "fix", "source": "commit-typos", "context": "* Support for Kubernetes versions ", "truth": "version", "typed": "versions", "kind": "real"}
+{"id": "commit-typos:fix:2:229", "task": "fix", "source": "commit-typos", "context": "* Support for Kubernetes version 1.17 is deprecated and will ", "truth": "will", "typed": "will", "kind": ""}
+{"id": "commit-typos:fix:2:230", "task": "fix", "source": "commit-typos", "context": "Upload `gnotiflack.zip` in AWS Lamubda ", "truth": "Lambda", "typed": "Lamubda", "kind": "real"}
+{"id": "commit-typos:fix:2:231", "task": "fix", "source": "commit-typos", "context": "Upload `gnotiflack.zip` in ", "truth": "in", "typed": "in", "kind": ""}
+{"id": "commit-typos:fix:2:232", "task": "fix", "source": "commit-typos", "context": "- Verify you're runing ", "truth": "running", "typed": "runing", "kind": "real"}
+{"id": "commit-typos:fix:2:233", "task": "fix", "source": "commit-typos", "context": "- Verify you're running the latest version by running `produce -v` and compare ", "truth": "compare", "typed": "compare", "kind": ""}
+{"id": "commit-typos:fix:2:234", "task": "fix", "source": "commit-typos", "context": "resource, this can be accomplish ", "truth": "accomplished", "typed": "accomplish", "kind": "real"}
+{"id": "commit-typos:fix:2:235", "task": "fix", "source": "commit-typos", "context": "resource, this can be accomplished by calling the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:236", "task": "fix", "source": "commit-typos", "context": "This plugin provides a single function, `sigma.parsers.gexf()`, that will load a GEXF encoded file, parse it, and instanciate ", "truth": "instantiate", "typed": "instanciate", "kind": "real"}
+{"id": "commit-typos:fix:2:237", "task": "fix", "source": "commit-typos", "context": "This plugin provides a single function, `sigma.parsers.gexf()`, that will load ", "truth": "load", "typed": "load", "kind": ""}
+{"id": "commit-typos:fix:2:238", "task": "fix", "source": "commit-typos", "context": "On linux install to `linux64` or `linux32` (to allow sharing a checkou ", "truth": "checkout", "typed": "checkou", "kind": "real"}
+{"id": "commit-typos:fix:2:239", "task": "fix", "source": "commit-typos", "context": "On linux install to `linux64` or ", "truth": "or", "typed": "or", "kind": ""}
+{"id": "commit-typos:fix:2:240", "task": "fix", "source": "commit-typos", "context": "Since Rails require ", "truth": "requires", "typed": "require", "kind": "real"}
+{"id": "commit-typos:fix:2:241", "task": "fix", "source": "commit-typos", "context": "Since Rails requires Ruby 1.9 and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "commit-typos:fix:2:242", "task": "fix", "source": "commit-typos", "context": "NONINFRINGEMENT. IN NO EVENT SaALL ", "truth": "SHALL", "typed": "SaALL", "kind": "real"}
+{"id": "commit-typos:fix:2:243", "task": "fix", "source": "commit-typos", "context": "NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS ", "truth": "HOLDERS", "typed": "HOLDERS", "kind": ""}
+{"id": "commit-typos:fix:2:244", "task": "fix", "source": "commit-typos", "context": "+ The PR descripion ", "truth": "description", "typed": "descripion", "kind": "real"}
+{"id": "commit-typos:fix:2:245", "task": "fix", "source": "commit-typos", "context": "+ The ", "truth": "The", "typed": "The", "kind": ""}
+{"id": "commit-typos:fix:2:246", "task": "fix", "source": "commit-typos", "context": "messages thought ", "truth": "through", "typed": "thought", "kind": "real"}
+{"id": "commit-typos:fix:2:247", "task": "fix", "source": "commit-typos", "context": "messages through a set of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "commit-typos:fix:2:248", "task": "fix", "source": "commit-typos", "context": "Gerald is a totally ficticious person. If there is somebody why ", "truth": "who", "typed": "why", "kind": "real"}
+{"id": "commit-typos:fix:2:249", "task": "fix", "source": "commit-typos", "context": "Gerald is a totally ficticious person. If there is somebody who genuinely has this ", "truth": "this", "typed": "this", "kind": ""}
+{"id": "commit-typos:fix:2:250", "task": "fix", "source": "commit-typos", "context": "protwods ", "truth": "protwords", "typed": "protwods", "kind": "real"}
+{"id": "commit-typos:fix:2:251", "task": "fix", "source": "commit-typos", "context": "// Creates a new type where the numeric ID is based no ", "truth": "on", "typed": "no", "kind": "real"}
+{"id": "commit-typos:fix:2:252", "task": "fix", "source": "commit-typos", "context": "// Creates a new ", "truth": "new", "typed": "new", "kind": ""}
+{"id": "commit-typos:fix:2:253", "task": "fix", "source": "commit-typos", "context": "- reg : should contain the address and the lenght ", "truth": "length", "typed": "lenght", "kind": "real"}
+{"id": "commit-typos:fix:2:254", "task": "fix", "source": "commit-typos", "context": "- reg : should contain the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:255", "task": "fix", "source": "commit-typos", "context": "and ", "truth": "an", "typed": "and", "kind": "real"}
+{"id": "commit-typos:fix:2:256", "task": "fix", "source": "commit-typos", "context": "an executable ", "truth": "executable", "typed": "executable", "kind": ""}
+{"id": "commit-typos:fix:2:257", "task": "fix", "source": "commit-typos", "context": "veryifing ", "truth": "verifying", "typed": "veryifing", "kind": "real"}
+{"id": "commit-typos:fix:2:258", "task": "fix", "source": "commit-typos", "context": "verifying doubles over ", "truth": "over", "typed": "over", "kind": ""}
+{"id": "commit-typos:fix:2:259", "task": "fix", "source": "commit-typos", "context": "Server group provide ", "truth": "provides", "typed": "provide", "kind": "real"}
+{"id": "commit-typos:fix:2:260", "task": "fix", "source": "commit-typos", "context": "Server group provides a mechanism to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commit-typos:fix:2:261", "task": "fix", "source": "commit-typos", "context": "A c++ implementation of Ken Perlin's improved noise algorithm. The algorithm returns pseudo-random floating-point numbers between -1 and 1. Small changes in any of te ", "truth": "the", "typed": "te", "kind": "real"}
+{"id": "commit-typos:fix:2:262", "task": "fix", "source": "commit-typos", "context": "A c++ implementation of Ken Perlin's improved noise algorithm. The algorithm returns pseudo-random floating-point numbers between -1 and 1. Small changes in any of the 3 input values yield small changes in the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:263", "task": "fix", "source": "commit-typos", "context": "This example use ", "truth": "uses", "typed": "use", "kind": "real"}
+{"id": "commit-typos:fix:2:264", "task": "fix", "source": "commit-typos", "context": "This example uses a [ConfigMap](https://kubernetes.io/docs/user-guide/configmap/) to customize the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:265", "task": "fix", "source": "commit-typos", "context": "* Authors: Andy Martin, Stanfor ", "truth": "Stanford", "typed": "Stanfor", "kind": "real"}
+{"id": "commit-typos:fix:2:266", "task": "fix", "source": "commit-typos", "context": "* Authors: Andy Martin, Stanford University; Vanderbilt University ", "truth": "University", "typed": "University", "kind": ""}
+{"id": "commit-typos:fix:2:267", "task": "fix", "source": "commit-typos", "context": "/* instanbul ", "truth": "istanbul", "typed": "instanbul", "kind": "real"}
+{"id": "commit-typos:fix:2:268", "task": "fix", "source": "commit-typos", "context": "/* istanbul ignore ", "truth": "ignore", "typed": "ignore", "kind": ""}
+{"id": "commit-typos:fix:2:269", "task": "fix", "source": "commit-typos", "context": "A minimal demonstration of the issue can be *really* helpful, and will speed up our reponse ", "truth": "response", "typed": "reponse", "kind": "real"}
+{"id": "commit-typos:fix:2:270", "task": "fix", "source": "commit-typos", "context": "A minimal ", "truth": "minimal", "typed": "minimal", "kind": ""}
+{"id": "commit-typos:fix:2:271", "task": "fix", "source": "commit-typos", "context": "The master branch is the current comitted ", "truth": "committed", "typed": "comitted", "kind": "real"}
+{"id": "commit-typos:fix:2:272", "task": "fix", "source": "commit-typos", "context": "The master branch ", "truth": "branch", "typed": "branch", "kind": ""}
+{"id": "commit-typos:fix:2:273", "task": "fix", "source": "commit-typos", "context": "- Verify you're runing ", "truth": "running", "typed": "runing", "kind": "real"}
+{"id": "commit-typos:fix:2:274", "task": "fix", "source": "commit-typos", "context": "- Verify you're running the latest version by running ", "truth": "running", "typed": "running", "kind": ""}
+{"id": "commit-typos:fix:2:275", "task": "fix", "source": "commit-typos", "context": "# COW Linguistc ", "truth": "Linguistic", "typed": "Linguistc", "kind": "real"}
+{"id": "commit-typos:fix:2:276", "task": "fix", "source": "commit-typos", "context": "# COW ", "truth": "COW", "typed": "COW", "kind": ""}
+{"id": "commit-typos:fix:2:277", "task": "fix", "source": "commit-typos", "context": "Heat Deloper ", "truth": "Developer", "typed": "Deloper", "kind": "real"}
+{"id": "commit-typos:fix:2:278", "task": "fix", "source": "commit-typos", "context": "Heat ", "truth": "Heat", "typed": "Heat", "kind": ""}
+{"id": "commit-typos:fix:2:279", "task": "fix", "source": "commit-typos", "context": "You can get a 3D simulation of the Carousel by going into Carroussel ", "truth": "Carousel", "typed": "Carroussel", "kind": "real"}
+{"id": "commit-typos:fix:2:280", "task": "fix", "source": "commit-typos", "context": "You can get a 3D simulation of the Carousel by going ", "truth": "going", "typed": "going", "kind": ""}
+{"id": "commit-typos:fix:2:281", "task": "fix", "source": "commit-typos", "context": "* Can have more that ", "truth": "than", "typed": "that", "kind": "real"}
+{"id": "commit-typos:fix:2:282", "task": "fix", "source": "commit-typos", "context": "* Can have more than one, providing they are all ", "truth": "all", "typed": "all", "kind": ""}
+{"id": "commit-typos:fix:2:283", "task": "fix", "source": "commit-typos", "context": "* Please make sure your pull request description makes it vaery ", "truth": "very", "typed": "vaery", "kind": "real"}
+{"id": "commit-typos:fix:2:284", "task": "fix", "source": "commit-typos", "context": "* Please make sure your pull request description makes it very clear what you're trying to accomplish. If it's a bug fix, please also provide a failing test case (if possible). In either case, please add additional unit test coverage for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commit-typos:fix:2:285", "task": "fix", "source": "commit-typos", "context": "left ", "truth": "let", "typed": "left", "kind": "real"}
+{"id": "commit-typos:fix:2:286", "task": "fix", "source": "commit-typos", "context": "let height ", "truth": "height", "typed": "height", "kind": ""}
+{"id": "commit-typos:fix:2:287", "task": "fix", "source": "commit-typos", "context": "- Verify you're runing ", "truth": "running", "typed": "runing", "kind": "real"}
+{"id": "commit-typos:fix:2:288", "task": "fix", "source": "commit-typos", "context": "- Verify you're running the latest ", "truth": "latest", "typed": "latest", "kind": ""}
+{"id": "commit-typos:fix:2:289", "task": "fix", "source": "commit-typos", "context": "command line is somewhat shorted ", "truth": "shorter", "typed": "shorted", "kind": "real"}
+{"id": "commit-typos:fix:2:290", "task": "fix", "source": "commit-typos", "context": "command ", "truth": "command", "typed": "command", "kind": ""}
+{"id": "commit-typos:fix:2:291", "task": "fix", "source": "commit-typos", "context": "Note: for `.source.jade` removing trailing whitespaces ", "truth": "whitespace", "typed": "whitespaces", "kind": "real"}
+{"id": "commit-typos:fix:2:292", "task": "fix", "source": "commit-typos", "context": "Note: for `.source.jade` removing trailing ", "truth": "trailing", "typed": "trailing", "kind": ""}
+{"id": "commit-typos:fix:2:293", "task": "fix", "source": "commit-typos", "context": "This is Ray Burnette's ESP8266 version of Reinhard ", "truth": "Reinhold", "typed": "Reinhard", "kind": "real"}
+{"id": "commit-typos:fix:2:294", "task": "fix", "source": "commit-typos", "context": "This is Ray Burnette's ESP8266 version of Reinhold P. Weicker's Dhrystone speed ", "truth": "speed", "typed": "speed", "kind": ""}
+{"id": "commit-typos:fix:2:295", "task": "fix", "source": "commit-typos", "context": "- [ ] Breaking change (fix or feature that would chance ", "truth": "change", "typed": "chance", "kind": "real"}
+{"id": "commit-typos:fix:2:296", "task": "fix", "source": "commit-typos", "context": "- [ ] Breaking change (fix or feature that would ", "truth": "would", "typed": "would", "kind": ""}
+{"id": "commit-typos:fix:2:297", "task": "fix", "source": "commit-typos", "context": "* Resolves the property to be validated for the given form component. Implementations, incuding ", "truth": "including", "typed": "incuding", "kind": "real"}
+{"id": "commit-typos:fix:2:298", "task": "fix", "source": "commit-typos", "context": "* Resolves the property to be validated for the given ", "truth": "given", "typed": "given", "kind": ""}
+{"id": "commit-typos:fix:2:299", "task": "fix", "source": "commit-typos", "context": "For free community support, please use out ", "truth": "our", "typed": "out", "kind": "real"}
+{"id": "commit-typos:fix:2:300", "task": "fix", "source": "commit-typos", "context": "For free community support, please ", "truth": "please", "typed": "please", "kind": ""}
+{"id": "commit-typos:fix:2:301", "task": "fix", "source": "commit-typos", "context": "- [ ] Add all basic modules to article and correspongin ", "truth": "corresponding", "typed": "correspongin", "kind": "real"}
+{"id": "commit-typos:fix:2:302", "task": "fix", "source": "commit-typos", "context": "- [ ] Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commit-typos:fix:2:303", "task": "fix", "source": "commit-typos", "context": "I reccomend ", "truth": "recommend", "typed": "reccomend", "kind": "real"}
+{"id": "commit-typos:fix:2:304", "task": "fix", "source": "commit-typos", "context": "I recommend installing like ", "truth": "like", "typed": "like", "kind": ""}
+{"id": "commit-typos:fix:2:305", "task": "fix", "source": "commit-typos", "context": "* Provide reproducable steps, what the result of the steps was, an ", "truth": "and", "typed": "an", "kind": "real"}
+{"id": "commit-typos:fix:2:306", "task": "fix", "source": "commit-typos", "context": "* Provide reproducable steps, what the result of the steps ", "truth": "steps", "typed": "steps", "kind": ""}
+{"id": "commit-typos:fix:2:307", "task": "fix", "source": "commit-typos", "context": "When a creature enters the afected ", "truth": "affected", "typed": "afected", "kind": "real"}
+{"id": "commit-typos:fix:2:308", "task": "fix", "source": "commit-typos", "context": "When a creature enters the affected area for the first time on a turn or starts its turn there, the creature must succeed on a Dexterity saving throw or take 3d6 bludgeoning damage and be restrained by the tentacles until the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:309", "task": "fix", "source": "commit-typos", "context": "<caption><em>Data + Donuts organizers recieving ", "truth": "receiving", "typed": "recieving", "kind": "real"}
+{"id": "commit-typos:fix:2:310", "task": "fix", "source": "commit-typos", "context": "<caption><em>Data + Donuts organizers receiving 2018 Digital Government ", "truth": "Government", "typed": "Government", "kind": ""}
+{"id": "commit-typos:fix:2:311", "task": "fix", "source": "commit-typos", "context": "If you need help with using Duality, please consider [asking the community](http://forum.adamslair.net) first. The forum is the right place to gather advice and evidence about potential bugs and problems and many issues are discussed there before proceeding to be reported officially on GitHub. The followig ", "truth": "following", "typed": "followig", "kind": "real"}
+{"id": "commit-typos:fix:2:312", "task": "fix", "source": "commit-typos", "context": "If you need help with using Duality, please consider [asking the community](http://forum.adamslair.net) first. The forum is the right place to gather advice ", "truth": "advice", "typed": "advice", "kind": ""}
+{"id": "commit-typos:fix:2:313", "task": "fix", "source": "commit-typos", "context": "Unfortunately there are no freigth ", "truth": "freight", "typed": "freigth", "kind": "real"}
+{"id": "commit-typos:fix:2:314", "task": "fix", "source": "commit-typos", "context": "Unfortunately there are no freight airplanes to bridge the landmasses between Coventry and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "commit-typos:fix:2:315", "task": "fix", "source": "commit-typos", "context": "- Add additional helper styles for styling lef ", "truth": "left", "typed": "lef", "kind": "real"}
+{"id": "commit-typos:fix:2:316", "task": "fix", "source": "commit-typos", "context": "- Add additional ", "truth": "additional", "typed": "additional", "kind": ""}
+{"id": "commit-typos:fix:2:317", "task": "fix", "source": "commit-typos", "context": "// Make it remember previus ", "truth": "previous", "typed": "previus", "kind": "real"}
+{"id": "commit-typos:fix:2:318", "task": "fix", "source": "commit-typos", "context": "// Make it remember previous subscription's default value ", "truth": "value", "typed": "value", "kind": ""}
+{"id": "commit-typos:fix:2:319", "task": "fix", "source": "commit-typos", "context": "The ``length`` filters ", "truth": "filter", "typed": "filters", "kind": "real"}
+{"id": "commit-typos:fix:2:320", "task": "fix", "source": "commit-typos", "context": "The ``length`` filter returns the number of items ", "truth": "items", "typed": "items", "kind": ""}
+{"id": "commit-typos:fix:2:321", "task": "fix", "source": "commit-typos", "context": "When you use the *Find in folder*-function of Sublime Text, you probaly hate the fact it is also searching in your `node_modules` folder. There is a nice feature in Sublime Text where you can specify which folders to exclude from you ", "truth": "your", "typed": "you", "kind": "real"}
+{"id": "commit-typos:fix:2:322", "task": "fix", "source": "commit-typos", "context": "When you use the *Find in folder*-function of Sublime Text, you probaly hate the fact it is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "commit-typos:fix:2:323", "task": "fix", "source": "commit-typos", "context": "We will call our blogging application flaskr here, feel free to chose ", "truth": "choose", "typed": "chose", "kind": "real"}
+{"id": "commit-typos:fix:2:324", "task": "fix", "source": "commit-typos", "context": "We will call our blogging application ", "truth": "application", "typed": "application", "kind": ""}
+{"id": "commit-typos:fix:2:325", "task": "fix", "source": "commit-typos", "context": "`EnvVarsValidator.validate` takes a directory as its single argument. It will scan the source code of all `*.rb` files in the directory tree starting at the directory it was passed (excluding any \"vendor\" folders). The method returns `true` if all ENV vars used in your source code have been declared, `false` otherwise. In the event that the moethod ", "truth": "method", "typed": "moethod", "kind": "real"}
+{"id": "commit-typos:fix:2:326", "task": "fix", "source": "commit-typos", "context": "`EnvVarsValidator.validate` takes a directory as its single argument. It will scan the source code of all `*.rb` files in the directory tree starting at the directory it was passed (excluding any \"vendor\" folders). The method returns `true` if all ENV vars used in ", "truth": "in", "typed": "in", "kind": ""}
+{"id": "commit-typos:fix:2:327", "task": "fix", "source": "commit-typos", "context": "functionality is, however, only availible ", "truth": "available", "typed": "availible", "kind": "real"}
+{"id": "commit-typos:fix:2:328", "task": "fix", "source": "commit-typos", "context": "functionality is, however, only available if the build system was ", "truth": "was", "typed": "was", "kind": ""}
+{"id": "commit-typos:fix:2:329", "task": "fix", "source": "commit-typos", "context": "To make things even better us ", "truth": "use", "typed": "us", "kind": "real"}
+{"id": "commit-typos:fix:2:330", "task": "fix", "source": "commit-typos", "context": "To make ", "truth": "make", "typed": "make", "kind": ""}
+{"id": "commit-typos:fix:2:331", "task": "fix", "source": "commit-typos", "context": "Plase ", "truth": "Place", "typed": "Plase", "kind": "real"}
+{"id": "commit-typos:fix:2:332", "task": "fix", "source": "commit-typos", "context": "Place this ", "truth": "this", "typed": "this", "kind": ""}
+{"id": "commit-typos:fix:2:333", "task": "fix", "source": "commit-typos", "context": "* then ", "truth": "than", "typed": "then", "kind": "real"}
+{"id": "commit-typos:fix:2:334", "task": "fix", "source": "commit-typos", "context": "* than that ", "truth": "that", "typed": "that", "kind": ""}
+{"id": "commit-typos:fix:2:335", "task": "fix", "source": "commit-typos", "context": "Previously, all positionally passed arguments were check ", "truth": "checked", "typed": "check", "kind": "real"}
+{"id": "commit-typos:fix:2:336", "task": "fix", "source": "commit-typos", "context": "Previously, all ", "truth": "all", "typed": "all", "kind": ""}
+{"id": "commit-typos:fix:2:337", "task": "fix", "source": "commit-typos", "context": "- Verify you're runing ", "truth": "running", "typed": "runing", "kind": "real"}
+{"id": "commit-typos:fix:2:338", "task": "fix", "source": "commit-typos", "context": "- Verify you're running the latest version by running ", "truth": "running", "typed": "running", "kind": ""}
+{"id": "commit-typos:fix:2:339", "task": "fix", "source": "commit-typos", "context": "* Priotizes ", "truth": "Prioritizes", "typed": "Priotizes", "kind": "real"}
+{"id": "commit-typos:fix:2:340", "task": "fix", "source": "commit-typos", "context": "* Prioritizes and leads ", "truth": "leads", "typed": "leads", "kind": ""}
+{"id": "commit-typos:fix:2:341", "task": "fix", "source": "commit-typos", "context": "To get logs from a container simply run (skip the last param to get logs form ", "truth": "from", "typed": "form", "kind": "real"}
+{"id": "commit-typos:fix:2:342", "task": "fix", "source": "commit-typos", "context": "To get logs from a container simply run (skip the last param to get logs from all the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:343", "task": "fix", "source": "commit-typos", "context": "* Contribute code by forking the repository on GiHub ", "truth": "GitHub", "typed": "GiHub", "kind": "real"}
+{"id": "commit-typos:fix:2:344", "task": "fix", "source": "commit-typos", "context": "* Contribute ", "truth": "Contribute", "typed": "Contribute", "kind": ""}
+{"id": "commit-typos:fix:2:345", "task": "fix", "source": "commit-typos", "context": "- Verify you're runing ", "truth": "running", "typed": "runing", "kind": "real"}
+{"id": "commit-typos:fix:2:346", "task": "fix", "source": "commit-typos", "context": "- Verify you're running the latest version by running `scan -v` and compare it with the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:347", "task": "fix", "source": "commit-typos", "context": "The handler is disabled by default. To enabled ", "truth": "enable", "typed": "enabled", "kind": "real"}
+{"id": "commit-typos:fix:2:348", "task": "fix", "source": "commit-typos", "context": "The handler is disabled ", "truth": "disabled", "typed": "disabled", "kind": ""}
+{"id": "commit-typos:fix:2:349", "task": "fix", "source": "commit-typos", "context": "Please adjust the Dockerfile for your needs. In particular, the caching is too agressive ", "truth": "aggressive", "typed": "agressive", "kind": "real"}
+{"id": "commit-typos:fix:2:350", "task": "fix", "source": "commit-typos", "context": "Please adjust the Dockerfile for your ", "truth": "your", "typed": "your", "kind": ""}
+{"id": "commit-typos:fix:2:351", "task": "fix", "source": "commit-typos", "context": "Then follow these simple guidlines ", "truth": "guidelines", "typed": "guidlines", "kind": "real"}
+{"id": "commit-typos:fix:2:352", "task": "fix", "source": "commit-typos", "context": "Then ", "truth": "Then", "typed": "Then", "kind": ""}
+{"id": "commit-typos:fix:2:353", "task": "fix", "source": "commit-typos", "context": "Ruby on Rails was one of the first open-source project ", "truth": "projects", "typed": "project", "kind": "real"}
+{"id": "commit-typos:fix:2:354", "task": "fix", "source": "commit-typos", "context": "Ruby on Rails ", "truth": "Rails", "typed": "Rails", "kind": ""}
+{"id": "commit-typos:fix:2:355", "task": "fix", "source": "commit-typos", "context": "This will show you somthing ", "truth": "something", "typed": "somthing", "kind": "real"}
+{"id": "commit-typos:fix:2:356", "task": "fix", "source": "commit-typos", "context": "This ", "truth": "This", "typed": "This", "kind": ""}
+{"id": "commit-typos:fix:2:357", "task": "fix", "source": "commit-typos", "context": "// This is a natual ", "truth": "natural", "typed": "natual", "kind": "real"}
+{"id": "commit-typos:fix:2:358", "task": "fix", "source": "commit-typos", "context": "// This ", "truth": "This", "typed": "This", "kind": ""}
+{"id": "commit-typos:fix:2:359", "task": "fix", "source": "commit-typos", "context": "- how do yo ", "truth": "you", "typed": "yo", "kind": "real"}
+{"id": "commit-typos:fix:2:360", "task": "fix", "source": "commit-typos", "context": "- how do you run your ", "truth": "your", "typed": "your", "kind": ""}
+{"id": "commit-typos:fix:2:361", "task": "fix", "source": "commit-typos", "context": "An archetype for and ", "truth": "an", "typed": "and", "kind": "real"}
+{"id": "commit-typos:fix:2:362", "task": "fix", "source": "commit-typos", "context": "An archetype for an easy/quick way to have ", "truth": "have", "typed": "have", "kind": ""}
+{"id": "commit-typos:fix:2:363", "task": "fix", "source": "commit-typos", "context": "- Verify you're runing ", "truth": "running", "typed": "runing", "kind": "real"}
+{"id": "commit-typos:fix:2:364", "task": "fix", "source": "commit-typos", "context": "- Verify ", "truth": "Verify", "typed": "Verify", "kind": ""}
+{"id": "commit-typos:fix:2:365", "task": "fix", "source": "commit-typos", "context": "- get data and experiementation ", "truth": "experimentation", "typed": "experiementation", "kind": "real"}
+{"id": "commit-typos:fix:2:366", "task": "fix", "source": "commit-typos", "context": "- get data and experimentation results from ", "truth": "from", "typed": "from", "kind": ""}
+{"id": "commit-typos:fix:2:367", "task": "fix", "source": "commit-typos", "context": "any abitrary ", "truth": "arbitrary", "typed": "abitrary", "kind": "real"}
+{"id": "commit-typos:fix:2:368", "task": "fix", "source": "commit-typos", "context": "any arbitrary commands to do things such ", "truth": "such", "typed": "such", "kind": ""}
+{"id": "commit-typos:fix:2:369", "task": "fix", "source": "commit-typos", "context": "It is simplest top ", "truth": "to", "typed": "top", "kind": "real"}
+{"id": "commit-typos:fix:2:370", "task": "fix", "source": "commit-typos", "context": "It ", "truth": "It", "typed": "It", "kind": ""}
+{"id": "commit-typos:fix:2:371", "task": "fix", "source": "commit-typos", "context": "Run through a tutorial in your prefered ", "truth": "preferred", "typed": "prefered", "kind": "real"}
+{"id": "commit-typos:fix:2:372", "task": "fix", "source": "commit-typos", "context": "Run through a tutorial in your ", "truth": "your", "typed": "your", "kind": ""}
+{"id": "commit-typos:fix:2:373", "task": "fix", "source": "commit-typos", "context": "Note: more then ", "truth": "than", "typed": "then", "kind": "real"}
+{"id": "commit-typos:fix:2:374", "task": "fix", "source": "commit-typos", "context": "Note: more than one ", "truth": "one", "typed": "one", "kind": ""}
+{"id": "commit-typos:fix:2:375", "task": "fix", "source": "commit-typos", "context": "* When a cursol ", "truth": "cursor", "typed": "cursol", "kind": "real"}
+{"id": "commit-typos:fix:2:376", "task": "fix", "source": "commit-typos", "context": "* When a cursor go out of a form, run validation immediately from ", "truth": "from", "typed": "from", "kind": ""}
+{"id": "commit-typos:fix:2:377", "task": "fix", "source": "commit-typos", "context": "### Shutodwn ", "truth": "Shutdown", "typed": "Shutodwn", "kind": "real"}
+{"id": "commit-typos:fix:2:378", "task": "fix", "source": "commit-typos", "context": "**Components**: V, S, M (a tiny ball of bat quano ", "truth": "guano", "typed": "quano", "kind": "real"}
+{"id": "commit-typos:fix:2:379", "task": "fix", "source": "commit-typos", "context": "**Components**: V, S, M (a tiny ball ", "truth": "ball", "typed": "ball", "kind": ""}
+{"id": "commit-typos:fix:2:380", "task": "fix", "source": "commit-typos", "context": "| [OpenAL Soft](https://github.com/kcat/openal-soft) | LPGL ", "truth": "LGPL", "typed": "LPGL", "kind": "real"}
+{"id": "commit-typos:fix:2:381", "task": "fix", "source": "commit-typos", "context": "Here is the embeded ", "truth": "embedded", "typed": "embeded", "kind": "real"}
+{"id": "commit-typos:fix:2:382", "task": "fix", "source": "commit-typos", "context": "Here is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "commit-typos:fix:2:383", "task": "fix", "source": "commit-typos", "context": "* Lazy oading ", "truth": "loading", "typed": "oading", "kind": "real"}
+{"id": "commit-typos:fix:2:384", "task": "fix", "source": "commit-typos", "context": "* Lazy loading of \"koa-*\" middlewares in ", "truth": "in", "typed": "in", "kind": ""}
+{"id": "commit-typos:fix:2:385", "task": "fix", "source": "commit-typos", "context": "As BationBuilder ", "truth": "NationBuilder", "typed": "BationBuilder", "kind": "real"}
+{"id": "commit-typos:fix:2:386", "task": "fix", "source": "commit-typos", "context": "As NationBuilder doesn't easily support serving of Angular templates, Angular templates are embedded as scripts within the pages that ", "truth": "that", "typed": "that", "kind": ""}
+{"id": "commit-typos:fix:2:387", "task": "fix", "source": "commit-typos", "context": "* Use bundler implmentation ", "truth": "implementation", "typed": "implmentation", "kind": "real"}
+{"id": "commit-typos:fix:2:388", "task": "fix", "source": "commit-typos", "context": "* Use bundler implementation for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commit-typos:fix:2:389", "task": "fix", "source": "commit-typos", "context": "Provides a convinient ", "truth": "convenient", "typed": "convinient", "kind": "real"}
+{"id": "commit-typos:fix:2:390", "task": "fix", "source": "commit-typos", "context": "Provides a convenient wrapper plugin ", "truth": "plugin", "typed": "plugin", "kind": ""}
+{"id": "commit-typos:fix:2:391", "task": "fix", "source": "commit-typos", "context": "- Verify you're runing ", "truth": "running", "typed": "runing", "kind": "real"}
+{"id": "commit-typos:fix:2:392", "task": "fix", "source": "commit-typos", "context": "- Verify you're running the latest version by running `pilot -v` and compare it with ", "truth": "with", "typed": "with", "kind": ""}
+{"id": "commit-typos:fix:2:393", "task": "fix", "source": "commit-typos", "context": "- Code changes must update inline documentaiton ", "truth": "documentation", "typed": "documentaiton", "kind": "real"}
+{"id": "commit-typos:fix:2:394", "task": "fix", "source": "commit-typos", "context": "- Code changes must update inline documentation in all relevant areas. Users rely on ", "truth": "on", "typed": "on", "kind": ""}
+{"id": "commit-typos:fix:2:395", "task": "fix", "source": "commit-typos", "context": "If you want to use PurgeCSS with WordPress, you might need to whitelist classes generated by WordPress to avoid them being remove ", "truth": "removed", "typed": "remove", "kind": "real"}
+{"id": "commit-typos:fix:2:396", "task": "fix", "source": "commit-typos", "context": "If you want to use PurgeCSS with WordPress, you might need to whitelist classes generated by WordPress to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commit-typos:fix:2:397", "task": "fix", "source": "commit-typos", "context": "- [ ] Definitnion ", "truth": "Definition", "typed": "Definitnion", "kind": "real"}
+{"id": "commit-typos:fix:2:398", "task": "fix", "source": "commit-typos", "context": "Please note and ", "truth": "any", "typed": "and", "kind": "real"}
+{"id": "commit-typos:fix:2:399", "task": "fix", "source": "commit-typos", "context": "Please ", "truth": "Please", "typed": "Please", "kind": ""}
+{"id": "commit-typos:fix:2:400", "task": "fix", "source": "commit-typos", "context": "#### 1.0.7 Februari ", "truth": "February", "typed": "Februari", "kind": "real"}
+{"id": "commit-typos:fix:2:401", "task": "fix", "source": "commit-typos", "context": "go-webmention is a go library and command line tool for assissting ", "truth": "assisting", "typed": "assissting", "kind": "real"}
+{"id": "commit-typos:fix:2:402", "task": "fix", "source": "commit-typos", "context": "go-webmention is a go library and command line tool for assisting in ", "truth": "in", "typed": "in", "kind": ""}
+{"id": "commit-typos:fix:2:403", "task": "fix", "source": "commit-typos", "context": "will be listenning ", "truth": "listening", "typed": "listenning", "kind": "real"}
+{"id": "commit-typos:fix:2:404", "task": "fix", "source": "commit-typos", "context": "will be listening in the port ", "truth": "port", "typed": "port", "kind": ""}
+{"id": "commit-typos:fix:2:405", "task": "fix", "source": "commit-typos", "context": "**NOTE** `enterprise` deloyment ", "truth": "deployment", "typed": "deloyment", "kind": "real"}
+{"id": "commit-typos:fix:2:406", "task": "fix", "source": "commit-typos", "context": "**NOTE** `enterprise` deployment type is used for OpenShift ", "truth": "OpenShift", "typed": "OpenShift", "kind": ""}
+{"id": "commit-typos:fix:2:407", "task": "fix", "source": "commit-typos", "context": "Gopher Ball is a visual experiment to integrate Shader Toy Screen Space technigues ", "truth": "techniques", "typed": "technigues", "kind": "real"}
+{"id": "commit-typos:fix:2:408", "task": "fix", "source": "commit-typos", "context": "Gopher Ball is a visual experiment to integrate Shader Toy Screen Space techniques into ", "truth": "into", "typed": "into", "kind": ""}
+{"id": "commit-typos:fix:2:409", "task": "fix", "source": "commit-typos", "context": "> We can create these methods as helpers to abstrac ", "truth": "abstract", "typed": "abstrac", "kind": "real"}
+{"id": "commit-typos:fix:2:410", "task": "fix", "source": "commit-typos", "context": "> We can create these methods ", "truth": "methods", "typed": "methods", "kind": ""}
+{"id": "commit-typos:fix:2:411", "task": "fix", "source": "commit-typos", "context": "// Initialise ", "truth": "Initialize", "typed": "Initialise", "kind": "real"}
+{"id": "commit-typos:fix:2:412", "task": "fix", "source": "commit-typos", "context": "// Initialize bowling ", "truth": "bowling", "typed": "bowling", "kind": ""}
+{"id": "commit-typos:fix:2:413", "task": "fix", "source": "commit-typos", "context": "- sout ", "truth": "out", "typed": "sout", "kind": "real"}
+{"id": "commit-typos:fix:2:414", "task": "fix", "source": "commit-typos", "context": "# also in case an exception occured ", "truth": "occurred", "typed": "occured", "kind": "real"}
+{"id": "commit-typos:fix:2:415", "task": "fix", "source": "commit-typos", "context": "# also in case an ", "truth": "an", "typed": "an", "kind": ""}
+{"id": "commit-typos:fix:2:416", "task": "fix", "source": "commit-typos", "context": "GNU General Public License which is described above. They ", "truth": "The", "typed": "They", "kind": "real"}
+{"id": "commit-typos:fix:2:417", "task": "fix", "source": "commit-typos", "context": "GNU General Public License which is described above. The MIT license alone may ", "truth": "may", "typed": "may", "kind": ""}
+{"id": "commit-typos:fix:2:418", "task": "fix", "source": "commit-typos", "context": "# Bais ", "truth": "Basic", "typed": "Bais", "kind": "real"}
+{"id": "commit-typos:fix:2:419", "task": "fix", "source": "commit-typos", "context": "The prosed ", "truth": "proposed", "typed": "prosed", "kind": "real"}
+{"id": "commit-typos:fix:2:420", "task": "fix", "source": "commit-typos", "context": "The proposed changes ", "truth": "changes", "typed": "changes", "kind": ""}
+{"id": "commit-typos:fix:2:421", "task": "fix", "source": "commit-typos", "context": "- Open a pull request with a little ", "truth": "title", "typed": "little", "kind": "real"}
+{"id": "commit-typos:fix:2:422", "task": "fix", "source": "commit-typos", "context": "- Open a pull request with a title like `Add support for Format`, for example, `Add support for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commit-typos:fix:2:423", "task": "fix", "source": "commit-typos", "context": "The mistaken belief that resources taken on belahf ", "truth": "behalf", "typed": "belahf", "kind": "real"}
+{"id": "commit-typos:fix:2:424", "task": "fix", "source": "commit-typos", "context": "The ", "truth": "The", "typed": "The", "kind": ""}
+{"id": "commit-typos:fix:2:425", "task": "fix", "source": "commit-typos", "context": "filter, just chage ", "truth": "change", "typed": "chage", "kind": "real"}
+{"id": "commit-typos:fix:2:426", "task": "fix", "source": "commit-typos", "context": "filter, just change the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:427", "task": "fix", "source": "commit-typos", "context": "consumed tby ", "truth": "by", "typed": "tby", "kind": "real"}
+{"id": "commit-typos:fix:2:428", "task": "fix", "source": "commit-typos", "context": "consumed ", "truth": "consumed", "typed": "consumed", "kind": ""}
+{"id": "commit-typos:fix:2:429", "task": "fix", "source": "commit-typos", "context": "This tasks calls `db:setup` to create the database, calls `add_limits_mysql` that adds limits to the database schema in case of a MySQL database and fianlly ", "truth": "finally", "typed": "fianlly", "kind": "real"}
+{"id": "commit-typos:fix:2:430", "task": "fix", "source": "commit-typos", "context": "This ", "truth": "This", "typed": "This", "kind": ""}
+{"id": "commit-typos:fix:2:431", "task": "fix", "source": "commit-typos", "context": "- Allow specifying mutltiple ", "truth": "multiple", "typed": "mutltiple", "kind": "real"}
+{"id": "commit-typos:fix:2:432", "task": "fix", "source": "commit-typos", "context": "- Allow ", "truth": "Allow", "typed": "Allow", "kind": ""}
+{"id": "commit-typos:fix:2:433", "task": "fix", "source": "commit-typos", "context": "This documentation comes with a log ", "truth": "lot", "typed": "log", "kind": "real"}
+{"id": "commit-typos:fix:2:434", "task": "fix", "source": "commit-typos", "context": "This documentation comes with a lot of examples that you ", "truth": "you", "typed": "you", "kind": ""}
+{"id": "commit-typos:fix:2:435", "task": "fix", "source": "commit-typos", "context": "that I used took to ", "truth": "too", "typed": "to", "kind": "real"}
+{"id": "commit-typos:fix:2:436", "task": "fix", "source": "commit-typos", "context": "that I used took ", "truth": "took", "typed": "took", "kind": ""}
+{"id": "commit-typos:fix:2:437", "task": "fix", "source": "commit-typos", "context": "### How to repreduce ", "truth": "reproduce", "typed": "repreduce", "kind": "real"}
+{"id": "commit-typos:fix:2:438", "task": "fix", "source": "commit-typos", "context": "### How ", "truth": "How", "typed": "How", "kind": ""}
+{"id": "commit-typos:fix:2:439", "task": "fix", "source": "commit-typos", "context": "## Started Watching [JavaScript: Understandin ", "truth": "Understanding", "typed": "Understandin", "kind": "real"}
+{"id": "commit-typos:fix:2:440", "task": "fix", "source": "commit-typos", "context": "## Started Watching [JavaScript: Understanding the Weird ", "truth": "Weird", "typed": "Weird", "kind": ""}
+{"id": "commit-typos:fix:2:441", "task": "fix", "source": "commit-typos", "context": "docker built ", "truth": "build", "typed": "built", "kind": "real"}
+{"id": "commit-typos:fix:2:442", "task": "fix", "source": "commit-typos", "context": "docker build -t standbot ", "truth": "standbot", "typed": "standbot", "kind": ""}
+{"id": "commit-typos:fix:2:443", "task": "fix", "source": "commit-typos", "context": "There are a number od ", "truth": "of", "typed": "od", "kind": "real"}
+{"id": "commit-typos:fix:2:444", "task": "fix", "source": "commit-typos", "context": "There are ", "truth": "are", "typed": "are", "kind": ""}
+{"id": "commit-typos:fix:2:445", "task": "fix", "source": "commit-typos", "context": "* Generates a psuedoRandom integer that have ", "truth": "has", "typed": "have", "kind": "real"}
+{"id": "commit-typos:fix:2:446", "task": "fix", "source": "commit-typos", "context": "* Generates a psuedoRandom ", "truth": "psuedoRandom", "typed": "psuedoRandom", "kind": ""}
+{"id": "commit-typos:fix:2:447", "task": "fix", "source": "commit-typos", "context": "# Rediculously ", "truth": "Ridiculously", "typed": "Rediculously", "kind": "real"}
+{"id": "commit-typos:fix:2:448", "task": "fix", "source": "commit-typos", "context": "# Ridiculously simple test of the winsound ", "truth": "winsound", "typed": "winsound", "kind": ""}
+{"id": "commit-typos:fix:2:449", "task": "fix", "source": "commit-typos", "context": "VM Brassuer ", "truth": "Brasseur", "typed": "Brassuer", "kind": "real"}
+{"id": "commit-typos:fix:2:450", "task": "fix", "source": "commit-typos", "context": "VM ", "truth": "VM", "typed": "VM", "kind": ""}
+{"id": "commit-typos:fix:2:451", "task": "fix", "source": "commit-typos", "context": "# R interfece ", "truth": "interface", "typed": "interfece", "kind": "real"}
+{"id": "commit-typos:fix:2:452", "task": "fix", "source": "commit-typos", "context": "# R interface of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "commit-typos:fix:2:453", "task": "fix", "source": "commit-typos", "context": "- [ ] Correct base branch selected? `develop` for new fetures ", "truth": "features", "typed": "fetures", "kind": "real"}
+{"id": "commit-typos:fix:2:454", "task": "fix", "source": "commit-typos", "context": "- [ ] Correct base branch selected? `develop` for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commit-typos:fix:2:455", "task": "fix", "source": "commit-typos", "context": "The properties field is more generic and can be used to probide ", "truth": "provide", "typed": "probide", "kind": "real"}
+{"id": "commit-typos:fix:2:456", "task": "fix", "source": "commit-typos", "context": "The properties field is more generic and can ", "truth": "can", "typed": "can", "kind": ""}
+{"id": "commit-typos:fix:2:457", "task": "fix", "source": "commit-typos", "context": "// better external SVG spiresheet ", "truth": "spritesheet", "typed": "spiresheet", "kind": "real"}
+{"id": "commit-typos:fix:2:458", "task": "fix", "source": "commit-typos", "context": "// better external SVG ", "truth": "SVG", "typed": "SVG", "kind": ""}
+{"id": "commit-typos:fix:2:459", "task": "fix", "source": "commit-typos", "context": "Most of the times ", "truth": "time", "typed": "times", "kind": "real"}
+{"id": "commit-typos:fix:2:460", "task": "fix", "source": "commit-typos", "context": "Most of the time you do ", "truth": "do", "typed": "do", "kind": ""}
+{"id": "commit-typos:fix:2:461", "task": "fix", "source": "commit-typos", "context": "hubot memegen dog Shuch ", "truth": "Such", "typed": "Shuch", "kind": "real"}
+{"id": "commit-typos:fix:2:462", "task": "fix", "source": "commit-typos", "context": "hubot memegen dog ", "truth": "dog", "typed": "dog", "kind": ""}
+{"id": "commit-typos:fix:2:463", "task": "fix", "source": "commit-typos", "context": "We will be meeting in out ", "truth": "our", "typed": "out", "kind": "real"}
+{"id": "commit-typos:fix:2:464", "task": "fix", "source": "commit-typos", "context": "We will be meeting in our usual spot: GOL-2620, at ", "truth": "at", "typed": "at", "kind": ""}
+{"id": "commit-typos:fix:2:465", "task": "fix", "source": "commit-typos", "context": "- Verify you're runing ", "truth": "running", "typed": "runing", "kind": "real"}
+{"id": "commit-typos:fix:2:466", "task": "fix", "source": "commit-typos", "context": "- Verify you're running the latest ", "truth": "latest", "typed": "latest", "kind": ""}
+{"id": "commit-typos:fix:2:467", "task": "fix", "source": "commit-typos", "context": "<li> Connection Poll ", "truth": "Pool", "typed": "Poll", "kind": "real"}
+{"id": "commit-typos:fix:2:468", "task": "fix", "source": "commit-typos", "context": "<li> Connection Pool causes exception when idle ", "truth": "idle", "typed": "idle", "kind": ""}
+{"id": "commit-typos:fix:2:469", "task": "fix", "source": "commit-typos", "context": "% note that the fourth argument of the logtalk::ask_question/5 predicates ", "truth": "predicate", "typed": "predicates", "kind": "real"}
+{"id": "commit-typos:fix:2:470", "task": "fix", "source": "commit-typos", "context": "% note that the fourth argument of the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:471", "task": "fix", "source": "commit-typos", "context": "Calling C from Ruby is pretty similar to the other languages in this repo - you write some C, write a function that maps function names, and generate a shared object so link with the Ruby runtime. However, Ruby has a utility to generate Makefiles based on your C code, which makes life about a million times easier, sicne ", "truth": "since", "typed": "sicne", "kind": "real"}
+{"id": "commit-typos:fix:2:472", "task": "fix", "source": "commit-typos", "context": "Calling C from Ruby is pretty similar to the other languages in this repo - you write some C, write a function that maps function names, and generate a shared object so link with the Ruby runtime. However, Ruby has a utility to generate Makefiles based on your C code, which makes life ", "truth": "life", "typed": "life", "kind": ""}
+{"id": "commit-typos:fix:2:473", "task": "fix", "source": "commit-typos", "context": "love pull requests! However, you must meet certain critera ", "truth": "criteria", "typed": "critera", "kind": "real"}
+{"id": "commit-typos:fix:2:474", "task": "fix", "source": "commit-typos", "context": "love pull requests! However, you ", "truth": "you", "typed": "you", "kind": ""}
+{"id": "commit-typos:fix:2:475", "task": "fix", "source": "commit-typos", "context": "- Japser ", "truth": "Jasper", "typed": "Japser", "kind": "real"}
+{"id": "commit-typos:fix:2:476", "task": "fix", "source": "commit-typos", "context": "- Jasper van der ", "truth": "der", "typed": "der", "kind": ""}
+{"id": "commit-typos:fix:2:477", "task": "fix", "source": "commit-typos", "context": "Thie ", "truth": "This", "typed": "Thie", "kind": "real"}
+{"id": "commit-typos:fix:2:478", "task": "fix", "source": "commit-typos", "context": "This module provides a DISM puppet resource type on Windows. Windows Deployment Image Servicing and Management (DISM.exe) is used to enable or disable Windows features on Windows 7, Windows ", "truth": "Windows", "typed": "Windows", "kind": ""}
+{"id": "commit-typos:fix:2:479", "task": "fix", "source": "commit-typos", "context": "PDIPortable is an open source database packaged as a portable app, so you can run a full copy of the Pentaho Data Integration (Kettle) application on your iPod, USB flash drive, portable hard drive, etc. It has all the same features as Pentacho ", "truth": "Pentaho", "typed": "Pentacho", "kind": "real"}
+{"id": "commit-typos:fix:2:480", "task": "fix", "source": "commit-typos", "context": "PDIPortable is an open source ", "truth": "source", "typed": "source", "kind": ""}
+{"id": "commit-typos:fix:2:481", "task": "fix", "source": "commit-typos", "context": "time, and they can be grow or shrink at anytime. A vectors ", "truth": "vector", "typed": "vectors", "kind": "real"}
+{"id": "commit-typos:fix:2:482", "task": "fix", "source": "commit-typos", "context": "time, and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "commit-typos:fix:2:483", "task": "fix", "source": "commit-typos", "context": "This script requires Python 3.2+, pip3 install serial ", "truth": "pyserial", "typed": "serial", "kind": "real"}
+{"id": "commit-typos:fix:2:484", "task": "fix", "source": "commit-typos", "context": "This script requires Python ", "truth": "Python", "typed": "Python", "kind": ""}
+{"id": "commit-typos:fix:2:485", "task": "fix", "source": "commit-typos", "context": "build ", "truth": "built", "typed": "build", "kind": "real"}
+{"id": "commit-typos:fix:2:486", "task": "fix", "source": "commit-typos", "context": "built using ", "truth": "using", "typed": "using", "kind": ""}
+{"id": "commit-typos:fix:2:487", "task": "fix", "source": "commit-typos", "context": "In addition to allowing me to display some cool history, Model Company is also my first full fleged ", "truth": "fledged", "typed": "fleged", "kind": "real"}
+{"id": "commit-typos:fix:2:488", "task": "fix", "source": "commit-typos", "context": "In addition to allowing me to display some cool history, Model ", "truth": "Model", "typed": "Model", "kind": ""}
+{"id": "commit-typos:fix:2:489", "task": "fix", "source": "commit-typos", "context": "- [ ] I have made added neccessary ", "truth": "necessary", "typed": "neccessary", "kind": "real"}
+{"id": "commit-typos:fix:2:490", "task": "fix", "source": "commit-typos", "context": "- [ ] I have made added necessary changes ", "truth": "changes", "typed": "changes", "kind": ""}
+{"id": "commit-typos:fix:2:491", "task": "fix", "source": "commit-typos", "context": "Resets the HOF session model `req.sessionModel.reset()` and clears anything stored by Redis when a user has submitted there ", "truth": "their", "typed": "there", "kind": "real"}
+{"id": "commit-typos:fix:2:492", "task": "fix", "source": "commit-typos", "context": "Resets ", "truth": "Resets", "typed": "Resets", "kind": ""}
+{"id": "commit-typos:fix:2:493", "task": "fix", "source": "commit-typos", "context": "This ", "truth": "The", "typed": "This", "kind": "real"}
+{"id": "commit-typos:fix:2:494", "task": "fix", "source": "commit-typos", "context": "The examples in this document are based on `Torchbox.com <https://torchbox.com>`_. However, the instructions are general enough as to be applicable ", "truth": "applicable", "typed": "applicable", "kind": ""}
+{"id": "commit-typos:fix:2:495", "task": "fix", "source": "commit-typos", "context": "Before making significant changes it's best to communiate ", "truth": "communicate", "typed": "communiate", "kind": "real"}
+{"id": "commit-typos:fix:2:496", "task": "fix", "source": "commit-typos", "context": "Before making significant changes it's best ", "truth": "best", "typed": "best", "kind": ""}
+{"id": "commit-typos:fix:2:497", "task": "fix", "source": "commit-typos", "context": "- Verify you're runing ", "truth": "running", "typed": "runing", "kind": "real"}
+{"id": "commit-typos:fix:2:498", "task": "fix", "source": "commit-typos", "context": "- Verify you're running the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:499", "task": "fix", "source": "commit-typos", "context": "* Utlity ", "truth": "Utility", "typed": "Utlity", "kind": "real"}
+{"id": "commit-typos:fix:2:500", "task": "fix", "source": "commit-typos", "context": "* Utility to have the page wait for a given ", "truth": "given", "typed": "given", "kind": ""}
+{"id": "commit-typos:fix:2:501", "task": "fix", "source": "commit-typos", "context": "* Standart ", "truth": "Standard", "typed": "Standart", "kind": "real"}
+{"id": "commit-typos:fix:2:502", "task": "fix", "source": "commit-typos", "context": "* Standard install ", "truth": "install", "typed": "install", "kind": ""}
+{"id": "commit-typos:fix:2:503", "task": "fix", "source": "commit-typos", "context": "- [ ] Make sure that all commmits ", "truth": "commits", "typed": "commmits", "kind": "real"}
+{"id": "commit-typos:fix:2:504", "task": "fix", "source": "commit-typos", "context": "- [ ] Make sure that all commits are [signed off](https://git-scm.com/docs/git-commit#git-commit---signoff) to indicate that you agree ", "truth": "agree", "typed": "agree", "kind": ""}
+{"id": "commit-typos:fix:2:505", "task": "fix", "source": "commit-typos", "context": "Animation: Juliien ", "truth": "Jullien", "typed": "Juliien", "kind": "real"}
+{"id": "commit-typos:fix:2:506", "task": "fix", "source": "commit-typos", "context": "Aldryn Platrofm ", "truth": "Platform", "typed": "Platrofm", "kind": "real"}
+{"id": "commit-typos:fix:2:507", "task": "fix", "source": "commit-typos", "context": "Aldryn ", "truth": "Aldryn", "typed": "Aldryn", "kind": ""}
+{"id": "commit-typos:fix:2:508", "task": "fix", "source": "commit-typos", "context": "* @param {Object} a - fird ", "truth": "first", "typed": "fird", "kind": "real"}
+{"id": "commit-typos:fix:2:509", "task": "fix", "source": "commit-typos", "context": "* @param {Object} a - first lunr ", "truth": "lunr", "typed": "lunr", "kind": ""}
+{"id": "commit-typos:fix:2:510", "task": "fix", "source": "commit-typos", "context": "of both binaries and source code. It also includes teh ", "truth": "the", "typed": "teh", "kind": "real"}
+{"id": "commit-typos:fix:2:511", "task": "fix", "source": "commit-typos", "context": "of both binaries and source code. It also includes the ability to create NSIS files for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commit-typos:fix:2:512", "task": "fix", "source": "commit-typos", "context": "pontem is an open-source project that enable susers ", "truth": "users", "typed": "susers", "kind": "real"}
+{"id": "commit-typos:fix:2:513", "task": "fix", "source": "commit-typos", "context": "pontem is an open-source project that enable ", "truth": "enable", "typed": "enable", "kind": ""}
+{"id": "commit-typos:fix:2:514", "task": "fix", "source": "commit-typos", "context": "* Plugin is now compatibl ", "truth": "compatible", "typed": "compatibl", "kind": "real"}
+{"id": "commit-typos:fix:2:515", "task": "fix", "source": "commit-typos", "context": "* Plugin is now compatible with PHP ", "truth": "PHP", "typed": "PHP", "kind": ""}
+{"id": "commit-typos:fix:2:516", "task": "fix", "source": "commit-typos", "context": "postponed util ", "truth": "until", "typed": "util", "kind": "real"}
+{"id": "commit-typos:fix:2:517", "task": "fix", "source": "commit-typos", "context": "postponed ", "truth": "postponed", "typed": "postponed", "kind": ""}
+{"id": "commit-typos:fix:2:518", "task": "fix", "source": "commit-typos", "context": "title: \"We are looking for on ", "truth": "one", "typed": "on", "kind": "real"}
+{"id": "commit-typos:fix:2:519", "task": "fix", "source": "commit-typos", "context": "title: \"We are looking for one more ", "truth": "more", "typed": "more", "kind": ""}
+{"id": "commit-typos:fix:2:520", "task": "fix", "source": "commit-typos", "context": "details: Use etiher ", "truth": "either", "typed": "etiher", "kind": "real"}
+{"id": "commit-typos:fix:2:521", "task": "fix", "source": "commit-typos", "context": "details: Use ", "truth": "Use", "typed": "Use", "kind": ""}
+{"id": "commit-typos:fix:2:522", "task": "fix", "source": "commit-typos", "context": "# Memoization: Cache sucesive ", "truth": "successive", "typed": "sucesive", "kind": "real"}
+{"id": "commit-typos:fix:2:523", "task": "fix", "source": "commit-typos", "context": "# Memoization: Cache ", "truth": "Cache", "typed": "Cache", "kind": ""}
+{"id": "commit-typos:fix:2:524", "task": "fix", "source": "commit-typos", "context": "<li>Fixed some bugs in tokenizing. Robot keywrod ", "truth": "keyword", "typed": "keywrod", "kind": "real"}
+{"id": "commit-typos:fix:2:525", "task": "fix", "source": "commit-typos", "context": "<li>Fixed some bugs in tokenizing. Robot keyword definitions ", "truth": "definitions", "typed": "definitions", "kind": ""}
+{"id": "commit-typos:fix:2:526", "task": "fix", "source": "commit-typos", "context": "LoRa App Server provices ", "truth": "provides", "typed": "provices", "kind": "real"}
+{"id": "commit-typos:fix:2:527", "task": "fix", "source": "commit-typos", "context": "LoRa App Server provides a [gRPC](http://www.grpc.io/) API for easy ", "truth": "easy", "typed": "easy", "kind": ""}
+{"id": "commit-typos:fix:2:528", "task": "fix", "source": "commit-typos", "context": "* Specialisation ", "truth": "Specialization", "typed": "Specialisation", "kind": "real"}
+{"id": "commit-typos:fix:2:529", "task": "fix", "source": "commit-typos", "context": "* Specialization of an ActivationError which does not permit ", "truth": "permit", "typed": "permit", "kind": ""}
+{"id": "commit-typos:fix:2:530", "task": "fix", "source": "commit-typos", "context": "Metics ", "truth": "Metrics", "typed": "Metics", "kind": "real"}
+{"id": "commit-typos:fix:2:531", "task": "fix", "source": "commit-typos", "context": "Metrics API documentation ", "truth": "documentation", "typed": "documentation", "kind": ""}
+{"id": "commit-typos:fix:2:532", "task": "fix", "source": "commit-typos", "context": "ERVERLYTIC ", "truth": "EVERLYTIC", "typed": "ERVERLYTIC", "kind": "real"}
+{"id": "commit-typos:fix:2:533", "task": "fix", "source": "commit-typos", "context": "security vulnerabilities. We strongly reccomend ", "truth": "recommend", "typed": "reccomend", "kind": "real"}
+{"id": "commit-typos:fix:2:534", "task": "fix", "source": "commit-typos", "context": "security vulnerabilities. We strongly recommend not using ", "truth": "using", "typed": "using", "kind": ""}
+{"id": "commit-typos:fix:2:535", "task": "fix", "source": "commit-typos", "context": "cookbook contains teo ", "truth": "two", "typed": "teo", "kind": "real"}
+{"id": "commit-typos:fix:2:536", "task": "fix", "source": "commit-typos", "context": "cookbook ", "truth": "cookbook", "typed": "cookbook", "kind": ""}
+{"id": "commit-typos:fix:2:537", "task": "fix", "source": "commit-typos", "context": "Treading ", "truth": "Threading", "typed": "Treading", "kind": "real"}
+{"id": "commit-typos:fix:2:538", "task": "fix", "source": "commit-typos", "context": "6. You'll probably want to integrate this into antoher ", "truth": "another", "typed": "antoher", "kind": "real"}
+{"id": "commit-typos:fix:2:539", "task": "fix", "source": "commit-typos", "context": "6. You'll probably want to integrate this into another project. For that, you ", "truth": "you", "typed": "you", "kind": ""}
+{"id": "commit-typos:fix:2:540", "task": "fix", "source": "commit-typos", "context": "- racer works - and thus is also greate ", "truth": "great", "typed": "greate", "kind": "real"}
+{"id": "commit-typos:fix:2:541", "task": "fix", "source": "commit-typos", "context": "- racer works - and thus is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "commit-typos:fix:2:542", "task": "fix", "source": "commit-typos", "context": "If you choose to use the MPI backend, then simply include the Bulk headers, and set up your project build as though it is an MPI project. We suggest to use the OpenMPI implementation, since is the implemnetation ", "truth": "implementation", "typed": "implemnetation", "kind": "real"}
+{"id": "commit-typos:fix:2:543", "task": "fix", "source": "commit-typos", "context": "If you choose to use the MPI backend, then simply include the Bulk headers, and set up your project build as though it ", "truth": "it", "typed": "it", "kind": ""}
+{"id": "commit-typos:fix:2:544", "task": "fix", "source": "commit-typos", "context": "Multiplies two unisgned ", "truth": "unsigned", "typed": "unisgned", "kind": "real"}
+{"id": "commit-typos:fix:2:545", "task": "fix", "source": "commit-typos", "context": "Multiplies ", "truth": "Multiplies", "typed": "Multiplies", "kind": ""}
+{"id": "commit-typos:fix:2:546", "task": "fix", "source": "commit-typos", "context": "**Akumuli** is a time-series storage, optimized specificaly for time searies ", "truth": "series", "typed": "searies", "kind": "real"}
+{"id": "commit-typos:fix:2:547", "task": "fix", "source": "commit-typos", "context": "**Akumuli** is a time-series storage, optimized ", "truth": "optimized", "typed": "optimized", "kind": ""}
+{"id": "commit-typos:fix:2:548", "task": "fix", "source": "commit-typos", "context": "* Priotizes ", "truth": "Prioritizes", "typed": "Priotizes", "kind": "real"}
+{"id": "commit-typos:fix:2:549", "task": "fix", "source": "commit-typos", "context": "* Prioritizes and leads the review of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "commit-typos:fix:2:550", "task": "fix", "source": "commit-typos", "context": "a live version of the slides it ", "truth": "is", "typed": "it", "kind": "real"}
+{"id": "commit-typos:fix:2:551", "task": "fix", "source": "commit-typos", "context": "a live version of the slides ", "truth": "slides", "typed": "slides", "kind": ""}
+{"id": "commit-typos:fix:2:552", "task": "fix", "source": "commit-typos", "context": "- [OIDC Provider Authentication](oidc-auth.md): You connect Harbor to an external OIDC provider. The user accounts are created and managed by your ODIC ", "truth": "OIDC", "typed": "ODIC", "kind": "real"}
+{"id": "commit-typos:fix:2:553", "task": "fix", "source": "commit-typos", "context": "- [OIDC Provider Authentication](oidc-auth.md): You connect Harbor to an external ", "truth": "external", "typed": "external", "kind": ""}
+{"id": "commit-typos:fix:2:554", "task": "fix", "source": "commit-typos", "context": "You will need valgring ", "truth": "valgrind", "typed": "valgring", "kind": "real"}
+{"id": "commit-typos:fix:2:555", "task": "fix", "source": "commit-typos", "context": "You will need valgrind and gcovr installed ", "truth": "installed", "typed": "installed", "kind": ""}
+{"id": "commit-typos:fix:2:556", "task": "fix", "source": "commit-typos", "context": "If you want to be a super-hero, try to find out the olded ", "truth": "oldest", "typed": "olded", "kind": "real"}
+{"id": "commit-typos:fix:2:557", "task": "fix", "source": "commit-typos", "context": "If you want to be a super-hero, try to find out ", "truth": "out", "typed": "out", "kind": ""}
+{"id": "commit-typos:fix:2:558", "task": "fix", "source": "commit-typos", "context": "mv ", "truth": "cp", "typed": "mv", "kind": "real"}
+{"id": "commit-typos:fix:2:559", "task": "fix", "source": "commit-typos", "context": "* Run tests locally (`npm test`) to ensure that your change did not break linting of ", "truth": "or", "typed": "of", "kind": "real"}
+{"id": "commit-typos:fix:2:560", "task": "fix", "source": "commit-typos", "context": "* Run tests ", "truth": "tests", "typed": "tests", "kind": ""}
+{"id": "commit-typos:fix:2:561", "task": "fix", "source": "commit-typos", "context": "In ", "truth": "If", "typed": "In", "kind": "real"}
+{"id": "commit-typos:fix:2:562", "task": "fix", "source": "commit-typos", "context": "If you go this route, you can interact with the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:563", "task": "fix", "source": "commit-typos", "context": "Made with Pyhton ", "truth": "Python", "typed": "Pyhton", "kind": "real"}
+{"id": "commit-typos:fix:2:564", "task": "fix", "source": "commit-typos", "context": "Made with Python 2.7.5, not sure if ", "truth": "if", "typed": "if", "kind": ""}
+{"id": "commit-typos:fix:2:565", "task": "fix", "source": "commit-typos", "context": "- This trasformation ", "truth": "transformation", "typed": "trasformation", "kind": "real"}
+{"id": "commit-typos:fix:2:566", "task": "fix", "source": "commit-typos", "context": "- This transformation could generate not fluent sentences when converting numbers with many decimal ", "truth": "decimal", "typed": "decimal", "kind": ""}
+{"id": "commit-typos:fix:2:567", "task": "fix", "source": "commit-typos", "context": "If you're using `styled-components` with webpack 2 and you use the babel-loader you need to turn of ", "truth": "off", "typed": "of", "kind": "real"}
+{"id": "commit-typos:fix:2:568", "task": "fix", "source": "commit-typos", "context": "If you're using `styled-components` with webpack 2 and you use the babel-loader you need to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commit-typos:fix:2:569", "task": "fix", "source": "commit-typos", "context": "* Add support for executing multiple networks simultanously ", "truth": "simultaneously", "typed": "simultanously", "kind": "real"}
+{"id": "commit-typos:fix:2:570", "task": "fix", "source": "commit-typos", "context": "* Add support ", "truth": "support", "typed": "support", "kind": ""}
+{"id": "commit-typos:fix:2:571", "task": "fix", "source": "commit-typos", "context": "A better realization of [enru script](https://github.com/everyonesdesign/enru), this time base ", "truth": "based", "typed": "base", "kind": "real"}
+{"id": "commit-typos:fix:2:572", "task": "fix", "source": "commit-typos", "context": "A better realization ", "truth": "realization", "typed": "realization", "kind": ""}
+{"id": "commit-typos:fix:2:573", "task": "fix", "source": "commit-typos", "context": "### Essetial ", "truth": "Essential", "typed": "Essetial", "kind": "real"}
+{"id": "commit-typos:fix:2:574", "task": "fix", "source": "commit-typos", "context": "### Essential tools for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commit-typos:fix:2:575", "task": "fix", "source": "commit-typos", "context": "username and access key and select the browser/OS combiniations ", "truth": "combinations", "typed": "combiniations", "kind": "real"}
+{"id": "commit-typos:fix:2:576", "task": "fix", "source": "commit-typos", "context": "username and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "commit-typos:fix:2:577", "task": "fix", "source": "commit-typos", "context": "Styler is licensed under Apache Software Licese ", "truth": "License", "typed": "Licese", "kind": "real"}
+{"id": "commit-typos:fix:2:578", "task": "fix", "source": "commit-typos", "context": "Styler is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "commit-typos:fix:2:579", "task": "fix", "source": "commit-typos", "context": "It's about me collecting my past soceries ", "truth": "sorceries", "typed": "soceries", "kind": "real"}
+{"id": "commit-typos:fix:2:580", "task": "fix", "source": "commit-typos", "context": "It's about me collecting my past sorceries and putting them on display in a portfolio. It's about publishing conversations I am having with ", "truth": "with", "typed": "with", "kind": ""}
+{"id": "commit-typos:fix:2:581", "task": "fix", "source": "commit-typos", "context": "This can be built using the dource ", "truth": "source", "typed": "dource", "kind": "real"}
+{"id": "commit-typos:fix:2:582", "task": "fix", "source": "commit-typos", "context": "This can be ", "truth": "be", "typed": "be", "kind": ""}
+{"id": "commit-typos:fix:2:583", "task": "fix", "source": "commit-typos", "context": "definjtions ", "truth": "definitions", "typed": "definjtions", "kind": "real"}
+{"id": "commit-typos:fix:2:584", "task": "fix", "source": "commit-typos", "context": "definitions from the OggIndex and OggIndexValid's project ", "truth": "project", "typed": "project", "kind": ""}
+{"id": "commit-typos:fix:2:585", "task": "fix", "source": "commit-typos", "context": "MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOa ", "truth": "PURPOSE", "typed": "PURPOa", "kind": "real"}
+{"id": "commit-typos:fix:2:586", "task": "fix", "source": "commit-typos", "context": "MERCHANTABILITY, FITNESS FOR ", "truth": "FOR", "typed": "FOR", "kind": ""}
+{"id": "commit-typos:fix:2:587", "task": "fix", "source": "commit-typos", "context": "// This is a natual ", "truth": "natural", "typed": "natual", "kind": "real"}
+{"id": "commit-typos:fix:2:588", "task": "fix", "source": "commit-typos", "context": "// This is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "commit-typos:fix:2:589", "task": "fix", "source": "commit-typos", "context": "* @param {string=} opt_callbackParam Custom qurey ", "truth": "query", "typed": "qurey", "kind": "real"}
+{"id": "commit-typos:fix:2:590", "task": "fix", "source": "commit-typos", "context": "* @param {string=} opt_callbackParam Custom ", "truth": "Custom", "typed": "Custom", "kind": ""}
+{"id": "commit-typos:fix:2:591", "task": "fix", "source": "commit-typos", "context": "The repository contains several ROV ", "truth": "ROS", "typed": "ROV", "kind": "real"}
+{"id": "commit-typos:fix:2:592", "task": "fix", "source": "commit-typos", "context": "The ", "truth": "The", "typed": "The", "kind": ""}
+{"id": "commit-typos:fix:2:593", "task": "fix", "source": "commit-typos", "context": "* <p>The specified text may contains ", "truth": "contain", "typed": "contains", "kind": "real"}
+{"id": "commit-typos:fix:2:594", "task": "fix", "source": "commit-typos", "context": "* <p>The specified text may contain line ", "truth": "line", "typed": "line", "kind": ""}
+{"id": "commit-typos:fix:2:595", "task": "fix", "source": "commit-typos", "context": "* Combines two lunr indices into a sigle ", "truth": "single", "typed": "sigle", "kind": "real"}
+{"id": "commit-typos:fix:2:596", "task": "fix", "source": "commit-typos", "context": "* Combines two lunr indices ", "truth": "indices", "typed": "indices", "kind": ""}
+{"id": "commit-typos:fix:2:597", "task": "fix", "source": "commit-typos", "context": "* Catch curtain ", "truth": "certain", "typed": "curtain", "kind": "real"}
+{"id": "commit-typos:fix:2:598", "task": "fix", "source": "commit-typos", "context": "* Catch certain exceptions and runtime ", "truth": "runtime", "typed": "runtime", "kind": ""}
+{"id": "commit-typos:fix:2:599", "task": "fix", "source": "commit-typos", "context": "Then, you may need to restructure the packge ", "truth": "package", "typed": "packge", "kind": "real"}
+{"id": "commit-typos:fix:2:600", "task": "fix", "source": "commit-typos", "context": "Then, you may need to restructure the package to make sure it ", "truth": "it", "typed": "it", "kind": ""}
+{"id": "commit-typos:fix:2:601", "task": "fix", "source": "commit-typos", "context": "did not contain more then ", "truth": "than", "typed": "then", "kind": "real"}
+{"id": "commit-typos:fix:2:602", "task": "fix", "source": "commit-typos", "context": "did not contain more than one hierarchy level; since this ", "truth": "this", "typed": "this", "kind": ""}
+{"id": "commit-typos:fix:2:603", "task": "fix", "source": "commit-typos", "context": "#. If you want to use Glare Artifact Repository as a strorage ", "truth": "storage", "typed": "strorage", "kind": "real"}
+{"id": "commit-typos:fix:2:604", "task": "fix", "source": "commit-typos", "context": "#. If ", "truth": "If", "typed": "If", "kind": ""}
+{"id": "commit-typos:fix:2:605", "task": "fix", "source": "commit-typos", "context": "Your task is to clean up differently formated ", "truth": "formatted", "typed": "formated", "kind": "real"}
+{"id": "commit-typos:fix:2:606", "task": "fix", "source": "commit-typos", "context": "Your task is to clean up differently formatted telephone numbers by removing punctuation and the country code ", "truth": "code", "typed": "code", "kind": ""}
+{"id": "commit-typos:fix:2:607", "task": "fix", "source": "commit-typos", "context": "+ [The indivual ", "truth": "individual", "typed": "indivual", "kind": "real"}
+{"id": "commit-typos:fix:2:608", "task": "fix", "source": "commit-typos", "context": "+ [The individual upgrade ", "truth": "upgrade", "typed": "upgrade", "kind": ""}
+{"id": "commit-typos:fix:2:609", "task": "fix", "source": "commit-typos", "context": "Prefixing a pull request will ", "truth": "with", "typed": "will", "kind": "real"}
+{"id": "commit-typos:fix:2:610", "task": "fix", "source": "commit-typos", "context": "Prefixing a pull request with `[WIP]` and committing early ", "truth": "early", "typed": "early", "kind": ""}
+{"id": "commit-typos:fix:2:611", "task": "fix", "source": "commit-typos", "context": "The only functionality supported is adding an ", "truth": "and", "typed": "an", "kind": "real"}
+{"id": "commit-typos:fix:2:612", "task": "fix", "source": "commit-typos", "context": "The only functionality supported is adding and removing members ", "truth": "members", "typed": "members", "kind": ""}
+{"id": "commit-typos:fix:2:613", "task": "fix", "source": "commit-typos", "context": "In situations where these feature ", "truth": "features", "typed": "feature", "kind": "real"}
+{"id": "commit-typos:fix:2:614", "task": "fix", "source": "commit-typos", "context": "In situations where these features are needed, we ", "truth": "we", "typed": "we", "kind": ""}
+{"id": "commit-typos:fix:2:615", "task": "fix", "source": "commit-typos", "context": "- detecing ", "truth": "detecting", "typed": "detecing", "kind": "real"}
+{"id": "commit-typos:fix:2:616", "task": "fix", "source": "commit-typos", "context": "- sin ", "truth": "in", "typed": "sin", "kind": "real"}
+{"id": "commit-typos:fix:2:617", "task": "fix", "source": "commit-typos", "context": "- **Stretching**: Password hashes are [stretched](https://en.wikipedia.org/wiki/Key_stretching) to harden against brute-force attacks. GitLab uses a streching ", "truth": "stretching", "typed": "streching", "kind": "real"}
+{"id": "commit-typos:fix:2:618", "task": "fix", "source": "commit-typos", "context": "- **Stretching**: Password hashes are [stretched](https://en.wikipedia.org/wiki/Key_stretching) to harden against brute-force attacks. GitLab uses a stretching factor of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "commit-typos:fix:2:619", "task": "fix", "source": "commit-typos", "context": "description: Behind the scenes, Foundation is powered by a set of utilty ", "truth": "utility", "typed": "utilty", "kind": "real"}
+{"id": "commit-typos:fix:2:620", "task": "fix", "source": "commit-typos", "context": "description: Behind the scenes, Foundation is powered by a set ", "truth": "set", "typed": "set", "kind": ""}
+{"id": "commit-typos:fix:2:621", "task": "fix", "source": "commit-typos", "context": "- remove ", "truth": "removed", "typed": "remove", "kind": "real"}
+{"id": "commit-typos:fix:2:622", "task": "fix", "source": "commit-typos", "context": "- removed `addressable` gem ", "truth": "gem", "typed": "gem", "kind": ""}
+{"id": "commit-typos:fix:2:623", "task": "fix", "source": "commit-typos", "context": "The build process is simple. We take the filsystem ", "truth": "filesystem", "typed": "filsystem", "kind": "real"}
+{"id": "commit-typos:fix:2:624", "task": "fix", "source": "commit-typos", "context": "The build process is simple. We ", "truth": "We", "typed": "We", "kind": ""}
+{"id": "commit-typos:fix:2:625", "task": "fix", "source": "commit-typos", "context": "Outline the steps to test or reporduce ", "truth": "reproduce", "typed": "reporduce", "kind": "real"}
+{"id": "commit-typos:fix:2:626", "task": "fix", "source": "commit-typos", "context": "Outline the steps to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commit-typos:fix:2:627", "task": "fix", "source": "commit-typos", "context": "override operators for [Quaternion] operations, if your language if ", "truth": "of", "typed": "if", "kind": "real"}
+{"id": "commit-typos:fix:2:628", "task": "fix", "source": "commit-typos", "context": "override operators for [Quaternion] operations, if your ", "truth": "your", "typed": "your", "kind": ""}
+{"id": "commit-typos:fix:2:629", "task": "fix", "source": "commit-typos", "context": "It give ", "truth": "gives", "typed": "give", "kind": "real"}
+{"id": "commit-typos:fix:2:630", "task": "fix", "source": "commit-typos", "context": "It gives us ", "truth": "us", "typed": "us", "kind": ""}
+{"id": "commit-typos:fix:2:631", "task": "fix", "source": "commit-typos", "context": "package set (and sometimes event ", "truth": "even", "typed": "event", "kind": "real"}
+{"id": "commit-typos:fix:2:632", "task": "fix", "source": "commit-typos", "context": "package set (and sometimes even git ", "truth": "git", "typed": "git", "kind": ""}
+{"id": "commit-typos:fix:2:633", "task": "fix", "source": "commit-typos", "context": "Similarly mant ", "truth": "many", "typed": "mant", "kind": "real"}
+{"id": "commit-typos:fix:2:634", "task": "fix", "source": "commit-typos", "context": "Similarly many of the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:635", "task": "fix", "source": "commit-typos", "context": "Tested to handle 15,000 requests persecond on modest hardware with an adverage ", "truth": "average", "typed": "adverage", "kind": "real"}
+{"id": "commit-typos:fix:2:636", "task": "fix", "source": "commit-typos", "context": "Tested to handle 15,000 requests persecond on modest ", "truth": "modest", "typed": "modest", "kind": ""}
+{"id": "commit-typos:fix:2:637", "task": "fix", "source": "commit-typos", "context": "For assistance installating ", "truth": "installing", "typed": "installating", "kind": "real"}
+{"id": "commit-typos:fix:2:638", "task": "fix", "source": "commit-typos", "context": "For assistance installing this software, as well ", "truth": "well", "typed": "well", "kind": ""}
+{"id": "commit-typos:fix:2:639", "task": "fix", "source": "commit-typos", "context": "The precise behavior if ", "truth": "is", "typed": "if", "kind": "real"}
+{"id": "commit-typos:fix:2:640", "task": "fix", "source": "commit-typos", "context": "The precise ", "truth": "precise", "typed": "precise", "kind": ""}
+{"id": "commit-typos:fix:2:641", "task": "fix", "source": "commit-typos", "context": "I have developed it sometime ago because of a project that had very long and costly fitness functions and tha ", "truth": "the", "typed": "tha", "kind": "real"}
+{"id": "commit-typos:fix:2:642", "task": "fix", "source": "commit-typos", "context": "I have developed it sometime ago because of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "commit-typos:fix:2:643", "task": "fix", "source": "commit-typos", "context": "TJupyter ", "truth": "Jupyter", "typed": "TJupyter", "kind": "real"}
+{"id": "commit-typos:fix:2:644", "task": "fix", "source": "commit-typos", "context": "Jupyter Notebook is an interactive computational environment that ", "truth": "that", "typed": "that", "kind": ""}
+{"id": "commit-typos:fix:2:645", "task": "fix", "source": "commit-typos", "context": "- Propel is an open-source projet ", "truth": "project", "typed": "projet", "kind": "real"}
+{"id": "commit-typos:fix:2:646", "task": "fix", "source": "commit-typos", "context": "- Propel is an open-source project which is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "commit-typos:fix:2:647", "task": "fix", "source": "commit-typos", "context": "- We will be keeping the form ", "truth": "forum", "typed": "form", "kind": "real"}
+{"id": "commit-typos:fix:2:648", "task": "fix", "source": "commit-typos", "context": "- We will be keeping the forum around for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commit-typos:fix:2:649", "task": "fix", "source": "commit-typos", "context": "Have subsitution ", "truth": "substitution", "typed": "subsitution", "kind": "real"}
+{"id": "commit-typos:fix:2:650", "task": "fix", "source": "commit-typos", "context": "Have substitution ideas? Keep ", "truth": "Keep", "typed": "Keep", "kind": ""}
+{"id": "commit-typos:fix:2:651", "task": "fix", "source": "commit-typos", "context": "reducer: Friendly astronmical ", "truth": "astronomical", "typed": "astronmical", "kind": "real"}
+{"id": "commit-typos:fix:2:652", "task": "fix", "source": "commit-typos", "context": "reducer: Friendly astronomical image ", "truth": "image", "typed": "image", "kind": ""}
+{"id": "commit-typos:fix:2:653", "task": "fix", "source": "commit-typos", "context": "// Re-set input value to get rid of a reduntant ", "truth": "redundant", "typed": "reduntant", "kind": "real"}
+{"id": "commit-typos:fix:2:654", "task": "fix", "source": "commit-typos", "context": "// Re-set input ", "truth": "input", "typed": "input", "kind": ""}
+{"id": "commit-typos:fix:2:655", "task": "fix", "source": "commit-typos", "context": "Maybe you want to have a logo with the same url showing something different on production and staging. Or you want to have different `robots.txt` files because you don't whant ", "truth": "want", "typed": "whant", "kind": "real"}
+{"id": "commit-typos:fix:2:656", "task": "fix", "source": "commit-typos", "context": "Maybe you want to have a logo with the same url showing something different on ", "truth": "on", "typed": "on", "kind": ""}
+{"id": "commit-typos:fix:2:657", "task": "fix", "source": "commit-typos", "context": "This is the portion of the configuration that will determine when and how notification ", "truth": "notifications", "typed": "notification", "kind": "real"}
+{"id": "commit-typos:fix:2:658", "task": "fix", "source": "commit-typos", "context": "This is the portion of the configuration that will determine when and how notifications will be ", "truth": "be", "typed": "be", "kind": ""}
+{"id": "commit-typos:fix:2:659", "task": "fix", "source": "commit-typos", "context": "* The lazy enviroment ", "truth": "environment", "typed": "enviroment", "kind": "real"}
+{"id": "commit-typos:fix:2:660", "task": "fix", "source": "commit-typos", "context": "* The lazy environment is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "commit-typos:fix:2:661", "task": "fix", "source": "commit-typos", "context": "The main motivation of this project is to render/convert a `PDF` format direect ", "truth": "direct", "typed": "direect", "kind": "real"}
+{"id": "commit-typos:fix:2:662", "task": "fix", "source": "commit-typos", "context": "The main motivation of this project is to render/convert a `PDF` format direct into `EMF` format, to be able to print ", "truth": "print", "typed": "print", "kind": ""}
+{"id": "commit-typos:fix:2:663", "task": "fix", "source": "commit-typos", "context": "- Managable ", "truth": "Manageable", "typed": "Managable", "kind": "real"}
+{"id": "commit-typos:fix:2:664", "task": "fix", "source": "commit-typos", "context": "- Manageable cognitive ", "truth": "cognitive", "typed": "cognitive", "kind": ""}
+{"id": "commit-typos:fix:2:665", "task": "fix", "source": "commit-typos", "context": "A common task is to replace on ", "truth": "one", "typed": "on", "kind": "real"}
+{"id": "commit-typos:fix:2:666", "task": "fix", "source": "commit-typos", "context": "A common task is to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commit-typos:fix:2:667", "task": "fix", "source": "commit-typos", "context": "unless other settings are sepecified ", "truth": "specified", "typed": "sepecified", "kind": "real"}
+{"id": "commit-typos:fix:2:668", "task": "fix", "source": "commit-typos", "context": "unless ", "truth": "unless", "typed": "unless", "kind": ""}
+{"id": "commit-typos:fix:2:669", "task": "fix", "source": "commit-typos", "context": "On this page we have the Spy ", "truth": "Spry", "typed": "Spy", "kind": "real"}
+{"id": "commit-typos:fix:2:670", "task": "fix", "source": "commit-typos", "context": "On this page we have the Spry interpreter compiled, together with 10 extra VM modules (core, debug, extend, math, OO, string, modules, reflect, block and browser) and minified to [about 126kb ugly js](repl/spry.js). You ", "truth": "You", "typed": "You", "kind": ""}
+{"id": "commit-typos:fix:2:671", "task": "fix", "source": "commit-typos", "context": "1. Command palatte ", "truth": "palette", "typed": "palatte", "kind": "real"}
+{"id": "commit-typos:fix:2:672", "task": "fix", "source": "commit-typos", "context": "1. Command ", "truth": "Command", "typed": "Command", "kind": ""}
+{"id": "commit-typos:fix:2:673", "task": "fix", "source": "commit-typos", "context": "- Verify you're runing ", "truth": "running", "typed": "runing", "kind": "real"}
+{"id": "commit-typos:fix:2:674", "task": "fix", "source": "commit-typos", "context": "- Verify you're running the latest version by running `supply -v` and compare it with ", "truth": "with", "typed": "with", "kind": ""}
+{"id": "commit-typos:fix:2:675", "task": "fix", "source": "commit-typos", "context": "trying to get a true fullscreen similar to my previouse ", "truth": "previous", "typed": "previouse", "kind": "real"}
+{"id": "commit-typos:fix:2:676", "task": "fix", "source": "commit-typos", "context": "trying ", "truth": "trying", "typed": "trying", "kind": ""}
+{"id": "commit-typos:fix:2:677", "task": "fix", "source": "commit-typos", "context": "When reporting a (suspected) security vulnerabilitie ", "truth": "vulnerability", "typed": "vulnerabilitie", "kind": "real"}
+{"id": "commit-typos:fix:2:678", "task": "fix", "source": "commit-typos", "context": "When reporting a (suspected) security vulnerability via slack please reach out to any of the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:679", "task": "fix", "source": "commit-typos", "context": "#### fter ", "truth": "After", "typed": "fter", "kind": "real"}
+{"id": "commit-typos:fix:2:680", "task": "fix", "source": "commit-typos", "context": "#### After purchasing a license ", "truth": "license", "typed": "license", "kind": ""}
+{"id": "commit-typos:fix:2:681", "task": "fix", "source": "commit-typos", "context": "Built ", "truth": "Build", "typed": "Built", "kind": "real"}
+{"id": "commit-typos:fix:2:682", "task": "fix", "source": "commit-typos", "context": "Build the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:683", "task": "fix", "source": "commit-typos", "context": "2. Because of inline configuration, the API surface area is ", "truth": "was", "typed": "is", "kind": "real"}
+{"id": "commit-typos:fix:2:684", "task": "fix", "source": "commit-typos", "context": "2. Because of inline configuration, the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commit-typos:fix:2:685", "task": "fix", "source": "commit-typos", "context": "* Do changes on your forked repository and pull ", "truth": "push", "typed": "pull", "kind": "real"}
+{"id": "commit-typos:fix:2:686", "task": "fix", "source": "commit-typos", "context": "* Do changes ", "truth": "changes", "typed": "changes", "kind": ""}
+{"id": "commit-typos:fix:2:687", "task": "fix", "source": "commit-typos", "context": "* Specify target saving folder which is different from source folder and is not a parent of ", "truth": "or", "typed": "of", "kind": "real"}
+{"id": "commit-typos:fix:2:688", "task": "fix", "source": "commit-typos", "context": "* Specify target saving folder which is different from source folder and is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "commit-typos:fix:2:689", "task": "fix", "source": "commit-typos", "context": "Don't make ", "truth": "mark", "typed": "make", "kind": "real"}
+{"id": "commit-typos:fix:2:690", "task": "fix", "source": "commit-typos", "context": "Don't mark Text.HTML.TagSoup.Tree as ", "truth": "as", "typed": "as", "kind": ""}
+{"id": "commit-typos:fix:2:691", "task": "fix", "source": "commit-typos", "context": "various resourced ", "truth": "resources", "typed": "resourced", "kind": "real"}
+{"id": "commit-typos:fix:2:692", "task": "fix", "source": "commit-typos", "context": "various ", "truth": "various", "typed": "various", "kind": ""}
+{"id": "commit-typos:fix:2:693", "task": "fix", "source": "commit-typos", "context": "1. **Do not place opening or closing perentheses ", "truth": "parentheses", "typed": "perentheses", "kind": "real"}
+{"id": "commit-typos:fix:2:694", "task": "fix", "source": "commit-typos", "context": "1. **Do not ", "truth": "not", "typed": "not", "kind": ""}
+{"id": "commit-typos:fix:2:695", "task": "fix", "source": "commit-typos", "context": "// the propogation ", "truth": "propagation", "typed": "propogation", "kind": "real"}
+{"id": "commit-typos:fix:2:696", "task": "fix", "source": "commit-typos", "context": "// the propagation of the rejection ", "truth": "rejection", "typed": "rejection", "kind": ""}
+{"id": "commit-typos:fix:2:697", "task": "fix", "source": "commit-typos", "context": "- FilesystemLocation uses Symfony Finder to traverse foders ", "truth": "folders", "typed": "foders", "kind": "real"}
+{"id": "commit-typos:fix:2:698", "task": "fix", "source": "commit-typos", "context": "- FilesystemLocation ", "truth": "FilesystemLocation", "typed": "FilesystemLocation", "kind": ""}
+{"id": "commit-typos:fix:2:699", "task": "fix", "source": "commit-typos", "context": "### What where ", "truth": "were", "typed": "where", "kind": "real"}
+{"id": "commit-typos:fix:2:700", "task": "fix", "source": "commit-typos", "context": "### What ", "truth": "What", "typed": "What", "kind": ""}
+{"id": "commit-typos:fix:2:701", "task": "fix", "source": "commit-typos", "context": "// Imports and register ", "truth": "registers", "typed": "register", "kind": "real"}
+{"id": "commit-typos:fix:2:702", "task": "fix", "source": "commit-typos", "context": "// Imports and registers the gRPC ", "truth": "gRPC", "typed": "gRPC", "kind": ""}
+{"id": "commit-typos:fix:2:703", "task": "fix", "source": "commit-typos", "context": "Thanks to Bohdan Lakymets ", "truth": "Iakymets", "typed": "Lakymets", "kind": "real"}
+{"id": "commit-typos:fix:2:704", "task": "fix", "source": "commit-typos", "context": "Thanks to Bohdan Iakymets for this ", "truth": "this", "typed": "this", "kind": ""}
+{"id": "commit-typos:fix:2:705", "task": "fix", "source": "commit-typos", "context": "# Add pdb flag is ", "truth": "as", "typed": "is", "kind": "real"}
+{"id": "commit-typos:fix:2:706", "task": "fix", "source": "commit-typos", "context": "# Add pdb flag ", "truth": "flag", "typed": "flag", "kind": ""}
+{"id": "commit-typos:fix:2:707", "task": "fix", "source": "commit-typos", "context": "# Here are the email pacakge ", "truth": "package", "typed": "pacakge", "kind": "real"}
+{"id": "commit-typos:fix:2:708", "task": "fix", "source": "commit-typos", "context": "# Here are the email ", "truth": "email", "typed": "email", "kind": ""}
+{"id": "commit-typos:fix:2:709", "task": "fix", "source": "commit-typos", "context": "workflow across multiple operation ", "truth": "operating", "typed": "operation", "kind": "real"}
+{"id": "commit-typos:fix:2:710", "task": "fix", "source": "commit-typos", "context": "workflow across multiple operating systems. Docker is a container ", "truth": "container", "typed": "container", "kind": ""}
+{"id": "commit-typos:fix:2:711", "task": "fix", "source": "commit-typos", "context": "Using the ner ", "truth": "new", "typed": "ner", "kind": "real"}
+{"id": "commit-typos:fix:2:712", "task": "fix", "source": "commit-typos", "context": "Using the new `master_tops` option is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "commit-typos:fix:2:713", "task": "fix", "source": "commit-typos", "context": "* NB. Version downloaded on Jan ", "truth": "Jul", "typed": "Jan", "kind": "real"}
+{"id": "commit-typos:fix:2:714", "task": "fix", "source": "commit-typos", "context": "* NB. Version downloaded on Jul 30, 2016 from the above ", "truth": "above", "typed": "above", "kind": ""}

@@ -1,0 +1,500 @@
+{"id": "commits:fix:1:0", "task": "fix", "source": "commits", "context": "Add missing delendency ", "truth": "dependency", "typed": "delendency", "kind": "wrong"}
+{"id": "commits:fix:1:1", "task": "fix", "source": "commits", "context": "Adjust import to fix build ", "truth": "build", "typed": "build", "kind": ""}
+{"id": "commits:fix:1:2", "task": "fix", "source": "commits", "context": "Add instructions ", "truth": "instructions", "typed": "instructions", "kind": ""}
+{"id": "commits:fix:1:3", "task": "fix", "source": "commits", "context": "Implement ", "truth": "Implement", "typed": "Implement", "kind": ""}
+{"id": "commits:fix:1:4", "task": "fix", "source": "commits", "context": "Crezte ", "truth": "Create", "typed": "Crezte", "kind": "wrong"}
+{"id": "commits:fix:1:5", "task": "fix", "source": "commits", "context": "Bump pre-commit from 1.11.2 too ", "truth": "to", "typed": "too", "kind": "extra"}
+{"id": "commits:fix:1:6", "task": "fix", "source": "commits", "context": "Addd ", "truth": "Add", "typed": "Addd", "kind": "extra"}
+{"id": "commits:fix:1:7", "task": "fix", "source": "commits", "context": "Update Readme.md to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:8", "task": "fix", "source": "commits", "context": "Add gte ", "truth": "get", "typed": "gte", "kind": "swapped"}
+{"id": "commits:fix:1:9", "task": "fix", "source": "commits", "context": "Fix ", "truth": "Fix", "typed": "Fix", "kind": ""}
+{"id": "commits:fix:1:10", "task": "fix", "source": "commits", "context": "Use ", "truth": "Use", "typed": "Use", "kind": ""}
+{"id": "commits:fix:1:11", "task": "fix", "source": "commits", "context": "Remove RDF proessor ", "truth": "processor", "typed": "proessor", "kind": "missing"}
+{"id": "commits:fix:1:12", "task": "fix", "source": "commits", "context": "Put dynamic ", "truth": "dynamic", "typed": "dynamic", "kind": ""}
+{"id": "commits:fix:1:13", "task": "fix", "source": "commits", "context": "Make ", "truth": "Make", "typed": "Make", "kind": ""}
+{"id": "commits:fix:1:14", "task": "fix", "source": "commits", "context": "Chzange ", "truth": "Change", "typed": "Chzange", "kind": "extra"}
+{"id": "commits:fix:1:15", "task": "fix", "source": "commits", "context": "Add items im ", "truth": "in", "typed": "im", "kind": "wrong"}
+{"id": "commits:fix:1:16", "task": "fix", "source": "commits", "context": "Add notes on vrious ", "truth": "various", "typed": "vrious", "kind": "missing"}
+{"id": "commits:fix:1:17", "task": "fix", "source": "commits", "context": "Fix ", "truth": "Fix", "typed": "Fix", "kind": ""}
+{"id": "commits:fix:1:18", "task": "fix", "source": "commits", "context": "Fix ", "truth": "Fix", "typed": "Fix", "kind": ""}
+{"id": "commits:fix:1:19", "task": "fix", "source": "commits", "context": "Replace DE vz ", "truth": "viz", "typed": "vz", "kind": "missing"}
+{"id": "commits:fix:1:20", "task": "fix", "source": "commits", "context": "Fix to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:21", "task": "fix", "source": "commits", "context": "Fix wrong naming ", "truth": "naming", "typed": "naming", "kind": ""}
+{"id": "commits:fix:1:22", "task": "fix", "source": "commits", "context": "Atd ", "truth": "Add", "typed": "Atd", "kind": "wrong"}
+{"id": "commits:fix:1:23", "task": "fix", "source": "commits", "context": "Fix startApp for older embef ", "truth": "ember", "typed": "embef", "kind": "wrong"}
+{"id": "commits:fix:1:24", "task": "fix", "source": "commits", "context": "Fiix ", "truth": "Fix", "typed": "Fiix", "kind": "extra"}
+{"id": "commits:fix:1:25", "task": "fix", "source": "commits", "context": "Add mention of new import ", "truth": "import", "typed": "import", "kind": ""}
+{"id": "commits:fix:1:26", "task": "fix", "source": "commits", "context": "Change ", "truth": "Change", "typed": "Change", "kind": ""}
+{"id": "commits:fix:1:27", "task": "fix", "source": "commits", "context": "Update readme with new bmild ", "truth": "build", "typed": "bmild", "kind": "wrong"}
+{"id": "commits:fix:1:28", "task": "fix", "source": "commits", "context": "Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commits:fix:1:29", "task": "fix", "source": "commits", "context": "Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commits:fix:1:30", "task": "fix", "source": "commits", "context": "Fix test, editor instacne ", "truth": "instance", "typed": "instacne", "kind": "swapped"}
+{"id": "commits:fix:1:31", "task": "fix", "source": "commits", "context": "Fix for inserting ", "truth": "inserting", "typed": "inserting", "kind": ""}
+{"id": "commits:fix:1:32", "task": "fix", "source": "commits", "context": "Set exact options on ", "truth": "on", "typed": "on", "kind": ""}
+{"id": "commits:fix:1:33", "task": "fix", "source": "commits", "context": "Update pydocstyle from ", "truth": "from", "typed": "from", "kind": ""}
+{"id": "commits:fix:1:34", "task": "fix", "source": "commits", "context": "Add Gruntfile.js content; and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "commits:fix:1:35", "task": "fix", "source": "commits", "context": "Update Add Pulse.md in ", "truth": "in", "typed": "in", "kind": ""}
+{"id": "commits:fix:1:36", "task": "fix", "source": "commits", "context": "Test that ", "truth": "that", "typed": "that", "kind": ""}
+{"id": "commits:fix:1:37", "task": "fix", "source": "commits", "context": "Write to png file ", "truth": "file", "typed": "file", "kind": ""}
+{"id": "commits:fix:1:38", "task": "fix", "source": "commits", "context": "Use express built-in json body middleware instead of doing te ", "truth": "the", "typed": "te", "kind": "missing"}
+{"id": "commits:fix:1:39", "task": "fix", "source": "commits", "context": "Changw ", "truth": "Change", "typed": "Changw", "kind": "wrong"}
+{"id": "commits:fix:1:40", "task": "fix", "source": "commits", "context": "Rename variable ", "truth": "variable", "typed": "variable", "kind": ""}
+{"id": "commits:fix:1:41", "task": "fix", "source": "commits", "context": "Add error check. Throw errors for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commits:fix:1:42", "task": "fix", "source": "commits", "context": "Update readme for 1-4 player ", "truth": "player", "typed": "player", "kind": ""}
+{"id": "commits:fix:1:43", "task": "fix", "source": "commits", "context": "Fix hacking ", "truth": "hacking", "typed": "hacking", "kind": ""}
+{"id": "commits:fix:1:44", "task": "fix", "source": "commits", "context": "Set integrations for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commits:fix:1:45", "task": "fix", "source": "commits", "context": "Updat ", "truth": "Update", "typed": "Updat", "kind": "missing"}
+{"id": "commits:fix:1:46", "task": "fix", "source": "commits", "context": "Update thd ", "truth": "the", "typed": "thd", "kind": "wrong"}
+{"id": "commits:fix:1:47", "task": "fix", "source": "commits", "context": "Implement turtle activity ckommands ", "truth": "commands", "typed": "ckommands", "kind": "extra"}
+{"id": "commits:fix:1:48", "task": "fix", "source": "commits", "context": "Include simple type im ", "truth": "in", "typed": "im", "kind": "wrong"}
+{"id": "commits:fix:1:49", "task": "fix", "source": "commits", "context": "Remove waypoints from Data; shoukd ", "truth": "should", "typed": "shoukd", "kind": "wrong"}
+{"id": "commits:fix:1:50", "task": "fix", "source": "commits", "context": "Remove uneccesary import in downloads AOPI ", "truth": "API", "typed": "AOPI", "kind": "extra"}
+{"id": "commits:fix:1:51", "task": "fix", "source": "commits", "context": "Make remote tests work with ", "truth": "with", "typed": "with", "kind": ""}
+{"id": "commits:fix:1:52", "task": "fix", "source": "commits", "context": "Use new ", "truth": "new", "typed": "new", "kind": ""}
+{"id": "commits:fix:1:53", "task": "fix", "source": "commits", "context": "Fix Checkstyle issyes ", "truth": "issues", "typed": "issyes", "kind": "wrong"}
+{"id": "commits:fix:1:54", "task": "fix", "source": "commits", "context": "Use new octal syntx ", "truth": "syntax", "typed": "syntx", "kind": "missing"}
+{"id": "commits:fix:1:55", "task": "fix", "source": "commits", "context": "Update concourss ", "truth": "concourse", "typed": "concourss", "kind": "wrong"}
+{"id": "commits:fix:1:56", "task": "fix", "source": "commits", "context": "Include reference ", "truth": "reference", "typed": "reference", "kind": ""}
+{"id": "commits:fix:1:57", "task": "fix", "source": "commits", "context": "Make TwG Settings Edit vew ", "truth": "view", "typed": "vew", "kind": "missing"}
+{"id": "commits:fix:1:58", "task": "fix", "source": "commits", "context": "Add missed import ", "truth": "import", "typed": "import", "kind": ""}
+{"id": "commits:fix:1:59", "task": "fix", "source": "commits", "context": "Fix opening context menu ", "truth": "menu", "typed": "menu", "kind": ""}
+{"id": "commits:fix:1:60", "task": "fix", "source": "commits", "context": "Add a reminder of how to get the bot ti ", "truth": "to", "typed": "ti", "kind": "wrong"}
+{"id": "commits:fix:1:61", "task": "fix", "source": "commits", "context": "Add an explicit test for async-def functions with decorators. Clodes ", "truth": "Closes", "typed": "Clodes", "kind": "wrong"}
+{"id": "commits:fix:1:62", "task": "fix", "source": "commits", "context": "Fix a few thing ", "truth": "things", "typed": "thing", "kind": "missing"}
+{"id": "commits:fix:1:63", "task": "fix", "source": "commits", "context": "Remove six dependency because oc ", "truth": "of", "typed": "oc", "kind": "wrong"}
+{"id": "commits:fix:1:64", "task": "fix", "source": "commits", "context": "Add population script fof ", "truth": "for", "typed": "fof", "kind": "wrong"}
+{"id": "commits:fix:1:65", "task": "fix", "source": "commits", "context": "Add fallback ", "truth": "fallback", "typed": "fallback", "kind": ""}
+{"id": "commits:fix:1:66", "task": "fix", "source": "commits", "context": "Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commits:fix:1:67", "task": "fix", "source": "commits", "context": "Load metadata.json frmm ", "truth": "from", "typed": "frmm", "kind": "wrong"}
+{"id": "commits:fix:1:68", "task": "fix", "source": "commits", "context": "Update ", "truth": "Update", "typed": "Update", "kind": ""}
+{"id": "commits:fix:1:69", "task": "fix", "source": "commits", "context": "Set default options objct ", "truth": "object", "typed": "objct", "kind": "missing"}
+{"id": "commits:fix:1:70", "task": "fix", "source": "commits", "context": "Use destroy fir ", "truth": "for", "typed": "fir", "kind": "wrong"}
+{"id": "commits:fix:1:71", "task": "fix", "source": "commits", "context": "Add the UIL ", "truth": "URL", "typed": "UIL", "kind": "wrong"}
+{"id": "commits:fix:1:72", "task": "fix", "source": "commits", "context": "Ad ", "truth": "Add", "typed": "Ad", "kind": "missing"}
+{"id": "commits:fix:1:73", "task": "fix", "source": "commits", "context": "Add repack ", "truth": "repack", "typed": "repack", "kind": ""}
+{"id": "commits:fix:1:74", "task": "fix", "source": "commits", "context": "Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commits:fix:1:75", "task": "fix", "source": "commits", "context": "Update ", "truth": "Update", "typed": "Update", "kind": ""}
+{"id": "commits:fix:1:76", "task": "fix", "source": "commits", "context": "Set ", "truth": "Set", "typed": "Set", "kind": ""}
+{"id": "commits:fix:1:77", "task": "fix", "source": "commits", "context": "Use rfc compliant ", "truth": "compliant", "typed": "compliant", "kind": ""}
+{"id": "commits:fix:1:78", "task": "fix", "source": "commits", "context": "Update dataSample to index ", "truth": "index", "typed": "index", "kind": ""}
+{"id": "commits:fix:1:79", "task": "fix", "source": "commits", "context": "Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commits:fix:1:80", "task": "fix", "source": "commits", "context": "Fix MySQL error on ", "truth": "on", "typed": "on", "kind": ""}
+{"id": "commits:fix:1:81", "task": "fix", "source": "commits", "context": "Mark curret ", "truth": "current", "typed": "curret", "kind": "missing"}
+{"id": "commits:fix:1:82", "task": "fix", "source": "commits", "context": "Update pytest from 3.0.6 too ", "truth": "to", "typed": "too", "kind": "extra"}
+{"id": "commits:fix:1:83", "task": "fix", "source": "commits", "context": "Change section in `config` exaple ", "truth": "example", "typed": "exaple", "kind": "missing"}
+{"id": "commits:fix:1:84", "task": "fix", "source": "commits", "context": "Apply link fix - big thanks ", "truth": "thanks", "typed": "thanks", "kind": ""}
+{"id": "commits:fix:1:85", "task": "fix", "source": "commits", "context": "Test for invalid token when expaanding ", "truth": "expanding", "typed": "expaanding", "kind": "extra"}
+{"id": "commits:fix:1:86", "task": "fix", "source": "commits", "context": "Set build version and compatiblity version as properties in ", "truth": "in", "typed": "in", "kind": ""}
+{"id": "commits:fix:1:87", "task": "fix", "source": "commits", "context": "Add thin client tests. They ", "truth": "They", "typed": "They", "kind": ""}
+{"id": "commits:fix:1:88", "task": "fix", "source": "commits", "context": "Refactor text ", "truth": "test", "typed": "text", "kind": "wrong"}
+{"id": "commits:fix:1:89", "task": "fix", "source": "commits", "context": "Add first question to HHV ", "truth": "HHVM", "typed": "HHV", "kind": "missing"}
+{"id": "commits:fix:1:90", "task": "fix", "source": "commits", "context": "Add ember-tether to Projects Usbng ", "truth": "Using", "typed": "Usbng", "kind": "wrong"}
+{"id": "commits:fix:1:91", "task": "fix", "source": "commits", "context": "Use the new auth keyword set bh ", "truth": "by", "typed": "bh", "kind": "wrong"}
+{"id": "commits:fix:1:92", "task": "fix", "source": "commits", "context": "Add method to determine ig ", "truth": "if", "typed": "ig", "kind": "wrong"}
+{"id": "commits:fix:1:93", "task": "fix", "source": "commits", "context": "Includde ", "truth": "Include", "typed": "Includde", "kind": "extra"}
+{"id": "commits:fix:1:94", "task": "fix", "source": "commits", "context": "Fix IP address fetching ", "truth": "fetching", "typed": "fetching", "kind": ""}
+{"id": "commits:fix:1:95", "task": "fix", "source": "commits", "context": "Add build and clean commands fod ", "truth": "for", "typed": "fod", "kind": "wrong"}
+{"id": "commits:fix:1:96", "task": "fix", "source": "commits", "context": "Add links ti ", "truth": "to", "typed": "ti", "kind": "wrong"}
+{"id": "commits:fix:1:97", "task": "fix", "source": "commits", "context": "Add link to the advances ", "truth": "advanced", "typed": "advances", "kind": "wrong"}
+{"id": "commits:fix:1:98", "task": "fix", "source": "commits", "context": "Update readme file (description fof ", "truth": "for", "typed": "fof", "kind": "wrong"}
+{"id": "commits:fix:1:99", "task": "fix", "source": "commits", "context": "Update requests ", "truth": "requests", "typed": "requests", "kind": ""}
+{"id": "commits:fix:1:100", "task": "fix", "source": "commits", "context": "Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commits:fix:1:101", "task": "fix", "source": "commits", "context": "Add config for skipping the shell command prefix for Docker tasks ", "truth": "tasks", "typed": "tasks", "kind": ""}
+{"id": "commits:fix:1:102", "task": "fix", "source": "commits", "context": "Fix readme to download local node ", "truth": "node", "typed": "node", "kind": ""}
+{"id": "commits:fix:1:103", "task": "fix", "source": "commits", "context": "Update pytest-runner from 4.4 to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:104", "task": "fix", "source": "commits", "context": "Raise a more ", "truth": "more", "typed": "more", "kind": ""}
+{"id": "commits:fix:1:105", "task": "fix", "source": "commits", "context": "Fix typo: require ", "truth": "require", "typed": "require", "kind": ""}
+{"id": "commits:fix:1:106", "task": "fix", "source": "commits", "context": "Make the header more ", "truth": "more", "typed": "more", "kind": ""}
+{"id": "commits:fix:1:107", "task": "fix", "source": "commits", "context": "Add another ", "truth": "another", "typed": "another", "kind": ""}
+{"id": "commits:fix:1:108", "task": "fix", "source": "commits", "context": "Tweak tktle ", "truth": "title", "typed": "tktle", "kind": "wrong"}
+{"id": "commits:fix:1:109", "task": "fix", "source": "commits", "context": "Revrt ", "truth": "Revert", "typed": "Revrt", "kind": "missing"}
+{"id": "commits:fix:1:110", "task": "fix", "source": "commits", "context": "Fix for Cygwin and Wijdows ", "truth": "Windows", "typed": "Wijdows", "kind": "wrong"}
+{"id": "commits:fix:1:111", "task": "fix", "source": "commits", "context": "Update bower command ", "truth": "command", "typed": "command", "kind": ""}
+{"id": "commits:fix:1:112", "task": "fix", "source": "commits", "context": "Add new type for aj ", "truth": "an", "typed": "aj", "kind": "wrong"}
+{"id": "commits:fix:1:113", "task": "fix", "source": "commits", "context": "Upgrade to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:114", "task": "fix", "source": "commits", "context": "Rename variable tp ", "truth": "to", "typed": "tp", "kind": "wrong"}
+{"id": "commits:fix:1:115", "task": "fix", "source": "commits", "context": "Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commits:fix:1:116", "task": "fix", "source": "commits", "context": "Add a note about installing ", "truth": "installing", "typed": "installing", "kind": ""}
+{"id": "commits:fix:1:117", "task": "fix", "source": "commits", "context": "Add example for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commits:fix:1:118", "task": "fix", "source": "commits", "context": "Fix ", "truth": "Fix", "typed": "Fix", "kind": ""}
+{"id": "commits:fix:1:119", "task": "fix", "source": "commits", "context": "Copy libclang.dll to binary dir on ", "truth": "on", "typed": "on", "kind": ""}
+{"id": "commits:fix:1:120", "task": "fix", "source": "commits", "context": "Fix minor issue, reorganize imports, and register the RegistrationResource with ", "truth": "with", "typed": "with", "kind": ""}
+{"id": "commits:fix:1:121", "task": "fix", "source": "commits", "context": "Add refrrences ", "truth": "references", "typed": "refrrences", "kind": "wrong"}
+{"id": "commits:fix:1:122", "task": "fix", "source": "commits", "context": "Refert ", "truth": "Revert", "typed": "Refert", "kind": "wrong"}
+{"id": "commits:fix:1:123", "task": "fix", "source": "commits", "context": "Make the first sentence fit in ", "truth": "in", "typed": "in", "kind": ""}
+{"id": "commits:fix:1:124", "task": "fix", "source": "commits", "context": "Fix mistake loading GloVe ", "truth": "GloVe", "typed": "GloVe", "kind": ""}
+{"id": "commits:fix:1:125", "task": "fix", "source": "commits", "context": "Update event modepl ", "truth": "model", "typed": "modepl", "kind": "extra"}
+{"id": "commits:fix:1:126", "task": "fix", "source": "commits", "context": "Update docs with 1.9.3 dependenyc ", "truth": "dependency", "typed": "dependenyc", "kind": "swapped"}
+{"id": "commits:fix:1:127", "task": "fix", "source": "commits", "context": "Fix parameter descriptions and chnage ", "truth": "change", "typed": "chnage", "kind": "swapped"}
+{"id": "commits:fix:1:128", "task": "fix", "source": "commits", "context": "Support to request ", "truth": "request", "typed": "request", "kind": ""}
+{"id": "commits:fix:1:129", "task": "fix", "source": "commits", "context": "Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commits:fix:1:130", "task": "fix", "source": "commits", "context": "Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commits:fix:1:131", "task": "fix", "source": "commits", "context": "Fix compatzibility ", "truth": "compatibility", "typed": "compatzibility", "kind": "extra"}
+{"id": "commits:fix:1:132", "task": "fix", "source": "commits", "context": "Prit ", "truth": "Print", "typed": "Prit", "kind": "missing"}
+{"id": "commits:fix:1:133", "task": "fix", "source": "commits", "context": "Add classes tp ", "truth": "to", "typed": "tp", "kind": "wrong"}
+{"id": "commits:fix:1:134", "task": "fix", "source": "commits", "context": "Add new test cese ", "truth": "case", "typed": "cese", "kind": "wrong"}
+{"id": "commits:fix:1:135", "task": "fix", "source": "commits", "context": "Update cfi ", "truth": "cffi", "typed": "cfi", "kind": "missing"}
+{"id": "commits:fix:1:136", "task": "fix", "source": "commits", "context": "FIx issue ", "truth": "issue", "typed": "issue", "kind": ""}
+{"id": "commits:fix:1:137", "task": "fix", "source": "commits", "context": "Remove evaluate from list tk ", "truth": "to", "typed": "tk", "kind": "wrong"}
+{"id": "commits:fix:1:138", "task": "fix", "source": "commits", "context": "Add hint ", "truth": "hint", "typed": "hint", "kind": ""}
+{"id": "commits:fix:1:139", "task": "fix", "source": "commits", "context": "Allow for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commits:fix:1:140", "task": "fix", "source": "commits", "context": "Add Open API schema ", "truth": "schema", "typed": "schema", "kind": ""}
+{"id": "commits:fix:1:141", "task": "fix", "source": "commits", "context": "Add ADR for merging Mainstream and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "commits:fix:1:142", "task": "fix", "source": "commits", "context": "Update fonttools frojm ", "truth": "from", "typed": "frojm", "kind": "extra"}
+{"id": "commits:fix:1:143", "task": "fix", "source": "commits", "context": "Update newrelic from 4.8.0.110 to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:144", "task": "fix", "source": "commits", "context": "Insert content provided by ", "truth": "by", "typed": "by", "kind": ""}
+{"id": "commits:fix:1:145", "task": "fix", "source": "commits", "context": "Add rotated curviinear ", "truth": "curvilinear", "typed": "curviinear", "kind": "missing"}
+{"id": "commits:fix:1:146", "task": "fix", "source": "commits", "context": "Expand path for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commits:fix:1:147", "task": "fix", "source": "commits", "context": "Fix mistake im ", "truth": "in", "typed": "im", "kind": "wrong"}
+{"id": "commits:fix:1:148", "task": "fix", "source": "commits", "context": "Switch to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:149", "task": "fix", "source": "commits", "context": "Fix scrolling to first JavaScrpt ", "truth": "JavaScript", "typed": "JavaScrpt", "kind": "missing"}
+{"id": "commits:fix:1:150", "task": "fix", "source": "commits", "context": "Allow ", "truth": "Allow", "typed": "Allow", "kind": ""}
+{"id": "commits:fix:1:151", "task": "fix", "source": "commits", "context": "Add Instalation and Examplex ", "truth": "Examples", "typed": "Examplex", "kind": "wrong"}
+{"id": "commits:fix:1:152", "task": "fix", "source": "commits", "context": "Add mirge ", "truth": "mirage", "typed": "mirge", "kind": "missing"}
+{"id": "commits:fix:1:153", "task": "fix", "source": "commits", "context": "Add test for CoffeeScriptRedux ", "truth": "CoffeeScriptRedux", "typed": "CoffeeScriptRedux", "kind": ""}
+{"id": "commits:fix:1:154", "task": "fix", "source": "commits", "context": "Change ", "truth": "Change", "typed": "Change", "kind": ""}
+{"id": "commits:fix:1:155", "task": "fix", "source": "commits", "context": "Make column ", "truth": "column", "typed": "column", "kind": ""}
+{"id": "commits:fix:1:156", "task": "fix", "source": "commits", "context": "Update twisted ", "truth": "twisted", "typed": "twisted", "kind": ""}
+{"id": "commits:fix:1:157", "task": "fix", "source": "commits", "context": "Add more links to various questionns ", "truth": "questions", "typed": "questionns", "kind": "extra"}
+{"id": "commits:fix:1:158", "task": "fix", "source": "commits", "context": "Add routing ", "truth": "routing", "typed": "routing", "kind": ""}
+{"id": "commits:fix:1:159", "task": "fix", "source": "commits", "context": "Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commits:fix:1:160", "task": "fix", "source": "commits", "context": "Add number, message and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "commits:fix:1:161", "task": "fix", "source": "commits", "context": "Send server error loyg ", "truth": "log", "typed": "loyg", "kind": "extra"}
+{"id": "commits:fix:1:162", "task": "fix", "source": "commits", "context": "Remove 0.2.0 from changelog aw ", "truth": "as", "typed": "aw", "kind": "wrong"}
+{"id": "commits:fix:1:163", "task": "fix", "source": "commits", "context": "Fjx ", "truth": "Fix", "typed": "Fjx", "kind": "wrong"}
+{"id": "commits:fix:1:164", "task": "fix", "source": "commits", "context": "Fix test suite on ", "truth": "on", "typed": "on", "kind": ""}
+{"id": "commits:fix:1:165", "task": "fix", "source": "commits", "context": "Fix an illegal invocation bug for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commits:fix:1:166", "task": "fix", "source": "commits", "context": "Add mehtod ", "truth": "method", "typed": "mehtod", "kind": "swapped"}
+{"id": "commits:fix:1:167", "task": "fix", "source": "commits", "context": "Remove TODO item related tf ", "truth": "to", "typed": "tf", "kind": "wrong"}
+{"id": "commits:fix:1:168", "task": "fix", "source": "commits", "context": "Create ", "truth": "Create", "typed": "Create", "kind": ""}
+{"id": "commits:fix:1:169", "task": "fix", "source": "commits", "context": "Update ", "truth": "Update", "typed": "Update", "kind": ""}
+{"id": "commits:fix:1:170", "task": "fix", "source": "commits", "context": "Add mixing percentagge ", "truth": "percentage", "typed": "percentagge", "kind": "extra"}
+{"id": "commits:fix:1:171", "task": "fix", "source": "commits", "context": "Clear the city autocomplete when unselecting the country ", "truth": "country", "typed": "country", "kind": ""}
+{"id": "commits:fix:1:172", "task": "fix", "source": "commits", "context": "Add functions for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commits:fix:1:173", "task": "fix", "source": "commits", "context": "Update Index (Add PO ", "truth": "PO", "typed": "PO", "kind": ""}
+{"id": "commits:fix:1:174", "task": "fix", "source": "commits", "context": "Fix types on Ketnel ", "truth": "Kernel", "typed": "Ketnel", "kind": "wrong"}
+{"id": "commits:fix:1:175", "task": "fix", "source": "commits", "context": "Add more known values so their names show up ", "truth": "up", "typed": "up", "kind": ""}
+{"id": "commits:fix:1:176", "task": "fix", "source": "commits", "context": "Fix test checking that into_boxed_slice does not ", "truth": "not", "typed": "not", "kind": ""}
+{"id": "commits:fix:1:177", "task": "fix", "source": "commits", "context": "Fox ", "truth": "Fix", "typed": "Fox", "kind": "wrong"}
+{"id": "commits:fix:1:178", "task": "fix", "source": "commits", "context": "Put something im ", "truth": "in", "typed": "im", "kind": "wrong"}
+{"id": "commits:fix:1:179", "task": "fix", "source": "commits", "context": "Refactor run ", "truth": "run", "typed": "run", "kind": ""}
+{"id": "commits:fix:1:180", "task": "fix", "source": "commits", "context": "Remove versiom ", "truth": "version", "typed": "versiom", "kind": "wrong"}
+{"id": "commits:fix:1:181", "task": "fix", "source": "commits", "context": "Remove extra bson packaeg ", "truth": "package", "typed": "packaeg", "kind": "swapped"}
+{"id": "commits:fix:1:182", "task": "fix", "source": "commits", "context": "Move locus tag attribute ", "truth": "attribute", "typed": "attribute", "kind": ""}
+{"id": "commits:fix:1:183", "task": "fix", "source": "commits", "context": "Change of context ", "truth": "context", "typed": "context", "kind": ""}
+{"id": "commits:fix:1:184", "task": "fix", "source": "commits", "context": "Add instructions for setting ul ", "truth": "up", "typed": "ul", "kind": "wrong"}
+{"id": "commits:fix:1:185", "task": "fix", "source": "commits", "context": "Drpo ", "truth": "Drop", "typed": "Drpo", "kind": "swapped"}
+{"id": "commits:fix:1:186", "task": "fix", "source": "commits", "context": "Update pbr from 2.0.0 to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:187", "task": "fix", "source": "commits", "context": "Add blog link for Strategy ", "truth": "Strategy", "typed": "Strategy", "kind": ""}
+{"id": "commits:fix:1:188", "task": "fix", "source": "commits", "context": "Remove screecnast ", "truth": "screencast", "typed": "screecnast", "kind": "swapped"}
+{"id": "commits:fix:1:189", "task": "fix", "source": "commits", "context": "Update boookmark ", "truth": "bookmark", "typed": "boookmark", "kind": "extra"}
+{"id": "commits:fix:1:190", "task": "fix", "source": "commits", "context": "Fix change of fumction ", "truth": "function", "typed": "fumction", "kind": "wrong"}
+{"id": "commits:fix:1:191", "task": "fix", "source": "commits", "context": "Upate ", "truth": "Update", "typed": "Upate", "kind": "missing"}
+{"id": "commits:fix:1:192", "task": "fix", "source": "commits", "context": "Update gitter.im too ", "truth": "to", "typed": "too", "kind": "extra"}
+{"id": "commits:fix:1:193", "task": "fix", "source": "commits", "context": "Adjust instructions to import ", "truth": "import", "typed": "import", "kind": ""}
+{"id": "commits:fix:1:194", "task": "fix", "source": "commits", "context": "Corrct ", "truth": "Correct", "typed": "Corrct", "kind": "missing"}
+{"id": "commits:fix:1:195", "task": "fix", "source": "commits", "context": "Update Flask package to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:196", "task": "fix", "source": "commits", "context": "Update python frame processor test harness to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:197", "task": "fix", "source": "commits", "context": "Make a direct call to glance-api usung ", "truth": "using", "typed": "usung", "kind": "wrong"}
+{"id": "commits:fix:1:198", "task": "fix", "source": "commits", "context": "Update site ", "truth": "site", "typed": "site", "kind": ""}
+{"id": "commits:fix:1:199", "task": "fix", "source": "commits", "context": "Add Cuda/CuDNN to the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commits:fix:1:200", "task": "fix", "source": "commits", "context": "Use glob for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commits:fix:1:201", "task": "fix", "source": "commits", "context": "Make ", "truth": "Make", "typed": "Make", "kind": ""}
+{"id": "commits:fix:1:202", "task": "fix", "source": "commits", "context": "Add kyhe to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:203", "task": "fix", "source": "commits", "context": "Add link ", "truth": "link", "typed": "link", "kind": ""}
+{"id": "commits:fix:1:204", "task": "fix", "source": "commits", "context": "Switch to moe ", "truth": "more", "typed": "moe", "kind": "missing"}
+{"id": "commits:fix:1:205", "task": "fix", "source": "commits", "context": "Add an dummy import statement so that freeze ", "truth": "freeze", "typed": "freeze", "kind": ""}
+{"id": "commits:fix:1:206", "task": "fix", "source": "commits", "context": "Add liqk ", "truth": "link", "typed": "liqk", "kind": "wrong"}
+{"id": "commits:fix:1:207", "task": "fix", "source": "commits", "context": "Add news article that ", "truth": "that", "typed": "that", "kind": ""}
+{"id": "commits:fix:1:208", "task": "fix", "source": "commits", "context": "Fix test identification udner ", "truth": "under", "typed": "udner", "kind": "swapped"}
+{"id": "commits:fix:1:209", "task": "fix", "source": "commits", "context": "Use a cryptographically secure PRNG ijn ", "truth": "in", "typed": "ijn", "kind": "extra"}
+{"id": "commits:fix:1:210", "task": "fix", "source": "commits", "context": "Update th ", "truth": "the", "typed": "th", "kind": "missing"}
+{"id": "commits:fix:1:211", "task": "fix", "source": "commits", "context": "Add missing extension in ", "truth": "in", "typed": "in", "kind": ""}
+{"id": "commits:fix:1:212", "task": "fix", "source": "commits", "context": "Remove temporary Librarian-Chef fibes ", "truth": "files", "typed": "fibes", "kind": "wrong"}
+{"id": "commits:fix:1:213", "task": "fix", "source": "commits", "context": "Hide link to the Privacy Statement in the cookie ", "truth": "cookie", "typed": "cookie", "kind": ""}
+{"id": "commits:fix:1:214", "task": "fix", "source": "commits", "context": "Revert \"Pin pycparser until upstream ", "truth": "upstream", "typed": "upstream", "kind": ""}
+{"id": "commits:fix:1:215", "task": "fix", "source": "commits", "context": "Use view clas ", "truth": "class", "typed": "clas", "kind": "missing"}
+{"id": "commits:fix:1:216", "task": "fix", "source": "commits", "context": "Remove ", "truth": "Remove", "typed": "Remove", "kind": ""}
+{"id": "commits:fix:1:217", "task": "fix", "source": "commits", "context": "Update ", "truth": "Update", "typed": "Update", "kind": ""}
+{"id": "commits:fix:1:218", "task": "fix", "source": "commits", "context": "Clean up ", "truth": "up", "typed": "up", "kind": ""}
+{"id": "commits:fix:1:219", "task": "fix", "source": "commits", "context": "Add fuzzy ", "truth": "fuzzy", "typed": "fuzzy", "kind": ""}
+{"id": "commits:fix:1:220", "task": "fix", "source": "commits", "context": "Remove references ", "truth": "references", "typed": "references", "kind": ""}
+{"id": "commits:fix:1:221", "task": "fix", "source": "commits", "context": "Add IPython log foer ", "truth": "for", "typed": "foer", "kind": "extra"}
+{"id": "commits:fix:1:222", "task": "fix", "source": "commits", "context": "Add future wrk ", "truth": "work", "typed": "wrk", "kind": "missing"}
+{"id": "commits:fix:1:223", "task": "fix", "source": "commits", "context": "Remove grafana dashboadr ", "truth": "dashboard", "typed": "dashboadr", "kind": "swapped"}
+{"id": "commits:fix:1:224", "task": "fix", "source": "commits", "context": "Add a Form ", "truth": "Form", "typed": "Form", "kind": ""}
+{"id": "commits:fix:1:225", "task": "fix", "source": "commits", "context": "Standardize module names on leading capital ", "truth": "capital", "typed": "capital", "kind": ""}
+{"id": "commits:fix:1:226", "task": "fix", "source": "commits", "context": "Add Atom feed for events that have 'syndicate' set in tehir ", "truth": "their", "typed": "tehir", "kind": "swapped"}
+{"id": "commits:fix:1:227", "task": "fix", "source": "commits", "context": "Add link tk ", "truth": "to", "typed": "tk", "kind": "wrong"}
+{"id": "commits:fix:1:228", "task": "fix", "source": "commits", "context": "Set progress back ", "truth": "back", "typed": "back", "kind": ""}
+{"id": "commits:fix:1:229", "task": "fix", "source": "commits", "context": "Rfeactor ", "truth": "Refactor", "typed": "Rfeactor", "kind": "swapped"}
+{"id": "commits:fix:1:230", "task": "fix", "source": "commits", "context": "Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commits:fix:1:231", "task": "fix", "source": "commits", "context": "Add related seciton ", "truth": "section", "typed": "seciton", "kind": "swapped"}
+{"id": "commits:fix:1:232", "task": "fix", "source": "commits", "context": "Add a log line to the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commits:fix:1:233", "task": "fix", "source": "commits", "context": "Remove extra file from CMakeList. Was noy ", "truth": "not", "typed": "noy", "kind": "wrong"}
+{"id": "commits:fix:1:234", "task": "fix", "source": "commits", "context": "Add tissue and boneMarrow objects to tutodial ", "truth": "tutorial", "typed": "tutodial", "kind": "wrong"}
+{"id": "commits:fix:1:235", "task": "fix", "source": "commits", "context": "Remove redundant empty paragraph ", "truth": "paragraph", "typed": "paragraph", "kind": ""}
+{"id": "commits:fix:1:236", "task": "fix", "source": "commits", "context": "Update pgyraphviz ", "truth": "pygraphviz", "typed": "pgyraphviz", "kind": "swapped"}
+{"id": "commits:fix:1:237", "task": "fix", "source": "commits", "context": "Use timeout for lldb expr evao ", "truth": "eval", "typed": "evao", "kind": "wrong"}
+{"id": "commits:fix:1:238", "task": "fix", "source": "commits", "context": "Define constant for the max epic ", "truth": "epic", "typed": "epic", "kind": ""}
+{"id": "commits:fix:1:239", "task": "fix", "source": "commits", "context": "Change places ", "truth": "places", "typed": "places", "kind": ""}
+{"id": "commits:fix:1:240", "task": "fix", "source": "commits", "context": "Fix jQuery ", "truth": "jQuery", "typed": "jQuery", "kind": ""}
+{"id": "commits:fix:1:241", "task": "fix", "source": "commits", "context": "Add buildd ", "truth": "build", "typed": "buildd", "kind": "extra"}
+{"id": "commits:fix:1:242", "task": "fix", "source": "commits", "context": "Add version constraints to make meteor publish ", "truth": "publish", "typed": "publish", "kind": ""}
+{"id": "commits:fix:1:243", "task": "fix", "source": "commits", "context": "Use another jquery for chrome ", "truth": "chrome", "typed": "chrome", "kind": ""}
+{"id": "commits:fix:1:244", "task": "fix", "source": "commits", "context": "Rename project ", "truth": "project", "typed": "project", "kind": ""}
+{"id": "commits:fix:1:245", "task": "fix", "source": "commits", "context": "Update description of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "commits:fix:1:246", "task": "fix", "source": "commits", "context": "Remove tests from __all__ which ", "truth": "which", "typed": "which", "kind": ""}
+{"id": "commits:fix:1:247", "task": "fix", "source": "commits", "context": "Add all ", "truth": "all", "typed": "all", "kind": ""}
+{"id": "commits:fix:1:248", "task": "fix", "source": "commits", "context": "Change build script to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:249", "task": "fix", "source": "commits", "context": "Fix project namse ", "truth": "name", "typed": "namse", "kind": "extra"}
+{"id": "commits:fix:1:250", "task": "fix", "source": "commits", "context": "Update readme wth ", "truth": "with", "typed": "wth", "kind": "missing"}
+{"id": "commits:fix:1:251", "task": "fix", "source": "commits", "context": "Update Rhino example since ", "truth": "since", "typed": "since", "kind": ""}
+{"id": "commits:fix:1:252", "task": "fix", "source": "commits", "context": "Add jsdoc to getDomain http ", "truth": "http", "typed": "http", "kind": ""}
+{"id": "commits:fix:1:253", "task": "fix", "source": "commits", "context": "Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commits:fix:1:254", "task": "fix", "source": "commits", "context": "Fix issue with ", "truth": "with", "typed": "with", "kind": ""}
+{"id": "commits:fix:1:255", "task": "fix", "source": "commits", "context": "Ad ", "truth": "Add", "typed": "Ad", "kind": "missing"}
+{"id": "commits:fix:1:256", "task": "fix", "source": "commits", "context": "Remove todo; remoev ", "truth": "remove", "typed": "remoev", "kind": "swapped"}
+{"id": "commits:fix:1:257", "task": "fix", "source": "commits", "context": "Correct a reading owf ", "truth": "of", "typed": "owf", "kind": "extra"}
+{"id": "commits:fix:1:258", "task": "fix", "source": "commits", "context": "Add a failing test to the landing pae ", "truth": "page", "typed": "pae", "kind": "missing"}
+{"id": "commits:fix:1:259", "task": "fix", "source": "commits", "context": "Include API validation response ", "truth": "response", "typed": "response", "kind": ""}
+{"id": "commits:fix:1:260", "task": "fix", "source": "commits", "context": "Enbale ", "truth": "Enable", "typed": "Enbale", "kind": "swapped"}
+{"id": "commits:fix:1:261", "task": "fix", "source": "commits", "context": "Upadte ", "truth": "Update", "typed": "Upadte", "kind": "swapped"}
+{"id": "commits:fix:1:262", "task": "fix", "source": "commits", "context": "Update documentation for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commits:fix:1:263", "task": "fix", "source": "commits", "context": "Add reducer test ", "truth": "test", "typed": "test", "kind": ""}
+{"id": "commits:fix:1:264", "task": "fix", "source": "commits", "context": "Add an empfty ", "truth": "empty", "typed": "empfty", "kind": "extra"}
+{"id": "commits:fix:1:265", "task": "fix", "source": "commits", "context": "Use PExpect to change the logging buffer size ", "truth": "size", "typed": "size", "kind": ""}
+{"id": "commits:fix:1:266", "task": "fix", "source": "commits", "context": "Update and dos2unix the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commits:fix:1:267", "task": "fix", "source": "commits", "context": "Print the stack wiht ", "truth": "with", "typed": "wiht", "kind": "swapped"}
+{"id": "commits:fix:1:268", "task": "fix", "source": "commits", "context": "Add an abstract implementation for conuting ", "truth": "counting", "typed": "conuting", "kind": "swapped"}
+{"id": "commits:fix:1:269", "task": "fix", "source": "commits", "context": "Add python scipt ", "truth": "script", "typed": "scipt", "kind": "missing"}
+{"id": "commits:fix:1:270", "task": "fix", "source": "commits", "context": "Make a partually ", "truth": "partially", "typed": "partually", "kind": "wrong"}
+{"id": "commits:fix:1:271", "task": "fix", "source": "commits", "context": "Fix span decorator to work wiht ", "truth": "with", "typed": "wiht", "kind": "swapped"}
+{"id": "commits:fix:1:272", "task": "fix", "source": "commits", "context": "Add a script to copy ", "truth": "copy", "typed": "copy", "kind": ""}
+{"id": "commits:fix:1:273", "task": "fix", "source": "commits", "context": "Make sure ", "truth": "sure", "typed": "sure", "kind": ""}
+{"id": "commits:fix:1:274", "task": "fix", "source": "commits", "context": "Add lnk ", "truth": "link", "typed": "lnk", "kind": "missing"}
+{"id": "commits:fix:1:275", "task": "fix", "source": "commits", "context": "Update fonttools ", "truth": "fonttools", "typed": "fonttools", "kind": ""}
+{"id": "commits:fix:1:276", "task": "fix", "source": "commits", "context": "Bump ", "truth": "Bump", "typed": "Bump", "kind": ""}
+{"id": "commits:fix:1:277", "task": "fix", "source": "commits", "context": "Change endpoint from /datasource tk ", "truth": "to", "typed": "tk", "kind": "wrong"}
+{"id": "commits:fix:1:278", "task": "fix", "source": "commits", "context": "Rdvert ", "truth": "Revert", "typed": "Rdvert", "kind": "wrong"}
+{"id": "commits:fix:1:279", "task": "fix", "source": "commits", "context": "Revert \"Enforce update ov ", "truth": "of", "typed": "ov", "kind": "wrong"}
+{"id": "commits:fix:1:280", "task": "fix", "source": "commits", "context": "Fx ", "truth": "Fix", "typed": "Fx", "kind": "missing"}
+{"id": "commits:fix:1:281", "task": "fix", "source": "commits", "context": "Revert \"Updated docstring for the file (mostly to diagnose/solve a git ", "truth": "git", "typed": "git", "kind": ""}
+{"id": "commits:fix:1:282", "task": "fix", "source": "commits", "context": "Include the unexpected ", "truth": "unexpected", "typed": "unexpected", "kind": ""}
+{"id": "commits:fix:1:283", "task": "fix", "source": "commits", "context": "Update Condtional Operation fonft ", "truth": "font", "typed": "fonft", "kind": "extra"}
+{"id": "commits:fix:1:284", "task": "fix", "source": "commits", "context": "Add enclosure model for grabbing episoed ", "truth": "episode", "typed": "episoed", "kind": "swapped"}
+{"id": "commits:fix:1:285", "task": "fix", "source": "commits", "context": "Build ", "truth": "Build", "typed": "Build", "kind": ""}
+{"id": "commits:fix:1:286", "task": "fix", "source": "commits", "context": "Solve No.11718 frrom ", "truth": "from", "typed": "frrom", "kind": "extra"}
+{"id": "commits:fix:1:287", "task": "fix", "source": "commits", "context": "Support setLevel() with ", "truth": "with", "typed": "with", "kind": ""}
+{"id": "commits:fix:1:288", "task": "fix", "source": "commits", "context": "Fix spaces and adx ", "truth": "add", "typed": "adx", "kind": "wrong"}
+{"id": "commits:fix:1:289", "task": "fix", "source": "commits", "context": "Update dependency Sphinx tzo ", "truth": "to", "typed": "tzo", "kind": "extra"}
+{"id": "commits:fix:1:290", "task": "fix", "source": "commits", "context": "Add a bunch or ", "truth": "of", "typed": "or", "kind": "wrong"}
+{"id": "commits:fix:1:291", "task": "fix", "source": "commits", "context": "Remove used of deprecated has_key() and replace witjh ", "truth": "with", "typed": "witjh", "kind": "extra"}
+{"id": "commits:fix:1:292", "task": "fix", "source": "commits", "context": "Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commits:fix:1:293", "task": "fix", "source": "commits", "context": "Fix ", "truth": "Fix", "typed": "Fix", "kind": ""}
+{"id": "commits:fix:1:294", "task": "fix", "source": "commits", "context": "Uprate ", "truth": "Update", "typed": "Uprate", "kind": "wrong"}
+{"id": "commits:fix:1:295", "task": "fix", "source": "commits", "context": "Add a basic prpoject ", "truth": "project", "typed": "prpoject", "kind": "extra"}
+{"id": "commits:fix:1:296", "task": "fix", "source": "commits", "context": "Split readme into multiple ", "truth": "multiple", "typed": "multiple", "kind": ""}
+{"id": "commits:fix:1:297", "task": "fix", "source": "commits", "context": "Fix ", "truth": "Fix", "typed": "Fix", "kind": ""}
+{"id": "commits:fix:1:298", "task": "fix", "source": "commits", "context": "Update Game view on each animation ", "truth": "animation", "typed": "animation", "kind": ""}
+{"id": "commits:fix:1:299", "task": "fix", "source": "commits", "context": "Write ", "truth": "Write", "typed": "Write", "kind": ""}
+{"id": "commits:fix:1:300", "task": "fix", "source": "commits", "context": "Fix doctests (nail crash to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:301", "task": "fix", "source": "commits", "context": "Rewrite simplebar-react to work with new experiemntal ", "truth": "experimental", "typed": "experiemntal", "kind": "swapped"}
+{"id": "commits:fix:1:302", "task": "fix", "source": "commits", "context": "Add an LLDB data formatter ", "truth": "formatter", "typed": "formatter", "kind": ""}
+{"id": "commits:fix:1:303", "task": "fix", "source": "commits", "context": "Remove check fram ", "truth": "from", "typed": "fram", "kind": "wrong"}
+{"id": "commits:fix:1:304", "task": "fix", "source": "commits", "context": "Add basic predicate-matcher to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:305", "task": "fix", "source": "commits", "context": "Throw exception if native returns null, until natige ", "truth": "native", "typed": "natige", "kind": "wrong"}
+{"id": "commits:fix:1:306", "task": "fix", "source": "commits", "context": "Acd ", "truth": "Add", "typed": "Acd", "kind": "wrong"}
+{"id": "commits:fix:1:307", "task": "fix", "source": "commits", "context": "Add error messsages ", "truth": "messages", "typed": "messsages", "kind": "extra"}
+{"id": "commits:fix:1:308", "task": "fix", "source": "commits", "context": "Update tox ", "truth": "tox", "typed": "tox", "kind": ""}
+{"id": "commits:fix:1:309", "task": "fix", "source": "commits", "context": "Update docs with ", "truth": "with", "typed": "with", "kind": ""}
+{"id": "commits:fix:1:310", "task": "fix", "source": "commits", "context": "Allow original exception to bw ", "truth": "be", "typed": "bw", "kind": "wrong"}
+{"id": "commits:fix:1:311", "task": "fix", "source": "commits", "context": "Remove notes aboht ", "truth": "about", "typed": "aboht", "kind": "wrong"}
+{"id": "commits:fix:1:312", "task": "fix", "source": "commits", "context": "Clarify what happens wfen ", "truth": "when", "typed": "wfen", "kind": "wrong"}
+{"id": "commits:fix:1:313", "task": "fix", "source": "commits", "context": "Add silly test for empty ", "truth": "empty", "typed": "empty", "kind": ""}
+{"id": "commits:fix:1:314", "task": "fix", "source": "commits", "context": "Remove unwanted leading newline ", "truth": "newline", "typed": "newline", "kind": ""}
+{"id": "commits:fix:1:315", "task": "fix", "source": "commits", "context": "Improve tyhe ", "truth": "the", "typed": "tyhe", "kind": "extra"}
+{"id": "commits:fix:1:316", "task": "fix", "source": "commits", "context": "Edit \"builds services im ", "truth": "in", "typed": "im", "kind": "wrong"}
+{"id": "commits:fix:1:317", "task": "fix", "source": "commits", "context": "Refactor emit action ", "truth": "action", "typed": "action", "kind": ""}
+{"id": "commits:fix:1:318", "task": "fix", "source": "commits", "context": "Remoce ", "truth": "Remove", "typed": "Remoce", "kind": "wrong"}
+{"id": "commits:fix:1:319", "task": "fix", "source": "commits", "context": "Change calibration directives file so that it is all commented out bt ", "truth": "by", "typed": "bt", "kind": "wrong"}
+{"id": "commits:fix:1:320", "task": "fix", "source": "commits", "context": "Change method ffrom ", "truth": "from", "typed": "ffrom", "kind": "extra"}
+{"id": "commits:fix:1:321", "task": "fix", "source": "commits", "context": "Create a terminal shortcuts ", "truth": "shortcuts", "typed": "shortcuts", "kind": ""}
+{"id": "commits:fix:1:322", "task": "fix", "source": "commits", "context": "Write LeetCode Post \" LeetCode : 1299. Replace Elements with Greatets ", "truth": "Greatest", "typed": "Greatets", "kind": "swapped"}
+{"id": "commits:fix:1:323", "task": "fix", "source": "commits", "context": "Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commits:fix:1:324", "task": "fix", "source": "commits", "context": "Tag ", "truth": "Tag", "typed": "Tag", "kind": ""}
+{"id": "commits:fix:1:325", "task": "fix", "source": "commits", "context": "Put buqeyemodel back ib ", "truth": "in", "typed": "ib", "kind": "wrong"}
+{"id": "commits:fix:1:326", "task": "fix", "source": "commits", "context": "Fix broken scope in ", "truth": "in", "typed": "in", "kind": ""}
+{"id": "commits:fix:1:327", "task": "fix", "source": "commits", "context": "Add abstract class for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commits:fix:1:328", "task": "fix", "source": "commits", "context": "Add temporary fils ", "truth": "file", "typed": "fils", "kind": "wrong"}
+{"id": "commits:fix:1:329", "task": "fix", "source": "commits", "context": "Update ", "truth": "Update", "typed": "Update", "kind": ""}
+{"id": "commits:fix:1:330", "task": "fix", "source": "commits", "context": "Resolve race condition in tests by keeping event lhop ", "truth": "loop", "typed": "lhop", "kind": "wrong"}
+{"id": "commits:fix:1:331", "task": "fix", "source": "commits", "context": "Bump coverage from ", "truth": "from", "typed": "from", "kind": ""}
+{"id": "commits:fix:1:332", "task": "fix", "source": "commits", "context": "Fix gulp file ti ", "truth": "to", "typed": "ti", "kind": "wrong"}
+{"id": "commits:fix:1:333", "task": "fix", "source": "commits", "context": "Resolve ", "truth": "Resolve", "typed": "Resolve", "kind": ""}
+{"id": "commits:fix:1:334", "task": "fix", "source": "commits", "context": "Add ci ", "truth": "cli", "typed": "ci", "kind": "missing"}
+{"id": "commits:fix:1:335", "task": "fix", "source": "commits", "context": "Disable ios ", "truth": "ios", "typed": "ios", "kind": ""}
+{"id": "commits:fix:1:336", "task": "fix", "source": "commits", "context": "Updatw ", "truth": "Update", "typed": "Updatw", "kind": "wrong"}
+{"id": "commits:fix:1:337", "task": "fix", "source": "commits", "context": "Adf ", "truth": "Add", "typed": "Adf", "kind": "wrong"}
+{"id": "commits:fix:1:338", "task": "fix", "source": "commits", "context": "Change ", "truth": "Change", "typed": "Change", "kind": ""}
+{"id": "commits:fix:1:339", "task": "fix", "source": "commits", "context": "Update the changelog fod ", "truth": "for", "typed": "fod", "kind": "wrong"}
+{"id": "commits:fix:1:340", "task": "fix", "source": "commits", "context": "Update Debian Guide ", "truth": "Guide", "typed": "Guide", "kind": ""}
+{"id": "commits:fix:1:341", "task": "fix", "source": "commits", "context": "Fix link to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:342", "task": "fix", "source": "commits", "context": "Add changeset for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commits:fix:1:343", "task": "fix", "source": "commits", "context": "Remove uanecessary ", "truth": "unnecessary", "typed": "uanecessary", "kind": "wrong"}
+{"id": "commits:fix:1:344", "task": "fix", "source": "commits", "context": "Use pypi package ", "truth": "package", "typed": "package", "kind": ""}
+{"id": "commits:fix:1:345", "task": "fix", "source": "commits", "context": "Adx ", "truth": "Add", "typed": "Adx", "kind": "wrong"}
+{"id": "commits:fix:1:346", "task": "fix", "source": "commits", "context": "Add base ", "truth": "base", "typed": "base", "kind": ""}
+{"id": "commits:fix:1:347", "task": "fix", "source": "commits", "context": "Use standard pattern for utility ", "truth": "utility", "typed": "utility", "kind": ""}
+{"id": "commits:fix:1:348", "task": "fix", "source": "commits", "context": "Clarify role oc ", "truth": "of", "typed": "oc", "kind": "wrong"}
+{"id": "commits:fix:1:349", "task": "fix", "source": "commits", "context": "Add link to tbe ", "truth": "the", "typed": "tbe", "kind": "wrong"}
+{"id": "commits:fix:1:350", "task": "fix", "source": "commits", "context": "Add export results to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:351", "task": "fix", "source": "commits", "context": "Upgrade ", "truth": "Upgrade", "typed": "Upgrade", "kind": ""}
+{"id": "commits:fix:1:352", "task": "fix", "source": "commits", "context": "Add the path definitikon ", "truth": "definition", "typed": "definitikon", "kind": "extra"}
+{"id": "commits:fix:1:353", "task": "fix", "source": "commits", "context": "Revert \"MAINT: Bump blaze. Adds compswrver ", "truth": "compserver", "typed": "compswrver", "kind": "wrong"}
+{"id": "commits:fix:1:354", "task": "fix", "source": "commits", "context": "Add Random number with ", "truth": "with", "typed": "with", "kind": ""}
+{"id": "commits:fix:1:355", "task": "fix", "source": "commits", "context": "Updsate ", "truth": "Update", "typed": "Updsate", "kind": "extra"}
+{"id": "commits:fix:1:356", "task": "fix", "source": "commits", "context": "Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commits:fix:1:357", "task": "fix", "source": "commits", "context": "Add one additional folder and clarification ", "truth": "clarification", "typed": "clarification", "kind": ""}
+{"id": "commits:fix:1:358", "task": "fix", "source": "commits", "context": "Add new rule too ", "truth": "to", "typed": "too", "kind": "extra"}
+{"id": "commits:fix:1:359", "task": "fix", "source": "commits", "context": "Mark ", "truth": "Mark", "typed": "Mark", "kind": ""}
+{"id": "commits:fix:1:360", "task": "fix", "source": "commits", "context": "Upgrade dependencies fr ", "truth": "for", "typed": "fr", "kind": "missing"}
+{"id": "commits:fix:1:361", "task": "fix", "source": "commits", "context": "Revert \"Fixed up some ", "truth": "some", "typed": "some", "kind": ""}
+{"id": "commits:fix:1:362", "task": "fix", "source": "commits", "context": "Add long_description field ti ", "truth": "to", "typed": "ti", "kind": "wrong"}
+{"id": "commits:fix:1:363", "task": "fix", "source": "commits", "context": "Test that URI and URFs ", "truth": "URLs", "typed": "URFs", "kind": "wrong"}
+{"id": "commits:fix:1:364", "task": "fix", "source": "commits", "context": "Add solution to complementing a strand ", "truth": "strand", "typed": "strand", "kind": ""}
+{"id": "commits:fix:1:365", "task": "fix", "source": "commits", "context": "Acdd ", "truth": "Add", "typed": "Acdd", "kind": "extra"}
+{"id": "commits:fix:1:366", "task": "fix", "source": "commits", "context": "Update doc configuration ", "truth": "configuration", "typed": "configuration", "kind": ""}
+{"id": "commits:fix:1:367", "task": "fix", "source": "commits", "context": "Rreplace ", "truth": "Replace", "typed": "Rreplace", "kind": "extra"}
+{"id": "commits:fix:1:368", "task": "fix", "source": "commits", "context": "Fix node and gy ", "truth": "gyp", "typed": "gy", "kind": "missing"}
+{"id": "commits:fix:1:369", "task": "fix", "source": "commits", "context": "Update default view userr ", "truth": "user", "typed": "userr", "kind": "extra"}
+{"id": "commits:fix:1:370", "task": "fix", "source": "commits", "context": "Make ParallelJIT pthreads ", "truth": "pthreads", "typed": "pthreads", "kind": ""}
+{"id": "commits:fix:1:371", "task": "fix", "source": "commits", "context": "FIx fiscal offset. Could be negative ", "truth": "negative", "typed": "negative", "kind": ""}
+{"id": "commits:fix:1:372", "task": "fix", "source": "commits", "context": "Remove cert requirements from hopefully lasgt ", "truth": "last", "typed": "lasgt", "kind": "extra"}
+{"id": "commits:fix:1:373", "task": "fix", "source": "commits", "context": "Make ", "truth": "Make", "typed": "Make", "kind": ""}
+{"id": "commits:fix:1:374", "task": "fix", "source": "commits", "context": "Creaye ", "truth": "Create", "typed": "Creaye", "kind": "wrong"}
+{"id": "commits:fix:1:375", "task": "fix", "source": "commits", "context": "Upgrade dependency ", "truth": "dependency", "typed": "dependency", "kind": ""}
+{"id": "commits:fix:1:376", "task": "fix", "source": "commits", "context": "Send emails once we ", "truth": "we", "typed": "we", "kind": ""}
+{"id": "commits:fix:1:377", "task": "fix", "source": "commits", "context": "Refactor formatting of save ", "truth": "save", "typed": "save", "kind": ""}
+{"id": "commits:fix:1:378", "task": "fix", "source": "commits", "context": "Fix plugin permission data ", "truth": "data", "typed": "data", "kind": ""}
+{"id": "commits:fix:1:379", "task": "fix", "source": "commits", "context": "Maintain project ", "truth": "project", "typed": "project", "kind": ""}
+{"id": "commits:fix:1:380", "task": "fix", "source": "commits", "context": "Correct explanation or ", "truth": "of", "typed": "or", "kind": "wrong"}
+{"id": "commits:fix:1:381", "task": "fix", "source": "commits", "context": "Switch ", "truth": "Switch", "typed": "Switch", "kind": ""}
+{"id": "commits:fix:1:382", "task": "fix", "source": "commits", "context": "Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commits:fix:1:383", "task": "fix", "source": "commits", "context": "Fix compile errros ", "truth": "errors", "typed": "errros", "kind": "swapped"}
+{"id": "commits:fix:1:384", "task": "fix", "source": "commits", "context": "Add an event handler to deal wuith ", "truth": "with", "typed": "wuith", "kind": "extra"}
+{"id": "commits:fix:1:385", "task": "fix", "source": "commits", "context": "Adf ", "truth": "Add", "typed": "Adf", "kind": "wrong"}
+{"id": "commits:fix:1:386", "task": "fix", "source": "commits", "context": "Add guard for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commits:fix:1:387", "task": "fix", "source": "commits", "context": "Add solution to lintcde ", "truth": "lintcode", "typed": "lintcde", "kind": "missing"}
+{"id": "commits:fix:1:388", "task": "fix", "source": "commits", "context": "Set owner_id oj ", "truth": "on", "typed": "oj", "kind": "wrong"}
+{"id": "commits:fix:1:389", "task": "fix", "source": "commits", "context": "Use `else if` instead of a `if` nested in an ", "truth": "an", "typed": "an", "kind": ""}
+{"id": "commits:fix:1:390", "task": "fix", "source": "commits", "context": "Set default encoding of diff file to utf-8 according og ", "truth": "of", "typed": "og", "kind": "wrong"}
+{"id": "commits:fix:1:391", "task": "fix", "source": "commits", "context": "Add work ", "truth": "work", "typed": "work", "kind": ""}
+{"id": "commits:fix:1:392", "task": "fix", "source": "commits", "context": "Add stub tesr ", "truth": "test", "typed": "tesr", "kind": "wrong"}
+{"id": "commits:fix:1:393", "task": "fix", "source": "commits", "context": "Remove the obsolte comment, library is licesed ", "truth": "licensed", "typed": "licesed", "kind": "missing"}
+{"id": "commits:fix:1:394", "task": "fix", "source": "commits", "context": "Fix writing ", "truth": "writing", "typed": "writing", "kind": ""}
+{"id": "commits:fix:1:395", "task": "fix", "source": "commits", "context": "Correct test to use ", "truth": "use", "typed": "use", "kind": ""}
+{"id": "commits:fix:1:396", "task": "fix", "source": "commits", "context": "Change speed for shooter ib ", "truth": "in", "typed": "ib", "kind": "wrong"}
+{"id": "commits:fix:1:397", "task": "fix", "source": "commits", "context": "Correct TOC referecne ", "truth": "reference", "typed": "referecne", "kind": "swapped"}
+{"id": "commits:fix:1:398", "task": "fix", "source": "commits", "context": "Add unit ", "truth": "unit", "typed": "unit", "kind": ""}
+{"id": "commits:fix:1:399", "task": "fix", "source": "commits", "context": "Use a buildpack URL that actually ", "truth": "actually", "typed": "actually", "kind": ""}
+{"id": "commits:fix:1:400", "task": "fix", "source": "commits", "context": "Adr ", "truth": "Add", "typed": "Adr", "kind": "wrong"}
+{"id": "commits:fix:1:401", "task": "fix", "source": "commits", "context": "Add DVLA org migration ", "truth": "migration", "typed": "migration", "kind": ""}
+{"id": "commits:fix:1:402", "task": "fix", "source": "commits", "context": "Put in place ", "truth": "place", "typed": "place", "kind": ""}
+{"id": "commits:fix:1:403", "task": "fix", "source": "commits", "context": "Update version number ", "truth": "number", "typed": "number", "kind": ""}
+{"id": "commits:fix:1:404", "task": "fix", "source": "commits", "context": "Enagle ", "truth": "Enable", "typed": "Enagle", "kind": "wrong"}
+{"id": "commits:fix:1:405", "task": "fix", "source": "commits", "context": "Use `long` for NtaiveID ", "truth": "NativeID", "typed": "NtaiveID", "kind": "swapped"}
+{"id": "commits:fix:1:406", "task": "fix", "source": "commits", "context": "Update constants as per db ", "truth": "db", "typed": "db", "kind": ""}
+{"id": "commits:fix:1:407", "task": "fix", "source": "commits", "context": "Implement PartialEq for Package and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "commits:fix:1:408", "task": "fix", "source": "commits", "context": "Create a test for re-evaluating external tasks while a workflow is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "commits:fix:1:409", "task": "fix", "source": "commits", "context": "Update faker ", "truth": "faker", "typed": "faker", "kind": ""}
+{"id": "commits:fix:1:410", "task": "fix", "source": "commits", "context": "Use different approach towards use ", "truth": "use", "typed": "use", "kind": ""}
+{"id": "commits:fix:1:411", "task": "fix", "source": "commits", "context": "Add partial application plugin ", "truth": "plugin", "typed": "plugin", "kind": ""}
+{"id": "commits:fix:1:412", "task": "fix", "source": "commits", "context": "Add 2019 RISC-V Sumit ", "truth": "Summit", "typed": "Sumit", "kind": "missing"}
+{"id": "commits:fix:1:413", "task": "fix", "source": "commits", "context": "Add on click listener in ", "truth": "in", "typed": "in", "kind": ""}
+{"id": "commits:fix:1:414", "task": "fix", "source": "commits", "context": "Store IDs ", "truth": "IDs", "typed": "IDs", "kind": ""}
+{"id": "commits:fix:1:415", "task": "fix", "source": "commits", "context": "Add ability to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:416", "task": "fix", "source": "commits", "context": "Bump testfixtures from 6.17.1 tk ", "truth": "to", "typed": "tk", "kind": "wrong"}
+{"id": "commits:fix:1:417", "task": "fix", "source": "commits", "context": "Update mailing list ", "truth": "list", "typed": "list", "kind": ""}
+{"id": "commits:fix:1:418", "task": "fix", "source": "commits", "context": "Change about link tl ", "truth": "to", "typed": "tl", "kind": "wrong"}
+{"id": "commits:fix:1:419", "task": "fix", "source": "commits", "context": "Handle ", "truth": "Handle", "typed": "Handle", "kind": ""}
+{"id": "commits:fix:1:420", "task": "fix", "source": "commits", "context": "Add Build status ", "truth": "status", "typed": "status", "kind": ""}
+{"id": "commits:fix:1:421", "task": "fix", "source": "commits", "context": "Add @never_cache decorator to te ", "truth": "the", "typed": "te", "kind": "missing"}
+{"id": "commits:fix:1:422", "task": "fix", "source": "commits", "context": "Make the cde ", "truth": "code", "typed": "cde", "kind": "missing"}
+{"id": "commits:fix:1:423", "task": "fix", "source": "commits", "context": "Ad ", "truth": "Add", "typed": "Ad", "kind": "missing"}
+{"id": "commits:fix:1:424", "task": "fix", "source": "commits", "context": "Ade ", "truth": "Add", "typed": "Ade", "kind": "wrong"}
+{"id": "commits:fix:1:425", "task": "fix", "source": "commits", "context": "Revert \"Update python frame processor test harness to send IPC JSON messages to frame rlceiver ", "truth": "receiver", "typed": "rlceiver", "kind": "wrong"}
+{"id": "commits:fix:1:426", "task": "fix", "source": "commits", "context": "Make category an optional field ", "truth": "field", "typed": "field", "kind": ""}
+{"id": "commits:fix:1:427", "task": "fix", "source": "commits", "context": "Adfd ", "truth": "Add", "typed": "Adfd", "kind": "extra"}
+{"id": "commits:fix:1:428", "task": "fix", "source": "commits", "context": "Add context swith ", "truth": "switch", "typed": "swith", "kind": "missing"}
+{"id": "commits:fix:1:429", "task": "fix", "source": "commits", "context": "Revert \"Added new field to passord ", "truth": "password", "typed": "passord", "kind": "missing"}
+{"id": "commits:fix:1:430", "task": "fix", "source": "commits", "context": "Increment version number ", "truth": "number", "typed": "number", "kind": ""}
+{"id": "commits:fix:1:431", "task": "fix", "source": "commits", "context": "Update botocore from ", "truth": "from", "typed": "from", "kind": ""}
+{"id": "commits:fix:1:432", "task": "fix", "source": "commits", "context": "Fi ", "truth": "Fix", "typed": "Fi", "kind": "missing"}
+{"id": "commits:fix:1:433", "task": "fix", "source": "commits", "context": "Add what ", "truth": "what", "typed": "what", "kind": ""}
+{"id": "commits:fix:1:434", "task": "fix", "source": "commits", "context": "Debug and quiet have ", "truth": "have", "typed": "have", "kind": ""}
+{"id": "commits:fix:1:435", "task": "fix", "source": "commits", "context": "Add ", "truth": "Add", "typed": "Add", "kind": ""}
+{"id": "commits:fix:1:436", "task": "fix", "source": "commits", "context": "Increase timeout to 20 secomnds ", "truth": "seconds", "typed": "secomnds", "kind": "extra"}
+{"id": "commits:fix:1:437", "task": "fix", "source": "commits", "context": "Update to the ", "truth": "the", "typed": "the", "kind": ""}
+{"id": "commits:fix:1:438", "task": "fix", "source": "commits", "context": "Add link too ", "truth": "to", "typed": "too", "kind": "extra"}
+{"id": "commits:fix:1:439", "task": "fix", "source": "commits", "context": "Add ci anr ", "truth": "and", "typed": "anr", "kind": "wrong"}
+{"id": "commits:fix:1:440", "task": "fix", "source": "commits", "context": "Generalize Avatar to only require th ", "truth": "the", "typed": "th", "kind": "missing"}
+{"id": "commits:fix:1:441", "task": "fix", "source": "commits", "context": "Use patched version of Fabric fox ", "truth": "for", "typed": "fox", "kind": "wrong"}
+{"id": "commits:fix:1:442", "task": "fix", "source": "commits", "context": "Fix unused ajd ", "truth": "and", "typed": "ajd", "kind": "wrong"}
+{"id": "commits:fix:1:443", "task": "fix", "source": "commits", "context": "Update URK ", "truth": "URL", "typed": "URK", "kind": "wrong"}
+{"id": "commits:fix:1:444", "task": "fix", "source": "commits", "context": "Fix ", "truth": "Fix", "typed": "Fix", "kind": ""}
+{"id": "commits:fix:1:445", "task": "fix", "source": "commits", "context": "Update documentatio ", "truth": "documentation", "typed": "documentatio", "kind": "missing"}
+{"id": "commits:fix:1:446", "task": "fix", "source": "commits", "context": "Redove ", "truth": "Remove", "typed": "Redove", "kind": "wrong"}
+{"id": "commits:fix:1:447", "task": "fix", "source": "commits", "context": "Add documentatuon ", "truth": "documentation", "typed": "documentatuon", "kind": "wrong"}
+{"id": "commits:fix:1:448", "task": "fix", "source": "commits", "context": "Update site to add nwes ", "truth": "news", "typed": "nwes", "kind": "swapped"}
+{"id": "commits:fix:1:449", "task": "fix", "source": "commits", "context": "Rename functions to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:450", "task": "fix", "source": "commits", "context": "Add a level of uper ", "truth": "uper", "typed": "uper", "kind": ""}
+{"id": "commits:fix:1:451", "task": "fix", "source": "commits", "context": "Add Python specific ", "truth": "specific", "typed": "specific", "kind": ""}
+{"id": "commits:fix:1:452", "task": "fix", "source": "commits", "context": "Remove OS X crypto requirement, use the OpenSSL CMale ", "truth": "CMake", "typed": "CMale", "kind": "wrong"}
+{"id": "commits:fix:1:453", "task": "fix", "source": "commits", "context": "Disable the lint error about using hasOwnProperty. That call should be fine in this ", "truth": "this", "typed": "this", "kind": ""}
+{"id": "commits:fix:1:454", "task": "fix", "source": "commits", "context": "Remove unnecessary ", "truth": "unnecessary", "typed": "unnecessary", "kind": ""}
+{"id": "commits:fix:1:455", "task": "fix", "source": "commits", "context": "Fic ", "truth": "Fix", "typed": "Fic", "kind": "wrong"}
+{"id": "commits:fix:1:456", "task": "fix", "source": "commits", "context": "Fix expkrt ", "truth": "export", "typed": "expkrt", "kind": "wrong"}
+{"id": "commits:fix:1:457", "task": "fix", "source": "commits", "context": "Add fragment for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commits:fix:1:458", "task": "fix", "source": "commits", "context": "Use react key lits ", "truth": "list", "typed": "lits", "kind": "swapped"}
+{"id": "commits:fix:1:459", "task": "fix", "source": "commits", "context": "Adc ", "truth": "Add", "typed": "Adc", "kind": "wrong"}
+{"id": "commits:fix:1:460", "task": "fix", "source": "commits", "context": "Set default logging leevl ", "truth": "level", "typed": "leevl", "kind": "swapped"}
+{"id": "commits:fix:1:461", "task": "fix", "source": "commits", "context": "Change the tesg ", "truth": "test", "typed": "tesg", "kind": "wrong"}
+{"id": "commits:fix:1:462", "task": "fix", "source": "commits", "context": "Fix ", "truth": "Fix", "typed": "Fix", "kind": ""}
+{"id": "commits:fix:1:463", "task": "fix", "source": "commits", "context": "Use const ", "truth": "const", "typed": "const", "kind": ""}
+{"id": "commits:fix:1:464", "task": "fix", "source": "commits", "context": "Update django-taggit from 1.5.1 to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:465", "task": "fix", "source": "commits", "context": "Build up map of cards to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:466", "task": "fix", "source": "commits", "context": "Mak ", "truth": "Make", "typed": "Mak", "kind": "missing"}
+{"id": "commits:fix:1:467", "task": "fix", "source": "commits", "context": "Update changelog file ", "truth": "file", "typed": "file", "kind": ""}
+{"id": "commits:fix:1:468", "task": "fix", "source": "commits", "context": "Modify encoding for open README to prevent ", "truth": "prevent", "typed": "prevent", "kind": ""}
+{"id": "commits:fix:1:469", "task": "fix", "source": "commits", "context": "Update : don't forgwet ", "truth": "forget", "typed": "forgwet", "kind": "extra"}
+{"id": "commits:fix:1:470", "task": "fix", "source": "commits", "context": "Document troubleshooting for memory leaks and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "commits:fix:1:471", "task": "fix", "source": "commits", "context": "Add Application class,for init all self wriye ", "truth": "write", "typed": "wriye", "kind": "wrong"}
+{"id": "commits:fix:1:472", "task": "fix", "source": "commits", "context": "Add graphic header and link to chrome web ", "truth": "web", "typed": "web", "kind": ""}
+{"id": "commits:fix:1:473", "task": "fix", "source": "commits", "context": "Improve velocity list initialisation in ", "truth": "in", "typed": "in", "kind": ""}
+{"id": "commits:fix:1:474", "task": "fix", "source": "commits", "context": "Use SVG instead of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "commits:fix:1:475", "task": "fix", "source": "commits", "context": "Use `@clear` instead of ", "truth": "of", "typed": "of", "kind": ""}
+{"id": "commits:fix:1:476", "task": "fix", "source": "commits", "context": "Chqnge ", "truth": "Change", "typed": "Chqnge", "kind": "wrong"}
+{"id": "commits:fix:1:477", "task": "fix", "source": "commits", "context": "Test for ", "truth": "for", "typed": "for", "kind": ""}
+{"id": "commits:fix:1:478", "task": "fix", "source": "commits", "context": "Remove unused comments related to Pyrhon ", "truth": "Python", "typed": "Pyrhon", "kind": "wrong"}
+{"id": "commits:fix:1:479", "task": "fix", "source": "commits", "context": "Make a note ", "truth": "note", "typed": "note", "kind": ""}
+{"id": "commits:fix:1:480", "task": "fix", "source": "commits", "context": "Fiz ", "truth": "Fix", "typed": "Fiz", "kind": "wrong"}
+{"id": "commits:fix:1:481", "task": "fix", "source": "commits", "context": "Cobvert ", "truth": "Convert", "typed": "Cobvert", "kind": "wrong"}
+{"id": "commits:fix:1:482", "task": "fix", "source": "commits", "context": "Update readmr ", "truth": "readme", "typed": "readmr", "kind": "wrong"}
+{"id": "commits:fix:1:483", "task": "fix", "source": "commits", "context": "Add optional text ", "truth": "text", "typed": "text", "kind": ""}
+{"id": "commits:fix:1:484", "task": "fix", "source": "commits", "context": "Fix for exception ob ", "truth": "on", "typed": "ob", "kind": "wrong"}
+{"id": "commits:fix:1:485", "task": "fix", "source": "commits", "context": "Add note that Ruby > 1.9.2 is ", "truth": "is", "typed": "is", "kind": ""}
+{"id": "commits:fix:1:486", "task": "fix", "source": "commits", "context": "Handle user accounts and simple styling ts ", "truth": "to", "typed": "ts", "kind": "wrong"}
+{"id": "commits:fix:1:487", "task": "fix", "source": "commits", "context": "Add the new entrg ", "truth": "entry", "typed": "entrg", "kind": "wrong"}
+{"id": "commits:fix:1:488", "task": "fix", "source": "commits", "context": "Remove flow typchecking from ", "truth": "from", "typed": "from", "kind": ""}
+{"id": "commits:fix:1:489", "task": "fix", "source": "commits", "context": "Terminate worker before every taskk ", "truth": "task", "typed": "taskk", "kind": "extra"}
+{"id": "commits:fix:1:490", "task": "fix", "source": "commits", "context": "Update cryptography ", "truth": "cryptography", "typed": "cryptography", "kind": ""}
+{"id": "commits:fix:1:491", "task": "fix", "source": "commits", "context": "Remove blasting API ", "truth": "API", "typed": "API", "kind": ""}
+{"id": "commits:fix:1:492", "task": "fix", "source": "commits", "context": "Update dependency ", "truth": "dependency", "typed": "dependency", "kind": ""}
+{"id": "commits:fix:1:493", "task": "fix", "source": "commits", "context": "Fix ", "truth": "Fix", "typed": "Fix", "kind": ""}
+{"id": "commits:fix:1:494", "task": "fix", "source": "commits", "context": "Use exact defautl ", "truth": "default", "typed": "defautl", "kind": "swapped"}
+{"id": "commits:fix:1:495", "task": "fix", "source": "commits", "context": "Cotrect ", "truth": "Correct", "typed": "Cotrect", "kind": "wrong"}
+{"id": "commits:fix:1:496", "task": "fix", "source": "commits", "context": "Add login service to ", "truth": "to", "typed": "to", "kind": ""}
+{"id": "commits:fix:1:497", "task": "fix", "source": "commits", "context": "Simplify reading of buffer ", "truth": "buffer", "typed": "buffer", "kind": ""}
+{"id": "commits:fix:1:498", "task": "fix", "source": "commits", "context": "Update readme and ", "truth": "and", "typed": "and", "kind": ""}
+{"id": "commits:fix:1:499", "task": "fix", "source": "commits", "context": "Add $ beforz ", "truth": "before", "typed": "beforz", "kind": "wrong"}

@@ -10,9 +10,12 @@
     modal run makes_sense/modal_app.py::merge --adapter /mnt/halo/checkpoints/teacher-sft-e2b-lora
     modal run makes_sense/modal_app.py::score --model /mnt/halo/checkpoints/teacher-sft-e2b-lora-merged --name sft
     modal run makes_sense/modal_app.py::score --model google/gemma-4-E2B-it --name base --sets 'guard-*'   # one task
+    modal run makes_sense/modal_app.py::judge --model google/gemma-4-E2B-it --name base   # eval/run.py, no server
     modal run makes_sense/modal_app.py::grpo_sample
     modal run -m makes_sense.modal_whitecircle::wc_score   # or modal_app.py::keys_only
     modal run makes_sense/modal_app.py::grpo
+    modal run makes_sense/modal_app.py::keep_tasks                 # v2: completion and guard groups only
+    modal run makes_sense/modal_app.py::grpo --config makes_sense/configs/teacher-grpo2-e2b-lora.yaml
     modal run makes_sense/modal_app.py::merge --adapter /mnt/halo/checkpoints/teacher-grpo-e2b-lora
     modal run makes_sense/modal_app.py::score --model /mnt/halo/checkpoints/teacher-grpo-e2b-lora-merged --name grpo
     modal volume put halo-runs <local student dir> /makes-sense/student              # inputs.jsonl, lines.jsonl
@@ -20,6 +23,7 @@
     modal run makes_sense/modal_app.py::teach --model /mnt/halo/checkpoints/teacher-grpo-e2b-lora-merged --name tuned
     modal run makes_sense/modal_app.py::teach --model google/gemma-4-E2B-it --name base --items guard-pool.jsonl
     modal run makes_sense/modal_app.py::student_train --student A
+    modal run makes_sense/modal_app.py::student_train --student LM --overrides "--num_train_epochs=60"
     modal run makes_sense/modal_app.py::student_train --student B --teacher-preds preds-base.jsonl
     modal run makes_sense/modal_app.py::student_train --student C --teacher-preds preds-tuned.jsonl
 
@@ -32,6 +36,7 @@ White Circle step is its own app (modal_whitecircle.py), so this one runs withou
 
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 import time
@@ -40,11 +45,11 @@ from pathlib import Path
 
 import modal
 
+from makes_sense.base_model import BASE_MODEL, BASE_REVISION
+
 HALO_IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.1"
 VLLM_IMAGE = "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1"
 GPU = "H100!"  # "!" keeps Modal from upgrading to an H200, so the hardware we report is the hardware we ran
-BASE_MODEL = "google/gemma-4-E2B-it"
-BASE_REVISION = "4adf15748de9e1a0097b6274cee9c15836c41c37"  # pinned: an upstream update must not change the base
 ROOT = "/mnt/halo"
 WORK = f"{ROOT}/makes-sense"
 CODE = "/root/code"  # this package, beside (not inside) Halo's checkout at /workspace
@@ -82,6 +87,7 @@ vllm_image = (
     .run_commands(f"python3 -m pip install --no-cache-dir 'modal=={modal.__version__}'")
     .env({**_env, "VLLM_SERVER_DEV_MODE": "0"})
     .add_local_dir(_package, f"{CODE}/makes_sense", ignore=["**/__pycache__", "tests"])
+    .add_local_python_source("makes_sense")  # this file imports makes_sense.base_model when the container starts
 )
 
 
@@ -152,6 +158,15 @@ def score(model: str, name: str, seed: int = 0, sets: str = "*") -> str:
         return table
     finally:
         server.terminate()
+        volume.commit()
+
+
+@app.function(image=halo_image, gpu=GPU, volumes={ROOT: volume}, secrets=secrets, timeout=90 * 60)
+def judge(model: str, name: str) -> None:
+    """The judges' command (eval/run.py) in Halo's own image: predictions go to <WORK>/preds-judge."""
+    try:
+        _run("python", "-m", "makes_sense.eval.run", "--model", model, "--name", name, "--out", f"{WORK}/preds-judge")
+    finally:
         volume.commit()
 
 
@@ -267,6 +282,18 @@ def keys_only() -> None:
     volume.commit()
 
 
+@app.function(image=halo_image, volumes={ROOT: volume}, timeout=600)
+def keep_tasks(tasks: str = "complete,guard", out: str = "grpo-final-complete-guard.jsonl") -> str:
+    """The groups of grpo-final.jsonl whose task is in `tasks` (comma-separated), written to train/`out`."""
+    train = Path(WORK, "train")
+    chosen = set(tasks.split(","))
+    lines = [line for line in (train / "grpo-final.jsonl").read_text().splitlines() if line.strip()]
+    kept = [line for line in lines if json.loads(line)["task"] in chosen]
+    (train / out).write_text("".join(line + "\n" for line in kept))
+    volume.commit()
+    return f"{len(kept)} of {len(lines)} groups -> {out}"
+
+
 @app.function(image=halo_image, gpu=GPU, volumes={ROOT: volume}, secrets=secrets, timeout=3 * 3600)
 def grpo(config: str = "makes_sense/configs/teacher-grpo-e2b-lora.yaml", overrides: str = "") -> None:
     """Halo offline GRPO from the image's own Halo checkout."""
@@ -309,7 +336,8 @@ def teach(model: str, name: str, seed: int = 0, items: str = "inputs.jsonl") -> 
 
 @app.function(image=halo_image, gpu=GPU, volumes={ROOT: volume}, timeout=90 * 60)
 def student_train(student: str, teacher_preds: str = "", overrides: str = "", name: str = "") -> None:
-    """Build student `student`'s rows (A: no teacher; B, C: `teacher_preds`), prepare them, train from scratch."""
+    """Build student `student`'s rows (A: no teacher; B, C: `teacher_preds`; LM: its lines alone), prepare them,
+    train from scratch."""
     folder = f"{WORK}/student"
     arch = f"{WORK}/student-arch"
     rows = f"{folder}/rows-{student}.jsonl"

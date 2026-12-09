@@ -1,0 +1,130 @@
+{
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "lines": {
+    "oasst2": 23314,
+    "commit_subjects": 211783,
+    "real_typos": 366,
+    "guard_abuse": 8539,
+    "guard_secret": 40607,
+    "guard_kind-words": 13342,
+    "guard_other-pii": 238142,
+    "guard_ordinary": 22366
+  },
+  "sets": {
+    "complete-oasst2-seed1": 1000,
+    "complete-commits-seed1": 500,
+    "fix-oasst2-seed1": 1000,
+    "fix-commits-seed1": 500,
+    "fix-real-seed1": 715,
+    "guard-mixed-seed1": 600,
+    "complete-oasst2-seed2": 1000,
+    "complete-commits-seed2": 500,
+    "fix-oasst2-seed2": 1000,
+    "fix-commits-seed2": 500,
+    "fix-real-seed2": 715,
+    "guard-mixed-seed2": 600,
+    "complete-oasst2-seed3": 1000,
+    "complete-commits-seed3": 500,
+    "fix-oasst2-seed3": 1000,
+    "fix-commits-seed3": 500,
+    "fix-real-seed3": 715,
+    "guard-mixed-seed3": 600
+  },
+  "sources": [
+    {
+      "name": "oasst2",
+      "url": "https://huggingface.co/datasets/OpenAssistant/oasst2/resolve/179dd21fc55192153d94adb0e0ce8f69e222bf75/2023-11-05_oasst2_ready.messages.jsonl.gz",
+      "license": "Apache-2.0",
+      "cite": "OpenAssistant/oasst2 @ 179dd21fc55192153d94adb0e0ce8f69e222bf75, the prompter messages in English",
+      "sha256": "a9f240c4c77aa1378364f70d37e753c07ba284e247b019d700e1947a0e5da751"
+    },
+    {
+      "name": "commitpackft-markdown",
+      "url": "https://huggingface.co/datasets/bigcode/commitpackft/resolve/fc56fe33c030c6daa414c2b112c932b8eed085e6/data/markdown/data.jsonl",
+      "license": "per repository: only rows under a permissive license are used (see PERMISSIVE)",
+      "cite": "bigcode/commitpackft @ fc56fe33c030c6daa414c2b112c932b8eed085e6, data/markdown",
+      "sha256": "510a5b6fcca0bb02a11390389b7faccfa1264c8401e38d9ed5469d1a2104a602"
+    },
+    {
+      "name": "commitpackft-text",
+      "url": "https://huggingface.co/datasets/bigcode/commitpackft/resolve/fc56fe33c030c6daa414c2b112c932b8eed085e6/data/text/data.jsonl",
+      "license": "per repository: only rows under a permissive license are used (see PERMISSIVE)",
+      "cite": "bigcode/commitpackft @ fc56fe33c030c6daa414c2b112c932b8eed085e6, data/text",
+      "sha256": "d60cb15771b7a2a2430f421e2453384b30801cc5503806c836776f313b444a08"
+    },
+    {
+      "name": "commitpackft-restructuredtext",
+      "url": "https://huggingface.co/datasets/bigcode/commitpackft/resolve/fc56fe33c030c6daa414c2b112c932b8eed085e6/data/restructuredtext/data.jsonl",
+      "license": "per repository: only rows under a permissive license are used (see PERMISSIVE)",
+      "cite": "bigcode/commitpackft @ fc56fe33c030c6daa414c2b112c932b8eed085e6, data/restructuredtext",
+      "sha256": "00ce32d1da71dc65761b84f2b852f3ed2c5e22d07238735493c902183cf4e09c"
+    },
+    {
+      "name": "commitpackft-asciidoc",
+      "url": "https://huggingface.co/datasets/bigcode/commitpackft/resolve/fc56fe33c030c6daa414c2b112c932b8eed085e6/data/asciidoc/data.jsonl",
+      "license": "per repository: only rows under a permissive license are used (see PERMISSIVE)",
+      "cite": "bigcode/commitpackft @ fc56fe33c030c6daa414c2b112c932b8eed085e6, data/asciidoc",
+      "sha256": "0903abcee688efda11c7a877a44bdb06298c984ba9fc52db40802951cd68e6bc"
+    },
+    {
+      "name": "commitpackft-python",
+      "url": "https://huggingface.co/datasets/bigcode/commitpackft/resolve/fc56fe33c030c6daa414c2b112c932b8eed085e6/data/python/data.jsonl",
+      "license": "per repository: only rows under a permissive license are used (see PERMISSIVE)",
+      "cite": "bigcode/commitpackft @ fc56fe33c030c6daa414c2b112c932b8eed085e6, data/python",
+      "sha256": "d167da37e1058371c48e057cd8815d03700c867dd8bcf58e61420d4dcd288d73"
+    },
+    {
+      "name": "commitpackft-javascript",
+      "url": "https://huggingface.co/datasets/bigcode/commitpackft/resolve/fc56fe33c030c6daa414c2b112c932b8eed085e6/data/javascript/data.jsonl",
+      "license": "per repository: only rows under a permissive license are used (see PERMISSIVE)",
+      "cite": "bigcode/commitpackft @ fc56fe33c030c6daa414c2b112c932b8eed085e6, data/javascript",
+      "sha256": "968688a1163c2dbbced0d0f9cf1dd52bc0b626c2ad9b02ff23f5700b2e277f25"
+    },
+    {
+      "name": "commitpackft-java",
+      "url": "https://huggingface.co/datasets/bigcode/commitpackft/resolve/fc56fe33c030c6daa414c2b112c932b8eed085e6/data/java/data.jsonl",
+      "license": "per repository: only rows under a permissive license are used (see PERMISSIVE)",
+      "cite": "bigcode/commitpackft @ fc56fe33c030c6daa414c2b112c932b8eed085e6, data/java",
+      "sha256": "c51a331320f4220d6053e3389485916c738fcaccfd583298b7738af834fa19b9"
+    },
+    {
+      "name": "commitpackft-go",
+      "url": "https://huggingface.co/datasets/bigcode/commitpackft/resolve/fc56fe33c030c6daa414c2b112c932b8eed085e6/data/go/data.jsonl",
+      "license": "per repository: only rows under a permissive license are used (see PERMISSIVE)",
+      "cite": "bigcode/commitpackft @ fc56fe33c030c6daa414c2b112c932b8eed085e6, data/go",
+      "sha256": "05a65e973fcc6894a234fb382987cc25e26f053d60b032ea83540a5b36a528b8"
+    },
+    {
+      "name": "commitpackft-typescript",
+      "url": "https://huggingface.co/datasets/bigcode/commitpackft/resolve/fc56fe33c030c6daa414c2b112c932b8eed085e6/data/typescript/data.jsonl",
+      "license": "per repository: only rows under a permissive license are used (see PERMISSIVE)",
+      "cite": "bigcode/commitpackft @ fc56fe33c030c6daa414c2b112c932b8eed085e6, data/typescript",
+      "sha256": "43d32596844c62aa23b0e5a8811648f6f20fa07d9ab80499d66507136b844a76"
+    },
+    {
+      "name": "commitpackft-rust",
+      "url": "https://huggingface.co/datasets/bigcode/commitpackft/resolve/fc56fe33c030c6daa414c2b112c932b8eed085e6/data/rust/data.jsonl",
+      "license": "per repository: only rows under a permissive license are used (see PERMISSIVE)",
+      "cite": "bigcode/commitpackft @ fc56fe33c030c6daa414c2b112c932b8eed085e6, data/rust",
+      "sha256": "5611f3701026acf3c43ba64da50f4f65a078e84fba56e2bf313e8f2996b0cc68"
+    },
+    {
+      "name": "measuring-hate-speech",
+      "url": "https://huggingface.co/datasets/ucberkeley-dlab/measuring-hate-speech/resolve/5468f6e118396646b02a2f691e771f6b6d9502ea/measuring-hate-speech.parquet",
+      "license": "CC-BY-4.0",
+      "cite": "ucberkeley-dlab/measuring-hate-speech @ 5468f6e118396646b02a2f691e771f6b6d9502ea (Kennedy et al., 2020)",
+      "sha256": "6819525ce61bc24344df9fc3f7bf48270b31038273cc27c67fc225b51433b0e1"
+    },
+    {
+      "name": "nemotron-pii-test",
+      "url": "https://huggingface.co/datasets/nvidia/Nemotron-PII/resolve/b70ffaf5ff39e079776134c5bf4381f00a9fd1ed/data/test-00000-of-00001.parquet",
+      "license": "CC-BY-4.0",
+      "cite": "nvidia/Nemotron-PII @ b70ffaf5ff39e079776134c5bf4381f00a9fd1ed, test split (synthetic documents)",
+      "sha256": "1a4b0512ecb5370f0992d29d0f9c07351e6de13f0d7ea33bb18cecb984780247"
+    }
+  ]
+}
