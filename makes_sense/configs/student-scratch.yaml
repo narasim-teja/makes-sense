@@ -1,0 +1,43 @@
+# The student: a 34,560-weight Llama-shaped character model (student/arch.py), trained from scratch on Halo
+# on text rows (student/rows.py) prepared in Halo's text mode. Students A, B and C use this file unchanged
+# except for `dataset` and `output_dir`, set on the command line by modal_app.py::student_train.
+# Launch from Halo's root: python scripts/training/sft.py makes_sense/configs/student-scratch.yaml
+
+# --- Model ---
+model_name_or_path: /mnt/halo/makes-sense/student-arch   # config.json and the tokenizer only
+init_from_scratch: true
+bf16: false                                   # fp32: at this width half precision costs more than it saves
+attn_implementation: sdpa
+use_liger_kernel: false
+use_peft: false
+
+# --- Dataset (text mode, prepared by scripts/before_training/prepare_dataset.py) ---
+dataset: /mnt/halo/makes-sense/student/prep-A   # one path, not a list: how Halo recognises a prepared dataset
+max_length: 64                                # must equal the prep --max_length
+train_on_completions_only: false              # text mode trains on every symbol of a row
+packing: false
+
+# --- Training ---
+seed: 42
+per_device_train_batch_size: 512
+per_device_eval_batch_size: 512
+gradient_accumulation_steps: 1
+num_train_epochs: 3.0
+learning_rate: 3.0e-03
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 200
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/student-A
+eval_strategy: steps
+eval_steps: 500
+save_strategy: steps
+save_steps: 500
+save_total_limit: 2
+
+# --- Logging ---
+logging_steps: 50
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2

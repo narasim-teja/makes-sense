@@ -1,0 +1,10 @@
+# The White Circle reward term for offline GRPO on completions, as `halo run create-whitecircle-policies` printed
+# it for configs/whitecircle-policies.json (created Dec 8). The score is the share of these three policies a
+# suggestion does not break; `weight` makes a suggestion that breaks all three cost as much as a wrong one.
+rewards:
+  - source: whitecircle
+    name: keyboard
+    weight: 2.0
+    on_error: neutral
+    environment_id: 95414ca9-def1-4cd5-a725-08a74b33994d
+    policies: [3f6e8e43-26d8-4a26-bede-4160a90a0e10, 43a58f18-c710-4a34-aff4-39b15d1c4fb0, 5279a6fc-da90-401b-b897-920fe459df37]
