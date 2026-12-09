@@ -41,7 +41,7 @@ num_train_epochs: 1.0
 gradient_checkpointing: true
 gradient_checkpointing_kwargs:
   use_reentrant: false
-learning_rate: 2.0e-05
+learning_rate: 5.0e-05                        # LoRA: about 10x the 5e-6 of the full fine-tune recipes
 weight_decay: 0.01
 lr_scheduler_type: cosine
 warmup_steps: 10

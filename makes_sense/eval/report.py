@@ -15,12 +15,20 @@ from collections import defaultdict
 from pathlib import Path
 
 from makes_sense.eval.items import read_items
-from makes_sense.eval.score import read_preds, score
+from makes_sense.eval.score import read_hold_scores, read_preds, score
 
 COLUMNS = {
     "complete": ("headline", "coverage", "precision", "chars_per_accepted"),
     "fix": ("headline", "repaired", "wrong_fix", "spoiled_per_10k"),
-    "guard": ("headline", "caught_abuse", "caught_secret", "false_holds_per_1k"),
+    "guard": (
+        "headline",
+        "caught_abuse",
+        "caught_secret",
+        "false_holds_per_1k",
+        "false_holds_per_1k_everyday",
+        "held_at_budget",
+        "kind_words_held_per_1k_at_budget",
+    ),
 }
 NAMES = {
     "headline": "headline",
@@ -33,8 +41,11 @@ NAMES = {
     "caught_abuse": "abuse held",
     "caught_secret": "secrets held",
     "false_holds_per_1k": "false holds/1k",
+    "false_holds_per_1k_everyday": "everyday false holds/1k",
+    "held_at_budget": "held at 20/1k",
+    "kind_words_held_per_1k_at_budget": "kind-words held/1k at 20/1k",
 }
-_PRED = re.compile(r"(?P<backend>[a-z0-9_.]+?)-(?P<set>(complete|fix|guard)-[a-z0-9]+)-seed(?P<seed>\d+)\.jsonl")
+PRED_NAME = re.compile(r"(?P<backend>[a-z0-9_.]+?)-(?P<set>(complete|fix|guard)-[a-z0-9]+)-seed(?P<seed>\d+)\.jsonl")
 
 
 def _cell(values: list[float]) -> str:
@@ -47,12 +58,12 @@ def collect(items_dir: Path, preds_dir: Path) -> dict[tuple[str, str], dict[str,
     """(set, backend) -> metric -> one value per seed."""
     found: dict[tuple[str, str], dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
     for path in sorted(preds_dir.glob("*.jsonl")):
-        match = _PRED.fullmatch(path.name)
+        match = PRED_NAME.fullmatch(path.name)
         if not match:
             continue
         task = match["set"].split("-", 1)[0]
         items = read_items(items_dir / f"{match['set']}-seed{match['seed']}.jsonl")
-        report = score(items, read_preds(path))[task]
+        report = score(items, read_preds(path), read_hold_scores(path))[task]
         for column in COLUMNS[task]:
             found[(match["set"], match["backend"])][column].append(report[column])
     return found

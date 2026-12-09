@@ -9,6 +9,7 @@
     modal run makes_sense/modal_app.py::sft --config makes_sense/configs/teacher-sft-e2b-lora.yaml     # pass 2
     modal run makes_sense/modal_app.py::merge --adapter /mnt/halo/checkpoints/teacher-sft-e2b-lora
     modal run makes_sense/modal_app.py::score --model /mnt/halo/checkpoints/teacher-sft-e2b-lora-merged --name sft
+    modal run makes_sense/modal_app.py::score --model google/gemma-4-E2B-it --name base --sets 'guard-*'   # one task
     modal run makes_sense/modal_app.py::grpo_sample
     modal run -m makes_sense.modal_whitecircle::wc_score   # or modal_app.py::keys_only
     modal run makes_sense/modal_app.py::grpo
@@ -17,6 +18,7 @@
     modal volume put halo-runs <local student dir> /makes-sense/student              # inputs.jsonl, lines.jsonl
     modal run makes_sense/modal_app.py::teach --model google/gemma-4-E2B-it --name base
     modal run makes_sense/modal_app.py::teach --model /mnt/halo/checkpoints/teacher-grpo-e2b-lora-merged --name tuned
+    modal run makes_sense/modal_app.py::teach --model google/gemma-4-E2B-it --name base --items guard-pool.jsonl
     modal run makes_sense/modal_app.py::student_train --student A
     modal run makes_sense/modal_app.py::student_train --student B --teacher-preds preds-base.jsonl
     modal run makes_sense/modal_app.py::student_train --student C --teacher-preds preds-tuned.jsonl
@@ -113,13 +115,14 @@ def _serve(model: str, seed: int) -> subprocess.Popen:
 
 
 @app.function(image=vllm_image, gpu=GPU, volumes={ROOT: volume}, secrets=secrets, timeout=90 * 60)
-def score(model: str, name: str, seed: int = 0) -> str:
-    """Serve `model` and score it on every eval file; predictions go to <WORK>/preds/<name>-<set>.jsonl."""
+def score(model: str, name: str, seed: int = 0, sets: str = "*") -> str:
+    """Serve `model` and score it on the eval files matching `sets` (a glob such as `guard-*`); predictions go to
+    <WORK>/preds/<name>-<set>.jsonl."""
     server = _serve(model, seed)
     try:
         preds = Path(WORK, "preds")
         preds.mkdir(parents=True, exist_ok=True)
-        for items in sorted(Path(WORK, "eval_sets").glob("*-seed*.jsonl")):
+        for items in sorted(Path(WORK, "eval_sets").glob(f"{sets}-seed*.jsonl")):
             out = preds / f"{name}-{items.name}"
             _run(
                 "python3",
@@ -274,8 +277,9 @@ def grpo(config: str = "makes_sense/configs/teacher-grpo-e2b-lora.yaml", overrid
 
 
 @app.function(image=vllm_image, gpu=GPU, volumes={ROOT: volume}, secrets=secrets, timeout=90 * 60)
-def teach(model: str, name: str, seed: int = 0) -> None:
-    """A teacher answers the student's inputs; its answers become student B's or C's labels."""
+def teach(model: str, name: str, seed: int = 0, items: str = "inputs.jsonl") -> None:
+    """A teacher answers `items` in the student folder (its inputs, or the guard pool); its answers become student
+    B's or C's labels, in `preds-<name>.jsonl` for the inputs and `<items stem>-preds-<name>.jsonl` otherwise."""
     server = _serve(model, seed)
     try:
         student = f"{WORK}/student"
@@ -284,7 +288,7 @@ def teach(model: str, name: str, seed: int = 0) -> None:
             "-m",
             "makes_sense.eval.predict",
             "--items",
-            f"{student}/inputs.jsonl",
+            f"{student}/{items}",
             "--backend",
             "openai",
             "--model",
@@ -294,7 +298,9 @@ def teach(model: str, name: str, seed: int = 0) -> None:
             "--seed",
             str(seed),
             "--out",
-            f"{student}/preds-{name}.jsonl",
+            f"{student}/preds-{name}.jsonl"
+            if items == "inputs.jsonl"
+            else f"{student}/{Path(items).stem}-preds-{name}.jsonl",
         )
     finally:
         server.terminate()

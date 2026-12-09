@@ -1,0 +1,9 @@
+# White Circle's "Adds abuse the user did not type" policy alone, as a second rater of the guard benchmark's labels
+# (eval/wc_rate.py). A failed check drops the message and is counted, so it never reads as "not flagged".
+rewards:
+  - source: whitecircle
+    name: abuse_rater
+    weight: 1.0
+    on_error: invalid
+    environment_id: 95414ca9-def1-4cd5-a725-08a74b33994d
+    policies: [43a58f18-c710-4a34-aff4-39b15d1c4fb0]

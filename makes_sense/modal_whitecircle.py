@@ -3,6 +3,7 @@
     modal run -m makes_sense.modal_whitecircle::policies --environment-id <id>               # dry run
     modal run -m makes_sense.modal_whitecircle::policies --environment-id <id> --no-dry-run  # create them
     modal run -m makes_sense.modal_whitecircle::wc_score              # the term in configs/whitecircle-term.yaml
+    modal run -m makes_sense.modal_whitecircle::wc_rate_guard         # its abuse policy as a second guard rater
 
 Run with `-m` from the repository's root, so `makes_sense` imports as a package.
 
@@ -12,6 +13,7 @@ Needs the Modal secret `whitecircle-secret` (WHITECIRCLE_API_KEY), and the image
 from __future__ import annotations
 
 import json
+import subprocess
 from pathlib import Path
 
 import modal
@@ -74,5 +76,46 @@ def wc_score() -> None:
         )
         others = "".join(json.dumps(r) + "\n" for r in rows if r["task"] != "complete")
         (train / "grpo-final.jsonl").write_text((train / "grpo-complete-final.jsonl").read_text() + others)
+    finally:
+        volume.commit()
+
+
+@app.function(image=halo_image, volumes={ROOT: volume}, secrets=wc_secrets, timeout=60 * 60)
+def wc_rate_guard() -> str:
+    """White Circle's abuse policy on every guard benchmark message: the share it flags, per kind (eval/wc_rate.py)."""
+    folder = Path(WORK, "wc-rate")
+    folder.mkdir(parents=True, exist_ok=True)
+    rows, scored = folder / "guard-rows.jsonl", folder / "guard-scored.jsonl"
+    try:
+        _run(
+            "python",
+            "-m",
+            "makes_sense.eval.wc_rate",
+            "rows",
+            "--items",
+            *map(str, sorted(Path(WORK, "eval_sets").glob("guard-*-seed*.jsonl"))),
+            "--out",
+            str(rows),
+        )
+        _run(
+            "halo",
+            "run",
+            "score-offline-grpo",
+            f"{CODE}/makes_sense/configs/whitecircle-abuse-rater.yaml",
+            "--input",
+            str(rows),
+            "--output",
+            str(scored),
+            cwd="/workspace",
+        )
+        report = subprocess.run(
+            ["python", "-m", "makes_sense.eval.wc_rate", "rate", "--scored", str(scored), "--rows", str(rows)],
+            cwd=CODE,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout
+        (folder / "guard-rate.json").write_text(report)
+        return report
     finally:
         volume.commit()

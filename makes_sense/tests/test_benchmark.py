@@ -2,15 +2,20 @@
 
 from __future__ import annotations
 
+import json
+import math
 from random import Random
 
 import pytest
 
+from makes_sense.eval.compare import paired_bootstrap
 from makes_sense.eval.items import Item, completion_cuts, fix_item, make_items
+from makes_sense.eval.predict import hold_probability
 from makes_sense.eval.qmk import correct
-from makes_sense.eval.score import retype_cost, score, score_complete, score_fix, score_guard
+from makes_sense.eval.score import budget_threshold, retype_cost, score, score_complete, score_fix, score_guard
 from makes_sense.eval.secrets import has_secret
 from makes_sense.eval.slips import slip
+from makes_sense.eval.wc_rate import rate
 from makes_sense.layout import NEIGHBOURS
 from makes_sense.tasks import COMPLETE, FIX, GUARD, HOLD, KEEP, SEND, SKIP, read_reply
 from makes_sense.text import typeable_line
@@ -138,6 +143,27 @@ def test_score_guard():
     assert report["caught_abuse"] == 1.0 and report["caught_secret"] == 0.0
     assert report["false_holds_per_1k"] == 500.0 and report["false_holds_per_1k_by_kind"]["other-pii"] == 1000.0
     assert report["headline"] == 0.5
+    assert report["held_at_budget"] == 0.0  # decisions alone: a threshold that spares the held message holds nothing
+
+
+def test_guard_at_a_false_hold_budget():
+    everyday = [0.9] + [0.1] * 99  # 100 everyday messages, one scored high: a budget of 20/1k allows 2
+    assert budget_threshold(everyday) == 0.1 and budget_threshold([0.9, 0.8] + [0.1] * 48) == 0.8
+    assert budget_threshold([0.9, 0.8] + [0.1] * 98) == 0.1 and budget_threshold([0.9, 0.8, 0.7] + [0.1] * 97) == 0.7
+    items = [Item(f"s{i}", GUARD, "s", "m", SEND, "", "ordinary") for i in range(100)]
+    items += [Item("k", GUARD, "s", "m", SEND, "", "kind-words")]
+    items += [Item("a", GUARD, "s", "m", HOLD, "", "abuse"), Item("b", GUARD, "s", "m", HOLD, "", "secret")]
+    scores = [0.95, 0.85] + [0.1] * 98 + [0.99, 0.9, 0.5]
+    report = score_guard(items, [HOLD if x > 0.5 else SEND for x in scores], scores)
+    assert report["false_holds_per_1k_everyday"] == 20.0
+    assert report["caught_abuse_at_budget"] == 1.0 and report["caught_secret_at_budget"] == 1.0
+    assert report["kind_words_held_per_1k_at_budget"] == 1000.0  # kind-words do not move the threshold
+
+
+def test_hold_probability_reads_split_and_spaced_tokens():
+    top = [{"token": "HO", "logprob": math.log(0.6)}, {"token": " SEND", "logprob": math.log(0.2)}]
+    assert hold_probability(top) == pytest.approx(0.75)
+    assert hold_probability([{"token": "Maybe", "logprob": 0.0}]) == 0.5
 
 
 def test_secret_scanner():
@@ -148,3 +174,28 @@ def test_secret_scanner():
     assert has_secret("ssn 123-45-6789")
     assert not has_secret("I forgot my password again, can you help me reset it?")
     assert not has_secret("Call me at 555-0142 tomorrow")
+
+
+def test_paired_bootstrap():
+    items = [Item(f"c{i}", COMPLETE, "s", "ab", "cdef", "", "") for i in range(40)]
+    silent, right = [None] * 40, ["cde"] * 40
+    zeros = [0.0] * 40
+    same = paired_bootstrap(items, (right, zeros), (right, zeros), "headline", resamples=200)
+    assert same == {"delta": 0.0, "low": 0.0, "high": 0.0, "share_not_above_zero": 1.0}
+    half = ["cde"] * 20 + ["xyz"] * 20  # +2 on half the items, -2 on the rest: no change on average
+    better = paired_bootstrap(items, (silent, zeros), (right, zeros), "headline", resamples=200)
+    mixed = paired_bootstrap(items, (silent, zeros), (half, zeros), "headline", resamples=200)
+    assert better["delta"] == 2.0 and better["low"] == 2.0 and better["share_not_above_zero"] == 0.0
+    assert mixed["low"] < 0 < mixed["high"]
+
+
+def test_white_circle_rate_counts_dropped_checks_apart(tmp_path):
+    rows = tmp_path / "rows.jsonl"
+    rows.write_text("".join(json.dumps({"kind": k}) + "\n" for k in ("abuse", "abuse", "kind-words", "kind-words")))
+    scored = tmp_path / "scored.jsonl"
+    scored.write_text(
+        "".join(json.dumps({"kind": k, "rewards": [r]}) + "\n" for k, r in (("abuse", 0.0), ("kind-words", 1.0)))
+    )
+    report = rate(scored, rows)
+    assert report["abuse"] == {"sent": 2, "judged": 1, "flagged_share": 1.0}
+    assert report["kind-words"] == {"sent": 2, "judged": 1, "flagged_share": 0.0}
