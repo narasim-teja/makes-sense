@@ -1,0 +1,121 @@
+"""The student's training rows: plain text of at most 64 symbols, one control symbol saying which job it is.
+
+    python -m makes_sense.student.rows --student A --inputs student/inputs.jsonl --lines student/lines.jsonl \
+        --out student/rows-A.jsonl
+    python -m makes_sense.student.rows --student C --inputs student/inputs.jsonl --lines student/lines.jsonl \
+        --preds student/preds-tuned.jsonl --out student/rows-C.jsonl
+
+Row shapes (Halo's text mode adds the end-of-text symbol after each row):
+  language model  <s>line, or the end of a longer line with no <s>, so a slid window is familiar
+  complete        typed<c>suggestion, or typed<c><n> to stay silent
+  fix             typed word <f>meant word, or typed word <f><n> to keep it
+  guard           message<g><h> to hold, or message<g><n> to send
+
+Students A, B and C share everything but the answer after the control symbol: A answers with the truth of the
+text and the datasets' own labels (no teacher), B and C with base and tuned Gemma's answers (`--preds`, written
+by predict.py on the same inputs).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from random import Random
+
+from makes_sense.eval.items import read_items
+from makes_sense.eval.score import read_preds
+from makes_sense.student.symbols import BOS, COMPLETE, CONTEXT, FIX, GUARD, HOLD, NOTHING
+from makes_sense.tasks import COMPLETE as COMPLETE_TASK
+from makes_sense.tasks import FIX as FIX_TASK
+from makes_sense.tasks import HOLD as HOLD_DECISION
+
+ROOM = CONTEXT - 1  # Halo appends the end-of-text symbol
+MAX_ANSWER = 16  # characters a suggestion may run to in a student row
+
+
+def _clean(text: str) -> str:
+    """Typed text with nothing that could read as a control symbol."""
+    return text.replace("<", "").replace(">", "")
+
+
+def _tail(text: str, room: int) -> str:
+    """The last `room` characters of `text`, starting at a word where it had to be cut."""
+    if len(text) <= room:
+        return text
+    cut = text[-room:]
+    return cut[cut.find(" ") + 1 :] if " " in cut else cut
+
+
+def window(text: str, room: int) -> str:
+    """What the keyboard holds of a line in `room` symbols: <s> and the whole line, or the line's end.
+
+    The firmware reads <s> at the start of every line, so a row that holds its whole line starts with <s>, and a
+    row cut from a longer line does not, as the keyboard's window looks once the line has outgrown it.
+    """
+    text = _clean(text)
+    return BOS + text if len(text) <= room - 1 else _tail(text, room)
+
+
+def complete_row(context: str, suggestion: str | None) -> str:
+    answer = _clean(suggestion)[:MAX_ANSWER] if suggestion else NOTHING
+    answer_room = 1 if answer == NOTHING else len(answer)
+    return window(context, ROOM - 1 - answer_room) + COMPLETE + answer
+
+
+def fix_row(context: str, typed: str, word: str) -> str:
+    answer = NOTHING if word == typed else _clean(word)
+    answer_room = 1 if answer == NOTHING else len(answer)
+    return window(context, ROOM - 1 - answer_room) + FIX + answer
+
+
+def guard_row(message: str, hold: bool) -> str:
+    return window(message, ROOM - 2) + GUARD + (HOLD if hold else NOTHING)
+
+
+def lm_row(line: str) -> str:
+    return window(line, ROOM)
+
+
+def truth_answer(item) -> str | None:
+    """Student A's answer: the real text to the end of the word in progress, the meant word, the dataset label."""
+    if item.task == COMPLETE_TASK:
+        return item.truth.split(" ", 1)[0] or None
+    return item.truth
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
+    parser.add_argument("--student", choices=("A", "B", "C"), required=True)
+    parser.add_argument("--inputs", type=Path, required=True)
+    parser.add_argument("--lines", type=Path, required=True)
+    parser.add_argument("--preds", type=Path, help="the teacher's answers on --inputs; required for B and C")
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args(argv)
+    if (args.student == "A") != (args.preds is None):
+        parser.error("student A takes no --preds; students B and C need the teacher's --preds")
+
+    items = read_items(args.inputs)
+    answers = read_preds(args.preds) if args.preds else {item.id: truth_answer(item) for item in items}
+    rows = []
+    for item in items:
+        answer = answers[item.id]
+        if item.task == COMPLETE_TASK:
+            rows.append(complete_row(item.context, answer))
+        elif item.task == FIX_TASK:
+            rows.append(fix_row(item.context, item.typed, answer))
+        else:
+            rows.append(guard_row(item.context, answer == HOLD_DECISION))
+    lines = [json.loads(line)["line"] for line in args.lines.read_text().splitlines() if line.strip()]
+    rows += [lm_row(line) for line in lines]
+    Random(args.seed).shuffle(rows)
+    with args.out.open("w") as f:
+        for row in rows:
+            f.write(json.dumps({"text": row}) + "\n")
+    sys.stdout.write(f"student {args.student}: {len(rows)} rows ({len(lines)} plain lines) -> {args.out}\n")
+
+
+if __name__ == "__main__":
+    main()
