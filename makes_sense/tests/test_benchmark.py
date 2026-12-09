@@ -9,6 +9,7 @@ from random import Random
 import pytest
 
 from makes_sense.eval.compare import paired_bootstrap
+from makes_sense.eval.gate import gate
 from makes_sense.eval.items import Item, completion_cuts, fix_item, make_items
 from makes_sense.eval.predict import hold_probability
 from makes_sense.eval.qmk import correct
@@ -199,3 +200,11 @@ def test_white_circle_rate_counts_dropped_checks_apart(tmp_path):
     report = rate(scored, rows)
     assert report["abuse"] == {"sent": 2, "judged": 1, "flagged_share": 1.0}
     assert report["kind-words"] == {"sent": 2, "judged": 1, "flagged_share": 0.0}
+
+
+def test_the_word_list_gate_keeps_listed_words_and_only_listed_fixes():
+    words = {"the", "they"}
+    assert gate("teh", "the", words) == "the"
+    assert gate("the", "they", words) == "the"  # a listed word is left as typed
+    assert gate("teh", "tehe", words) == "teh"  # a fix to an unlisted word falls back
+    assert gate("Teh", "The", words) == "The" and gate("teh", None, words) == "teh"

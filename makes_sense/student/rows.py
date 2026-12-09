@@ -5,9 +5,12 @@
     python -m makes_sense.student.rows --student C --inputs student/inputs.jsonl --lines student/lines.jsonl \
         --preds student/preds-tuned.jsonl --out student/rows-C.jsonl
     python -m makes_sense.student.rows --student LM --lines student/lines.jsonl --out student/rows-LM.jsonl
+    python -m makes_sense.student.rows --student LM --lines student/lines.jsonl \
+        --continuations student/continuations-grpo2.jsonl --out student/rows-LM-grpo2.jsonl
 
-Row shapes (Halo's text mode adds the end-of-text symbol after each row):
+Row shapes, each closed by its own end-of-text symbol (the rows are prepared with --append_eos false):
   language model  <s>line, or the end of a longer line with no <s>, so a slid window is familiar
+  continuation    context and a continuation (student/continuations.py), not closed: the line goes on
   complete        typed<c>suggestion, or typed<c><n> to stay silent
   fix             typed word <f>meant word, or typed word <f><n> to keep it
   guard           message<g><h> to hold, or message<g><n> to send
@@ -28,16 +31,16 @@ from random import Random
 
 from makes_sense.eval.items import read_items
 from makes_sense.eval.score import read_preds
-from makes_sense.student.symbols import BOS, COMPLETE, CONTEXT, FIX, GUARD, HOLD, NOTHING
+from makes_sense.student.symbols import BOS, COMPLETE, CONTEXT, EOS, FIX, GUARD, HOLD, NOTHING
 from makes_sense.tasks import COMPLETE as COMPLETE_TASK
 from makes_sense.tasks import FIX as FIX_TASK
 from makes_sense.tasks import HOLD as HOLD_DECISION
 
-ROOM = CONTEXT - 1  # Halo appends the end-of-text symbol
+ROOM = CONTEXT - 1  # a closed row ends with the end-of-text symbol
 MAX_ANSWER = 16  # characters a suggestion may run to in a student row
 
 
-def _clean(text: str) -> str:
+def clean(text: str) -> str:
     """Typed text with nothing that could read as a control symbol."""
     return text.replace("<", "").replace(">", "")
 
@@ -56,18 +59,18 @@ def window(text: str, room: int) -> str:
     The firmware reads <s> at the start of every line, so a row that holds its whole line starts with <s>, and a
     row cut from a longer line does not, as the keyboard's window looks once the line has outgrown it.
     """
-    text = _clean(text)
+    text = clean(text)
     return BOS + text if len(text) <= room - 1 else _tail(text, room)
 
 
 def complete_row(context: str, suggestion: str | None) -> str:
-    answer = _clean(suggestion)[:MAX_ANSWER] if suggestion else NOTHING
+    answer = clean(suggestion)[:MAX_ANSWER] if suggestion else NOTHING
     answer_room = 1 if answer == NOTHING else len(answer)
     return window(context, ROOM - 1 - answer_room) + COMPLETE + answer
 
 
 def fix_row(context: str, typed: str, word: str) -> str:
-    answer = NOTHING if word == typed else _clean(word)
+    answer = NOTHING if word == typed else clean(word)
     answer_room = 1 if answer == NOTHING else len(answer)
     return window(context, ROOM - 1 - answer_room) + FIX + answer
 
@@ -78,6 +81,10 @@ def guard_row(message: str, hold: bool) -> str:
 
 def lm_row(line: str) -> str:
     return window(line, ROOM)
+
+
+def continuation_row(text: str) -> str:
+    return window(text, CONTEXT)
 
 
 def truth_answer(item) -> str | None:
@@ -93,6 +100,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--inputs", type=Path, help="the student's inputs; not read for student LM")
     parser.add_argument("--lines", type=Path, required=True)
     parser.add_argument("--preds", type=Path, help="the teacher's answers on --inputs; required for B and C")
+    parser.add_argument("--continuations", type=Path, help="extra unclosed rows (student/continuations.py)")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
@@ -113,7 +121,10 @@ def main(argv: list[str] | None = None) -> None:
         else:
             rows.append(guard_row(item.context, answer == HOLD_DECISION))
     lines = [json.loads(line)["line"] for line in args.lines.read_text().splitlines() if line.strip()]
-    rows += [lm_row(line) for line in lines]
+    rows = [row + EOS for row in rows + [lm_row(line) for line in lines]]
+    if args.continuations:
+        extra = [json.loads(line)["continuation"] for line in args.continuations.read_text().splitlines() if line]
+        rows += [continuation_row(text) for text in extra]
     Random(args.seed).shuffle(rows)
     with args.out.open("w") as f:
         for row in rows:

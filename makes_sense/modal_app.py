@@ -26,6 +26,9 @@
     modal run makes_sense/modal_app.py::student_train --student LM --overrides "--num_train_epochs=60"
     modal run makes_sense/modal_app.py::student_train --student B --teacher-preds preds-base.jsonl
     modal run makes_sense/modal_app.py::student_train --student C --teacher-preds preds-tuned.jsonl
+    modal run makes_sense/modal_app.py::teach --model <teacher> --name grpo2 --items complete-inputs.jsonl
+    modal run makes_sense/modal_app.py::student_train --student LM --name grpo2 \
+        --continuations continuations-grpo2.jsonl --overrides "--num_train_epochs=100"
 
 Training runs the Halo inside Halo's 1.3.1 image, the release `base_commit` is on, with this package and its
 configs added beside it; nothing in Halo itself is changed. Serving uses Halo's vLLM image of the same release.
@@ -50,6 +53,7 @@ from makes_sense.base_model import BASE_MODEL, BASE_REVISION
 HALO_IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.1"
 VLLM_IMAGE = "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1"
 GPU = "H100!"  # "!" keeps Modal from upgrading to an H200, so the hardware we report is the hardware we ran
+STUDENT_GPU = "L4"  # a 36k-parameter student does not need an H100
 ROOT = "/mnt/halo"
 WORK = f"{ROOT}/makes-sense"
 CODE = "/root/code"  # this package, beside (not inside) Halo's checkout at /workspace
@@ -334,15 +338,20 @@ def teach(model: str, name: str, seed: int = 0, items: str = "inputs.jsonl") -> 
         volume.commit()
 
 
-@app.function(image=halo_image, gpu=GPU, volumes={ROOT: volume}, timeout=90 * 60)
-def student_train(student: str, teacher_preds: str = "", overrides: str = "", name: str = "") -> None:
-    """Build student `student`'s rows (A: no teacher; B, C: `teacher_preds`; LM: its lines alone), prepare them,
-    train from scratch."""
+@app.function(image=halo_image, gpu=STUDENT_GPU, volumes={ROOT: volume}, timeout=90 * 60)
+def student_train(
+    student: str, teacher_preds: str = "", overrides: str = "", name: str = "", continuations: str = ""
+) -> None:
+    """Build student `student`'s rows (A: no teacher; B, C: `teacher_preds`; LM: its lines alone, plus
+    `continuations` when given), prepare them, train from scratch; files and checkpoint are named
+    `<student>-<name>`."""
     folder = f"{WORK}/student"
     arch = f"{WORK}/student-arch"
-    rows = f"{folder}/rows-{student}.jsonl"
-    prep = f"{folder}/prep-{student}"
+    tag = f"{student}-{name}" if name else student
+    rows = f"{folder}/rows-{tag}.jsonl"
+    prep = f"{folder}/prep-{tag}"
     preds = ["--preds", f"{folder}/{teacher_preds}"] if teacher_preds else []
+    extra = ["--continuations", f"{folder}/{continuations}"] if continuations else []
     try:
         _run("python", "-m", "makes_sense.student.arch", "--out", arch)
         _run(
@@ -356,6 +365,7 @@ def student_train(student: str, teacher_preds: str = "", overrides: str = "", na
             "--lines",
             f"{folder}/lines.jsonl",
             *preds,
+            *extra,
             "--out",
             rows,
         )
@@ -374,6 +384,8 @@ def student_train(student: str, teacher_preds: str = "", overrides: str = "", na
             "text",
             "--max_length",
             "64",
+            "--append_eos",
+            "false",  # rows.py closes each row itself, and leaves a continuation row open
             "--test_size",
             "0.01",
             "--num_shards",
@@ -382,13 +394,13 @@ def student_train(student: str, teacher_preds: str = "", overrides: str = "", na
             cwd="/workspace",
         )
         template = Path(CODE, "makes_sense/configs/student-scratch.yaml").read_text()
-        config = Path(folder, f"student-{student}.yaml")  # `dataset` cannot be set on Halo's command line
-        config.write_text(template.replace("/student/prep-A", f"/student/prep-{student}"))
+        config = Path(folder, f"student-{tag}.yaml")  # `dataset` cannot be set on Halo's command line
+        config.write_text(template.replace("/student/prep-A", f"/student/prep-{tag}"))
         _run(
             "python",
             "scripts/training/sft.py",
             str(config),
-            f"--output_dir={ROOT}/checkpoints/student-{student}{'-' + name if name else ''}",  # Halo refuses a repeat
+            f"--output_dir={ROOT}/checkpoints/student-{tag}",  # Halo refuses a repeat
             *overrides.split(),
             cwd="/workspace",
         )

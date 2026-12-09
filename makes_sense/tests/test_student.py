@@ -6,6 +6,8 @@ import math
 
 import pytest
 
+from makes_sense.eval.items import Item
+from makes_sense.student.continuations import continuations
 from makes_sense.student.edits import (
     DOUBLED,
     EXTRA_FAR,
@@ -18,9 +20,18 @@ from makes_sense.student.edits import (
     one_edit,
     swaps,
 )
+from makes_sense.student.light import (
+    LETTERS,
+    frequency_lighters,
+    masked_lighter,
+    partial_word,
+    prefix_lighter,
+    score_light,
+)
 from makes_sense.student.predict import choose_completion, choose_fix
-from makes_sense.student.rows import complete_row, fix_row, guard_row, lm_row
-from makes_sense.student.symbols import BOS, CONTEXT, NOTHING, SYMBOLS
+from makes_sense.student.rows import complete_row, continuation_row, fix_row, guard_row, lm_row
+from makes_sense.student.symbols import BOS, CONTEXT, EOS, NOTHING, SYMBOLS
+from makes_sense.tasks import COMPLETE as COMPLETE_TASK
 
 
 def test_alphabet_has_43_symbols_and_no_duplicates():
@@ -83,3 +94,37 @@ def test_choose_completion_offers_the_best_expected_prefix():
     assert choose_completion(steps) == "world"  # 0.7 * 4 - 0.3 * 2 = 2.2 beats 0.8 * 2 - 0.2 * 2 = 1.2
     assert choose_completion(steps, min_gain=3.0) is None
     assert choose_completion([("wor", 0.9, False), ("worl", 0.3, False)], whole_words=True) is None
+
+
+def test_continuations_take_the_offer_or_the_truth_cut_to_its_length():
+    items = [
+        Item("a", COMPLETE_TASK, "s", "see you tomor", "row at noon"),
+        Item("b", COMPLETE_TASK, "s", "hello th", "ere friend"),
+        Item("c", COMPLETE_TASK, "s", "silent ", "case"),
+    ]
+    offers = {"a": "row", "b": "<x>e", "c": None}
+    assert continuations(items, offers, truth=False) == ["see you tomorrow", "hello thxe"]
+    assert continuations(items, offers, truth=True) == ["see you tomorrow", "hello ther"]  # cut to "xe"'s length
+
+
+def test_a_continuation_row_stays_open_and_keeps_the_end_of_a_long_line():
+    long = "word " * 30 + "tomorrow"
+    assert continuation_row("short").startswith(BOS) and not continuation_row("short").endswith(EOS)
+    assert continuation_row(long).endswith("tomorrow") and len(continuation_row(long)) <= CONTEXT
+
+
+def test_light_baselines_point_at_the_likely_letter():
+    prefix = prefix_lighter(["the", "then", "this", "zoo"])
+    probs = prefix("I said th")
+    assert probs[LETTERS.index("e")] > probs[LETTERS.index("i")] > 0 and probs[LETTERS.index("z")] == 0
+    assert partial_word("one tw") == "tw" and partial_word("one ") == ""
+    unigram, bigram = frequency_lighters(["qu qu qu ab"])
+    assert bigram("q")[LETTERS.index("u")] == max(bigram("q"))
+    masked = masked_lighter(lambda c: [1.0] * 26, prefix)
+    assert masked("th")[LETTERS.index("z")] == 0 and masked("xq") == [1.0] * 26  # no listed word: left alone
+
+
+def test_light_score_counts_the_rank_of_the_typed_key():
+    always_e = lambda c: [1.0 if ch == "e" else 0.1 if ch == "a" else 0.0 for ch in LETTERS]  # noqa: E731
+    report = score_light(always_e, [("th", "e"), ("th", "a"), ("th", "z")])
+    assert report["top1"] == pytest.approx(1 / 3) and report["top3"] == pytest.approx(2 / 3)
