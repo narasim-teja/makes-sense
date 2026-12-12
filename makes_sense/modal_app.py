@@ -43,7 +43,6 @@ from __future__ import annotations
 
 import json
 import subprocess
-import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -51,14 +50,15 @@ from pathlib import Path
 import modal
 
 from makes_sense.base_model import BASE_MODEL, BASE_REVISION
+from makes_sense.student.training import HALO_IMAGE, StudentRun, run_command, train_student
 
-HALO_IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.1"
 VLLM_IMAGE = "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1"
 GPU = "H100!"  # "!" keeps Modal from upgrading to an H200, so the hardware we report is the hardware we ran
 STUDENT_GPU = "L4"  # a 36k-parameter student does not need an H100
 ROOT = "/mnt/halo"
 WORK = f"{ROOT}/makes-sense"
 CODE = "/root/code"  # this package, beside (not inside) Halo's checkout at /workspace
+HALO = Path("/workspace")
 PORT = 8000
 
 app = modal.App("makes-sense")
@@ -97,12 +97,6 @@ vllm_image = (
 )
 
 
-def _run(*args: str, cwd: str = CODE) -> None:
-    sys.stdout.write("$ " + " ".join(args) + "\n")
-    sys.stdout.flush()
-    subprocess.run(args, cwd=cwd, check=True)
-
-
 def _serve(model: str, seed: int) -> subprocess.Popen:
     """Start vLLM on `model` as served name `m`, and wait until it answers. The base model loads at BASE_REVISION."""
     for sub in ("hf", "hf/datasets", "tmp"):
@@ -136,7 +130,7 @@ def score(model: str, name: str, seed: int = 0, sets: str = "*") -> str:
         preds.mkdir(parents=True, exist_ok=True)
         for items in sorted(Path(WORK, "eval_sets").glob(f"{sets}-seed*.jsonl")):
             out = preds / f"{name}-{items.name}"
-            _run(
+            run_command(
                 "python3",
                 "-m",
                 "makes_sense.eval.predict",
@@ -152,6 +146,7 @@ def score(model: str, name: str, seed: int = 0, sets: str = "*") -> str:
                 str(seed),
                 "--out",
                 str(out),
+                cwd=CODE,
             )
         table = subprocess.run(
             ["python3", "-m", "makes_sense.eval.report", "--items", f"{WORK}/eval_sets", "--preds", str(preds)],
@@ -173,7 +168,19 @@ def judge(model: str, name: str, items: str = "", out: str = "preds-judge") -> N
     predictions go to <WORK>/<out>."""
     sets = ["--items", f"{WORK}/{items}"] if items else []
     try:
-        _run("python", "-m", "makes_sense.eval.run", "--model", model, "--name", name, *sets, "--out", f"{WORK}/{out}")
+        run_command(
+            "python",
+            "-m",
+            "makes_sense.eval.run",
+            "--model",
+            model,
+            "--name",
+            name,
+            *sets,
+            "--out",
+            f"{WORK}/{out}",
+            cwd=CODE,
+        )
     finally:
         volume.commit()
 
@@ -184,7 +191,7 @@ def label(model: str = f"{ROOT}/checkpoints/teacher-sft1-e2b-lora-merged", seed:
     server = _serve(model, seed)
     try:
         train = f"{WORK}/train"
-        _run(
+        run_command(
             "python3",
             "-m",
             "makes_sense.data.label_complete",
@@ -198,8 +205,9 @@ def label(model: str = f"{ROOT}/checkpoints/teacher-sft1-e2b-lora-merged", seed:
             str(seed),
             "--out",
             f"{train}/complete.jsonl",
+            cwd=CODE,
         )
-        _run(
+        run_command(
             "python3",
             "-m",
             "makes_sense.data.mix",
@@ -211,6 +219,7 @@ def label(model: str = f"{ROOT}/checkpoints/teacher-sft1-e2b-lora-merged", seed:
             train,
             "--seed",
             str(seed),
+            cwd=CODE,
         )
     finally:
         server.terminate()
@@ -223,7 +232,7 @@ def sft(config: str = "makes_sense/configs/teacher-sft-e2b-lora.yaml", overrides
     for sub in ("hf", "hf/datasets", "tmp", "checkpoints"):
         Path(ROOT, sub).mkdir(parents=True, exist_ok=True)
     try:
-        _run("python", "scripts/training/sft.py", f"{CODE}/{config}", *overrides.split(), cwd="/workspace")
+        run_command("python", "scripts/training/sft.py", f"{CODE}/{config}", *overrides.split(), cwd=HALO)
     finally:
         volume.commit()
 
@@ -242,14 +251,14 @@ def merge(adapter: str) -> str:
             raise FileNotFoundError(f"no adapter in {adapter} or its checkpoints")
         adapter = str(steps[-1])
     try:
-        _run(
+        run_command(
             "python",
             "scripts/after_training/merge_peft_adapters.py",
             "--adapter_dir",
             adapter,
             "--output_dir",
             out,
-            cwd="/workspace",
+            cwd=HALO,
         )
         return out
     finally:
@@ -262,7 +271,7 @@ def grpo_sample(model: str = f"{ROOT}/checkpoints/teacher-sft-e2b-lora-merged", 
     server = _serve(model, seed)
     try:
         train = f"{WORK}/train"
-        _run(
+        run_command(
             "python3",
             "-m",
             "makes_sense.rl.sample",
@@ -276,6 +285,7 @@ def grpo_sample(model: str = f"{ROOT}/checkpoints/teacher-sft-e2b-lora-merged", 
             str(seed),
             "--out",
             f"{train}/grpo.jsonl",
+            cwd=CODE,
         )
     finally:
         server.terminate()
@@ -306,7 +316,7 @@ def keep_tasks(tasks: str = "complete,guard", out: str = "grpo-final-complete-gu
 def grpo(config: str = "makes_sense/configs/teacher-grpo-e2b-lora.yaml", overrides: str = "") -> None:
     """Halo offline GRPO from the image's own Halo checkout."""
     try:
-        _run("python", "scripts/training/grpo/offline.py", f"{CODE}/{config}", *overrides.split(), cwd="/workspace")
+        run_command("python", "scripts/training/grpo/offline.py", f"{CODE}/{config}", *overrides.split(), cwd=HALO)
     finally:
         volume.commit()
 
@@ -318,7 +328,7 @@ def teach(model: str, name: str, seed: int = 0, items: str = "inputs.jsonl") -> 
     server = _serve(model, seed)
     try:
         student = f"{WORK}/student"
-        _run(
+        run_command(
             "python3",
             "-m",
             "makes_sense.eval.predict",
@@ -336,6 +346,7 @@ def teach(model: str, name: str, seed: int = 0, items: str = "inputs.jsonl") -> 
             f"{student}/preds-{name}.jsonl"
             if items == "inputs.jsonl"
             else f"{student}/{Path(items).stem}-preds-{name}.jsonl",
+            cwd=CODE,
         )
     finally:
         server.terminate()
@@ -359,68 +370,25 @@ def student_train(
     `continuations` when given; `windows` covers each line whole, `hold_out` keeps lines out, `more_lines` adds lines
     that are never held out), prepare them, train a `size` student (arch.SIZES) from scratch; files and checkpoint are
     named `<student>-<name>`."""
-    folder = f"{WORK}/student"
+    folder = Path(WORK, "student")
     tag = f"{student}-{name}" if name else student
-    arch = f"{WORK}/student-arch-{tag}"  # one per run: runs of one size may start together
-    rows = f"{folder}/rows-{tag}.jsonl"
-    prep = f"{folder}/prep-{tag}"
-    preds = ["--preds", f"{folder}/{teacher_preds}"] if teacher_preds else []
-    extra = ["--continuations", f"{folder}/{continuations}"] if continuations else []
-    extra += ["--windows"] if windows else []
-    extra += ["--hold-out", str(hold_out)] if hold_out else []
-    extra += ["--more-lines", f"{folder}/{more_lines}"] if more_lines else []
+    run = StudentRun(
+        student=student,
+        tag=tag,
+        lines=folder / "lines.jsonl",
+        size=size,
+        inputs=folder / inputs,
+        teacher_preds=folder / teacher_preds if teacher_preds else None,
+        continuations=folder / continuations if continuations else None,
+        more_lines=folder / more_lines if more_lines else None,
+        windows=windows,
+        hold_out=hold_out,
+        overrides=tuple(overrides.split()),
+    )
     try:
-        _run("python", "-m", "makes_sense.student.arch", "--size", size, "--out", arch)
-        _run(
-            "python",
-            "-m",
-            "makes_sense.student.rows",
-            "--student",
-            student,
-            "--inputs",
-            f"{folder}/{inputs}",
-            "--lines",
-            f"{folder}/lines.jsonl",
-            *preds,
-            *extra,
-            "--out",
-            rows,
-        )
-        _run(
-            "python",
-            "scripts/before_training/prepare_dataset.py",
-            "--input",
-            rows,
-            "--output",
-            prep,
-            "--model_name_or_path",
-            arch,
-            "--mode",
-            "text",
-            "--text_field",
-            "text",
-            "--max_length",
-            "64",
-            "--append_eos",
-            "false",  # rows.py closes each row itself, and leaves a continuation row open
-            "--test_size",
-            "0.01",
-            "--num_shards",
-            "1",
-            "--overwrite",  # the rows are rebuilt on every run
-            cwd="/workspace",
-        )
-        template = Path(CODE, "makes_sense/configs/student-scratch.yaml").read_text()
-        config = Path(folder, f"student-{tag}.yaml")  # `dataset` cannot be set on Halo's command line
-        config.write_text(template.replace("/student/prep-A", f"/student/prep-{tag}"))
-        _run(
-            "python",
-            "scripts/training/sft.py",
-            str(config),
-            f"--output_dir={ROOT}/checkpoints/student-{tag}",  # Halo refuses a repeat
-            f"--model_name_or_path={arch}",  # the template names the keyboard's size
-            *overrides.split(),
-            cwd="/workspace",
+        # One shape per run, since runs of one size may start together; Halo refuses a repeated output_dir.
+        train_student(
+            run, Path(WORK, f"student-arch-{tag}"), folder, Path(ROOT, "checkpoints", f"student-{tag}"), HALO
         )
     finally:
         volume.commit()

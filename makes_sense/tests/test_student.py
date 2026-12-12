@@ -9,6 +9,7 @@ from collections import Counter
 import pytest
 
 from makes_sense.eval.items import Item
+from makes_sense.student import training
 from makes_sense.student.arch import CONFIG, SIZES, config
 from makes_sense.student.continuations import continuations
 from makes_sense.student.edits import (
@@ -50,6 +51,7 @@ from makes_sense.student.predict import (
 from makes_sense.student.rows import complete_row, continuation_row, fix_row, guard_row, lm_row, lm_windows
 from makes_sense.student.rows import main as rows_main
 from makes_sense.student.symbols import BOS, CONTEXT, EOS, NOTHING, SYMBOLS
+from makes_sense.student.training import StudentRun, train_student
 from makes_sense.student.tune import shortest_kept
 from makes_sense.student.wordlist import count
 from makes_sense.tasks import COMPLETE as COMPLETE_TASK
@@ -228,3 +230,28 @@ def test_extra_text_is_taken_up_to_its_character_budget():
 def test_the_word_counter_reads_through_invisible_characters_and_skips_words_glued_to_others():
     text = "Wi\u00adth 5th br\u00e0th 10px don't ok\u200bthen th caf\u00e9"  # soft hyphen, zero-width space
     assert count([text]) == Counter({"with": 1, "don't": 1, "ok": 1, "then": 1, "th": 1})
+
+
+def test_training_a_student_prepares_its_own_rows_and_trains_them_with_its_overrides(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(training, "run_command", lambda *args, cwd=None: calls.append((args, cwd)))
+    run = StudentRun(
+        "LM",
+        "LM-x",
+        tmp_path / "lines.jsonl",
+        size="S4",
+        more_lines=tmp_path / "more.jsonl",
+        windows=True,
+        hold_out=2000,
+        overrides=("--seed=3",),
+    )
+    halo, arch, checkpoint = tmp_path / "halo", tmp_path / "arch", tmp_path / "ckpt"
+    train_student(run, arch, tmp_path, checkpoint, halo)
+    (_, arch_cwd), (rows, _), (prep, prep_cwd), (sft, sft_cwd) = calls
+    assert rows[rows.index("--hold-out") + 1] == "2000" and "--windows" in rows and "--inputs" not in rows
+    assert rows[rows.index("--more-lines") + 1] == str(tmp_path / "more.jsonl")
+    assert prep[prep.index("--input") + 1] == rows[rows.index("--out") + 1] == str(tmp_path / "rows-LM-x.jsonl")
+    config = (tmp_path / "student-LM-x.yaml").read_text()
+    assert f"dataset: {tmp_path / 'prep-LM-x'}   #" in config and "prep-A" not in config
+    assert sft[-3:] == (f"--output_dir={checkpoint}", f"--model_name_or_path={arch}", "--seed=3")
+    assert prep_cwd == sft_cwd == halo

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import subprocess
 import sys
 from pathlib import Path
@@ -67,3 +68,25 @@ def test_scripts_that_run_in_the_vllm_image_need_no_pyarrow():
     ]
     code = "import sys; sys.modules['pyarrow'] = None\n" + "\n".join(f"import {m}" for m in modules)
     subprocess.run([sys.executable, "-c", code], check=True, cwd=Path(__file__).parents[2])
+
+
+def test_every_name_imported_from_the_modal_launchers_exists_there():
+    """The Modal apps import each other, and Modal is not installed for the tests, so read them instead."""
+    package = Path(__file__).parents[1]
+    defined = {}
+    for path in package.glob("modal_*.py"):
+        tree = ast.parse(path.read_text())
+        names = set()
+        for node in tree.body:
+            if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+                names.add(node.name)
+            elif isinstance(node, ast.Assign):
+                names |= {t.id for t in node.targets if isinstance(t, ast.Name)}
+            elif isinstance(node, (ast.Import, ast.ImportFrom)):
+                names |= {(a.asname or a.name).split(".")[0] for a in node.names}
+        defined[f"makes_sense.{path.stem}"] = (tree, names)
+    for module, (tree, _) in defined.items():
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom) and node.module in defined:
+                missing = {a.name for a in node.names} - defined[node.module][1]
+                assert not missing, f"{module} imports {sorted(missing)} that {node.module} does not define"
