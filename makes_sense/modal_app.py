@@ -351,10 +351,12 @@ def student_train(
     windows: bool = False,
     hold_out: int = 0,
     inputs: str = "inputs.jsonl",
+    more_lines: str = "",
 ) -> None:
     """Build student `student`'s rows (A: no teacher; B, C: `teacher_preds` on `inputs`; LM: its lines alone, plus
-    `continuations` when given; `windows` covers each line whole, `hold_out` keeps lines out), prepare them, train a
-    `size` student (arch.SIZES) from scratch; files and checkpoint are named `<student>-<name>`."""
+    `continuations` when given; `windows` covers each line whole, `hold_out` keeps lines out, `more_lines` adds lines
+    that are never held out), prepare them, train a `size` student (arch.SIZES) from scratch; files and checkpoint are
+    named `<student>-<name>`."""
     folder = f"{WORK}/student"
     tag = f"{student}-{name}" if name else student
     arch = f"{WORK}/student-arch-{tag}"  # one per run: runs of one size may start together
@@ -364,6 +366,7 @@ def student_train(
     extra = ["--continuations", f"{folder}/{continuations}"] if continuations else []
     extra += ["--windows"] if windows else []
     extra += ["--hold-out", str(hold_out)] if hold_out else []
+    extra += ["--more-lines", f"{folder}/{more_lines}"] if more_lines else []
     try:
         _run("python", "-m", "makes_sense.student.arch", "--size", size, "--out", arch)
         _run(

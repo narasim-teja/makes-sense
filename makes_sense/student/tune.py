@@ -17,6 +17,7 @@ import json
 import sys
 from pathlib import Path
 
+from makes_sense.data.contamination import SHARED_START
 from makes_sense.eval.items import MAX_CONTEXT, Item, make_items
 from makes_sense.eval.score import score_complete, score_fix
 from makes_sense.student.predict import Student, choose_completion, choose_fix, kind_odds
@@ -28,7 +29,6 @@ FAR_ODDS_GRID = (1.0, 0.3, 0.1, 0.03)  # odds of an unlikely slip kind against e
 FIX_AT_GRID = (0.5, 0.6, 0.7, 0.8, 0.9)
 MIN_GAIN_GRID = (0.0, 0.25, 0.5, 1.0, 2.0)
 UNCLIPPED = MAX_CONTEXT - 56  # a context this short was never clipped, so it starts at its line's start
-SHARED_START = 32  # characters a held-out line may not share with the start of a student line
 
 
 def held_out(candidates: Path, student_lines: Path) -> tuple[list[Item], list[str], int]:

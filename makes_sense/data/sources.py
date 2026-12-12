@@ -22,6 +22,7 @@ NEMOTRON_PII_REVISION = "b70ffaf5ff39e079776134c5bf4381f00a9fd1ed"
 WILDCHAT_REVISION = "f12f35c1a0a6084770f68fa40a6167d36b1984e1"
 WILDCHAT_SHARDS = (0, 1)  # of 14; about 120k conversations, far more typed English than training needs
 GUARD_POOL_SHARD = 2  # of 14; read only for the on-device guard's unlabelled pool (data/guard_pool.py)
+MORE_TEXT_SHARDS = (3, 4, 5, 6, 7, 8)  # of 14; read only for the larger students' extra lines (student/more_lines.py)
 CIVIL_COMMENTS_REVISION = "f2970eb3a55777454c94069077cc8d9b5866312d"
 GRETEL_REVISION = "e06eb1499ca8d54470f085021cd8e54f9efac7fd"
 PROSE_LANGS = ("markdown", "text", "restructuredtext", "asciidoc")  # files whose edits are mostly prose
@@ -77,7 +78,7 @@ SOURCES = {
             "ODC-BY",
             f"allenai/WildChat-1M @ {WILDCHAT_REVISION}, shard {shard} of 14, English user turns (Zhao et al., 2024)",
         )
-        for shard in (*WILDCHAT_SHARDS, GUARD_POOL_SHARD)
+        for shard in (*WILDCHAT_SHARDS, GUARD_POOL_SHARD, *MORE_TEXT_SHARDS)
     },
     "civil-comments": Source(
         "civil-comments",

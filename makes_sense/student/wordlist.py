@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -26,13 +27,19 @@ WORDS = 18_000
 # separates many real words ("tie", "fog").
 SWAP_RATIO, EDIT_RATIO = 100, 5000
 MIN_TYPO_LETTERS = 3  # two-letter words are all kept: next to "to", "in" or "a", any short word looks rare
+# A word is a whole run of letters and digits (with inner apostrophes) that is all a to z, read after the invisible
+# format characters are dropped (a zero-width space still parts words): so "with" typed with soft hyphens inside is
+# "with", and the "th" of "5th", "bràth" or "10px" is never counted.
+_INVISIBLE = {c: None for c in range(sys.maxunicode + 1) if unicodedata.category(chr(c)) == "Cf"} | {0x200B: " "}
+_RUN = re.compile(r"[^\W_]+(?:'[^\W_]+)*")
 _WORD = re.compile(r"[a-z]+(?:'[a-z]+)?")
 
 
 def count(texts) -> Counter:
     counts: Counter = Counter()
     for text in texts:
-        counts.update(_WORD.findall(text.lower()))
+        runs = _RUN.findall(text.lower().translate(_INVISIBLE))
+        counts.update(run for run in runs if _WORD.fullmatch(run))
     return counts
 
 

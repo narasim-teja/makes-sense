@@ -121,6 +121,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--lines", type=Path, required=True)
     parser.add_argument("--preds", type=Path, help="the teacher's answers on --inputs; required for B and C")
     parser.add_argument("--continuations", type=Path, help="extra unclosed rows (student/continuations.py)")
+    parser.add_argument("--more-lines", type=Path, help="extra plain lines (student/more_lines.py), never held out")
     parser.add_argument("--windows", action="store_true", help="cover each line whole, not only its end")
     parser.add_argument(
         "--hold-out", type=int, default=0, help="lines kept out of training, with any input cut from them"
@@ -136,6 +137,8 @@ def main(argv: list[str] | None = None) -> None:
     lines = [json.loads(line)["line"] for line in args.lines.read_text().splitlines() if line.strip()]
     held = set(Random(args.seed).sample(lines, args.hold_out))
     lines = [line for line in lines if line not in held]
+    if args.more_lines:
+        lines += [json.loads(line)["line"] for line in args.more_lines.read_text().splitlines() if line.strip()]
     starts: dict[str, list[str]] = {}
     for line in held:
         starts.setdefault(line[:16], []).append(line)

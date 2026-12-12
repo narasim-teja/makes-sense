@@ -20,6 +20,7 @@ from collections.abc import Iterable
 from pathlib import Path
 
 WORDS = 8
+SHARED_START = 32  # characters of a line's start that another text may not begin with
 _NOT_WORD = re.compile(r"[^a-z0-9]+")
 
 
@@ -50,6 +51,18 @@ class Index:
     def overlaps(self, text: str, whole: bool) -> bool:
         """Whether `text` shares an 8-word run with the eval side, or, if `whole`, is a whole eval message."""
         return (whole and _key(normal(text)) in self.whole) or not self.grams.isdisjoint(grams(text))
+
+
+class Starts:
+    """The starts of a set of lines: a text begins like one when it starts with that line's first SHARED_START
+    characters, or with all of a shorter line. WildChat repeats templated prompts, which share starts, not 8-grams."""
+
+    def __init__(self, lines: Iterable[str]) -> None:
+        self.starts = {line[:SHARED_START] for line in lines}
+        self.lengths = sorted({len(start) for start in self.starts})
+
+    def begins(self, text: str) -> bool:
+        return any(text[:n] in self.starts for n in self.lengths if n <= len(text))
 
 
 def row_texts(row: dict) -> list[tuple[str, bool]]:

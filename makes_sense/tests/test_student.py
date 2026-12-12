@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+from collections import Counter
 
 import pytest
 
@@ -30,6 +31,7 @@ from makes_sense.student.light import (
     prefix_lighter,
     score_light,
 )
+from makes_sense.student.more_lines import take_chars
 from makes_sense.student.predict import (
     FAR_ODDS,
     FIX_AT,
@@ -41,7 +43,9 @@ from makes_sense.student.predict import (
     choose_fix,
 )
 from makes_sense.student.rows import complete_row, continuation_row, fix_row, guard_row, lm_row, lm_windows
+from makes_sense.student.rows import main as rows_main
 from makes_sense.student.symbols import BOS, CONTEXT, EOS, NOTHING, SYMBOLS
+from makes_sense.student.wordlist import count
 from makes_sense.tasks import COMPLETE as COMPLETE_TASK
 
 
@@ -168,3 +172,28 @@ def test_rules_read_the_best_settings_of_a_tune_report(tmp_path):
     (tmp_path / "tune.json").write_text(json.dumps(report))
     assert Rules.read(tmp_path / "tune.json") == Rules(0.05, 0.1, 0.7, 0.25, True)
     assert Rules() == Rules(SLIP_RATE, FAR_ODDS, FIX_AT, MIN_GAIN, WHOLE_WORDS)
+
+
+def test_more_lines_are_trained_on_and_never_held_out(tmp_path):
+    lines = [f"line number {i} of the student" for i in range(20)]
+    more = [f"another line {i} from elsewhere" for i in range(5)]
+    for name, rows in (("lines", lines), ("more", more)):
+        (tmp_path / f"{name}.jsonl").write_text("".join(json.dumps({"line": line}) + "\n" for line in rows))
+    args = ["--student", "LM", "--lines", str(tmp_path / "lines.jsonl"), "--hold-out", "4"]
+    rows_main([*args, "--out", str(tmp_path / "plain.jsonl")])
+    rows_main([*args, "--more-lines", str(tmp_path / "more.jsonl"), "--out", str(tmp_path / "rows.jsonl")])
+    held = (tmp_path / "rows-held-out.jsonl").read_text()
+    assert held == (tmp_path / "plain-held-out.jsonl").read_text()  # the same lines held out with or without more
+    text = (tmp_path / "rows.jsonl").read_text()
+    assert all(line in text for line in more) and not any(line in held for line in more)
+
+
+def test_extra_text_is_taken_up_to_its_character_budget():
+    assert (
+        take_chars(["ab", "cde", "f"], 4) == ["ab", "cde"] and take_chars(["ab"], 0) == [] and take_chars([], 9) == []
+    )
+
+
+def test_the_word_counter_reads_through_invisible_characters_and_skips_words_glued_to_others():
+    text = "Wi\u00adth 5th br\u00e0th 10px don't ok\u200bthen th caf\u00e9"  # soft hyphen, zero-width space
+    assert count([text]) == Counter({"with": 1, "don't": 1, "ok": 1, "then": 1, "th": 1})
