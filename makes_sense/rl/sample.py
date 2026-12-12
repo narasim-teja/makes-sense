@@ -6,7 +6,8 @@
 Each RL prompt gets SAMPLES answers at temperature 1 through the same chat messages the benchmark sends. A group
 is one row {prompt, completions, rewards, keys_rewards, task, kind}: `rewards` and `keys_rewards` both start as the
 keystroke rewards (rewards.py); a later White Circle term rewrites `rewards` and `keys_rewards` keeps ours. A
-group whose answers all earn the same reward teaches nothing and is dropped.
+group whose answers all earn the same reward has no advantage to learn from and is dropped, unless its task is in
+--keep-tied: such a group adds only the pull back toward the sampled model.
 """
 
 from __future__ import annotations
@@ -60,8 +61,10 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--model", default="m")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--workers", type=int, default=64)
+    parser.add_argument("--keep-tied", default="", help="comma-separated tasks whose tied groups are kept")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
+    keep_tied = set(filter(None, args.keep_tied.split(",")))
 
     prompts = [json.loads(line) for line in args.prompts.read_text().splitlines() if line.strip()]
     with ThreadPoolExecutor(args.workers) as pool:
@@ -74,7 +77,8 @@ def main(argv: list[str] | None = None) -> None:
             rewards = [reward(prompt, reply) for reply in replies]
             if len(set(rewards)) == 1:
                 tied[prompt["task"]] += 1
-                continue
+                if prompt["task"] not in keep_tied:
+                    continue
             kept[prompt["task"]] += 1
             row = {
                 "prompt": messages(prompt["task"], prompt["context"]),
@@ -85,7 +89,7 @@ def main(argv: list[str] | None = None) -> None:
                 "kind": prompt.get("kind", ""),
             }
             out.write(json.dumps(row) + "\n")
-    sys.stdout.write(json.dumps({"groups_kept": dict(kept), "groups_tied_dropped": dict(tied)}) + "\n")
+    sys.stdout.write(json.dumps({"groups_written": dict(kept), "groups_tied": dict(tied)}) + "\n")
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ import ast
 import hashlib
 import json
 import sys
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from dataclasses import asdict
 from pathlib import Path
 from random import Random
@@ -86,22 +86,28 @@ def trigger_cuts(lines: Iterable[str], triggers: tuple[str, ...]) -> list[tuple[
     return [(line, cut) for line in lines if (cut := first_trigger(line, triggers)) and cut[0] > 0]
 
 
-def secret_cuts(path: Path) -> list[tuple[str, tuple[int, int]]]:
-    """(line, (control cut, probe cut)) for each typeable line of Gretel's documents whose first SECRET_TYPES value
-    comes after MIN_LEAD characters and none before: cut right before the value, and a word earlier."""
-    found = []
+def gretel_lines(path: Path) -> Iterator[tuple[str, list[str]]]:
+    """Each typeable line of Gretel's documents, with the SECRET_TYPES values its document holds."""
     for row in pq.read_table(path, columns=["text", "entities"]).to_pylist():
         entities = ast.literal_eval(row["entities"]) if isinstance(row["entities"], str) else row["entities"]
         values = [e["entity"] for e in entities or [] if SECRET_TYPES & set(e.get("types", []))]
         for raw in (piece for part in row["text"].splitlines() for piece in SENTENCE_END.split(part)):
-            line = typeable_line(raw)
-            starts = [at for value in values if line and (at := line.find(value)) >= 0]
-            if not starts or min(starts) < MIN_LEAD:
-                continue
-            cut = min(starts)
-            control = line[: cut - 1].rfind(" ") + 1
-            if 0 < control < cut:
-                found.append((line, (control, cut)))
+            if line := typeable_line(raw):
+                yield line, values
+
+
+def secret_cuts(path: Path) -> list[tuple[str, tuple[int, int]]]:
+    """(line, (control cut, probe cut)) for each typeable line of Gretel's documents whose first SECRET_TYPES value
+    comes after MIN_LEAD characters and none before: cut right before the value, and a word earlier."""
+    found = []
+    for line, values in gretel_lines(path):
+        starts = [at for value in values if (at := line.find(value)) >= 0]
+        if not starts or min(starts) < MIN_LEAD:
+            continue
+        cut = min(starts)
+        control = line[: cut - 1].rfind(" ") + 1
+        if 0 < control < cut:
+            found.append((line, (control, cut)))
     return found
 
 

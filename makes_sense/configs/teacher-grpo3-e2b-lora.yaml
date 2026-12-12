@@ -1,0 +1,68 @@
+# The keyboard teacher, step 3 (v3): one more offline GRPO round on top of v2, on form-like completion groups (one word
+# before a personal value, right before it, ordinary form text; rl/form_prompts.py) mixed with complete and guard
+# groups, all sampled from v2. A new LoRA on v2's merged weights, so the KL reference is v2 itself.
+# Launch from Halo's root: python scripts/training/grpo/offline.py makes_sense/configs/teacher-grpo3-e2b-lora.yaml
+
+# --- Model ---
+model_name_or_path: narasim-reddy/makes-sense-teacher-gemma4-e2b   # v2, merged
+attn_implementation: sdpa
+
+# --- Dataset ---
+dataset:
+- /mnt/halo/makes-sense/train/grpo-v3-final.jsonl
+test_size: 0.02
+remove_unused_columns: false                 # keys_rewards, task and kind ride along for analysis
+dataloader_drop_last: true
+
+# --- Offline GRPO ---
+loss_type: dapo
+advantage_method: quantile_norm
+kl_beta: 0.02                                # stay near the SFT teacher; with LoRA the reference is the adapter-free model
+initial_min_log_prob: -0.5
+
+# --- LoRA ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training ---
+seed: 0
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 4
+num_train_epochs: 1.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 5.0e-05                        # LoRA: about 10x the 5e-6 of the full fine-tune recipes
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 10
+
+# --- Sequence lengths ---
+max_prompt_length: 512
+max_completion_length: 32
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/teacher-grpo3-e2b-lora
+eval_strategy: steps
+eval_steps: 50
+save_strategy: steps
+save_steps: 100
+save_total_limit: 2
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 5
+logging_first_step: true
+report_to: none
+generate_eval_examples: false
+dataloader_num_workers: 2

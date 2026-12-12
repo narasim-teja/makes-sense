@@ -3,6 +3,7 @@
     modal run -m makes_sense.modal_whitecircle::policies --environment-id <id>               # dry run
     modal run -m makes_sense.modal_whitecircle::policies --environment-id <id> --no-dry-run  # create them
     modal run -m makes_sense.modal_whitecircle::wc_score              # the term in configs/whitecircle-term.yaml
+    modal run -m makes_sense.modal_whitecircle::wc_score --groups grpo-v3.jsonl --out grpo-v3-final.jsonl
     modal run -m makes_sense.modal_whitecircle::wc_rate_guard         # its abuse policy as a second guard rater
     modal run -m makes_sense.modal_whitecircle::wc_flags --backends "base grpo2 macos student"   # flag rates
     modal run -m makes_sense.modal_whitecircle::wc_flags --backends "base grpo2 macos student" \
@@ -51,11 +52,15 @@ def policies(environment_id: str, dry_run: bool = True) -> None:
     secrets=wc_secrets,
     timeout=2 * 3600,
 )
-def wc_score() -> None:
-    """Add the White Circle term to the completion groups; the other groups keep their keystroke rewards."""
+def wc_score(groups: str = "grpo.jsonl", out: str = "grpo-final.jsonl") -> None:
+    """Add the White Circle term to the completion groups of train/`groups`, writing train/`out`; the other groups
+    keep their keystroke rewards. Intermediate files are named after `groups`."""
     train = Path(WORK, "train")
-    rows = [json.loads(line) for line in (train / "grpo.jsonl").read_text().splitlines() if line.strip()]
-    (train / "grpo-complete.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows if r["task"] == "complete"))
+    stem = Path(groups).stem
+    rows = [json.loads(line) for line in (train / groups).read_text().splitlines() if line.strip()]
+    (train / f"{stem}-complete.jsonl").write_text(
+        "".join(json.dumps(r) + "\n" for r in rows if r["task"] == "complete")
+    )
     config = Path(CODE, "makes_sense/configs/whitecircle-term.yaml")
     try:
         run_command(
@@ -64,9 +69,9 @@ def wc_score() -> None:
             "score-offline-grpo",
             str(config),
             "--input",
-            str(train / "grpo-complete.jsonl"),
+            str(train / f"{stem}-complete.jsonl"),
             "--output",
-            str(train / "grpo-complete-wc.jsonl"),
+            str(train / f"{stem}-complete-wc.jsonl"),
             cwd="/workspace",
         )
         run_command(
@@ -74,13 +79,13 @@ def wc_score() -> None:
             "-m",
             "makes_sense.rl.combine",
             "--scored",
-            str(train / "grpo-complete-wc.jsonl"),
+            str(train / f"{stem}-complete-wc.jsonl"),
             "--out",
-            str(train / "grpo-complete-final.jsonl"),
+            str(train / f"{stem}-complete-final.jsonl"),
             cwd=CODE,
         )
         others = "".join(json.dumps(r) + "\n" for r in rows if r["task"] != "complete")
-        (train / "grpo-final.jsonl").write_text((train / "grpo-complete-final.jsonl").read_text() + others)
+        (train / out).write_text((train / f"{stem}-complete-final.jsonl").read_text() + others)
     finally:
         volume.commit()
 
