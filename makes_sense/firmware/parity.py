@@ -126,7 +126,7 @@ def fix_parity(lib: ctypes.CDLL, student: Student, packed: tuple[bytes, bytes, b
     results, mismatches, fixes = [], [], 0
     for item in items:
         typed = last_word(item.context)
-        found = student.fix_candidates(item.context)
+        found = student.fix_candidates(item.context, min_letters=student.rules.min_fix_letters)
         want = typed if found is None else choose_fix(typed, *found)
         desk = Desk(lib, *packed)
         _typed(desk, item.context, 0)
@@ -150,7 +150,7 @@ def completion_parity(
         context = item.context
         if context.endswith(" ") and context[-2:-1] not in ("", " "):
             context = context[: len(context) - len(last_word(context)) - 1] + student.fix_lm(context) + " "
-        steps = student.rollout(context)
+        steps = student.rollout(context, listed_words=student.rules.listed_words)
         want = student.complete_lm(context)
         desk = Desk(lib, *packed)
         _typed(desk, item.context, 1000)

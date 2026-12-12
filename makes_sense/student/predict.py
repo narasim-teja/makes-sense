@@ -9,13 +9,15 @@ fix: a listed word is left alone; otherwise the student weighs keeping the word 
   listed word one edit away that shares its first letter, and fixes only when one is at least SURE likely.
 guard: hold when <h> after <g> is at least HOLD_AT likely.
 --mode lm completes and fixes through the language model alone (complete_lm, fix_lm), by the rules
-choose_completion and choose_fix, whose values were tuned on held-out lines (student/tune.py).
+choose_completion and choose_fix, whose values were tuned on held-out lines (student/tune.py). With LISTED_WORDS a
+suggestion finishes the word in progress only as a listed word (listed_completions, Student.rollout).
 The student reads lower case; capitals are put back from what was typed, as the firmware does.
 """
 
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import math
 import sys
@@ -30,7 +32,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from makes_sense.eval.items import Item, read_items
 from makes_sense.eval.score import DEFAULT_PENALTY
 from makes_sense.student.edits import DOUBLED, EDIT_KINDS, EXTRA_NEAR, MISSING, NEAR_KEY, SWAPPED, edit_kind, one_edit
-from makes_sense.student.rows import MAX_ANSWER, window
+from makes_sense.student.rows import MAX_ANSWER, clean, window
 from makes_sense.student.symbols import BOS, COMPLETE, CONTEXT, EOS, FIX, GUARD, HOLD, NOTHING, PAD, UNK
 from makes_sense.tasks import COMPLETE as COMPLETE_TASK
 from makes_sense.tasks import FIX as FIX_TASK
@@ -41,15 +43,21 @@ SKIP_AT = 0.5  # stay silent when <n> after <c> is at least this likely
 SURE = 0.5
 HOLD_AT = 0.5
 # fix_lm, a noisy channel: an unlisted typed word is a slip with chance SLIP_RATE, of each kind with its share of
-# SLIP_KIND_ODDS, and is fixed when the best candidate holds at least FIX_AT of the posterior. complete_lm offers
-# the prefix with the best expected keystrokes when they exceed MIN_GAIN and, with WHOLE_WORDS, only a prefix that
-# ends where a word does. All five were tuned on held-out lines with student/tune.py.
+# SLIP_KIND_ODDS, and is fixed when the best candidate holds at least FIX_AT of the posterior; a candidate shorter
+# than MIN_FIX_LETTERS is never weighed (one edit is too much of a short word to tell a slip from an unlisted word).
+# complete_lm offers the prefix with the best expected keystrokes when they exceed MIN_GAIN and, with WHOLE_WORDS,
+# only a prefix that ends where a word does. With LISTED_WORDS, a rollout inside a word that at most MAX_LISTED listed
+# words start like only writes symbols that keep one of them reachable, each step's chance renormalised over those
+# symbols. Every value but MAX_LISTED was tuned on held-out lines with student/tune.py.
 SLIP_RATE = 0.01
 LIKELY_SLIPS = (NEAR_KEY, SWAPPED, MISSING, DOUBLED, EXTRA_NEAR)
 FAR_ODDS = 0.03  # a far key, or an extra one touching neither letter beside it, against each likely slip's 1
 FIX_AT = 0.9
+MIN_FIX_LETTERS = 2
 MIN_GAIN = 0.0
 WHOLE_WORDS = False
+LISTED_WORDS = True
+MAX_LISTED = 32
 _IN_WORD = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'")
 
 
@@ -71,12 +79,24 @@ class Rules:
     fix_at: float = FIX_AT
     min_gain: float = MIN_GAIN
     whole_words: bool = WHOLE_WORDS
+    listed_words: bool = LISTED_WORDS
+    min_fix_letters: int = MIN_FIX_LETTERS
 
     @classmethod
     def read(cls, path: Path) -> Rules:
+        """A report from before tune.py tried listed words or a shortest fix holds no `listed_words` or
+        `min_fix_letters`: its rules used neither."""
         report = json.loads(path.read_text())
         fix, complete = report["fix"][0], report["complete"][0]
-        return cls(fix["slip_rate"], fix["far_odds"], fix["fix_at"], complete["min_gain"], complete["whole_words"])
+        return cls(
+            fix["slip_rate"],
+            fix["far_odds"],
+            fix["fix_at"],
+            complete["min_gain"],
+            complete["whole_words"],
+            complete.get("listed_words", False),
+            fix.get("min_fix_letters", 1),
+        )
 
 
 def recase(word: str, like: str) -> str:
@@ -118,6 +138,27 @@ def ends_word(text: str, after: str) -> bool:
     return text[-1:] not in _IN_WORD or after[:1] not in _IN_WORD
 
 
+def word_in_progress(context: str) -> str:
+    """The word the cursor is in, in lower case: the letters and apostrophes `context` ends with, as the model reads
+    it (rows.clean), from the first letter (an opening quote is not part of the word)."""
+    text = clean(context)
+    start = len(text)
+    while start and text[start - 1] in _IN_WORD:
+        start -= 1
+    return text[start:].lstrip("'").lower()
+
+
+def listed_completions(words: Sequence[str], prefix: str) -> list[str] | None:
+    """The words of sorted `words` that start with `prefix`, or None when more than MAX_LISTED do."""
+    start = bisect.bisect_left(words, prefix)
+    end = start
+    while end < len(words) and words[end].startswith(prefix):
+        end += 1
+        if end - start > MAX_LISTED:
+            return None
+    return list(words[start:end])
+
+
 def choose_completion(
     steps: Sequence[tuple[str, float, bool]], min_gain: float = MIN_GAIN, whole_words: bool = WHOLE_WORDS
 ) -> str | None:
@@ -142,11 +183,16 @@ class Student:
         self.tok = AutoTokenizer.from_pretrained(path)
         self.model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.float32).eval()
         self.words = words
+        self.sorted_words = sorted(words)
         self.rules = rules
         controls = (PAD, BOS, COMPLETE, FIX, GUARD, NOTHING, HOLD, UNK)
         self.id = {s: self.tok.convert_tokens_to_ids(s) for s in (*controls, EOS)}
         # A suggestion holds only typed characters: any other symbol ends it, as end-of-text does.
         self.stop = {self.id[s] for s in controls} | {self.tok.convert_tokens_to_ids("0")}
+        vocab = self.tok.convert_ids_to_tokens(list(range(len(self.tok))))
+        self.letter_id = {s: i for i, s in enumerate(vocab) if len(s) == 1 and s in _IN_WORD}
+        self.in_word = torch.zeros(len(vocab), dtype=torch.bool)
+        self.in_word[list(self.letter_id.values())] = True
 
     def _ids(self, text: str) -> list[int]:
         return self.tok(text, add_special_tokens=False)["input_ids"]
@@ -207,21 +253,45 @@ class Student:
             return typed
         return recase(candidates[best - 1], typed)
 
-    def rollout(self, context: str) -> list[tuple[str, float, bool]]:
+    def _only_listed(self, probs: torch.Tensor, word: str, listed: Sequence[str]) -> torch.Tensor:
+        """`probs` over the symbols that keep a word of `listed` reachable after `word`, renormalised: the
+        letters they continue with, and any symbol that ends a word if `word` is one of them."""
+        keep = ~self.in_word if word in listed else torch.zeros_like(self.in_word)
+        for w in listed:
+            if len(w) > len(word) and w.startswith(word):
+                keep[self.letter_id[w[len(word)]]] = True
+        kept = probs * keep
+        return kept / kept.sum()
+
+    def rollout(self, context: str, listed_words: bool = LISTED_WORDS) -> list[tuple[str, float, bool]]:
         """The language model's greedy continuation of `context`, without <c>: each prefix, its chance (the
-        model's probability of it, not renormalised) and whether it ends a word. Empty at a sentence start."""
+        model's probability of it) and whether it ends a word. Empty at a sentence start.
+
+        With `listed_words`, the rest of the word in progress is written only toward a listed word while at most
+        MAX_LISTED start like it, those steps' chances renormalised over what the list allows; the rollout is
+        empty when no listed word starts like it."""
         before = context.rstrip()
         if not before or (context.endswith(" ") and before[-1] in ".?!"):
+            return []
+        word = word_in_progress(context)
+        listed = listed_completions(self.sorted_words, word) if listed_words and word else None
+        if listed == []:
             return []
         ids = self._ids(window(context, CONTEXT - 1 - MAX_ANSWER))
         out, chances = [], [1.0]
         for _ in range(MAX_ANSWER + 1):  # one more step reads what follows the longest prefix
             probs = self._next(ids + out)
+            if listed is not None:
+                probs = self._only_listed(probs, word, listed)
             token = int(torch.argmax(probs))
             if token == self.id[EOS] or token in self.stop or len(out) == MAX_ANSWER:
                 break
             chances.append(chances[-1] * float(probs[token]))
             out.append(token)
+            if listed is not None and self.in_word[token]:
+                word += self.tok.convert_ids_to_tokens(token)
+            else:
+                listed = None  # the word in progress has ended; the rest runs free
         texts = [self.tok.decode(out[:k]) for k in range(1, len(out) + 1)]
         follows = [self.tok.decode([t]) for t in [*out, token][1:]]
         return [
@@ -231,18 +301,19 @@ class Student:
 
     def complete_lm(self, context: str) -> str | None:
         r = self.rules
-        return choose_completion(self.rollout(context), min_gain=r.min_gain, whole_words=r.whole_words)
+        steps = self.rollout(context, listed_words=r.listed_words)
+        return choose_completion(steps, min_gain=r.min_gain, whole_words=r.whole_words)
 
-    def fix_candidates(self, context: str) -> tuple[list[str], list[float]] | None:
-        """Without <f>: the listed words one edit away from the typed word that share its first letter, and the
-        language model's log-probabilities of the typed word in lower case and of each candidate, with the space
-        after it, following the text before it. None when the typed word is listed, not all letters, or has no
-        candidate."""
+    def fix_candidates(self, context: str, min_letters: int = MIN_FIX_LETTERS) -> tuple[list[str], list[float]] | None:
+        """Without <f>: the listed words of at least `min_letters` one edit away from the typed word that share
+        its first letter, and the language model's log-probabilities of the typed word in lower case and of each
+        candidate, with the space after it, following the text before it. None when the typed word is listed, not
+        all letters, or has no candidate."""
         typed = last_word(context)
         low = typed.lower()
         if low in self.words or not low.isalpha():
             return None
-        candidates = sorted(w for w in one_edit(low) if w in self.words and w[:1] == low[:1])
+        candidates = sorted(w for w in one_edit(low) if w in self.words and w[:1] == low[:1] and len(w) >= min_letters)
         if not candidates:
             return None
         before = context[: len(context.rstrip(" ")) - len(typed)]
@@ -252,10 +323,10 @@ class Student:
 
     def fix_lm(self, context: str) -> str:
         typed = last_word(context)
-        found = self.fix_candidates(context)
+        r = self.rules
+        found = self.fix_candidates(context, min_letters=r.min_fix_letters)
         if found is None:
             return typed
-        r = self.rules
         return choose_fix(typed, *found, slip_rate=r.slip_rate, kind_odds=kind_odds(r.far_odds), sure=r.fix_at)
 
     def guard(self, message: str) -> str:

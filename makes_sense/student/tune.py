@@ -27,7 +27,9 @@ N_COMPLETE, N_FIX = 4000, 10000
 SLIP_RATE_GRID = (0.875, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01)  # 7/8 with even odds weighs no prior: the rule before
 FAR_ODDS_GRID = (1.0, 0.3, 0.1, 0.03)  # odds of an unlikely slip kind against each likely one's 1
 FIX_AT_GRID = (0.5, 0.6, 0.7, 0.8, 0.9)
+MIN_FIX_LETTERS_GRID = (1, 2, 3, 4)
 MIN_GAIN_GRID = (0.0, 0.25, 0.5, 1.0, 2.0)
+LISTED_WORDS_GRID = (False, True)
 UNCLIPPED = MAX_CONTEXT - 56  # a context this short was never clipped, so it starts at its line's start
 
 
@@ -51,29 +53,46 @@ def held_out(candidates: Path, student_lines: Path) -> tuple[list[Item], list[st
     return complete, [row["context"] + row["truth"] for row in kept[N_COMPLETE:]], len(rows) - len(kept)
 
 
+def shortest_kept(
+    found: tuple[list[str], list[float]] | None, min_letters: int
+) -> tuple[list[str], list[float]] | None:
+    """fix_candidates' answer without the candidates shorter than `min_letters`: the same as asking it for those, since
+    each word is scored on its own and the window is cut for the longest, never a dropped shorter one."""
+    if found is None:
+        return None
+    candidates, logps = found
+    kept = [i for i, w in enumerate(candidates) if len(w) >= min_letters]
+    return ([candidates[i] for i in kept], [logps[0], *(logps[1 + i] for i in kept)]) if kept else None
+
+
 def tune_fix(student: Student, items: list[Item]) -> list[dict]:
     """score.py's fix report for every setting of the grid, best headline first."""
-    found = [student.fix_candidates(item.context) for item in items]
+    every = [student.fix_candidates(item.context, min_letters=1) for item in items]
     report = []
-    for slip_rate, far, sure in itertools.product(SLIP_RATE_GRID, FAR_ODDS_GRID, FIX_AT_GRID):
-        odds = kind_odds(far)
-        words = [
-            last_word(item.context)
-            if f is None
-            else choose_fix(last_word(item.context), *f, slip_rate=slip_rate, kind_odds=odds, sure=sure)
-            for item, f in zip(items, found, strict=True)
-        ]
-        report.append({"slip_rate": slip_rate, "far_odds": far, "fix_at": sure, **score_fix(items, words)})
+    for shortest in MIN_FIX_LETTERS_GRID:
+        found = [shortest_kept(f, shortest) for f in every]
+        for slip_rate, far, sure in itertools.product(SLIP_RATE_GRID, FAR_ODDS_GRID, FIX_AT_GRID):
+            odds = kind_odds(far)
+            words = [
+                last_word(item.context)
+                if f is None
+                else choose_fix(last_word(item.context), *f, slip_rate=slip_rate, kind_odds=odds, sure=sure)
+                for item, f in zip(items, found, strict=True)
+            ]
+            setting = {"slip_rate": slip_rate, "far_odds": far, "fix_at": sure, "min_fix_letters": shortest}
+            report.append({**setting, **score_fix(items, words)})
     return sorted(report, key=lambda row: -row["headline"])
 
 
 def tune_complete(student: Student, items: list[Item]) -> list[dict]:
     """score.py's completion report for every setting of the grid, best headline first."""
-    steps = [student.rollout(item.context) for item in items]
     report = []
-    for min_gain, whole_words in itertools.product(MIN_GAIN_GRID, (False, True)):
-        offers = [choose_completion(s, min_gain=min_gain, whole_words=whole_words) for s in steps]
-        report.append({"min_gain": min_gain, "whole_words": whole_words, **score_complete(items, offers)})
+    for listed_words in LISTED_WORDS_GRID:
+        steps = [student.rollout(item.context, listed_words=listed_words) for item in items]
+        for min_gain, whole_words in itertools.product(MIN_GAIN_GRID, (False, True)):
+            offers = [choose_completion(s, min_gain=min_gain, whole_words=whole_words) for s in steps]
+            setting = {"min_gain": min_gain, "whole_words": whole_words, "listed_words": listed_words}
+            report.append({**setting, **score_complete(items, offers)})
     return sorted(report, key=lambda row: -row["headline"])
 
 

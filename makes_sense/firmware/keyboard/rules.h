@@ -3,14 +3,17 @@
 #include <stdint.h>
 
 // Completion (predict.choose_completion): the longest offer, what a wrong one costs in keystrokes, the
-// expected gain an offer must beat, and whether only a prefix that ends a word is offered.
+// expected gain an offer must beat, whether only a prefix that ends a word is offered, and whether the
+// word in progress is finished only as a listed word when at most KB_MAX_LISTED listed words start like it.
 #define KB_MAX_ANSWER 16
 #define KB_PENALTY 2.0f
 #define KB_MIN_GAIN 0.0f
 #define KB_WHOLE_WORDS 0
+#define KB_LISTED_WORDS 1
+#define KB_MAX_LISTED 32
 
 // Fixing (predict.choose_fix): the log-weight of keeping the typed word, of each kind of slip
-// (edits.edit_kind), and the share of the posterior a fix needs.
+// (edits.edit_kind), the share of the posterior a fix needs, and the shortest word a fix may write.
 #define KB_KEEP_WEIGHT -0.010050335853501442f
 enum { KB_NEAR_KEY, KB_FAR_KEY, KB_SWAPPED, KB_MISSING, KB_DOUBLED, KB_EXTRA_NEAR, KB_EXTRA_FAR, KB_EDIT_KINDS };
 static const float KB_SLIP_WEIGHT[KB_EDIT_KINDS] = {
@@ -23,6 +26,7 @@ static const float KB_SLIP_WEIGHT[KB_EDIT_KINDS] = {
     -9.733094566607447f,  // extra-far
 };
 #define KB_FIX_AT 0.9f
+#define KB_MIN_FIX_LETTERS 2
 
 // The packed word list (packed_words.py): its longest word, the most candidates one typed word can have,
 // its letters (a to z, then the apostrophe), the longest prefix a stem shares, and its letter tables.

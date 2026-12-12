@@ -9,7 +9,7 @@ import ctypes
 
 import pytest
 
-from makes_sense.firmware.host import PASS, SWALLOW, Desk, library
+from makes_sense.firmware.host import GHOST_TEXT, OFF, PASS, SWALLOW, TAB_ONLY, Desk, library
 from makes_sense.student.hashed_guard import BUCKETS, GRAM
 from makes_sense.student.hashed_guard import pack as pack_guard
 from makes_sense.student.packed_words import pack as pack_words
@@ -69,6 +69,18 @@ def test_no_suggestion_when_the_model_is_unsure_or_a_sentence_starts(desk):
     desk.type("Done. ")
     desk.settle()
     assert desk.text.endswith("Done. ")
+
+
+def test_the_word_in_progress_is_finished_as_the_one_listed_word_that_starts_like_it(desk, lib):
+    desk.type("see you so")  # the model leans to "e" at 0.6; only "soon" is listed after "so"
+    desk.settle()
+    assert desk.text == "see you soon" and desk.selection == 2 and lib.kb_showing()
+
+
+def test_no_suggestion_when_no_listed_word_starts_like_the_word_in_progress(desk):
+    desk.type("say xt")  # after "t" the model is sure of "he ", but no listed word starts with "xt"
+    desk.settle()
+    assert desk.text == "say xt"
 
 
 def test_after_a_cursor_key_the_keyboard_waits_for_a_space_and_reads_on_from_there(desk, lib):
@@ -190,9 +202,71 @@ def test_a_modified_enter_is_guarded_but_does_not_start_a_new_line_or_message(de
 
 def test_turning_the_keyboard_off_forgets_a_secret(desk, lib):
     desk.type("my pin is 4821")
-    lib.kb_enable(False)
-    lib.kb_enable(True)
+    lib.kb_set_mode(OFF)
+    lib.kb_set_mode(GHOST_TEXT)
     assert desk.key("enter") == PASS
+
+
+def test_tab_only_types_nothing_until_tab_types_the_suggestion(desk, lib):
+    lib.kb_set_mode(TAB_ONLY)
+    desk.type("say hel")
+    desk.settle()
+    assert desk.text == "say hel" and not lib.kb_showing() and lib.kb_offering()
+    assert desk.key("tab") == SWALLOW
+    assert desk.text == "say hello" and not lib.kb_offering()
+    desk.type(" the")  # the keyboard read the suggestion as typed: "the" after it is not fixed or broken
+    assert desk.text == "say hello the"
+
+
+def test_tab_only_passes_tab_when_nothing_is_offered(desk, lib):
+    lib.kb_set_mode(TAB_ONLY)
+    desk.type("say goo")
+    desk.settle()
+    assert not lib.kb_offering() and desk.key("tab") == PASS and desk.text == "say goo\t"
+
+
+@pytest.mark.parametrize(("key", "text"), [("backspace", "say he"), ("other", "say hel"), ("enter", "say hel\n")])
+def test_tab_only_drops_a_waiting_suggestion_at_any_other_key(desk, lib, key, text):
+    lib.kb_set_mode(TAB_ONLY)
+    desk.type("say hel")
+    desk.settle()
+    desk.key(key)
+    assert desk.text == text and not lib.kb_offering()
+
+
+def test_tab_only_drops_a_waiting_suggestion_when_a_letter_is_typed(desk, lib):
+    lib.kb_set_mode(TAB_ONLY)
+    desk.type("say hel")
+    desk.settle()
+    desk.type("p")
+    assert desk.text == "say help" and not lib.kb_offering()
+
+
+def test_tab_only_still_fixes_and_guards(desk, lib):
+    lib.kb_set_mode(TAB_ONLY)
+    desk.type("say thw ")
+    desk.settle()
+    assert desk.text == "say the "
+    desk.type("my pin is 4821")
+    assert desk.key("enter") == SWALLOW
+
+
+def test_changing_mode_removes_a_suggestion_on_screen(desk, lib):
+    desk.type("say hel")
+    desk.settle()
+    assert desk.selected == "lo"
+    lib.kb_set_mode(TAB_ONLY)
+    desk.settle(0)
+    assert desk.text == "say hel" and lib.kb_mode() == TAB_ONLY and lib.kb_offering()  # it waits for Tab instead
+    assert desk.key("tab") == SWALLOW and desk.text == "say hello"
+
+
+def test_turning_the_keyboard_off_lets_go_of_a_held_message(desk, lib):
+    desk.type("my pin is 4821")
+    assert desk.key("enter") == SWALLOW and lib.kb_holding()
+    lib.kb_set_mode(OFF)
+    lib.kb_set_mode(GHOST_TEXT)
+    assert not lib.kb_holding()
 
 
 def test_enter_holds_what_the_classifier_scores_high(lib, packed):

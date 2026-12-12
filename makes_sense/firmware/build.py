@@ -116,6 +116,14 @@ def c_array(name: str, packed: bytes, origin: str) -> str:
     )
 
 
+def engine_sizes(model: bytes) -> dict[str, int]:
+    """The engine's compile-time shape for a packed student (MKS1: width, layers and MLP width at bytes 5, 6, 8), so
+    the working memory is sized for the student the build carries, not for the keyboard's own."""
+    if model[:4] != b"MKS1":
+        raise SystemExit("the model is not a packed student (student/export.py)")
+    return {"MS_MAX_WIDTH": model[5], "MS_MAX_LAYERS": model[6], "MS_MAX_HIDDEN": model[8]}
+
+
 def build(
     board: str, model: Path, words: Path, guard: Path, debug: bool = False, word_count: int | None = None
 ) -> dict:
@@ -131,6 +139,9 @@ def build(
         shutil.copy(path, keymap)
     for source in SOURCES:
         shutil.copy(HERE / source, keymap)
+    model_bytes = model.read_bytes()
+    with (keymap / "config.h").open("a") as config:  # QMK includes the keymap's config.h in every source
+        config.write("".join(f"\n#define {name} {value}" for name, value in engine_sizes(model_bytes).items()) + "\n")
     word_count = device["words"] if word_count is None else word_count
     if word_count < 1:
         raise SystemExit(f"--word-count must be at least 1, not {word_count}")
@@ -138,7 +149,7 @@ def build(
     if len(listed) < word_count:
         raise SystemExit(f"{words} holds {len(listed)} words; {board} takes {word_count}")
     packed = {
-        "ms_model_data": (model.read_bytes(), "the exported student"),
+        "ms_model_data": (model_bytes, "the exported student"),
         "ms_words_data": (packed_words.pack(listed), f"the {word_count:,} most frequent words"),
         "ms_guard_data": (guard.read_bytes(), "the packed guard"),
     }
@@ -159,6 +170,9 @@ def build(
     stem = f"{device['qmk_keyboard'].replace('/', '_')}_{KEYMAP}"
     elf, binary = QMK / ".build" / f"{stem}.elf", QMK / ".build" / f"{stem}.bin"
     if result.returncode or not binary.exists():
+        text = log.read_text(errors="replace")
+        if "cannot move location counter backwards" in text or "overflowed by" in text:
+            raise SystemExit(f"{board}: the firmware does not fit the chip's memory (the linker ran out); see {log}")
         raise SystemExit(f"the build failed; see {log}")
     sections = sections_of(elf)
     flash = sum(sections.get(name, 0) for name in FLASH_SECTIONS)

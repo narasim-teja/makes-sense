@@ -10,6 +10,11 @@
 // Right arrow); a typed key replaces it, as typing over a selection does; Backspace removes it; any other key
 // removes it first. The keyboard cannot see the mouse: a click while a suggestion is shown leaves it in place.
 //
+// Tab-only (for terminals and other fields where typing does not replace a selection): a suggestion is worked out
+// the same way but never typed until Tab asks for it; until then any other key drops it and does what it does.
+// Fixing, the guard and the backlight work as in the other mode. While Tab is lit it types the suggestion, not the
+// shell's completion: Tab passes to the computer only when it is dark.
+//
 // Fixing: when a space ends a word the list does not hold, the keyboard weighs the listed words one edit away;
 // if one wins, it types Backspace over the word and its space, then the word it meant and the space. A key typed
 // before it has decided stops it.
@@ -46,12 +51,15 @@ typedef struct {
     char text[KB_MAX_TEXT + 1];
 } kb_out_t;
 
-// Point the keyboard at a packed model, word list and guard. False if one cannot be read by this build.
+// Point the keyboard at a packed model, word list and guard, in ghost-text mode. False if one cannot be read by
+// this build.
 bool kb_open(const uint8_t *packed_model, const uint8_t *packed_words, const uint8_t *packed_guard);
 
-// Turn every job on or off (Fn + Space). Off, every key passes and nothing is typed.
-void kb_enable(bool on);
-bool kb_enabled(void);
+// How suggestions reach the screen (Fn + Space cycles the modes). Off, every key passes and nothing is typed.
+typedef enum { KB_OFF, KB_GHOST_TEXT, KB_TAB_ONLY } kb_mode_t;
+void kb_set_mode(kb_mode_t mode);
+kb_mode_t kb_mode(void);
+bool kb_enabled(void);  // any mode but KB_OFF
 
 // Keys, with the time in milliseconds. `c` is the printable ASCII character the key types (Shift applied).
 kb_verdict_t kb_key_char(char c, uint32_t now);
@@ -85,6 +93,9 @@ bool kb_holding(void);
 // True while a suggestion is shown on screen.
 bool kb_showing(void);
 
+// True while Tab would put a suggestion on screen or accept the one shown.
+bool kb_offering(void);
+
 // Each decision as it is made, for a debug console. The keyboard's own does nothing; a build that wants the trace
 // defines it. `event`, `detail`, then two numbers:
 //   light        top three letters       top letter's chance %    second's %
@@ -94,5 +105,5 @@ bool kb_showing(void);
 //   hold         "secret" or "abuse"     abuse score %            line known (1) or not (0)
 //   send, send-anyway  ""                abuse score %            line known (1) or not (0)
 //   line-new, line-unknown, line-known  ""  characters of the message the guard reads  0
-//   on, off      ""                      0                        0
+//   mode         "off", "ghost", "tab"   0                        0
 void kb_trace(const char *event, const char *detail, int32_t a, int32_t b);

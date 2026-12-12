@@ -15,7 +15,7 @@ extern const uint8_t ms_model_data[], ms_words_data[], ms_guard_data[];
 // A key the computer starts repeating after it has been down this long (macOS waits about 375 ms) puts text on
 // screen the keyboard never sees, so the line is forgotten.
 #define HELD_MS 300
-#define TOGGLE_FLASH_MS 600  // how long the letters and Space show green (on) or red (off) after Fn + Space
+#define TOGGLE_FLASH_MS 600  // how long the letters and Space show the mode Fn + Space chose
 
 static bool ready;
 static uint8_t letter_led[26], tab_led = NO_LED, enter_led = NO_LED, space_led = NO_LED;
@@ -127,7 +127,11 @@ bool ms_qmk_key(uint16_t keycode, keyrecord_t *record) {
     if (ready && last_down && repeated()) kb_key_other(now);
     last_key = keycode, last_press = now, last_down = true;
     if (keycode == MS_TOGG) {
-        if (ready) kb_enable(!kb_enabled());
+        if (ready) {
+            kb_mode_t mode = kb_mode();
+            kb_set_mode(mode == KB_GHOST_TEXT ? KB_TAB_ONLY : mode == KB_TAB_ONLY ? KB_OFF : KB_GHOST_TEXT);
+            drain();  // a suggestion shown in the mode before is removed
+        }
         toggled = true, toggled_at = now;
         return false;
     }
@@ -166,10 +170,11 @@ static void set_led(uint8_t led, uint8_t led_min, uint8_t led_max, uint8_t r, ui
 }
 
 void ms_qmk_light(uint8_t led_min, uint8_t led_max) {
-    if (toggled && timer_elapsed32(toggled_at) < TOGGLE_FLASH_MS) {
-        bool on = ready && kb_enabled();
-        for (uint8_t i = 0; i < 26; i++) set_led(letter_led[i], led_min, led_max, on ? 0 : 255, on ? 255 : 0, 0);
-        set_led(space_led, led_min, led_max, on ? 0 : 255, on ? 255 : 0, 0);
+    if (toggled && timer_elapsed32(toggled_at) < TOGGLE_FLASH_MS) {  // ghost text green, Tab-only blue, off red
+        kb_mode_t mode = ready ? kb_mode() : KB_OFF;
+        uint8_t r = mode == KB_OFF ? 255 : 0, g = mode == KB_GHOST_TEXT ? 255 : 0, b = mode == KB_TAB_ONLY ? 255 : 0;
+        for (uint8_t i = 0; i < 26; i++) set_led(letter_led[i], led_min, led_max, r, g, b);
+        set_led(space_led, led_min, led_max, r, g, b);
         return;
     }
     toggled = false;
@@ -185,6 +190,6 @@ void ms_qmk_light(uint8_t led_min, uint8_t led_max) {
             set_led(letter_led[top[r]], led_min, led_max, v, v, v);
         }
     }
-    if (kb_showing() && tab_led >= led_min && tab_led < led_max) rgb_matrix_set_color(tab_led, 0, 200, 255);
+    if (kb_offering() && tab_led >= led_min && tab_led < led_max) rgb_matrix_set_color(tab_led, 0, 200, 255);
     if (kb_holding() && enter_led >= led_min && enter_led < led_max) rgb_matrix_set_color(enter_led, 255, 0, 0);
 }

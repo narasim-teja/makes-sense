@@ -8,3 +8,10 @@ flash_bytes = 131072
 usable_flash_bytes = 126976   # QMK keeps the last 4 KB for settings
 ram_bytes = 65536
 words = 15000                 # the most frequent words of the list, as many as leave at least 3 KB of flash spare
+# Measured on the chip with the 36 KB student (S0); sizing.py scales them to larger students by multiply-adds.
+ms_per_step = 11.2            # 64 model steps in 716 ms (Fn + Y)
+fix_ms = 130                  # the slowest fix seen from the space to the fixed word (debug console)
+suggest_ms = 170              # a suggestion's rollout, after the pause (debug console)
+ms_per_step_source = "measured on the chip with S0: 64 steps in 716 ms; fixes 80-130 ms; rollouts about 170 ms"
+fix_budget_ms = 400           # how long a fix may take after the space, at most
+suggest_budget_ms = 400       # how long a suggestion may take after the pause, at most

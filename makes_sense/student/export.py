@@ -25,6 +25,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from makes_sense.student.symbols import CONTEXT, SYMBOLS
 
 CLIPS = [i / 20 for i in range(10, 21)]  # fractions of a tensor's largest size tried as its clip
+MKS1_LARGEST = 255  # MKS1 holds each size in one byte
 
 
 def quantize(tensor: torch.Tensor) -> tuple[float, torch.Tensor]:
@@ -70,7 +71,7 @@ def pack(model, parts: list[tuple[str, float, torch.Tensor]]) -> bytes:
     if c.vocab_size != len(SYMBOLS) or not c.tie_word_embeddings:
         raise ValueError("the firmware runs the 43-symbol student with a tied output layer")
     sizes = [c.vocab_size, c.hidden_size, c.num_hidden_layers, c.num_attention_heads, c.intermediate_size, CONTEXT]
-    if max(sizes) > 255:
+    if max(sizes) > MKS1_LARGEST:
         raise ValueError(
             f"MKS1 holds each size in one byte, and this student has {sizes}: score it with --dequantized"
         )

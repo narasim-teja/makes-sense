@@ -35,16 +35,22 @@ from makes_sense.student.more_lines import take_chars
 from makes_sense.student.predict import (
     FAR_ODDS,
     FIX_AT,
+    LISTED_WORDS,
+    MAX_LISTED,
+    MIN_FIX_LETTERS,
     MIN_GAIN,
     SLIP_RATE,
     WHOLE_WORDS,
     Rules,
     choose_completion,
     choose_fix,
+    listed_completions,
+    word_in_progress,
 )
 from makes_sense.student.rows import complete_row, continuation_row, fix_row, guard_row, lm_row, lm_windows
 from makes_sense.student.rows import main as rows_main
 from makes_sense.student.symbols import BOS, CONTEXT, EOS, NOTHING, SYMBOLS
+from makes_sense.student.tune import shortest_kept
 from makes_sense.student.wordlist import count
 from makes_sense.tasks import COMPLETE as COMPLETE_TASK
 
@@ -170,8 +176,33 @@ def test_rules_read_the_best_settings_of_a_tune_report(tmp_path):
         "complete": [{"min_gain": 0.25, "whole_words": True}, {"min_gain": 0.0, "whole_words": False}],
     }
     (tmp_path / "tune.json").write_text(json.dumps(report))
-    assert Rules.read(tmp_path / "tune.json") == Rules(0.05, 0.1, 0.7, 0.25, True)
-    assert Rules() == Rules(SLIP_RATE, FAR_ODDS, FIX_AT, MIN_GAIN, WHOLE_WORDS)
+    assert Rules.read(tmp_path / "tune.json") == Rules(0.05, 0.1, 0.7, 0.25, True, False, 1)  # older reports
+    report["complete"][0]["listed_words"] = True
+    report["fix"][0]["min_fix_letters"] = 3
+    (tmp_path / "tune.json").write_text(json.dumps(report))
+    assert Rules.read(tmp_path / "tune.json") == Rules(0.05, 0.1, 0.7, 0.25, True, True, 3)
+
+
+def test_the_shortest_fix_drops_short_candidates_with_their_scores():
+    found = (["a", "an", "ant"], [-1.0, -2.0, -3.0, -4.0])
+    assert shortest_kept(found, 2) == (["an", "ant"], [-1.0, -3.0, -4.0])
+    assert shortest_kept(found, 1) == found and shortest_kept(found, 4) is None and shortest_kept(None, 2) is None
+    assert Rules() == Rules(SLIP_RATE, FAR_ODDS, FIX_AT, MIN_GAIN, WHOLE_WORDS, LISTED_WORDS, MIN_FIX_LETTERS)
+
+
+def test_the_word_in_progress_is_its_letters_and_apostrophes_in_lower_case():
+    assert word_in_progress("see you Tomo") == "tomo"
+    assert word_in_progress("it's the 5th") == "th" and word_in_progress("I don'") == "don'"
+    assert word_in_progress("see you ") == "" and word_in_progress("") == ""
+    assert word_in_progress("she said 'tomo") == "tomo" and word_in_progress("a List<Stri") == "liststri"
+
+
+def test_listed_completions_are_the_words_that_start_alike_unless_too_many():
+    words = sorted(["tomato", "tomorrow", "tomorrow's", "ton", "too", "today"])
+    assert listed_completions(words, "tomo") == ["tomorrow", "tomorrow's"]
+    assert listed_completions(words, "ton") == ["ton"] and listed_completions(words, "tz") == []
+    many = sorted(f"ab{i:03d}" for i in range(MAX_LISTED + 1))
+    assert listed_completions(many, "ab") is None and len(listed_completions(many[:-1], "ab")) == MAX_LISTED
 
 
 def test_more_lines_are_trained_on_and_never_held_out(tmp_path):

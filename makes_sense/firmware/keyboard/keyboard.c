@@ -19,6 +19,8 @@
 #define SCAN_BLOCKS 2   // blocks of the word list read per call of kb_work while looking for candidates
 #define OPTIONS (KB_MAX_CANDIDATES + 1)  // the typed word, then its candidates
 
+_Static_assert(KB_MAX_LISTED <= OPTIONS, "the listed completions of a word share the fixer's option buffer");
+
 // What the model reads: the line typed since Enter, `line` as typed and `text` without '<' and '>' (as rows.window
 // drops them). After a cursor key or a shortcut the line is not `known`: the cursor may sit inside a word the
 // keyboard never saw, so it neither suggests nor fixes. The next space starts a known line that is `moved`: it starts
@@ -26,7 +28,8 @@
 // outgrown LINE and lost its start.
 static char line[LINE], text[LINE];
 static uint16_t line_length, text_length;
-static bool known = true, moved, enabled = true, cut;
+static bool known = true, moved, cut;
+static kb_mode_t mode = KB_GHOST_TEXT;
 
 // What the guard reads: the message typed since Enter, kept through cursor moves since it is still on screen. Keys
 // typed after a move go on its end wherever the cursor went, so the guard reads all that was typed, never less.
@@ -43,18 +46,21 @@ static uint16_t view_start, view_end;
 static float next[KB_SYMBOLS], ahead[KB_SYMBOLS];  // `ahead`: the scores during a look-ahead past the view
 static float letters[26];
 
-// The job in hand: a fix or a suggestion being worked out (one model step per call of kb_work), or a suggestion
-// shown on screen.
-typedef enum { IDLE, FIXING, ROLLING, SHOWN } job_t;
+// The job in hand: a fix or a suggestion being worked out (one model step per call of kb_work; LISTING reads the
+// word list for a suggestion before ROLLING), a suggestion shown on screen, or one that waits for Tab (Tab-only).
+typedef enum { IDLE, FIXING, LISTING, ROLLING, SHOWN, WAITING } job_t;
 static job_t job;
 static uint8_t base;  // the engine's length when a look-ahead started
 static bool tried;    // a suggestion was already worked out for the line as it is
 static uint32_t last_key, job_started;
 
-// A suggestion: the greedy continuation so far, its chance, and the best prefix found.
-static char draft[KB_MAX_ANSWER + 1], best[KB_MAX_ANSWER + 1];
-static uint8_t draft_length;
+// A suggestion: the greedy continuation so far, its chance, and the best prefix found. While `listing`, the rollout
+// is still in the word the cursor was in, `word` so far, and writes it only toward one of the `listed_count` listed
+// words that start like it, kept in `options`; `listed_over` says more than KB_MAX_LISTED did.
+static char draft[KB_MAX_ANSWER + 1], best[KB_MAX_ANSWER + 1], word[KB_MAX_WORD];
+static uint8_t draft_length, word_length, listed_count;
 static float chance, best_value;
+static bool listing, listed_over;
 
 // A fix: the word as typed; the options, the typed word in lower case first and then the candidates in order; the
 // log-probability of each with the space after it; and the walk that reads them sharing prefixes.
@@ -277,29 +283,25 @@ bool kb_open(const uint8_t *packed_model, const uint8_t *packed_words, const uin
     if (!ms_open(packed_model) || !kb_words_open(packed_words) || !kb_guard_open(packed_guard)) return false;
     output_head = output_count = 0;
     holding = false;
+    mode = KB_GHOST_TEXT;
     forget(true);
     return true;
 }
 
-void kb_enable(bool on) {
-    enabled = on;
-    if (!on) {
-        forget(false);
-        clear_message();
-    }
-    kb_trace(on ? "on" : "off", "", 0, 0);
-}
-
 void kb_new_line(void) {
-    if (enabled) forget(true);
+    if (mode != KB_OFF) forget(true);
 }
 
 bool kb_enabled(void) {
-    return enabled;
+    return mode != KB_OFF;
 }
 
 bool kb_showing(void) {
     return job == SHOWN;
+}
+
+bool kb_offering(void) {
+    return job == SHOWN || job == WAITING;
 }
 
 bool kb_holding(void) {
@@ -314,16 +316,35 @@ void kb_light(float out[26]) {
 
 // Stop a fix or a suggestion being worked out: the engine forgets any look-ahead.
 static void abandon(void) {
-    if (job != FIXING && job != ROLLING) return;  // a suggestion already shown is left for drop_shown()
+    if (job != FIXING && job != LISTING && job != ROLLING) return;  // one shown is left for drop_shown()
     ms_truncate(held());
     job = IDLE;
 }
 
-// A suggestion on screen goes away: removed by the keyboard, or already replaced by what the user did.
+// A suggestion on screen goes away: removed by the keyboard, or already replaced by what the user did. One that
+// waits for Tab is only forgotten.
 static void drop_shown(bool remove) {
-    if (job != SHOWN) return;
-    if (remove) emit(KB_OUT_BACKSPACE, 1, 0);
+    if (job != SHOWN && job != WAITING) return;
+    if (remove && job == SHOWN) emit(KB_OUT_BACKSPACE, 1, 0);
     job = IDLE;
+}
+
+// A fix or a suggestion being worked out goes on (a suggestion appears as the new mode shows it); one already shown
+// or waiting is taken back, and the line may be suggested for again. Off forgets everything: keys pass unseen.
+void kb_set_mode(kb_mode_t to) {
+    if (to != mode) drop_shown(true), tried = false;
+    if (to == KB_OFF && mode != KB_OFF) {
+        abandon();
+        forget(false);
+        clear_message();
+        holding = false;
+    }
+    mode = to;
+    kb_trace("mode", to == KB_OFF ? "off" : to == KB_TAB_ONLY ? "tab" : "ghost", 0, 0);
+}
+
+kb_mode_t kb_mode(void) {
+    return mode;
 }
 
 static void note_key(uint32_t now) {
@@ -334,7 +355,7 @@ static void note_key(uint32_t now) {
 }
 
 kb_verdict_t kb_key_char(char c, uint32_t now) {
-    if (!enabled) return KB_PASS;
+    if (mode == KB_OFF) return KB_PASS;
     note_key(now);
     drop_shown(false);  // the typed key replaces the selected suggestion on screen
     message_append(c);
@@ -353,12 +374,13 @@ kb_verdict_t kb_key_char(char c, uint32_t now) {
 }
 
 kb_verdict_t kb_key_backspace(uint32_t now) {
-    if (!enabled) return KB_PASS;
+    if (mode == KB_OFF) return KB_PASS;
     note_key(now);
     if (job == SHOWN) {  // Backspace deletes the selected suggestion; the line is as it was
         job = IDLE;
         return KB_PASS;
     }
+    drop_shown(false);  // one waiting for Tab is not on screen: Backspace deletes what was typed
     if (message_length > run) message_length--;
     if (!known || line_length == 0) {
         forget(false);  // it reached back into text the keyboard did not see typed
@@ -375,9 +397,13 @@ kb_verdict_t kb_key_backspace(uint32_t now) {
 }
 
 kb_verdict_t kb_key_tab(uint32_t now) {
-    if (!enabled) return KB_PASS;
-    if (job == SHOWN) {  // accept: the suggestion stays, the cursor goes to its end
-        emit(KB_OUT_RIGHT, 1, 0);
+    if (mode == KB_OFF) return KB_PASS;
+    if (job == SHOWN || job == WAITING) {  // accept: the cursor goes to the suggestion's end, typing it if waiting
+        if (job == SHOWN) {
+            emit(KB_OUT_RIGHT, 1, 0);
+        } else {
+            emit(KB_OUT_TEXT, 0, best);
+        }
         for (uint8_t i = 0; best[i]; i++) put(best[i]);
         job = IDLE;
         note_key(now);
@@ -404,7 +430,7 @@ static bool holds_at_enter(uint32_t now) {
 }
 
 kb_verdict_t kb_key_enter(uint32_t now) {
-    if (!enabled) return KB_PASS;
+    if (mode == KB_OFF) return KB_PASS;
     if (holds_at_enter(now)) return KB_SWALLOW;
     forget(true);
     last_key = now;
@@ -412,13 +438,13 @@ kb_verdict_t kb_key_enter(uint32_t now) {
 }
 
 kb_verdict_t kb_key_enter_modified(uint32_t now) {
-    if (!enabled) return KB_PASS;
+    if (mode == KB_OFF) return KB_PASS;
     if (holds_at_enter(now)) return KB_SWALLOW;
     return kb_key_other(now);
 }
 
 kb_verdict_t kb_key_other(uint32_t now) {
-    if (!enabled) return KB_PASS;
+    if (mode == KB_OFF) return KB_PASS;
     note_key(now);
     drop_shown(true);
     forget(false);
@@ -453,12 +479,7 @@ static bool in_word(char c) {
 }
 
 static void start_rolling(void) {
-    job_started = last_key;
-    base = ms_length();
     memcpy(ahead, next, sizeof next);
-    tried = true;
-    draft_length = 0, best[0] = 0;
-    chance = 1, best_value = KB_MIN_GAIN;
     job = ROLLING;
 }
 
@@ -467,20 +488,93 @@ static void finish_rolling(uint32_t now) {
     ms_truncate(base);
     job = IDLE;
     kb_trace(best[0] ? "suggest" : "silent", best, (int32_t)(100 * best_value), (int32_t)(now - job_started));
-    if (best[0]) {
+    if (best[0] && mode == KB_TAB_ONLY) {
+        job = WAITING;
+    } else if (best[0]) {
         emit(KB_OUT_TEXT, 0, best);
         emit(KB_OUT_SELECT_BACK, (uint8_t)strlen(best), 0);
         job = SHOWN;
     }
 }
 
+// predict.word_in_progress and listed_completions: the word the cursor is in, and the listed words that start
+// like it, read a few blocks of the list per call. With none the keyboard stays silent; with more than
+// KB_MAX_LISTED the rollout runs free.
+static void start_listing(uint32_t now) {
+    job_started = last_key;
+    tried = true;
+    base = ms_length();
+    draft_length = 0, best[0] = 0;
+    chance = 1, best_value = KB_MIN_GAIN;
+    listing = false;
+    uint16_t from = text_length;
+    while (from > 0 && in_word(text[from - 1])) from--;
+    while (from < text_length && text[from] == '\'') from++;  // an opening quote is not part of the word
+    if (!KB_LISTED_WORDS || from == text_length) {
+        start_rolling();
+        return;
+    }
+    if (text_length - from > KB_MAX_WORD) {  // no listed word is this long
+        finish_rolling(now);
+        return;
+    }
+    word_length = (uint8_t)(text_length - from);
+    for (uint8_t i = 0; i < word_length; i++) {
+        char c = text[from + i];
+        word[i] = c >= 'A' && c <= 'Z' ? (char)(c - 'A' + 'a') : c;
+    }
+    listed_count = 0, listed_over = false;
+    kb_words_span(word[0], &scan_block, &scan_end);
+    job = LISTING;
+}
+
+static void consider_listed(const char *listed, uint8_t length) {
+    if (length < word_length || memcmp(listed, word, word_length)) return;
+    if (listed_count == KB_MAX_LISTED) {
+        listed_over = true;
+        return;
+    }
+    memcpy(options[listed_count], listed, length);
+    option_length[listed_count++] = length;
+}
+
+static void list_step(uint32_t now) {
+    for (uint8_t n = 0; n < SCAN_BLOCKS && scan_block < scan_end; n++) {
+        kb_words_read_block(scan_block++, consider_listed);
+    }
+    if (scan_block < scan_end) return;
+    if (!listed_count) {
+        finish_rolling(now);
+        return;
+    }
+    listing = !listed_over;
+    start_rolling();
+}
+
+// Whether `symbol` keeps a listed word reachable after `word`: a letter one of them continues with, or anything
+// that ends a word once `word` is one of them.
+static bool keeps_listed(uint8_t symbol) {
+    char c = char_of(symbol);
+    bool letter = c && in_word(c);
+    for (uint8_t i = 0; i < listed_count; i++) {
+        uint8_t length = option_length[i];
+        if (length < word_length || memcmp(options[i], word, word_length)) continue;
+        if (letter ? length > word_length && options[i][word_length] == c : length == word_length) return true;
+    }
+    return false;
+}
+
 // One step of the greedy rollout: the likeliest next symbol settles whether the draft so far ends a word, then
 // either ends the rollout or extends the draft. A prefix is worth its chance (the product of each symbol's
-// probability) times its length less one, minus the chance it is wrong times the penalty.
+// probability, renormalised over the symbols the list allows while `listing`) times its length less one, minus the
+// chance it is wrong times the penalty.
 static void roll_step(uint32_t now) {
-    uint8_t pick = 0;
-    for (uint8_t s = 1; s < KB_SYMBOLS; s++) {
-        if (ahead[s] > ahead[pick]) pick = s;
+    uint8_t pick = KB_SYMBOLS;
+    float allowed = 0;
+    for (uint8_t s = 0; s < KB_SYMBOLS; s++) {
+        if (listing && !keeps_listed(s)) continue;
+        if (listing) allowed += expf(ahead[s]);
+        if (pick == KB_SYMBOLS || ahead[s] > ahead[pick]) pick = s;
     }
     char c = char_of(pick);
     if (draft_length && (!KB_WHOLE_WORDS || !in_word(draft[draft_length - 1]) || !in_word(c))) {
@@ -491,8 +585,13 @@ static void roll_step(uint32_t now) {
         finish_rolling(now);
         return;
     }
-    chance *= expf(ahead[pick]);
+    chance *= listing ? expf(ahead[pick]) / allowed : expf(ahead[pick]);
     draft[draft_length++] = c;
+    if (listing && in_word(c)) {
+        word[word_length++] = c;
+    } else {
+        listing = false;  // the word in progress has ended; the rest runs free
+    }
     ms_step(pick, ahead);
 }
 
@@ -519,9 +618,11 @@ static bool one_edit_away(const char *word, uint8_t length) {
     return false;
 }
 
-// A listed word from the scan: kept, in order, when it shares the typed word's first letter and is one edit away.
+// A listed word from the scan: kept, in order, when it shares the typed word's first letter, is one edit away and
+// is at least KB_MIN_FIX_LETTERS long.
 static void consider(const char *word, uint8_t length) {
-    if (word[0] != options[0][0] || !one_edit_away(word, length) || option_count == OPTIONS) return;
+    if (length < KB_MIN_FIX_LETTERS || word[0] != options[0][0] || !one_edit_away(word, length)) return;
+    if (option_count == OPTIONS) return;
     uint8_t at = option_count++;
     while (at > 1 && compare(options[at - 1], option_length[at - 1], word, length) > 0) {
         memcpy(options[at], options[at - 1], option_length[at - 1]);
@@ -716,9 +817,13 @@ static void fix_work(uint32_t now) {
 }
 
 void kb_work(uint32_t now) {
-    if (!enabled || !known) return;
+    if (mode == KB_OFF || !known) return;
     if (job == FIXING) {
         fix_work(now);
+        return;
+    }
+    if (job == LISTING) {
+        list_step(now);
         return;
     }
     if (job == ROLLING) {
@@ -730,6 +835,6 @@ void kb_work(uint32_t now) {
     window_of(text_length, ROLL_ROOM, &bos, &start);
     if (!reach(bos, start, text_length)) return;
     if (job == IDLE && !tried && !holding && have_next && now - last_key >= KB_PAUSE_MS && may_suggest()) {
-        start_rolling();
+        start_listing(now);
     }
 }

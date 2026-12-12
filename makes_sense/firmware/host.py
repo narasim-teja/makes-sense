@@ -18,6 +18,7 @@ JOBS = ("keyboard/keyboard.c", "keyboard/words.c", "keyboard/guard.c", "keyboard
 ENGINES = {"model": "engine/model.c", "fake": "keyboard/fake_model.c"}
 PASS, SWALLOW = 0, 1
 TEXT, SELECT_BACK, RIGHT, BACKSPACE = range(4)
+OFF, GHOST_TEXT, TAB_ONLY = range(3)  # kb_mode_t
 KEY_MS = 120  # time between two typed keys
 SETTLE_CALLS = 2000  # calls of kb_work that finish any job: a fix reads at most a few hundred symbols
 
@@ -42,12 +43,21 @@ def library(out_dir: Path, engine: str) -> ctypes.CDLL:
     lib.kb_key_char.argtypes = [ctypes.c_char, ctypes.c_uint32]
     for name in ("kb_key_backspace", "kb_key_tab", "kb_key_enter", "kb_key_enter_modified", "kb_key_other", "kb_work"):
         getattr(lib, name).argtypes = [ctypes.c_uint32]
-    for name in ("kb_open", "kb_showing", "kb_holding", "kb_words_open", "kb_words_has", "kb_guard_open"):
+    for name in (
+        "kb_open",
+        "kb_showing",
+        "kb_offering",
+        "kb_holding",
+        "kb_words_open",
+        "kb_words_has",
+        "kb_guard_open",
+    ):
         getattr(lib, name).restype = ctypes.c_bool
     for name in ("kb_has_secret", "kb_guard_holds"):
         getattr(lib, name).argtypes = [ctypes.c_char_p, ctypes.c_uint16]
         getattr(lib, name).restype = ctypes.c_bool
-    lib.kb_enable.argtypes = [ctypes.c_bool]
+    lib.kb_set_mode.argtypes = [ctypes.c_int]
+    lib.kb_mode.restype = ctypes.c_int
     lib.kb_light_top.argtypes = [ctypes.POINTER(ctypes.c_uint8), ctypes.POINTER(ctypes.c_float)]
     lib.kb_light_top.restype = ctypes.c_uint8
     lib.kb_words_has.argtypes = [ctypes.c_char_p, ctypes.c_uint8]

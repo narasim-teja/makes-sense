@@ -17,7 +17,16 @@ from makes_sense.eval.score import DEFAULT_PENALTY
 from makes_sense.layout import LETTERS, NEIGHBOURS
 from makes_sense.student.edits import EDIT_KINDS
 from makes_sense.student.packed_words import ALPHABET, LETTER_TABLES, MAX_CANDIDATES, MAX_SHARED, MAX_WORD
-from makes_sense.student.predict import FIX_AT, MIN_GAIN, SLIP_KIND_ODDS, SLIP_RATE, WHOLE_WORDS
+from makes_sense.student.predict import (
+    FIX_AT,
+    LISTED_WORDS,
+    MAX_LISTED,
+    MIN_FIX_LETTERS,
+    MIN_GAIN,
+    SLIP_KIND_ODDS,
+    SLIP_RATE,
+    WHOLE_WORDS,
+)
 from makes_sense.student.rows import MAX_ANSWER
 from makes_sense.student.symbols import BOS, COMPLETE, CONTEXT, EOS, FIX, GUARD, HOLD, MARKS, NOTHING, SYMBOLS, UNK
 
@@ -81,20 +90,24 @@ def rules_header() -> str:
         "#include <stdint.h>",
         "",
         "// Completion (predict.choose_completion): the longest offer, what a wrong one costs in keystrokes, the",
-        "// expected gain an offer must beat, and whether only a prefix that ends a word is offered.",
+        "// expected gain an offer must beat, whether only a prefix that ends a word is offered, and whether the",
+        "// word in progress is finished only as a listed word when at most KB_MAX_LISTED listed words start like it.",
         f"#define KB_MAX_ANSWER {MAX_ANSWER}",
         f"#define KB_PENALTY {_float(DEFAULT_PENALTY)}",
         f"#define KB_MIN_GAIN {_float(MIN_GAIN)}",
         f"#define KB_WHOLE_WORDS {int(WHOLE_WORDS)}",
+        f"#define KB_LISTED_WORDS {int(LISTED_WORDS)}",
+        f"#define KB_MAX_LISTED {MAX_LISTED}",
         "",
         "// Fixing (predict.choose_fix): the log-weight of keeping the typed word, of each kind of slip",
-        "// (edits.edit_kind), and the share of the posterior a fix needs.",
+        "// (edits.edit_kind), the share of the posterior a fix needs, and the shortest word a fix may write.",
         f"#define KB_KEEP_WEIGHT {_float(math.log1p(-SLIP_RATE))}",
         f"enum {{ {', '.join(f'KB_{kind}' for kind in kinds)}, KB_EDIT_KINDS }};",
         "static const float KB_SLIP_WEIGHT[KB_EDIT_KINDS] = {",
         *(f"    {_float(weight)},  // {kind}" for kind, weight in zip(EDIT_KINDS, weights, strict=True)),
         "};",
         f"#define KB_FIX_AT {_float(FIX_AT)}",
+        f"#define KB_MIN_FIX_LETTERS {MIN_FIX_LETTERS}",
         "",
         "// The packed word list (packed_words.py): its longest word, the most candidates one typed word can have,",
         "// its letters (a to z, then the apostrophe), the longest prefix a stem shares, and its letter tables.",
