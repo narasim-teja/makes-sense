@@ -1,6 +1,7 @@
 """The student's shape and alphabet, written as a model folder Halo trains from scratch (`init_from_scratch`).
 
     python -m makes_sense.student.arch --out student-arch
+    python -m makes_sense.student.arch --size S2 --out student-arch-S2   # a bigger student, for the size curve
 
 The folder holds `config.json` (a Llama model: bias-free, RMSNorm, RoPE, SwiGLU, tied embeddings) and a
 character tokenizer of 43 symbols. Five layers of width 24 give 34,560 weights in the linear layers, about
@@ -41,6 +42,27 @@ CONFIG = {
     "eos_token_id": SYMBOLS.index(EOS),
 }
 
+# The size curve: (width, layers, heads, MLP width). S0 is CONFIG, the student the keyboard runs.
+SIZES = {
+    "S0": (24, 5, 4, 64),
+    "S1": (48, 6, 4, 128),
+    "S2": (96, 6, 6, 256),
+    "S3": (144, 8, 6, 384),
+    "S4": (192, 8, 8, 512),
+}
+
+
+def config(size: str) -> dict:
+    """CONFIG with the shape of `size` from SIZES."""
+    width, layers, heads, hidden = SIZES[size]
+    return CONFIG | {
+        "hidden_size": width,
+        "num_hidden_layers": layers,
+        "num_attention_heads": heads,
+        "num_key_value_heads": heads,
+        "intermediate_size": hidden,
+    }
+
 
 def tokenizer() -> PreTrainedTokenizerFast:
     """One token per character after lower-casing; digits fold to "0"; controls are single tokens."""
@@ -69,18 +91,19 @@ def tokenizer() -> PreTrainedTokenizerFast:
     return fast
 
 
-def write(out: Path) -> None:
+def write(out: Path, size: str = "S0") -> None:
     out.mkdir(parents=True, exist_ok=True)
-    LlamaConfig(**CONFIG).save_pretrained(out)
+    LlamaConfig(**config(size)).save_pretrained(out)
     tokenizer().save_pretrained(out)
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--size", choices=tuple(SIZES), default="S0")
     args = parser.parse_args(argv)
-    write(args.out)
-    sys.stdout.write(f"student architecture and tokenizer -> {args.out}\n")
+    write(args.out, args.size)
+    sys.stdout.write(f"student {args.size} architecture and tokenizer -> {args.out}\n")
 
 
 if __name__ == "__main__":

@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import json
 import math
 
 import pytest
 
 from makes_sense.eval.items import Item
+from makes_sense.student.arch import CONFIG, SIZES, config
 from makes_sense.student.continuations import continuations
 from makes_sense.student.edits import (
     DOUBLED,
@@ -28,8 +30,17 @@ from makes_sense.student.light import (
     prefix_lighter,
     score_light,
 )
-from makes_sense.student.predict import choose_completion, choose_fix
-from makes_sense.student.rows import complete_row, continuation_row, fix_row, guard_row, lm_row
+from makes_sense.student.predict import (
+    FAR_ODDS,
+    FIX_AT,
+    MIN_GAIN,
+    SLIP_RATE,
+    WHOLE_WORDS,
+    Rules,
+    choose_completion,
+    choose_fix,
+)
+from makes_sense.student.rows import complete_row, continuation_row, fix_row, guard_row, lm_row, lm_windows
 from makes_sense.student.symbols import BOS, CONTEXT, EOS, NOTHING, SYMBOLS
 from makes_sense.tasks import COMPLETE as COMPLETE_TASK
 
@@ -128,3 +139,32 @@ def test_light_score_counts_the_rank_of_the_typed_key():
     always_e = lambda c: [1.0 if ch == "e" else 0.1 if ch == "a" else 0.0 for ch in LETTERS]  # noqa: E731
     report = score_light(always_e, [("th", "e"), ("th", "a"), ("th", "z")])
     assert report["top1"] == pytest.approx(1 / 3) and report["top3"] == pytest.approx(2 / 3)
+
+
+def test_windows_cover_the_whole_line_at_word_starts():
+    line = " ".join(f"word{i}" for i in range(40))
+    rows = lm_windows(line)
+    assert rows[0].startswith(BOS) and rows[-1].endswith(EOS) and len(rows) > 1
+    assert "".join(rows).removeprefix(BOS).removesuffix(EOS) == line
+    assert all(len(row.removeprefix(BOS).removesuffix(EOS)) <= CONTEXT - 3 for row in rows)
+    assert all(not row.startswith(" ") and row[:1] == "w" for row in rows[1:])  # each piece starts a word
+    assert lm_windows("short line") == [lm_row("short line") + EOS]
+
+
+def test_the_keyboards_size_is_the_first_of_the_curve():
+    assert config("S0") == CONFIG
+    widths = [SIZES[s][0] for s in SIZES]
+    assert widths == sorted(widths) and all(w % SIZES[s][2] == 0 for s, w in zip(SIZES, widths, strict=True))
+
+
+def test_rules_read_the_best_settings_of_a_tune_report(tmp_path):
+    report = {
+        "fix": [
+            {"slip_rate": 0.05, "far_odds": 0.1, "fix_at": 0.7},
+            {"slip_rate": 0.5, "far_odds": 1.0, "fix_at": 0.5},
+        ],
+        "complete": [{"min_gain": 0.25, "whole_words": True}, {"min_gain": 0.0, "whole_words": False}],
+    }
+    (tmp_path / "tune.json").write_text(json.dumps(report))
+    assert Rules.read(tmp_path / "tune.json") == Rules(0.05, 0.1, 0.7, 0.25, True)
+    assert Rules() == Rules(SLIP_RATE, FAR_ODDS, FIX_AT, MIN_GAIN, WHOLE_WORDS)

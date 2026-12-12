@@ -93,10 +93,9 @@ def guard_parity(lib: ctypes.CDLL, model: dict, hold_at: float, messages: Sequen
 def runnable_student(model: torch.nn.Module, tokenizer, folder: Path) -> bytes:
     """Pack `model` for the engine, and save it as the engine runs it (each weight at its packed value) to
     `folder` with `tokenizer`, for predict.Student. Changes `model`'s weights in place."""
-    packed, seen = export.pack(model)
-    with torch.no_grad():
-        for name, value in seen.items():
-            model.get_parameter(name).copy_(value)
+    parts = export.quantized(model)
+    packed = export.pack(model, parts)
+    export.apply_quantized(model, parts)
     model.save_pretrained(folder)
     tokenizer.save_pretrained(folder)
     return packed

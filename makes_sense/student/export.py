@@ -1,6 +1,7 @@
 """Pack a trained student for the firmware: every tensor as one step and signed bytes (8 bits a weight).
 
     python -m makes_sense.student.export --model <checkpoint> --out student.bin --dequantized <folder>
+    python -m makes_sense.student.export --model <checkpoint> --dequantized <folder>   # a student MKS1 cannot hold
 
 Each tensor is rounded on its own scale, with the clip (the largest value kept) chosen from CLIPS to make the
 squared rounding error smallest. `--dequantized` also writes the checkpoint with every weight replaced by its
@@ -58,38 +59,51 @@ def theta(config) -> float:
     return float(getattr(config, "rope_theta", None) or config.rope_parameters["rope_theta"])
 
 
-def pack(model) -> tuple[bytes, dict[str, torch.Tensor]]:
-    """The packed bytes, and each tensor as the firmware sees it (for a dequantized copy)."""
+def quantized(model) -> list[tuple[str, float, torch.Tensor]]:
+    """(name, step, signed bytes) for every tensor in the packed order."""
+    return [(name, *quantize(tensor.detach().float())) for name, tensor in tensors(model)]
+
+
+def pack(model, parts: list[tuple[str, float, torch.Tensor]]) -> bytes:
+    """The packed bytes of `parts`, `model`'s quantized tensors, for the firmware."""
     c = model.config
     if c.vocab_size != len(SYMBOLS) or not c.tie_word_embeddings:
         raise ValueError("the firmware runs the 43-symbol student with a tied output layer")
-    header = b"MKS1" + bytes(
-        [c.vocab_size, c.hidden_size, c.num_hidden_layers, c.num_attention_heads, c.intermediate_size, CONTEXT, 0, 0]
-    )
-    parts, seen = [header + struct.pack("<f", theta(c))], {}
-    for name, tensor in tensors(model):
-        step, numbers = quantize(tensor.detach().float())
-        parts.append(struct.pack("<f", step) + numbers.numpy().tobytes())
-        seen[name] = numbers.float() * step
-    return b"".join(parts), seen
+    sizes = [c.vocab_size, c.hidden_size, c.num_hidden_layers, c.num_attention_heads, c.intermediate_size, CONTEXT]
+    if max(sizes) > 255:
+        raise ValueError(
+            f"MKS1 holds each size in one byte, and this student has {sizes}: score it with --dequantized"
+        )
+    header = b"MKS1" + bytes([*sizes, 0, 0]) + struct.pack("<f", theta(c))
+    return header + b"".join(struct.pack("<f", step) + numbers.numpy().tobytes() for _, step, numbers in parts)
+
+
+def apply_quantized(model, parts: list[tuple[str, float, torch.Tensor]]) -> None:
+    """Set each of `model`'s weights to its 8-bit value in `parts`, as the firmware runs it."""
+    with torch.no_grad():
+        for name, step, numbers in parts:
+            model.get_parameter(name).copy_(numbers.float() * step)
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     parser.add_argument("--model", type=Path, required=True)
-    parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--dequantized", type=Path, help="also write the checkpoint as the firmware runs it")
+    parser.add_argument("--out", type=Path, help="the packed model for the firmware")
+    parser.add_argument("--dequantized", type=Path, help="the checkpoint with every weight as the firmware runs it")
     args = parser.parse_args(argv)
+    if args.out is None and args.dequantized is None:
+        parser.error("give --out, --dequantized or both")
     model = AutoModelForCausalLM.from_pretrained(args.model, dtype=torch.float32).eval()
-    packed, seen = pack(model)
-    args.out.write_bytes(packed)
+    parts = quantized(model)
+    if args.out:
+        packed = pack(model, parts)
+        args.out.write_bytes(packed)
+        sys.stdout.write(f"{len(packed):,} bytes -> {args.out}\n")
     if args.dequantized:
-        with torch.no_grad():
-            for name, value in seen.items():
-                model.get_parameter(name).copy_(value)
+        apply_quantized(model, parts)
         model.save_pretrained(args.dequantized)
         AutoTokenizer.from_pretrained(args.model).save_pretrained(args.dequantized)
-    sys.stdout.write(f"{len(packed):,} bytes -> {args.out}\n")
+        sys.stdout.write(f"8-bit weights as floats -> {args.dequantized}\n")
 
 
 if __name__ == "__main__":

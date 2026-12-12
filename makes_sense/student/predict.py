@@ -20,6 +20,7 @@ import json
 import math
 import sys
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from pathlib import Path
 from types import MappingProxyType
 
@@ -46,11 +47,36 @@ HOLD_AT = 0.5
 SLIP_RATE = 0.01
 LIKELY_SLIPS = (NEAR_KEY, SWAPPED, MISSING, DOUBLED, EXTRA_NEAR)
 FAR_ODDS = 0.03  # a far key, or an extra one touching neither letter beside it, against each likely slip's 1
-SLIP_KIND_ODDS = MappingProxyType({kind: 1.0 if kind in LIKELY_SLIPS else FAR_ODDS for kind in EDIT_KINDS})
 FIX_AT = 0.9
 MIN_GAIN = 0.0
 WHOLE_WORDS = False
 _IN_WORD = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'")
+
+
+def kind_odds(far: float) -> dict[str, float]:
+    """Each edit kind's odds: 1 for a likely slip, `far` for any other."""
+    return {kind: 1.0 if kind in LIKELY_SLIPS else far for kind in EDIT_KINDS}
+
+
+SLIP_KIND_ODDS = MappingProxyType(kind_odds(FAR_ODDS))
+
+
+@dataclass(frozen=True)
+class Rules:
+    """The --mode lm decision values; the defaults are the keyboard's, and `read` takes a student's own from
+    tune.py's report (its best fix and completion settings)."""
+
+    slip_rate: float = SLIP_RATE
+    far_odds: float = FAR_ODDS
+    fix_at: float = FIX_AT
+    min_gain: float = MIN_GAIN
+    whole_words: bool = WHOLE_WORDS
+
+    @classmethod
+    def read(cls, path: Path) -> Rules:
+        report = json.loads(path.read_text())
+        fix, complete = report["fix"][0], report["complete"][0]
+        return cls(fix["slip_rate"], fix["far_odds"], fix["fix_at"], complete["min_gain"], complete["whole_words"])
 
 
 def recase(word: str, like: str) -> str:
@@ -112,10 +138,11 @@ def choose_completion(
 
 
 class Student:
-    def __init__(self, path: Path, words: set[str]) -> None:
+    def __init__(self, path: Path, words: set[str], rules: Rules = Rules()) -> None:  # noqa: B008  (frozen)
         self.tok = AutoTokenizer.from_pretrained(path)
         self.model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.float32).eval()
         self.words = words
+        self.rules = rules
         controls = (PAD, BOS, COMPLETE, FIX, GUARD, NOTHING, HOLD, UNK)
         self.id = {s: self.tok.convert_tokens_to_ids(s) for s in (*controls, EOS)}
         # A suggestion holds only typed characters: any other symbol ends it, as end-of-text does.
@@ -203,7 +230,8 @@ class Student:
         ]
 
     def complete_lm(self, context: str) -> str | None:
-        return choose_completion(self.rollout(context))
+        r = self.rules
+        return choose_completion(self.rollout(context), min_gain=r.min_gain, whole_words=r.whole_words)
 
     def fix_candidates(self, context: str) -> tuple[list[str], list[float]] | None:
         """Without <f>: the listed words one edit away from the typed word that share its first letter, and the
@@ -225,7 +253,10 @@ class Student:
     def fix_lm(self, context: str) -> str:
         typed = last_word(context)
         found = self.fix_candidates(context)
-        return typed if found is None else choose_fix(typed, *found)
+        if found is None:
+            return typed
+        r = self.rules
+        return choose_fix(typed, *found, slip_rate=r.slip_rate, kind_odds=kind_odds(r.far_odds), sure=r.fix_at)
 
     def guard(self, message: str) -> str:
         ids = self._ids(window(message, CONTEXT - 3) + GUARD)
@@ -245,6 +276,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--words", type=Path, required=True)
     parser.add_argument("--items", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--rules", type=Path, help="tune.py's report for this student; default: the keyboard's rules")
     parser.add_argument(
         "--mode",
         choices=("jobs", "lm"),
@@ -252,7 +284,8 @@ def main(argv: list[str] | None = None) -> None:
         help="jobs: complete and fix through <c> and <f>; lm: through the language model alone",
     )
     args = parser.parse_args(argv)
-    student = Student(args.model, set(args.words.read_text().split()))
+    rules = Rules.read(args.rules) if args.rules else Rules()
+    student = Student(args.model, set(args.words.read_text().split()), rules)
     items = read_items(args.items)
     with args.out.open("w") as out:
         for item in items:

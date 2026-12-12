@@ -15,7 +15,7 @@ import pytest
 torch = pytest.importorskip("torch")
 transformers = pytest.importorskip("transformers")
 
-from makes_sense.student.export import pack  # noqa: E402
+from makes_sense.student.export import apply_quantized, pack, quantized  # noqa: E402
 from makes_sense.student.symbols import CONTEXT, SYMBOLS  # noqa: E402
 
 ENGINE = Path(__file__).parents[1] / "firmware" / "engine"
@@ -45,10 +45,9 @@ def _student():
 
 def test_engine_matches_the_dequantized_model(engine, tmp_path):
     model = _student()
-    packed, seen = pack(model)
-    with torch.no_grad():
-        for name, value in seen.items():
-            model.get_parameter(name).copy_(value)
+    parts = quantized(model)
+    packed = pack(model, parts)
+    apply_quantized(model, parts)
     (tmp_path / "model.bin").write_bytes(packed)
     ids = torch.randint(0, len(SYMBOLS), (CONTEXT,), generator=torch.Generator().manual_seed(1)).tolist()
     run = subprocess.run(
@@ -65,5 +64,14 @@ def test_engine_matches_the_dequantized_model(engine, tmp_path):
 
 
 def test_packed_size_is_about_36_kb():
-    packed, _ = pack(_student())
+    model = _student()
+    packed = pack(model, quantized(model))
     assert 35_000 < len(packed) < 37_000
+
+
+def test_a_student_too_wide_for_the_firmware_format_is_refused():
+    from makes_sense.student.arch import config  # noqa: PLC0415  (needs tokenizers, imported only here)
+
+    model = transformers.LlamaForCausalLM(transformers.LlamaConfig(**config("S2")))
+    with pytest.raises(ValueError, match="MKS1"):
+        pack(model, quantized(model))

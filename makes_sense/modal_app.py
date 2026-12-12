@@ -29,6 +29,8 @@
     modal run makes_sense/modal_app.py::teach --model <teacher> --name grpo2 --items complete-inputs.jsonl
     modal run makes_sense/modal_app.py::student_train --student LM --name grpo2 \
         --continuations continuations-grpo2.jsonl --overrides "--num_train_epochs=100"
+    modal run makes_sense/modal_app.py::student_train --student LM --name S2 --size S2 --windows --hold-out 2000 \
+        --overrides "--max_steps=12000 --learning_rate=1.5e-3"           # one point of the size curve
 
 Training runs the Halo inside Halo's 1.3.1 image, the release `base_commit` is on, with this package and its
 configs added beside it; nothing in Halo itself is changed. Serving uses Halo's vLLM image of the same release.
@@ -338,22 +340,32 @@ def teach(model: str, name: str, seed: int = 0, items: str = "inputs.jsonl") -> 
         volume.commit()
 
 
-@app.function(image=halo_image, gpu=STUDENT_GPU, volumes={ROOT: volume}, timeout=90 * 60)
+@app.function(image=halo_image, gpu=STUDENT_GPU, volumes={ROOT: volume}, timeout=4 * 3600)
 def student_train(
-    student: str, teacher_preds: str = "", overrides: str = "", name: str = "", continuations: str = ""
+    student: str,
+    teacher_preds: str = "",
+    overrides: str = "",
+    name: str = "",
+    continuations: str = "",
+    size: str = "S0",
+    windows: bool = False,
+    hold_out: int = 0,
+    inputs: str = "inputs.jsonl",
 ) -> None:
-    """Build student `student`'s rows (A: no teacher; B, C: `teacher_preds`; LM: its lines alone, plus
-    `continuations` when given), prepare them, train from scratch; files and checkpoint are named
-    `<student>-<name>`."""
+    """Build student `student`'s rows (A: no teacher; B, C: `teacher_preds` on `inputs`; LM: its lines alone, plus
+    `continuations` when given; `windows` covers each line whole, `hold_out` keeps lines out), prepare them, train a
+    `size` student (arch.SIZES) from scratch; files and checkpoint are named `<student>-<name>`."""
     folder = f"{WORK}/student"
-    arch = f"{WORK}/student-arch"
     tag = f"{student}-{name}" if name else student
+    arch = f"{WORK}/student-arch-{tag}"  # one per run: runs of one size may start together
     rows = f"{folder}/rows-{tag}.jsonl"
     prep = f"{folder}/prep-{tag}"
     preds = ["--preds", f"{folder}/{teacher_preds}"] if teacher_preds else []
     extra = ["--continuations", f"{folder}/{continuations}"] if continuations else []
+    extra += ["--windows"] if windows else []
+    extra += ["--hold-out", str(hold_out)] if hold_out else []
     try:
-        _run("python", "-m", "makes_sense.student.arch", "--out", arch)
+        _run("python", "-m", "makes_sense.student.arch", "--size", size, "--out", arch)
         _run(
             "python",
             "-m",
@@ -361,7 +373,7 @@ def student_train(
             "--student",
             student,
             "--inputs",
-            f"{folder}/inputs.jsonl",
+            f"{folder}/{inputs}",
             "--lines",
             f"{folder}/lines.jsonl",
             *preds,
@@ -401,6 +413,7 @@ def student_train(
             "scripts/training/sft.py",
             str(config),
             f"--output_dir={ROOT}/checkpoints/student-{tag}",  # Halo refuses a repeat
+            f"--model_name_or_path={arch}",  # the template names the keyboard's size
             *overrides.split(),
             cwd="/workspace",
         )

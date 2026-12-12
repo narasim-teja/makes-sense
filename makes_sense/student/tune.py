@@ -19,13 +19,12 @@ from pathlib import Path
 
 from makes_sense.eval.items import MAX_CONTEXT, Item, make_items
 from makes_sense.eval.score import score_complete, score_fix
-from makes_sense.student.edits import EDIT_KINDS
-from makes_sense.student.predict import LIKELY_SLIPS, Student, choose_completion, choose_fix
+from makes_sense.student.predict import Student, choose_completion, choose_fix, kind_odds
 from makes_sense.tasks import COMPLETE, FIX, last_word
 
 N_COMPLETE, N_FIX = 4000, 10000
 SLIP_RATE_GRID = (0.875, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01)  # 7/8 with even odds weighs no prior: the rule before
-FAR_ODDS_GRID = (1.0, 0.3, 0.1, 0.03)  # odds of a kind outside LIKELY_SLIPS against each likely one's 1
+FAR_ODDS_GRID = (1.0, 0.3, 0.1, 0.03)  # odds of an unlikely slip kind against each likely one's 1
 FIX_AT_GRID = (0.5, 0.6, 0.7, 0.8, 0.9)
 MIN_GAIN_GRID = (0.0, 0.25, 0.5, 1.0, 2.0)
 UNCLIPPED = MAX_CONTEXT - 56  # a context this short was never clipped, so it starts at its line's start
@@ -50,10 +49,6 @@ def held_out(candidates: Path, student_lines: Path) -> tuple[list[Item], list[st
         for i, row in enumerate(kept[:N_COMPLETE])
     ]
     return complete, [row["context"] + row["truth"] for row in kept[N_COMPLETE:]], len(rows) - len(kept)
-
-
-def kind_odds(far: float) -> dict[str, float]:
-    return {kind: 1.0 if kind in LIKELY_SLIPS else far for kind in EDIT_KINDS}
 
 
 def tune_fix(student: Student, items: list[Item]) -> list[dict]:

@@ -7,9 +7,13 @@
     python -m makes_sense.student.rows --student LM --lines student/lines.jsonl --out student/rows-LM.jsonl
     python -m makes_sense.student.rows --student LM --lines student/lines.jsonl \
         --continuations student/continuations-grpo2.jsonl --out student/rows-LM-grpo2.jsonl
+    python -m makes_sense.student.rows --student LM --lines student/lines.jsonl --windows --hold-out 2000 \
+        --out student/rows-LM-S2.jsonl     # every character of every line; 2,000 whole lines kept out
 
 Row shapes, each closed by its own end-of-text symbol (the rows are prepared with --append_eos false):
-  language model  <s>line, or the end of a longer line with no <s>, so a slid window is familiar
+  language model  <s>line, or the end of a longer line with no <s>, so a slid window is familiar; with --windows a
+                  longer line is cut at word starts into rows that cover all of it, the first opened by <s> and
+                  only the last closed
   continuation    context and a continuation (student/continuations.py), not closed: the line goes on
   complete        typed<c>suggestion, or typed<c><n> to stay silent
   fix             typed word <f>meant word, or typed word <f><n> to keep it
@@ -83,6 +87,22 @@ def lm_row(line: str) -> str:
     return window(line, ROOM)
 
 
+def lm_windows(line: str) -> list[str]:
+    """Rows that hold every character of `line` once: <s> and the line when it fits a row, else pieces cut where a
+    word starts, the first opened by <s> and the last closed by the end-of-text symbol."""
+    text = clean(line)
+    room = ROOM - 1  # a piece may need both <s> and the end-of-text symbol
+    pieces = []
+    while len(text) > room:
+        cut = text.rfind(" ", 0, room) + 1 or room  # after the space, so the next piece starts a word
+        pieces.append(text[:cut])
+        text = text[cut:]
+    pieces.append(text)
+    pieces[0] = BOS + pieces[0]
+    pieces[-1] += EOS
+    return pieces
+
+
 def continuation_row(text: str) -> str:
     return window(text, CONTEXT)
 
@@ -101,6 +121,10 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--lines", type=Path, required=True)
     parser.add_argument("--preds", type=Path, help="the teacher's answers on --inputs; required for B and C")
     parser.add_argument("--continuations", type=Path, help="extra unclosed rows (student/continuations.py)")
+    parser.add_argument("--windows", action="store_true", help="cover each line whole, not only its end")
+    parser.add_argument(
+        "--hold-out", type=int, default=0, help="lines kept out of training, with any input cut from them"
+    )
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
@@ -109,7 +133,14 @@ def main(argv: list[str] | None = None) -> None:
     if args.student != "LM" and args.inputs is None:
         parser.error("students A, B and C need --inputs")
 
+    lines = [json.loads(line)["line"] for line in args.lines.read_text().splitlines() if line.strip()]
+    held = set(Random(args.seed).sample(lines, args.hold_out))
+    lines = [line for line in lines if line not in held]
+    starts: dict[str, list[str]] = {}
+    for line in held:
+        starts.setdefault(line[:16], []).append(line)
     items = [] if args.student == "LM" else read_items(args.inputs)
+    items = [i for i in items if not any(line.startswith(i.context) for line in starts.get(i.context[:16], ()))]
     answers = read_preds(args.preds) if args.preds else {item.id: truth_answer(item) for item in items}
     rows = []
     for item in items:
@@ -120,8 +151,11 @@ def main(argv: list[str] | None = None) -> None:
             rows.append(fix_row(item.context, item.typed, answer))
         else:
             rows.append(guard_row(item.context, answer == HOLD_DECISION))
-    lines = [json.loads(line)["line"] for line in args.lines.read_text().splitlines() if line.strip()]
-    rows = [row + EOS for row in rows + [lm_row(line) for line in lines]]
+    rows = [row + EOS for row in rows]
+    if args.windows:
+        rows += [row for line in lines for row in lm_windows(line)]
+    else:
+        rows += [lm_row(line) + EOS for line in lines]
     if args.continuations:
         extra = [json.loads(line)["continuation"] for line in args.continuations.read_text().splitlines() if line]
         rows += [continuation_row(text) for text in extra]
@@ -129,7 +163,12 @@ def main(argv: list[str] | None = None) -> None:
     with args.out.open("w") as f:
         for row in rows:
             f.write(json.dumps({"text": row}) + "\n")
-    sys.stdout.write(f"student {args.student}: {len(rows)} rows ({len(lines)} plain lines) -> {args.out}\n")
+    if held:
+        with args.out.with_name(args.out.stem + "-held-out.jsonl").open("w") as f:
+            for line in sorted(held):
+                f.write(json.dumps({"line": line}) + "\n")
+    sys.stdout.write(f"student {args.student}: {len(rows)} rows ({len(lines)} plain lines, {len(held)} held out)")
+    sys.stdout.write(f" -> {args.out}\n")
 
 
 if __name__ == "__main__":
