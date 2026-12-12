@@ -168,10 +168,12 @@ def score(model: str, name: str, seed: int = 0, sets: str = "*") -> str:
 
 
 @app.function(image=halo_image, gpu=GPU, volumes={ROOT: volume}, secrets=secrets, timeout=90 * 60)
-def judge(model: str, name: str) -> None:
-    """The judges' command (eval/run.py) in Halo's own image: predictions go to <WORK>/preds-judge."""
+def judge(model: str, name: str, items: str = "", out: str = "preds-judge") -> None:
+    """The judges' command (eval/run.py) in Halo's own image, on the shipped eval sets or <WORK>/<items>:
+    predictions go to <WORK>/<out>."""
+    sets = ["--items", f"{WORK}/{items}"] if items else []
     try:
-        _run("python", "-m", "makes_sense.eval.run", "--model", model, "--name", name, "--out", f"{WORK}/preds-judge")
+        _run("python", "-m", "makes_sense.eval.run", "--model", model, "--name", name, *sets, "--out", f"{WORK}/{out}")
     finally:
         volume.commit()
 

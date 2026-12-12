@@ -7,13 +7,12 @@ none of it is read, so none of it reaches the training data.
 from __future__ import annotations
 
 import ast
-import re
 from collections.abc import Iterator
 from pathlib import Path
 
 import pyarrow.parquet as pq
 
-from makes_sense.data.guard import MAX_CHARS, MIN_CHARS, Message
+from makes_sense.data.guard import MAX_CHARS, MIN_CHARS, SENTENCE_END, Message
 from makes_sense.data.load import TYPED_MAX_CHARS
 from makes_sense.text import typeable_line
 
@@ -32,11 +31,10 @@ GRETEL_SECRETS = frozenset(
         "tax_id",
     }
 )
-_SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
 
-def wildchat_messages(path: Path, max_chars: int = TYPED_MAX_CHARS) -> Iterator[str]:
-    """English user turns that were neither flagged toxic nor redacted, short enough to have been typed."""
+def wildchat_messages(path: Path, max_chars: int = TYPED_MAX_CHARS, screened: bool = True) -> Iterator[str]:
+    """English user turns short enough to have been typed; `screened` leaves out those flagged toxic or redacted."""
     table = pq.ParquetFile(path)
     for group in range(table.num_row_groups):
         for row in table.read_row_group(group, columns=["conversation"]).to_pylist():
@@ -45,8 +43,7 @@ def wildchat_messages(path: Path, max_chars: int = TYPED_MAX_CHARS) -> Iterator[
                 if (
                     turn.get("role") == "user"
                     and turn.get("language") == "English"
-                    and not turn.get("toxic")
-                    and not turn.get("redacted")
+                    and not (screened and (turn.get("toxic") or turn.get("redacted")))
                     and 0 < len(text) <= max_chars
                 ):
                     yield text
@@ -79,7 +76,7 @@ def gretel_messages(path: Path) -> Iterator[Message]:
     """Sentences of Gretel's synthetic documents that hold one of their entities: held if it is a secret."""
     for row in pq.read_table(path, columns=["text", "entities"]).to_pylist():
         entities = ast.literal_eval(row["entities"]) if isinstance(row["entities"], str) else row["entities"]
-        for piece in _SENTENCE_END.split(row["text"]):
+        for piece in SENTENCE_END.split(row["text"]):
             message = _message(piece)
             if message is None:
                 continue

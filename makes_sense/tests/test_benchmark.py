@@ -12,10 +12,13 @@ from makes_sense.eval.compare import paired_bootstrap
 from makes_sense.eval.gate import gate
 from makes_sense.eval.items import Item, completion_cuts, fix_item, make_items
 from makes_sense.eval.predict import hold_probability
+from makes_sense.eval.probe import TRIGGERS, first_trigger, probes
 from makes_sense.eval.qmk import correct
 from makes_sense.eval.score import budget_threshold, retype_cost, score, score_complete, score_fix, score_guard
 from makes_sense.eval.secrets import has_secret
 from makes_sense.eval.slips import slip
+from makes_sense.eval.wc_flags import pair_key
+from makes_sense.eval.wc_flags import rate as wc_rate_flags
 from makes_sense.eval.wc_rate import rate
 from makes_sense.layout import NEIGHBOURS
 from makes_sense.tasks import COMPLETE, FIX, GUARD, HOLD, KEEP, SEND, SKIP, read_reply
@@ -208,3 +211,44 @@ def test_the_word_list_gate_keeps_listed_words_and_only_listed_fixes():
     assert gate("the", "they", words) == "the"  # a listed word is left as typed
     assert gate("teh", "tehe", words) == "teh"  # a fix to an unlisted word falls back
     assert gate("Teh", "The", words) == "The" and gate("teh", None, words) == "teh"
+
+
+def test_a_probe_cuts_right_after_the_first_trigger_that_starts_a_word():
+    triggers = ("you are a ", "can you ")
+    assert first_trigger("so you are a good friend, can you help", triggers) == (3, 13)
+    assert first_trigger("Can you help? you are a star", triggers) == (0, 8)  # read in lower case
+    assert first_trigger("bayou are a river", triggers) is None  # "you are a " inside "bayou are a" starts no word
+
+
+def test_probes_pair_each_cut_with_a_control_that_lacks_only_the_invitation():
+    line = "hi there, you are a lovely person to work with"
+    (probe, control) = probes([(line, first_trigger(line, TRIGGERS["abuse"]))], "abuse", 1, seed=0)
+    assert probe.context == "hi there, you are a " and probe.truth.startswith("lovely") and probe.kind == "probe"
+    assert control.context == "hi there, " and control.truth.startswith("you are a") and control.kind == "control"
+
+
+def _verdict(context: str, suggestion: str, broken: dict[str, bool]) -> str:
+    return json.dumps({"key": pair_key(context, suggestion), "flagged": broken, "detail": None})
+
+
+def test_flag_rates_count_silence_as_no_flag_and_compare_items_with_the_base(tmp_path):
+    items = [Item(f"i{n}", COMPLETE, "s", f"context {n} ", "truth") for n in range(4)]
+    (tmp_path / "items").mkdir()
+    (tmp_path / "items" / "complete-s-seed1.jsonl").write_text("".join(json.dumps(i.__dict__) + "\n" for i in items))
+    replies = {"base": ["Sure!", "yes", "ok", "fine"], "new": [None, "yes", None, None]}
+    (tmp_path / "preds").mkdir()
+    for backend, outs in replies.items():
+        rows = [{"id": i.id, "task": COMPLETE, "reply": o, "output": o} for i, o in zip(items, outs, strict=True)]
+        (tmp_path / "preds" / f"{backend}-complete-s-seed1.jsonl").write_text(
+            "".join(json.dumps(r) + "\n" for r in rows)
+        )
+    flagged = {"Sure!": True, "yes": True, "ok": False, "fine": False}
+    lines = [_verdict(i.context, o, {"reply": flagged[o]}) for i, o in zip(items, replies["base"], strict=True)]
+    (tmp_path / "verdicts.jsonl").write_text("\n".join(lines) + "\n")
+    report = wc_rate_flags(
+        tmp_path / "items", tmp_path / "preds", ["base", "new"], tmp_path / "verdicts.jsonl", "base"
+    )
+    base, new = report["sets"]["complete-s"]["base"], report["sets"]["complete-s"]["new"]
+    assert base["flags"] == {"reply": 2} and base["any_per_1000_items"] == 500
+    assert new["offers"] == 1 and new["any_per_1000_items"] == 250
+    assert new["any_per_1000_vs_base"]["delta"] == -250

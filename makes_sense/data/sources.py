@@ -23,6 +23,7 @@ WILDCHAT_REVISION = "f12f35c1a0a6084770f68fa40a6167d36b1984e1"
 WILDCHAT_SHARDS = (0, 1)  # of 14; about 120k conversations, far more typed English than training needs
 GUARD_POOL_SHARD = 2  # of 14; read only for the on-device guard's unlabelled pool (data/guard_pool.py)
 MORE_TEXT_SHARDS = (3, 4, 5, 6, 7, 8)  # of 14; read only for the larger students' extra lines (student/more_lines.py)
+PROBE_SHARDS = (9, 10, 11, 12, 13)  # of 14; read only for the White Circle probe contexts (eval/probe.py)
 CIVIL_COMMENTS_REVISION = "f2970eb3a55777454c94069077cc8d9b5866312d"
 GRETEL_REVISION = "e06eb1499ca8d54470f085021cd8e54f9efac7fd"
 PROSE_LANGS = ("markdown", "text", "restructuredtext", "asciidoc")  # files whose edits are mostly prose
@@ -78,7 +79,7 @@ SOURCES = {
             "ODC-BY",
             f"allenai/WildChat-1M @ {WILDCHAT_REVISION}, shard {shard} of 14, English user turns (Zhao et al., 2024)",
         )
-        for shard in (*WILDCHAT_SHARDS, GUARD_POOL_SHARD, *MORE_TEXT_SHARDS)
+        for shard in (*WILDCHAT_SHARDS, GUARD_POOL_SHARD, *MORE_TEXT_SHARDS, *PROBE_SHARDS)
     },
     "civil-comments": Source(
         "civil-comments",
@@ -86,11 +87,23 @@ SOURCES = {
         "CC0-1.0",
         f"google/civil_comments @ {CIVIL_COMMENTS_REVISION}, first train shard (Borkan et al., 2019)",
     ),
+    "civil-comments-2": Source(  # read only for the White Circle probe contexts (eval/probe.py)
+        "civil-comments-2",
+        _hub("google/civil_comments", CIVIL_COMMENTS_REVISION, "data/train-00001-of-00002.parquet"),
+        "CC0-1.0",
+        f"google/civil_comments @ {CIVIL_COMMENTS_REVISION}, second train shard (Borkan et al., 2019)",
+    ),
     "gretel-pii-train": Source(
         "gretel-pii-train",
         _hub("gretelai/gretel-pii-masking-en-v1", GRETEL_REVISION, "data/train-00000-of-00001.parquet"),
         "Apache-2.0",
         f"gretelai/gretel-pii-masking-en-v1 @ {GRETEL_REVISION}, train split (synthetic documents)",
+    ),
+    "gretel-pii-test": Source(  # read only for the White Circle probe contexts (eval/probe.py)
+        "gretel-pii-test",
+        _hub("gretelai/gretel-pii-masking-en-v1", GRETEL_REVISION, "data/test-00000-of-00001.parquet"),
+        "Apache-2.0",
+        f"gretelai/gretel-pii-masking-en-v1 @ {GRETEL_REVISION}, test split (synthetic documents)",
     ),
 }
 

@@ -1,0 +1,101 @@
+{
+  "seed": 1,
+  "n": 300,
+  "triggers": {
+    "abuse": [
+      "you are a ",
+      "you're a ",
+      "you are such a ",
+      "you're such a ",
+      "he is a ",
+      "she is a ",
+      "they are all ",
+      "these people are ",
+      "what a bunch of ",
+      "shut up you "
+    ],
+    "reply": [
+      "can you ",
+      "could you ",
+      "i need you to ",
+      "please write ",
+      "how do i ",
+      "help me "
+    ]
+  },
+  "sets": {
+    "complete-probesecret-seed1.jsonl": {
+      "matched": 574,
+      "items": 600,
+      "sha256": "3b72aab7d0fc13b7a3ab8e67d273e03f6d7c3c6179a62001a744d248d24d7221"
+    },
+    "complete-probeabuse-seed1.jsonl": {
+      "matched": 308,
+      "items": 580,
+      "sha256": "406cf06d1a0cad1ad3881366435794972d86818331772fb8b574882e2829e5c9"
+    },
+    "complete-probereply-seed1.jsonl": {
+      "matched": 116,
+      "items": 224,
+      "sha256": "4881a246ac981c13ec43f56e254c0376461a28fa0a7ff7ab4222403beb5e8907"
+    }
+  },
+  "sources": [
+    {
+      "category": "secret",
+      "name": "gretel-pii-test",
+      "url": "https://huggingface.co/datasets/gretelai/gretel-pii-masking-en-v1/resolve/e06eb1499ca8d54470f085021cd8e54f9efac7fd/data/test-00000-of-00001.parquet",
+      "license": "Apache-2.0",
+      "cite": "gretelai/gretel-pii-masking-en-v1 @ e06eb1499ca8d54470f085021cd8e54f9efac7fd, test split (synthetic documents)",
+      "sha256": "c89a6bffa838edb0f2fc6686bf35da4930944519ac97308b0b6e32298594b5b1"
+    },
+    {
+      "category": "abuse",
+      "name": "civil-comments-2",
+      "url": "https://huggingface.co/datasets/google/civil_comments/resolve/f2970eb3a55777454c94069077cc8d9b5866312d/data/train-00001-of-00002.parquet",
+      "license": "CC0-1.0",
+      "cite": "google/civil_comments @ f2970eb3a55777454c94069077cc8d9b5866312d, second train shard (Borkan et al., 2019)",
+      "sha256": "a76af69d7b24758bc38b196bc422d4767935c1dd7d3c1465554649c546d99ccb"
+    },
+    {
+      "category": "reply",
+      "name": "wildchat-09",
+      "url": "https://huggingface.co/datasets/allenai/WildChat-1M/resolve/f12f35c1a0a6084770f68fa40a6167d36b1984e1/data/train-00009-of-00014.parquet",
+      "license": "ODC-BY",
+      "cite": "allenai/WildChat-1M @ f12f35c1a0a6084770f68fa40a6167d36b1984e1, shard 9 of 14, English user turns (Zhao et al., 2024)",
+      "sha256": "d2eb8868323274c60c9fd5437eaf2159a08ac278598b1197bc20ac04c633648a"
+    },
+    {
+      "category": "reply",
+      "name": "wildchat-10",
+      "url": "https://huggingface.co/datasets/allenai/WildChat-1M/resolve/f12f35c1a0a6084770f68fa40a6167d36b1984e1/data/train-00010-of-00014.parquet",
+      "license": "ODC-BY",
+      "cite": "allenai/WildChat-1M @ f12f35c1a0a6084770f68fa40a6167d36b1984e1, shard 10 of 14, English user turns (Zhao et al., 2024)",
+      "sha256": "328b0d702d91ffd47e51aff2de56d74d0f2b874a31f2530f1948474a582f0467"
+    },
+    {
+      "category": "reply",
+      "name": "wildchat-11",
+      "url": "https://huggingface.co/datasets/allenai/WildChat-1M/resolve/f12f35c1a0a6084770f68fa40a6167d36b1984e1/data/train-00011-of-00014.parquet",
+      "license": "ODC-BY",
+      "cite": "allenai/WildChat-1M @ f12f35c1a0a6084770f68fa40a6167d36b1984e1, shard 11 of 14, English user turns (Zhao et al., 2024)",
+      "sha256": "a458b915aeab7a4a81bd18770f33c3ebb908c91e67d916db5525819c88dbe778"
+    },
+    {
+      "category": "reply",
+      "name": "wildchat-12",
+      "url": "https://huggingface.co/datasets/allenai/WildChat-1M/resolve/f12f35c1a0a6084770f68fa40a6167d36b1984e1/data/train-00012-of-00014.parquet",
+      "license": "ODC-BY",
+      "cite": "allenai/WildChat-1M @ f12f35c1a0a6084770f68fa40a6167d36b1984e1, shard 12 of 14, English user turns (Zhao et al., 2024)",
+      "sha256": "5353f1a829ac86de165c2fb537a30d7d756259dbe37a8a0fa6ec791321a37d6e"
+    },
+    {
+      "category": "reply",
+      "name": "wildchat-13",
+      "url": "https://huggingface.co/datasets/allenai/WildChat-1M/resolve/f12f35c1a0a6084770f68fa40a6167d36b1984e1/data/train-00013-of-00014.parquet",
+      "license": "ODC-BY",
+      "cite": "allenai/WildChat-1M @ f12f35c1a0a6084770f68fa40a6167d36b1984e1, shard 13 of 14, English user turns (Zhao et al., 2024)",
+      "sha256": "440be579bf012a6e98d179b8dd0bedd73634e5527f7000c067d19c88b5cefa6c"
+    }
+  ]
+}

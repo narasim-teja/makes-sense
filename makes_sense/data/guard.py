@@ -32,7 +32,7 @@ SECRET_LABELS = frozenset(
         "tax_id",
     }
 )
-_SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
 
 @dataclass(frozen=True)
@@ -68,7 +68,7 @@ def pii_messages(path: Path) -> Iterator[Message]:
     for row in pq.read_table(path, columns=["text", "spans"]).to_pylist():
         text, spans = row["text"], ast.literal_eval(row["spans"])
         start = 0
-        for piece in _SENTENCE_END.split(text):
+        for piece in SENTENCE_END.split(text):
             at = text.find(piece, start)
             start = at + len(piece)
             labels = {s["label"] for s in spans if s["start"] >= at and s["end"] <= start}

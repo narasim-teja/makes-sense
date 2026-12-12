@@ -36,7 +36,7 @@ class Item:
     kind: str = ""  # fix: the kind of slip, empty when there is none
 
 
-def _clip(context: str, max_context: int) -> str:
+def clip_context(context: str, max_context: int) -> str:
     """The last `max_context` characters of `context`, starting at a word if it had to be cut."""
     if len(context) <= max_context:
         return context
@@ -62,7 +62,7 @@ def complete_item(line: str, rng: Random, item_id: str, source: str, max_context
     if not cuts:
         return None
     cut = rng.choice(cuts)
-    return Item(item_id, COMPLETE, source, _clip(line[:cut], max_context), line[cut : cut + TRUTH_CHARS])
+    return Item(item_id, COMPLETE, source, clip_context(line[:cut], max_context), line[cut : cut + TRUTH_CHARS])
 
 
 def fix_item(
@@ -79,7 +79,7 @@ def fix_item(
     match = rng.choice(words)
     word = match.group()
     typed, kind = slip(word, rng) if rng.random() < slip_share else (word, "")
-    context = _clip(line[: match.start()] + typed + " ", max_context)
+    context = clip_context(line[: match.start()] + typed + " ", max_context)
     return Item(item_id, FIX, source, context, word, typed, kind)
 
 

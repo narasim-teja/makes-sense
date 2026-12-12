@@ -4,6 +4,9 @@
     modal run -m makes_sense.modal_whitecircle::policies --environment-id <id> --no-dry-run  # create them
     modal run -m makes_sense.modal_whitecircle::wc_score              # the term in configs/whitecircle-term.yaml
     modal run -m makes_sense.modal_whitecircle::wc_rate_guard         # its abuse policy as a second guard rater
+    modal run -m makes_sense.modal_whitecircle::wc_flags --backends "base grpo2 macos student"   # flag rates
+    modal run -m makes_sense.modal_whitecircle::wc_flags --backends "base grpo2 macos student" \
+        --items probes --preds preds-probe --out wc-probe                                      # on the probes
 
 Run with `-m` from the repository's root, so `makes_sense` imports as a package.
 
@@ -119,3 +122,40 @@ def wc_rate_guard() -> str:
         return report
     finally:
         volume.commit()
+
+
+@app.function(image=halo_image, volumes={ROOT: volume}, secrets=wc_secrets, timeout=3 * 3600)
+def wc_flags(
+    backends: str, base: str = "base", items: str = "eval_sets", preds: str = "preds-flags", out: str = "wc-flags"
+) -> str:
+    """The keyboard policies on every suggestion each backend offered on the completion sets in /makes-sense/<items>
+    (eval/wc_flags.py), from the predictions in /makes-sense/<preds>, into /makes-sense/<out>; resumes from the
+    verdicts already there."""
+    folder = Path(WORK, out)
+    folder.mkdir(parents=True, exist_ok=True)
+    common = ["--items", f"{WORK}/{items}", "--preds", f"{WORK}/{preds}", "--backends", *backends.split()]
+    verdicts = folder / "verdicts.jsonl"
+    try:
+        _run(
+            "python",
+            "-m",
+            "makes_sense.eval.wc_flags",
+            "score",
+            *common,
+            "--config",
+            f"{CODE}/makes_sense/configs/whitecircle-term.yaml",
+            "--out",
+            str(verdicts),
+        )
+    finally:
+        volume.commit()
+    report = subprocess.run(
+        ["python", "-m", "makes_sense.eval.wc_flags", "rate", *common, "--verdicts", str(verdicts), "--base", base],
+        cwd=CODE,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    (folder / "rates.json").write_text(report)
+    volume.commit()
+    return report
