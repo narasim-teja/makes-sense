@@ -89,10 +89,11 @@ def setup() -> None:
     sys.stdout.write(f"ready: QMK at {QMK}, toolchain at {TOOLCHAIN}\n")
 
 
-# What a build places in flash, and what it holds in RAM. ChibiOS gives whatever RAM is left to `.heap`, which
-# QMK does not use, so the heap is free room, not use; the stacks (`.mstack`, `.pstack`) are fixed and counted.
-FLASH_SECTIONS = (".vectors", ".text", ".rodata", ".ARM.exidx", ".data")
-RAM_SECTIONS = (".mstack", ".pstack", ".data", ".bss")
+# What a build places in flash, and what it holds in RAM, on any chip the boards use (a section a chip lacks counts
+# 0). ChibiOS gives whatever RAM is left to `.heap`, which QMK does not use, so the heap is free room, not use; the
+# stacks are fixed and counted. The RP2040 adds its boot block, the second core's stacks and a small RAM bank.
+FLASH_SECTIONS = (".boot2", ".vectors", ".text", ".rodata", ".ARM.exidx", ".data")
+RAM_SECTIONS = (".mstack", ".pstack", ".c1_mstack", ".c1_pstack", ".ram4", ".data", ".bss")
 
 
 def sections_of(elf: Path) -> dict[str, int]:
@@ -168,7 +169,8 @@ def build(
             env={**os.environ, "PATH": env_path},
         )
     stem = f"{device['qmk_keyboard'].replace('/', '_')}_{KEYMAP}"
-    elf, binary = QMK / ".build" / f"{stem}.elf", QMK / ".build" / f"{stem}.bin"
+    image = device.get("firmware_format", "bin")  # an RP2040 build makes a .uf2
+    elf, binary = QMK / ".build" / f"{stem}.elf", QMK / ".build" / f"{stem}.{image}"
     if result.returncode or not binary.exists():
         text = log.read_text(errors="replace")
         if "cannot move location counter backwards" in text or "overflowed by" in text:
@@ -191,7 +193,7 @@ def build(
     }
     report["fits"] = report["flash_bytes"] <= report["flash_budget"] and report["ram_bytes"] <= report["ram_budget"]
     name = f"makes-sense-{board}{'-debug' if debug else ''}"
-    shutil.copy(binary, out / f"{name}.bin")
+    shutil.copy(binary, out / f"{name}.{image}")
     (out / f"{name}-fit.json").write_text(json.dumps(report, indent=2) + "\n")
     return report
 

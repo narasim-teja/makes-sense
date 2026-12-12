@@ -14,6 +14,16 @@ from pathlib import Path
 
 HALO_IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.1"  # the release base_commit is on
 STUDENT_CONFIG = Path(__file__).resolve().parent.parent / "configs" / "student-scratch.yaml"
+# Steps and peak learning rate per size (student/arch.SIZES), as the size curve trained them: batch 512, 500 warm-up
+# steps, each line covered whole (--windows), 2,000 lines held out for tuning the rules.
+RECIPES = {
+    "S0": (24_000, 3e-3),
+    "S1": (24_000, 2e-3),
+    "S2": (12_000, 1.5e-3),
+    "S3": (12_000, 1e-3),
+    "S4": (12_000, 1e-3),
+}
+WARMUP_STEPS, HOLD_OUT = 500, 2000
 _DATASET = re.compile(r"^dataset: \S+", re.MULTILINE)
 
 

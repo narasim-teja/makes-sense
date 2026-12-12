@@ -22,6 +22,7 @@ from makes_sense.student.symbols import CONTEXT, SYMBOLS
 BOARDS = Path(__file__).parent / "boards"
 MEAN_SEEN = CONTEXT // 2  # symbols a step attends to, on average, while a line fills the window
 LINEARS = 7  # q, k, v, o, gate, up, down: model.c's tables per layer, with two norms
+UNTIMED = "time per step unknown"
 
 
 def packed_bytes(width: int, layers: int, hidden: int) -> int:
@@ -80,7 +81,7 @@ def judge(device: dict, fit: dict) -> list[Verdict]:
             (scale * device[k] for k in ("ms_per_step", "fix_ms", "suggest_ms")) if timed else (None,) * 3
         )
         if not timed:
-            misses.append("time per step unknown")
+            misses.append(UNTIMED)
         else:
             if fix > device["fix_budget_ms"]:
                 misses.append(f"fix ~{fix:,.0f} ms > {device['fix_budget_ms']} ms")
@@ -98,11 +99,13 @@ def main(argv: list[str] | None = None) -> None:
     device = tomllib.loads((BOARDS / args.board / "device.toml").read_text())
     verdicts = judge(device, json.loads(args.fit.read_text()))
     fitting = [v.size for v in verdicts if not v.misses]
+    by_memory = [v.size for v in verdicts if all(miss == UNTIMED for miss in v.misses)]
     report = {
         "board": device["name"],
         "time_per_step": device.get("ms_per_step_source", "unknown"),
         "sizes": [asdict(v) for v in verdicts],
         "largest": fitting[-1] if fitting else None,
+        "largest_by_memory": by_memory[-1] if by_memory else None,  # for a board nobody has timed; not a pick
     }
     sys.stdout.write(json.dumps(report, indent=2) + "\n")
     if not fitting:

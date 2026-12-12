@@ -1,0 +1,13 @@
+# A second board, for fit-checking only: an RP2040 keyboard nobody has flashed or timed this firmware on.
+# Without the timing fields, sizing.py reports every student as untimed and recommends none.
+
+name = "1upkeyboards pi60 RGB (RP2040), fit check only"
+qmk_keyboard = "1upkeyboards/pi60_rgb"
+chip = "RP2040 (two Cortex-M0+ at 133 MHz, no FPU; the engine's float math runs in software)"
+firmware_format = "uf2"        # what QMK builds for an RP2040
+flash_bytes = 2097152          # the link script's default; QMK's board files do not state this board's chip
+usable_flash_bytes = 2088960   # less the 8 KB QMK's wear levelling keeps for settings
+ram_bytes = 270336             # 256 KB of striped SRAM and the two 4 KB banks the core stacks use
+words = 15000
+fix_budget_ms = 400            # how long a fix may take after the space, at most
+suggest_budget_ms = 400        # how long a suggestion may take after the pause, at most
