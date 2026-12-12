@@ -2,14 +2,16 @@
 
     python -m makes_sense.firmware.build setup                                  # once: QMK and ARM's compiler
     python -m makes_sense.firmware.build build --board keychron_v1_ansi_encoder --model student.bin \
-        --words words.txt --guard guard.bin
+        --words words.txt --guard guard.bin [--debug] [--word-count N]
 
 `setup` fetches QMK at QMK_COMMIT (with only the submodules that commit names) and ARM's GNU toolchain into this
 folder; neither is part of the repository. `build` writes the packed model, the board's share of the word list
 (device.toml's `words`, most frequent first) and the packed guard as C; puts the board's keymap and the keyboard's
 sources in a QMK keymap folder; builds it; and holds the result to the board's device.toml: the firmware's flash
 (code, constants and initial data) must fit the usable flash, and its RAM (data, zeroed memory and the fixed
-stacks) must fit the chip's RAM. It never flashes a keyboard.
+stacks) must fit the chip's RAM. `--debug` adds QMK's console, on which the keyboard prints each decision it makes
+(`qmk console` reads it), to any board; `--word-count` lets such a build give up words for it. It never flashes a
+keyboard.
 """
 
 from __future__ import annotations
@@ -114,7 +116,9 @@ def c_array(name: str, packed: bytes, origin: str) -> str:
     )
 
 
-def build(board: str, model: Path, words: Path, guard: Path) -> dict:
+def build(
+    board: str, model: Path, words: Path, guard: Path, debug: bool = False, word_count: int | None = None
+) -> dict:
     device = tomllib.loads((HERE / "boards" / board / "device.toml").read_text())
     if not (QMK.exists() and TOOLCHAIN.exists()):
         raise SystemExit("run `python -m makes_sense.firmware.build setup` first")
@@ -127,7 +131,9 @@ def build(board: str, model: Path, words: Path, guard: Path) -> dict:
         shutil.copy(path, keymap)
     for source in SOURCES:
         shutil.copy(HERE / source, keymap)
-    word_count = device["words"]
+    word_count = device["words"] if word_count is None else word_count
+    if word_count < 1:
+        raise SystemExit(f"--word-count must be at least 1, not {word_count}")
     listed = words.read_text().split()[:word_count]
     if len(listed) < word_count:
         raise SystemExit(f"{words} holds {len(listed)} words; {board} takes {word_count}")
@@ -144,7 +150,7 @@ def build(board: str, model: Path, words: Path, guard: Path) -> dict:
     log = out / "build.log"
     with log.open("w") as f:
         result = subprocess.run(
-            ["make", target, "SKIP_GIT=yes"],
+            ["make", target, "SKIP_GIT=yes", *(["CONSOLE_ENABLE=yes"] if debug else [])],
             cwd=QMK,
             stdout=f,
             stderr=subprocess.STDOUT,
@@ -159,6 +165,7 @@ def build(board: str, model: Path, words: Path, guard: Path) -> dict:
     ram = sum(sections.get(name, 0) for name in RAM_SECTIONS)
     report = {
         "board": board,
+        "debug": debug,
         "model_bytes": len(packed["ms_model_data"][0]),
         "words": word_count,
         "words_bytes": len(packed["ms_words_data"][0]),
@@ -169,8 +176,9 @@ def build(board: str, model: Path, words: Path, guard: Path) -> dict:
         "ram_budget": device["ram_bytes"],
     }
     report["fits"] = report["flash_bytes"] <= report["flash_budget"] and report["ram_bytes"] <= report["ram_budget"]
-    shutil.copy(binary, out / f"makes-sense-{board}.bin")
-    (out / "fit.json").write_text(json.dumps(report, indent=2) + "\n")
+    name = f"makes-sense-{board}{'-debug' if debug else ''}"
+    shutil.copy(binary, out / f"{name}.bin")
+    (out / f"{name}-fit.json").write_text(json.dumps(report, indent=2) + "\n")
     return report
 
 
@@ -183,14 +191,16 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--model", type=Path, required=True, help="the packed student (student/export.py)")
     b.add_argument("--words", type=Path, required=True, help="words.txt, most frequent first (student/wordlist.py)")
     b.add_argument("--guard", type=Path, required=True, help="the packed guard (student/hashed_guard.py pack)")
+    b.add_argument("--debug", action="store_true", help="add QMK's console and print each decision on it")
+    b.add_argument("--word-count", type=int, help="words to pack in place of the board's own count (device.toml)")
     args = parser.parse_args(argv)
     if args.command == "setup":
         setup()
         return
-    report = build(args.board, args.model, args.words, args.guard)
+    report = build(args.board, args.model, args.words, args.guard, args.debug, args.word_count)
     sys.stdout.write(json.dumps(report, indent=2) + "\n")
     if not report["fits"]:
-        raise SystemExit(f"{args.board}: the firmware does not fit its device (see fit.json)")
+        raise SystemExit(f"{args.board}: the firmware does not fit its device (see the build's -fit.json)")
 
 
 if __name__ == "__main__":

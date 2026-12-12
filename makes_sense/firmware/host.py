@@ -40,13 +40,16 @@ def library(out_dir: Path, engine: str) -> ctypes.CDLL:
     lib.kb_open.argtypes = [ctypes.c_char_p] * 3
     lib.kb_output.argtypes = [ctypes.POINTER(Out)]
     lib.kb_key_char.argtypes = [ctypes.c_char, ctypes.c_uint32]
-    for name in ("kb_key_backspace", "kb_key_tab", "kb_key_enter", "kb_key_other", "kb_work"):
+    for name in ("kb_key_backspace", "kb_key_tab", "kb_key_enter", "kb_key_enter_modified", "kb_key_other", "kb_work"):
         getattr(lib, name).argtypes = [ctypes.c_uint32]
     for name in ("kb_open", "kb_showing", "kb_holding", "kb_words_open", "kb_words_has", "kb_guard_open"):
         getattr(lib, name).restype = ctypes.c_bool
     for name in ("kb_has_secret", "kb_guard_holds"):
         getattr(lib, name).argtypes = [ctypes.c_char_p, ctypes.c_uint16]
         getattr(lib, name).restype = ctypes.c_bool
+    lib.kb_enable.argtypes = [ctypes.c_bool]
+    lib.kb_light_top.argtypes = [ctypes.POINTER(ctypes.c_uint8), ctypes.POINTER(ctypes.c_float)]
+    lib.kb_light_top.restype = ctypes.c_uint8
     lib.kb_words_has.argtypes = [ctypes.c_char_p, ctypes.c_uint8]
     lib.kb_guard_score.argtypes = [ctypes.c_char_p, ctypes.c_uint16]
     lib.kb_guard_score.restype = ctypes.c_float

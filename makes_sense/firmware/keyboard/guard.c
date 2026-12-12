@@ -72,6 +72,10 @@ float kb_guard_score(const char *text, uint16_t length) {
     return 1 / (1 + expf(-logit));
 }
 
+bool kb_guard_abusive(float score) {
+    return score >= hold_at;
+}
+
 bool kb_guard_holds(const char *text, uint16_t length) {
-    return kb_has_secret(text, length) || kb_guard_score(text, length) >= hold_at;
+    return kb_has_secret(text, length) || kb_guard_abusive(kb_guard_score(text, length));
 }

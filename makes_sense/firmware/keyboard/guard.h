@@ -15,5 +15,8 @@ void kb_guard_features(const char *text, uint16_t length, kb_feature_visit_t vis
 // The classifier's hold probability for `text` (hashed_guard.hold_score).
 float kb_guard_score(const char *text, uint16_t length);
 
+// Whether a score from kb_guard_score reaches the packed threshold.
+bool kb_guard_abusive(float score);
+
 // Whether to hold `text` at Enter: the scanner finds a secret in it, or the score reaches the packed threshold.
 bool kb_guard_holds(const char *text, uint16_t length);

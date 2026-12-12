@@ -71,16 +71,47 @@ def test_no_suggestion_when_the_model_is_unsure_or_a_sentence_starts(desk):
     assert desk.text.endswith("Done. ")
 
 
-def test_a_cursor_key_makes_the_text_unknown_until_enter(desk, lib):
+def test_after_a_cursor_key_the_keyboard_waits_for_a_space_and_reads_on_from_there(desk, lib):
     desk.type("say ")
     desk.key("other")
     desk.type("hel")
     desk.settle()
-    assert desk.text == "say hel" and not lib.kb_showing()
-    desk.key("enter")
+    assert desk.text == "say hel" and not lib.kb_showing()  # the cursor may sit inside a word it never saw
+    desk.type(" say hel")
+    desk.settle()
+    assert desk.text == "say hel say hello" and lib.kb_showing()
+
+
+def test_after_a_cursor_key_a_word_is_fixed_once_the_model_has_read_a_word_before_it(desk):
+    desk.key("other")
+    desk.type("teh teh teh ")
+    # The first may end a word the keyboard never saw; the second starts the model's window, with nothing before
+    # it to score it by (a window that is not the start of the text never predicts its first word).
+    assert desk.text == "teh teh the "
+
+
+def test_a_double_space_after_a_cursor_key_does_not_start_the_window_on_a_space(desk):
+    desk.key("other")
+    desk.type("a  teh ")
+    assert desk.text == "a  teh "
+
+
+def test_backspace_past_the_start_of_a_moved_line_makes_it_unknown_again(desk, lib):
+    desk.key("other")
+    desk.type("x hel")
+    for _ in range(4):
+        desk.key("backspace")
     desk.type("hel")
     desk.settle()
-    assert desk.text.endswith("hello")
+    assert not lib.kb_showing()
+
+
+def test_the_keyboard_typing_enter_itself_starts_a_known_line(desk, lib):
+    desk.key("other")
+    lib.kb_new_line()
+    desk.type("hel")
+    desk.settle()
+    assert desk.text == "hello" and lib.kb_showing()
 
 
 def test_enter_holds_a_secret_once_and_a_second_enter_sends_it(desk, lib):
@@ -91,11 +122,93 @@ def test_enter_holds_a_secret_once_and_a_second_enter_sends_it(desk, lib):
     assert desk.key("enter") == PASS
 
 
+def test_enter_holds_a_secret_on_a_line_the_keyboard_did_not_see_start(desk):
+    desk.key("other")
+    desk.type("my pin is 4821")
+    assert desk.key("enter") == SWALLOW
+
+
+def test_a_secret_typed_before_a_cursor_key_still_holds_enter_until_it_is_sent(desk):
+    desk.type("my pin is 4821")
+    desk.key("other")
+    desk.type(" see you")
+    assert desk.key("enter") == SWALLOW
+    assert desk.key("enter") == PASS
+    desk.type("see you soon")
+    assert desk.key("enter") == PASS
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [("", "pin 4821"), ("", "4111 1111 1111 1111"), ("my pin is ", "4821")],
+    ids=["name-then-value-after-a-move", "card-after-a-move", "split-by-a-move"],
+)
+def test_enter_holds_a_secret_that_a_cursor_key_or_the_space_after_it_splits(desk, before, after):
+    desk.type(before)
+    desk.key("other")
+    desk.type(after)
+    assert desk.key("enter") == SWALLOW
+
+
+def test_backspace_after_a_cursor_key_cannot_take_back_what_was_typed_before_it(desk):
+    desk.type("my pin is 4821")
+    desk.key("other")
+    for _ in range(14):
+        desk.key("backspace")
+    desk.type("hello")
+    assert desk.key("enter") == SWALLOW  # the guard cannot tell what those deleted, so it keeps the secret
+
+
+def test_backspace_takes_back_a_secret_typed_since_the_last_cursor_key(desk):
+    desk.key("other")
+    desk.type("my pin is 4821")
+    for _ in range(4):
+        desk.key("backspace")
+    assert desk.key("enter") == PASS
+
+
+def test_the_keyboard_typing_enter_itself_starts_a_new_message(desk, lib):
+    desk.type("my pin is 4821")
+    lib.kb_new_line()
+    assert desk.key("enter") == PASS
+
+
+def test_a_secret_in_the_half_of_a_long_message_it_lets_go_still_holds_enter(desk):
+    desk.type("my pin is 4821 " + "word " * 110, settle=False)
+    assert desk.key("enter") == SWALLOW
+
+
+def test_a_modified_enter_is_guarded_but_does_not_start_a_new_line_or_message(desk, lib):
+    desk.type("my pin is 4821")
+    assert desk.key("enter_modified") == SWALLOW
+    assert desk.key("enter_modified") == PASS  # sent anyway, or not sent at all: the keyboard cannot tell
+    desk.type("hel")
+    desk.settle()
+    assert desk.text.endswith("4821hel") and not lib.kb_showing()  # the line is unknown until the next space
+    assert desk.key("enter") == SWALLOW  # the message may still be on screen
+
+
+def test_turning_the_keyboard_off_forgets_a_secret(desk, lib):
+    desk.type("my pin is 4821")
+    lib.kb_enable(False)
+    lib.kb_enable(True)
+    assert desk.key("enter") == PASS
+
+
 def test_enter_holds_what_the_classifier_scores_high(lib, packed):
     hostile = dict(QUIET_GUARD, bias=5.0)
     desk = Desk(lib, packed[0], packed[1], pack_guard(hostile, 0.9))
     desk.type("see you soon")
     assert desk.key("enter") == SWALLOW and lib.kb_holding()
+
+
+def test_the_classifier_reads_the_whole_message_across_a_cursor_key(lib, packed):
+    hostile = dict(QUIET_GUARD, bias=5.0)
+    desk = Desk(lib, packed[0], packed[1], pack_guard(hostile, 0.9))
+    desk.type("see")
+    desk.key("other")
+    desk.type("you soon")
+    assert desk.key("enter") == SWALLOW
 
 
 def test_enter_removes_a_shown_suggestion_first(desk):
@@ -163,3 +276,12 @@ def test_after_a_fix_the_keyboard_reads_the_fixed_word(desk, lib):
     letters = (ctypes.c_float * 26)()
     lib.kb_light(letters)
     assert letters[ord("e") - ord("a")] < 0.01  # the scripted model expects a space after "the", an "e" after "teh"
+
+
+def test_the_backlight_names_the_likeliest_letters_first(desk, lib):
+    letter, chance = (ctypes.c_uint8 * 3)(), (ctypes.c_float * 3)()
+    assert lib.kb_light_top(letter, chance) == 0  # nothing read yet
+    desk.type("say t")
+    desk.settle()
+    assert lib.kb_light_top(letter, chance) == 3
+    assert chr(ord("a") + letter[0]) == "h" and chance[0] > 0.8 > chance[1] >= chance[2]

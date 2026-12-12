@@ -5,6 +5,9 @@
 
 #include "keyboard.h"
 #include "model.h"
+#ifdef CONSOLE_ENABLE
+#    include "print.h"
+#endif
 
 // Written by makes_sense/firmware/build.py: the packed student, word list and guard, read in place from flash.
 extern const uint8_t ms_model_data[], ms_words_data[], ms_guard_data[];
@@ -12,12 +15,20 @@ extern const uint8_t ms_model_data[], ms_words_data[], ms_guard_data[];
 // A key the computer starts repeating after it has been down this long (macOS waits about 375 ms) puts text on
 // screen the keyboard never sees, so the line is forgotten.
 #define HELD_MS 300
+#define TOGGLE_FLASH_MS 600  // how long the letters and Space show green (on) or red (off) after Fn + Space
 
 static bool ready;
-static uint8_t letter_led[26], tab_led = NO_LED, enter_led = NO_LED;
+static uint8_t letter_led[26], tab_led = NO_LED, enter_led = NO_LED, space_led = NO_LED;
 static uint16_t last_key;
-static uint32_t last_press;
-static bool last_down;
+static uint32_t last_press, toggled_at;
+static bool last_down, toggled;
+
+#ifdef CONSOLE_ENABLE
+// The keyboard's decisions on QMK's debug console (`qmk console` on the computer).
+void kb_trace(const char *event, const char *detail, int32_t a, int32_t b) {
+    uprintf("ms %-12s \"%s\" %ld %ld\n", event, detail, (long)a, (long)b);  // quoted: a suggestion may end in a space
+}
+#endif
 
 static char typed_char(uint16_t keycode, bool shift) {
     switch (keycode) {
@@ -78,6 +89,7 @@ void ms_qmk_init(void) {
             if (keycode >= KC_A && keycode <= KC_Z) letter_led[keycode - KC_A] = led;
             if (keycode == KC_TAB) tab_led = led;
             if (keycode == KC_ENT) enter_led = led;
+            if (keycode == KC_SPC) space_led = led;
         }
     }
 }
@@ -86,6 +98,7 @@ void ms_qmk_init(void) {
 static void type_stats(void) {
     float next[MS_SYMBOLS];
     kb_key_other(timer_read32());  // the text on screen is about to change
+    drain();                       // a suggestion it removes goes before the report, not after
     ms_truncate(0);
     uint32_t start = timer_read32();
     for (uint8_t i = 0; i < 64; i++) ms_step(17 + i % 26, next);
@@ -94,6 +107,7 @@ static void type_stats(void) {
     send_string("makes-sense: 64 model steps in ");
     send_string(get_u16_str((uint16_t)took, '0'));
     send_string(" ms\n");
+    kb_new_line();
 }
 
 static bool repeated(void) {
@@ -114,6 +128,7 @@ bool ms_qmk_key(uint16_t keycode, keyrecord_t *record) {
     last_key = keycode, last_press = now, last_down = true;
     if (keycode == MS_TOGG) {
         if (ready) kb_enable(!kb_enabled());
+        toggled = true, toggled_at = now;
         return false;
     }
     if (keycode == MS_STAT) {
@@ -124,14 +139,14 @@ bool ms_qmk_key(uint16_t keycode, keyrecord_t *record) {
     if (keycode == KC_LSFT || keycode == KC_RSFT || IS_QK_MOMENTARY(keycode)) return true;  // part of typing
     kb_verdict_t verdict;
     uint8_t mods = get_mods();
-    if ((mods & ~MOD_MASK_SHIFT) || host_keyboard_led_state().caps_lock) {
+    if (keycode == KC_ENT) {
+        verdict = mods & ~MOD_MASK_SHIFT ? kb_key_enter_modified(now) : kb_key_enter(now);
+    } else if ((mods & ~MOD_MASK_SHIFT) || host_keyboard_led_state().caps_lock) {
         verdict = kb_key_other(now);  // a shortcut, or text the keyboard cannot follow
     } else if (keycode == KC_BSPC) {
         verdict = kb_key_backspace(now);
     } else if (keycode == KC_TAB) {
         verdict = kb_key_tab(now);
-    } else if (keycode == KC_ENT) {
-        verdict = kb_key_enter(now);
     } else {
         char c = typed_char(keycode, mods & MOD_MASK_SHIFT);
         verdict = c ? kb_key_char(c, now) : kb_key_other(now);
@@ -146,15 +161,29 @@ void ms_qmk_work(void) {
     drain();
 }
 
+static void set_led(uint8_t led, uint8_t led_min, uint8_t led_max, uint8_t r, uint8_t g, uint8_t b) {
+    if (led != NO_LED && led >= led_min && led < led_max) rgb_matrix_set_color(led, r, g, b);
+}
+
 void ms_qmk_light(uint8_t led_min, uint8_t led_max) {
+    if (toggled && timer_elapsed32(toggled_at) < TOGGLE_FLASH_MS) {
+        bool on = ready && kb_enabled();
+        for (uint8_t i = 0; i < 26; i++) set_led(letter_led[i], led_min, led_max, on ? 0 : 255, on ? 255 : 0, 0);
+        set_led(space_led, led_min, led_max, on ? 0 : 255, on ? 255 : 0, 0);
+        return;
+    }
+    toggled = false;
     if (!ready || !kb_enabled()) return;
-    float p[26];
-    kb_light(p);
-    for (uint8_t i = 0; i < 26; i++) {
-        uint8_t led = letter_led[i];
-        if (led == NO_LED || led < led_min || led >= led_max || p[i] <= 0) continue;
-        uint8_t v = (uint8_t)(255 * sqrtf(p[i]));  // the square root keeps the second and third choices visible
-        rgb_matrix_set_color(led, v, v, v);
+    // The likeliest letters, brightest first, with every other letter dark so they stand out.
+    uint8_t top[3];
+    float chance[3];
+    uint8_t n = kb_light_top(top, chance);
+    if (n) {
+        for (uint8_t i = 0; i < 26; i++) set_led(letter_led[i], led_min, led_max, 0, 0, 0);
+        for (uint8_t r = 0; r < n; r++) {
+            uint8_t v = (uint8_t)(48 + 207 * sqrtf(chance[r]));  // a floor keeps an unlikely third choice visible
+            set_led(letter_led[top[r]], led_min, led_max, v, v, v);
+        }
     }
     if (kb_showing() && tab_led >= led_min && tab_led < led_max) rgb_matrix_set_color(tab_led, 0, 200, 255);
     if (kb_holding() && enter_led >= led_min && enter_led < led_max) rgb_matrix_set_color(enter_led, 255, 0, 0);

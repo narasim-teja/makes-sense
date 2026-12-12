@@ -5,6 +5,7 @@
 
 #include "guard.h"
 #include "model.h"
+#include "secrets.h"
 #include "symbols.h"
 #include "words.h"
 
@@ -18,12 +19,22 @@
 #define SCAN_BLOCKS 2   // blocks of the word list read per call of kb_work while looking for candidates
 #define OPTIONS (KB_MAX_CANDIDATES + 1)  // the typed word, then its candidates
 
-// What is typed on the current line since Enter: `line` as typed (the guard reads it), `text` without '<' and
-// '>' (the model reads it, as rows.window drops them). `known` is false once a cursor key or a shortcut has made
-// the text unknown, until the next Enter; `cut` is true once the line has outgrown LINE and lost its start.
+// What the model reads: the line typed since Enter, `line` as typed and `text` without '<' and '>' (as rows.window
+// drops them). After a cursor key or a shortcut the line is not `known`: the cursor may sit inside a word the
+// keyboard never saw, so it neither suggests nor fixes. The next space starts a known line that is `moved`: it starts
+// at a word but not at the start of the text, so the model reads it without <s>. `cut` is true once the line has
+// outgrown LINE and lost its start.
 static char line[LINE], text[LINE];
 static uint16_t line_length, text_length;
-static bool known = true, enabled = true, cut;
+static bool known = true, moved, enabled = true, cut;
+
+// What the guard reads: the message typed since Enter, kept through cursor moves since it is still on screen. Keys
+// typed after a move go on its end wherever the cursor went, so the guard reads all that was typed, never less.
+// `run` is where the typing since the last cursor move starts: Backspace takes back only what the run typed.
+// `secret_seen` keeps a secret found in the half a full message lets go.
+static char message[LINE];
+static uint16_t message_length, run;
+static bool secret_seen;
 
 // What the engine holds: <s> if `view_bos`, then text[view_start, view_end) with a run of spaces read as one space
 // (the tokenizer folds them), and, when `have_next`, the scores after the last of them in `next`.
@@ -38,7 +49,7 @@ typedef enum { IDLE, FIXING, ROLLING, SHOWN } job_t;
 static job_t job;
 static uint8_t base;  // the engine's length when a look-ahead started
 static bool tried;    // a suggestion was already worked out for the line as it is
-static uint32_t last_key;
+static uint32_t last_key, job_started;
 
 // A suggestion: the greedy continuation so far, its chance, and the best prefix found.
 static char draft[KB_MAX_ANSWER + 1], best[KB_MAX_ANSWER + 1];
@@ -59,6 +70,10 @@ static uint32_t held_at;
 
 static kb_out_t outputs[OUTPUTS];
 static uint8_t output_head, output_count;
+
+__attribute__((weak)) void kb_trace(const char *event, const char *detail, int32_t a, int32_t b) {
+    (void)event, (void)detail, (void)a, (void)b;
+}
 
 static void emit(kb_out_kind_t kind, uint8_t count, const char *out_text) {
     if (output_count == OUTPUTS) return;  // cannot happen: at most three are queued at once
@@ -101,7 +116,7 @@ static void hold_nothing(void) {
 // rows.window of text[0, end) in `room` symbols: <s> and all of it, all of it when it fills the room exactly, or
 // its last `room` characters from the first word that starts among them.
 static void window_of(uint16_t end, uint8_t room, bool *bos, uint16_t *start) {
-    *bos = !cut && end + 1 <= room;
+    *bos = !cut && !moved && end + 1 <= room;
     *start = 0;
     if (end <= room) return;
     *start = end - room;
@@ -113,11 +128,34 @@ static void window_of(uint16_t end, uint8_t room, bool *bos, uint16_t *start) {
     }
 }
 
+uint8_t kb_light_top(uint8_t letter[3], float chance[3]) {
+    uint8_t n = 0;
+    for (uint8_t i = 0; i < 26; i++) {
+        if (letters[i] <= 0) continue;
+        uint8_t at = n < 3 ? n++ : 3;  // 3: below the third, dropped unless it climbs
+        for (; at > 0 && letters[i] > chance[at - 1]; at--) {
+            if (at < 3) letter[at] = letter[at - 1], chance[at] = chance[at - 1];
+        }
+        if (at < 3) letter[at] = i, chance[at] = letters[i];
+    }
+    return n;
+}
+
+static void trace_light(void) {
+    uint8_t top[3];
+    float chance[3];
+    uint8_t n = kb_light_top(top, chance);
+    char shown[4] = {0};
+    for (uint8_t r = 0; r < n; r++) shown[r] = (char)('a' + top[r]);
+    kb_trace("light", shown, n ? (int32_t)(100 * chance[0]) : 0, n > 1 ? (int32_t)(100 * chance[1]) : 0);
+}
+
 static void read_symbol(uint8_t symbol) {
     ms_step(symbol, next);
     have_next = true;
     if (view_end == text_length && text_length) {
         for (uint8_t i = 0; i < 26; i++) letters[i] = expf(next[KB_FIRST_LETTER + i]);
+        trace_light();
     }
 }
 
@@ -187,15 +225,52 @@ static void append(char c) {
     if (c != '<' && c != '>') text[text_length++] = c;
 }
 
-// Forget the line, and start a new one that is known (after Enter) or unknown (after a cursor move).
-static void forget(bool now_known) {
+// Keep the message's last half when it is full, and any secret in the half it lets go.
+static void message_append(char c) {
+    if (message_length == LINE) {
+        secret_seen |= kb_has_secret(message, message_length);
+        memmove(message, message + LINE / 2, LINE / 2);
+        message_length = LINE / 2;
+        run = run > LINE / 2 ? run - LINE / 2 : 0;
+    }
+    message[message_length++] = c;
+}
+
+// A character on screen at the cursor, read by the model's line and the guard's message.
+static void put(char c) {
+    append(c);
+    message_append(c);
+}
+
+static void clear_line(void) {
     line_length = text_length = 0;
     cut = false;
-    known = now_known;
     job = IDLE;
     tried = false;
     memset(letters, 0, sizeof letters);
     hold_nothing();
+}
+
+static void clear_message(void) {
+    message_length = run = 0;
+    secret_seen = false;
+}
+
+// Forget the line, and start a new one that is known (after Enter) or unknown (after a cursor move). Enter also
+// starts a new message; a cursor move does not, since what was typed is still on screen.
+static void forget(bool after_enter) {
+    clear_line();
+    known = after_enter;
+    moved = false;
+    if (after_enter) clear_message();
+    kb_trace(after_enter ? "line-new" : "line-unknown", "", message_length, 0);
+}
+
+// A space after a cursor move: the known line starts after it.
+static void start_after_move(void) {
+    clear_line();
+    known = moved = true;
+    kb_trace("line-known", "", message_length, 0);
 }
 
 bool kb_open(const uint8_t *packed_model, const uint8_t *packed_words, const uint8_t *packed_guard) {
@@ -208,7 +283,15 @@ bool kb_open(const uint8_t *packed_model, const uint8_t *packed_words, const uin
 
 void kb_enable(bool on) {
     enabled = on;
-    if (!on) forget(false);
+    if (!on) {
+        forget(false);
+        clear_message();
+    }
+    kb_trace(on ? "on" : "off", "", 0, 0);
+}
+
+void kb_new_line(void) {
+    if (enabled) forget(true);
 }
 
 bool kb_enabled(void) {
@@ -254,11 +337,17 @@ kb_verdict_t kb_key_char(char c, uint32_t now) {
     if (!enabled) return KB_PASS;
     note_key(now);
     drop_shown(false);  // the typed key replaces the selected suggestion on screen
-    if (!known) return KB_PASS;
+    message_append(c);
+    if (!known) {
+        if (c == ' ') start_after_move();
+        return KB_PASS;
+    }
+    if (moved && line_length == 0 && c == ' ') return KB_PASS;  // a moved line starts at a word, as windows do
     append(c);
     if (c == ' ' && line_length > 1 && line[line_length - 2] != ' ') {
         job = FIXING;
         phase = FIX_LOOK;
+        job_started = now;
     }
     return KB_PASS;
 }
@@ -270,6 +359,7 @@ kb_verdict_t kb_key_backspace(uint32_t now) {
         job = IDLE;
         return KB_PASS;
     }
+    if (message_length > run) message_length--;
     if (!known || line_length == 0) {
         forget(false);  // it reached back into text the keyboard did not see typed
         return KB_PASS;
@@ -288,7 +378,7 @@ kb_verdict_t kb_key_tab(uint32_t now) {
     if (!enabled) return KB_PASS;
     if (job == SHOWN) {  // accept: the suggestion stays, the cursor goes to its end
         emit(KB_OUT_RIGHT, 1, 0);
-        for (uint8_t i = 0; best[i]; i++) append(best[i]);
+        for (uint8_t i = 0; best[i]; i++) put(best[i]);
         job = IDLE;
         note_key(now);
         return KB_SWALLOW;
@@ -296,19 +386,35 @@ kb_verdict_t kb_key_tab(uint32_t now) {
     return kb_key_other(now);
 }
 
-kb_verdict_t kb_key_enter(uint32_t now) {
-    if (!enabled) return KB_PASS;
+// The guard at an Enter that may send: true when it holds the message (once).
+static bool holds_at_enter(uint32_t now) {
     abandon();
     drop_shown(true);
     bool again = holding && now - held_at < KB_HOLD_MS;
     holding = false;
-    if (known && line_length && !again && kb_guard_holds(line, line_length)) {
+    bool secret = secret_seen || kb_has_secret(message, message_length);
+    float score = message_length ? kb_guard_score(message, message_length) : 0;
+    if (!again && (secret || kb_guard_abusive(score))) {
         holding = true, held_at = now, last_key = now;
-        return KB_SWALLOW;
+        kb_trace("hold", secret ? "secret" : "abuse", (int32_t)(100 * score), known);
+        return true;
     }
+    kb_trace(again ? "send-anyway" : "send", "", (int32_t)(100 * score), known);
+    return false;
+}
+
+kb_verdict_t kb_key_enter(uint32_t now) {
+    if (!enabled) return KB_PASS;
+    if (holds_at_enter(now)) return KB_SWALLOW;
     forget(true);
     last_key = now;
     return KB_PASS;
+}
+
+kb_verdict_t kb_key_enter_modified(uint32_t now) {
+    if (!enabled) return KB_PASS;
+    if (holds_at_enter(now)) return KB_SWALLOW;
+    return kb_key_other(now);
 }
 
 kb_verdict_t kb_key_other(uint32_t now) {
@@ -316,6 +422,7 @@ kb_verdict_t kb_key_other(uint32_t now) {
     note_key(now);
     drop_shown(true);
     forget(false);
+    run = message_length;
     return KB_PASS;
 }
 
@@ -346,6 +453,7 @@ static bool in_word(char c) {
 }
 
 static void start_rolling(void) {
+    job_started = last_key;
     base = ms_length();
     memcpy(ahead, next, sizeof next);
     tried = true;
@@ -355,9 +463,10 @@ static void start_rolling(void) {
 }
 
 // Show the best prefix found, if any beat silence, and forget the look-ahead.
-static void finish_rolling(void) {
+static void finish_rolling(uint32_t now) {
     ms_truncate(base);
     job = IDLE;
+    kb_trace(best[0] ? "suggest" : "silent", best, (int32_t)(100 * best_value), (int32_t)(now - job_started));
     if (best[0]) {
         emit(KB_OUT_TEXT, 0, best);
         emit(KB_OUT_SELECT_BACK, (uint8_t)strlen(best), 0);
@@ -368,7 +477,7 @@ static void finish_rolling(void) {
 // One step of the greedy rollout: the likeliest next symbol settles whether the draft so far ends a word, then
 // either ends the rollout or extends the draft. A prefix is worth its chance (the product of each symbol's
 // probability) times its length less one, minus the chance it is wrong times the penalty.
-static void roll_step(void) {
+static void roll_step(uint32_t now) {
     uint8_t pick = 0;
     for (uint8_t s = 1; s < KB_SYMBOLS; s++) {
         if (ahead[s] > ahead[pick]) pick = s;
@@ -379,7 +488,7 @@ static void roll_step(void) {
         if (value > best_value) best_value = value, memcpy(best, draft, draft_length), best[draft_length] = 0;
     }
     if (!c || draft_length == KB_MAX_ANSWER) {
-        finish_rolling();
+        finish_rolling(now);
         return;
     }
     chance *= expf(ahead[pick]);
@@ -537,15 +646,16 @@ static void fix_to(uint8_t chosen) {
     emit(KB_OUT_BACKSPACE, typed_length + 1, 0);
     emit(KB_OUT_TEXT, 0, fixed);
     line_length -= typed_length + 1;
+    message_length -= typed_length + 1;  // the word and its space end the run too: typed after any move, and kept
     text_length = word_start;
     drop_after(word_start);
-    for (uint8_t i = 0; fixed[i]; i++) append(fixed[i]);
+    for (uint8_t i = 0; fixed[i]; i++) put(fixed[i]);
     tried = false;
 }
 
 // choose_fix: keeping weighs in KB_KEEP_WEIGHT, a candidate the weight of its kind of slip; the best one is the fix
 // when it holds at least KB_FIX_AT of the posterior.
-static void decide(void) {
+static void decide(uint32_t now) {
     float scores[OPTIONS], top = option_logp[0] + KB_KEEP_WEIGHT, total = 0;
     uint8_t chosen = 0;
     scores[0] = top;
@@ -556,17 +666,24 @@ static void decide(void) {
     for (uint8_t i = 0; i < option_count; i++) total += expf(scores[i] - top);
     ms_truncate(base);
     job = IDLE;
-    if (chosen && 1 / total >= KB_FIX_AT) fix_to(chosen);
+    char trace[2 * (KB_MAX_WORD + 1) + 2];  // typed>chosen; keeping, chosen is the typed word
+    memcpy(trace, typed, typed_length);
+    trace[typed_length] = '>';
+    memcpy(trace + typed_length + 1, options[chosen], option_length[chosen]);
+    trace[typed_length + 1 + option_length[chosen]] = 0;
+    bool fixing = chosen && 1 / total >= KB_FIX_AT;
+    kb_trace(fixing ? "fix" : "keep", trace, (int32_t)(100 / total), (int32_t)(now - job_started));
+    if (fixing) fix_to(chosen);
 }
 
 // One step of reading the options in order, each prefix once: read the next letter of the option in hand, then
 // credit every option that starts with what is read with the probability of its next letter (or of the space
 // after it).
-static void score_step(void) {
+static void score_step(uint32_t now) {
     uint8_t w = order[walk];
     if (depth == option_length[w]) {
         if (++walk == option_count) {
-            decide();
+            decide(now);
             return;
         }
         uint8_t v = order[walk];
@@ -581,7 +698,7 @@ static void score_step(void) {
     }
 }
 
-static void fix_work(void) {
+static void fix_work(uint32_t now) {
     switch (phase) {
         case FIX_LOOK:
             look();
@@ -593,7 +710,7 @@ static void fix_work(void) {
             read_before();
             return;
         case FIX_SCORE:
-            score_step();
+            score_step(now);
             return;
     }
 }
@@ -601,11 +718,11 @@ static void fix_work(void) {
 void kb_work(uint32_t now) {
     if (!enabled || !known) return;
     if (job == FIXING) {
-        fix_work();
+        fix_work(now);
         return;
     }
     if (job == ROLLING) {
-        roll_step();
+        roll_step(now);
         return;
     }
     bool bos;

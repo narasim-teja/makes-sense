@@ -14,8 +14,13 @@
 // if one wins, it types Backspace over the word and its space, then the word it meant and the space. A key typed
 // before it has decided stops it.
 //
+// Cursor keys and shortcuts: the keyboard cannot see where the cursor went, so it stops suggesting and fixing until
+// the next space, and then reads only what is typed after it.
+//
 // Guard: Enter on a message the secret scanner or the abuse classifier holds is swallowed once; a second Enter
-// soon after sends it anyway.
+// soon after sends it anyway. The guard reads everything typed since Enter, cursor moves included, since it is still
+// on screen. So it may read more than the message (text deleted after a move, or a message sent with the mouse),
+// which can hold an Enter once that did not need it, but never less.
 #pragma once
 #include <stdbool.h>
 #include <stdint.h>
@@ -53,7 +58,13 @@ kb_verdict_t kb_key_char(char c, uint32_t now);
 kb_verdict_t kb_key_backspace(uint32_t now);
 kb_verdict_t kb_key_tab(uint32_t now);
 kb_verdict_t kb_key_enter(uint32_t now);
+// Enter with Cmd, Ctrl or Alt: many apps send on it, so the guard reads the message; but whether it starts a new
+// line or message is unknown, so the line becomes unknown and the message stays, as after a cursor key.
+kb_verdict_t kb_key_enter_modified(uint32_t now);
 kb_verdict_t kb_key_other(uint32_t now);  // arrows, shortcuts, anything that moves the cursor or the text
+
+// The keyboard typed Enter itself (a report it types out): the next line starts known.
+void kb_new_line(void);
 
 // One small piece of work (at most one model step). Call it often between keys.
 void kb_work(uint32_t now);
@@ -64,8 +75,24 @@ bool kb_output(kb_out_t *out);
 // The probability of each letter a to z coming next, for lighting the keys; all 0 when nothing is known.
 void kb_light(float letters[26]);
 
+// The likeliest next letters (0 for a), up to three, likeliest first, and their chances; how many there are (0
+// when nothing is known).
+uint8_t kb_light_top(uint8_t letter[3], float chance[3]);
+
 // True while a message is held at Enter.
 bool kb_holding(void);
 
 // True while a suggestion is shown on screen.
 bool kb_showing(void);
+
+// Each decision as it is made, for a debug console. The keyboard's own does nothing; a build that wants the trace
+// defines it. `event`, `detail`, then two numbers:
+//   light        top three letters       top letter's chance %    second's %
+//   suggest      the suggestion          expected keys saved x100  ms since the last key (KB_PAUSE_MS of it waiting)
+//   silent       ""                      0                        ms since the last key
+//   fix, keep    typed>best candidate    candidate's posterior %  ms from the space
+//   hold         "secret" or "abuse"     abuse score %            line known (1) or not (0)
+//   send, send-anyway  ""                abuse score %            line known (1) or not (0)
+//   line-new, line-unknown, line-known  ""  characters of the message the guard reads  0
+//   on, off      ""                      0                        0
+void kb_trace(const char *event, const char *detail, int32_t a, int32_t b);
