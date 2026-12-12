@@ -52,6 +52,7 @@ typedef enum { IDLE, FIXING, LISTING, ROLLING, SHOWN, WAITING } job_t;
 static job_t job;
 static uint8_t base;  // the engine's length when a look-ahead started
 static bool tried;    // a suggestion was already worked out for the line as it is
+static uint8_t accepted;  // characters a Tab-only accept typed, while a Backspace next would take them back
 static uint32_t last_key, job_started;
 
 // A suggestion: the greedy continuation so far, its chance, and the best prefix found. While `listing`, the rollout
@@ -253,6 +254,7 @@ static void clear_line(void) {
     cut = false;
     job = IDLE;
     tried = false;
+    accepted = 0;
     memset(letters, 0, sizeof letters);
     hold_nothing();
 }
@@ -332,7 +334,7 @@ static void drop_shown(bool remove) {
 // A fix or a suggestion being worked out goes on (a suggestion appears as the new mode shows it); one already shown
 // or waiting is taken back, and the line may be suggested for again. Off forgets everything: keys pass unseen.
 void kb_set_mode(kb_mode_t to) {
-    if (to != mode) drop_shown(true), tried = false;
+    if (to != mode) drop_shown(true), tried = false, accepted = 0;
     if (to == KB_OFF && mode != KB_OFF) {
         abandon();
         forget(false);
@@ -350,6 +352,7 @@ kb_mode_t kb_mode(void) {
 static void note_key(uint32_t now) {
     last_key = now;
     tried = false;
+    accepted = 0;
     holding = false;
     abandon();
 }
@@ -373,26 +376,38 @@ kb_verdict_t kb_key_char(char c, uint32_t now) {
     return KB_PASS;
 }
 
+// The character before the cursor is deleted.
+static void take_back(void) {
+    if (message_length > run) message_length--;
+    if (!known || line_length == 0) {
+        forget(false);  // it reached back into text the keyboard did not see typed
+        return;
+    }
+    char gone = line[--line_length];
+    if (gone != '<' && gone != '>') text_length--;
+    if (cut && text_length < KB_CONTEXT) {
+        forget(false);  // the window would reach into the start the line lost
+        return;
+    }
+    drop_after(text_length);
+}
+
 kb_verdict_t kb_key_backspace(uint32_t now) {
     if (mode == KB_OFF) return KB_PASS;
+    uint8_t undo = now - last_key < KB_UNDO_MS ? accepted : 0;
     note_key(now);
     if (job == SHOWN) {  // Backspace deletes the selected suggestion; the line is as it was
         job = IDLE;
         return KB_PASS;
     }
     drop_shown(false);  // one waiting for Tab is not on screen: Backspace deletes what was typed
-    if (message_length > run) message_length--;
-    if (!known || line_length == 0) {
-        forget(false);  // it reached back into text the keyboard did not see typed
-        return KB_PASS;
+    if (undo) {  // the whole Tab-only accept goes, and the line is not suggested for again
+        emit(KB_OUT_BACKSPACE, undo, 0);
+        while (undo--) take_back();
+        tried = true;
+        return KB_SWALLOW;
     }
-    char gone = line[--line_length];
-    if (gone != '<' && gone != '>') text_length--;
-    if (cut && text_length < KB_CONTEXT) {
-        forget(false);  // the window would reach into the start the line lost
-        return KB_PASS;
-    }
-    drop_after(text_length);
+    take_back();
     return KB_PASS;
 }
 
@@ -404,9 +419,12 @@ kb_verdict_t kb_key_tab(uint32_t now) {
         } else {
             emit(KB_OUT_TEXT, 0, best);
         }
-        for (uint8_t i = 0; best[i]; i++) put(best[i]);
+        bool waiting = job == WAITING;
+        uint8_t length = 0;
+        for (; best[length]; length++) put(best[length]);
         job = IDLE;
         note_key(now);
+        if (waiting) accepted = length;
         return KB_SWALLOW;
     }
     return kb_key_other(now);

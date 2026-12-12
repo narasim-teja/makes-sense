@@ -13,7 +13,9 @@
 // Tab-only (for terminals and other fields where typing does not replace a selection): a suggestion is worked out
 // the same way but never typed until Tab asks for it; until then any other key drops it and does what it does.
 // Fixing, the guard and the backlight work as in the other mode. While Tab is lit it types the suggestion, not the
-// shell's completion: Tab passes to the computer only when it is dark.
+// shell's completion: Tab passes to the computer only when it is dark, as it is right after an accept. A Tab typed
+// without looking can type a suggestion nobody saw, so Backspace as the next key soon after takes all of it back,
+// and the line is not suggested for again. Shift+Tab is never an accept.
 //
 // Fixing: when a space ends a word the list does not hold, the keyboard weighs the listed words one edit away;
 // if one wins, it types Backspace over the word and its space, then the word it meant and the space. A key typed
@@ -35,6 +37,7 @@
 #define KB_MAX_TEXT (KB_MAX_WORD + 1)  // a fixed word and its space; a suggestion is shorter
 #define KB_PAUSE_MS 350                 // how long typing stops before a suggestion is worked out
 #define KB_HOLD_MS 3000                 // a second Enter within this long after a hold sends the message anyway
+#define KB_UNDO_MS 1500                 // a Backspace within this long after a Tab-only accept takes it all back
 
 typedef enum { KB_PASS, KB_SWALLOW } kb_verdict_t;
 

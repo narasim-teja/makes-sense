@@ -218,6 +218,42 @@ def test_tab_only_types_nothing_until_tab_types_the_suggestion(desk, lib):
     assert desk.text == "say hello the"
 
 
+def test_tab_only_backspace_right_after_an_accept_takes_all_of_it_back(desk, lib):
+    lib.kb_set_mode(TAB_ONLY)
+    desk.type("say hel")
+    desk.settle()
+    desk.key("tab")
+    assert desk.key("backspace") == SWALLOW and desk.text == "say hel"
+    desk.settle()
+    assert not lib.kb_offering() and desk.key("tab") == PASS and desk.text == "say hel\t"  # not offered again
+    desk.key("backspace")
+    desk.type("p")
+    assert desk.text == "say help"
+
+
+def test_tab_only_tab_right_after_an_accept_goes_to_the_computer(desk, lib):
+    lib.kb_set_mode(TAB_ONLY)
+    desk.type("say hel")
+    desk.settle()
+    desk.key("tab")
+    assert desk.key("tab") == PASS and desk.text == "say hello\t"
+
+
+def test_backspace_long_after_an_accept_or_in_ghost_text_deletes_one_character(desk, lib):
+    lib.kb_set_mode(TAB_ONLY)
+    desk.type("say hel")
+    desk.settle()
+    desk.key("tab")
+    desk.settle(2000)
+    assert desk.key("backspace") == PASS and desk.text == "say hell"
+    lib.kb_set_mode(GHOST_TEXT)
+    desk.key("enter")
+    desk.type("say hel")
+    desk.settle()
+    desk.key("tab")
+    assert desk.key("backspace") == PASS and desk.text == "say hell\nsay hell"
+
+
 def test_tab_only_passes_tab_when_nothing_is_offered(desk, lib):
     lib.kb_set_mode(TAB_ONLY)
     desk.type("say goo")

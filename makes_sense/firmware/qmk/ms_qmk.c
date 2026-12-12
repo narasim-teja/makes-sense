@@ -149,8 +149,8 @@ bool ms_qmk_key(uint16_t keycode, keyrecord_t *record) {
         verdict = kb_key_other(now);  // a shortcut, or text the keyboard cannot follow
     } else if (keycode == KC_BSPC) {
         verdict = kb_key_backspace(now);
-    } else if (keycode == KC_TAB) {
-        verdict = kb_key_tab(now);
+    } else if (keycode == KC_TAB) {  // Shift+Tab is the computer's (moving back through fields), never an accept
+        verdict = mods & MOD_MASK_SHIFT ? kb_key_other(now) : kb_key_tab(now);
     } else {
         char c = typed_char(keycode, mods & MOD_MASK_SHIFT);
         verdict = c ? kb_key_char(c, now) : kb_key_other(now);
