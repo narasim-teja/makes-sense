@@ -23,3 +23,10 @@ void ms_truncate(uint8_t length);
 // Read one more symbol (the caller keeps ms_length() below MS_CONTEXT) and write the log-probability of each
 // possible next symbol into `next`.
 void ms_step(uint8_t symbol, float next[MS_SYMBOLS]);
+
+#ifdef MS_SCOPE
+// A build that draws the model (the web page) defines MS_SCOPE and this, which ms_step calls for every head of every
+// layer as it reads the symbol at position count - 1: the head's weight on each position 0 to count - 1, before they
+// are divided by their sum. The firmware never defines it.
+void ms_scope_looked(uint8_t layer, uint8_t head, const float *weights, uint8_t count);
+#endif

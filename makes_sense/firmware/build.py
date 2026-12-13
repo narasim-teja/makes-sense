@@ -117,6 +117,16 @@ def c_array(name: str, packed: bytes, origin: str) -> str:
     )
 
 
+def packed_word_list(words: Path, count: int) -> bytes:
+    """The first `count` words of words.txt (most frequent first), packed as the keyboard reads them."""
+    if count < 1:
+        raise SystemExit(f"the word count must be at least 1, not {count}")
+    listed = words.read_text().split()[:count]
+    if len(listed) < count:
+        raise SystemExit(f"{words} holds {len(listed)} words, not the {count} asked for")
+    return packed_words.pack(listed)
+
+
 def engine_sizes(model: bytes) -> dict[str, int]:
     """The engine's compile-time shape for a packed student (MKS1: width, layers and MLP width at bytes 5, 6, 8), so
     the working memory is sized for the student the build carries, not for the keyboard's own."""
@@ -144,14 +154,9 @@ def build(
     with (keymap / "config.h").open("a") as config:  # QMK includes the keymap's config.h in every source
         config.write("".join(f"\n#define {name} {value}" for name, value in engine_sizes(model_bytes).items()) + "\n")
     word_count = device["words"] if word_count is None else word_count
-    if word_count < 1:
-        raise SystemExit(f"--word-count must be at least 1, not {word_count}")
-    listed = words.read_text().split()[:word_count]
-    if len(listed) < word_count:
-        raise SystemExit(f"{words} holds {len(listed)} words; {board} takes {word_count}")
     packed = {
         "ms_model_data": (model_bytes, "the exported student"),
-        "ms_words_data": (packed_words.pack(listed), f"the {word_count:,} most frequent words"),
+        "ms_words_data": (packed_word_list(words, word_count), f"the {word_count:,} most frequent words"),
         "ms_guard_data": (guard.read_bytes(), "the packed guard"),
     }
     for name, (data, origin) in packed.items():

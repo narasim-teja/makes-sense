@@ -163,6 +163,9 @@ void ms_step(uint8_t symbol, float next[MS_SYMBOLS]) {
                 if (weights[t] > best) best = weights[t];
             }
             for (uint8_t t = 0; t <= at; t++) total += weights[t] = expf(weights[t] - best);
+#ifdef MS_SCOPE
+            ms_scope_looked(l, head, weights, (uint8_t)(at + 1));
+#endif
             for (uint8_t i = 0; i < head_size; i++) {
                 float sum = 0;
                 for (uint8_t t = 0; t <= at; t++) sum += weights[t] * values[l][t][from + i] * value_scale[l][t];
