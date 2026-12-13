@@ -12,9 +12,11 @@ Writes, in `out`:
   student-lines.jsonl        typed lines for the student alone, which neither teacher step trains on
   student-guard.jsonl        guard messages for the student alone, with their dataset labels
   build.json                 counts, sources, and how many training lines were dropped for overlapping eval text
+                             or for holding a private detail
 
 An SFT row is {"prompt": [user, assistant], "task", "kind", "source"}; the user message is exactly what the
-benchmark sends (tasks.messages). Every typed line that overlaps the eval sources is dropped first.
+benchmark sends (tasks.messages). Every typed line that overlaps the eval sources, or holds someone's credential,
+email address or phone number, is dropped first.
 """
 
 from __future__ import annotations
@@ -29,8 +31,9 @@ from random import Random
 
 from makes_sense.data.contamination import Index
 from makes_sense.data.guard import MAX_CHARS, MIN_CHARS, Message
+from makes_sense.data.private_details import has_private_detail
 from makes_sense.data.sources import SOURCES, WILDCHAT_SHARDS, checksums, fetch
-from makes_sense.data.train_text import civil_comments, civil_guard_messages, gretel_messages, wildchat_messages
+from makes_sense.data.train_text import CLEAN, civil_comments, civil_guard_messages, gretel_messages, wildchat_messages
 from makes_sense.eval.build import GUARD_MIX, load_eval_pools
 from makes_sense.eval.items import complete_item, fix_item
 from makes_sense.tasks import COMPLETE, FIX, GUARD, HOLD, KEEP, SEND, training_row
@@ -66,21 +69,25 @@ def _write(rows: Iterable[dict], path: Path) -> int:
 
 
 def typed_lines(index: Index, rng: Random) -> tuple[list[str], dict]:
-    """WildChat user lines and clean Civil Comments lines, with every line overlapping the eval dropped."""
+    """WildChat user lines and clean Civil Comments lines, less every line overlapping the eval or holding a
+    private detail."""
     wildchat = list(
         dict.fromkeys(
             typeable_lines(m for s in WILDCHAT_SHARDS for m in wildchat_messages(fetch(f"wildchat-{s:02d}")))
         )
     )
-    civil_clean = [text for text, toxicity in civil_comments(fetch("civil-comments")) if toxicity <= 0.05]
+    civil_clean = [text for text, toxicity in civil_comments(fetch("civil-comments")) if toxicity <= CLEAN]
     civil = list(dict.fromkeys(typeable_lines(rng.sample(civil_clean, min(CIVIL_TYPED, len(civil_clean))))))
-    kept = {
-        "wildchat": [x for x in wildchat if not index.overlaps(x, whole=True)],
-        "civil": [x for x in civil if not index.overlaps(x, whole=True)],
-    }
+    found = {"wildchat": wildchat, "civil": civil}
+    public = {name: [x for x in lines if not has_private_detail(x)] for name, lines in found.items()}
+    kept = {name: [x for x in lines if not index.overlaps(x, whole=True)] for name, lines in public.items()}
     stats = {
-        name: {"lines": len(lines), "dropped_for_eval_overlap": len(lines) - len(kept[name])}
-        for name, lines in (("wildchat", wildchat), ("civil", civil))
+        name: {
+            "lines": len(lines),
+            "dropped_for_private_detail": len(lines) - len(public[name]),
+            "dropped_for_eval_overlap": len(public[name]) - len(kept[name]),
+        }
+        for name, lines in found.items()
     }
     return [*kept["wildchat"], *kept["civil"]], stats
 

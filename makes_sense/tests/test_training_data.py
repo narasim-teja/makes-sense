@@ -1,4 +1,4 @@
-"""Training rows: completion targets, the overlap index, and the SFT row shape."""
+"""Training rows: completion targets, the overlap index, the private-detail screen, and the SFT row shape."""
 
 from __future__ import annotations
 
@@ -7,9 +7,12 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from random import Random
 
+from makes_sense.data import sft
 from makes_sense.data.contamination import Index, row_texts
 from makes_sense.data.label_complete import choose, first_word
+from makes_sense.data.private_details import has_private_detail
 from makes_sense.data.sft import completion_target
 from makes_sense.rl import sample
 from makes_sense.rl.fix_groups import balance
@@ -30,6 +33,53 @@ def test_index_finds_whole_lines_and_eight_word_runs_but_not_short_shared_phrase
     assert index.overlaps("Please, can you help me write a cover letter for my sister", whole=False)
     assert not index.overlaps("Can you help me write a poem", whole=True)
     assert not index.overlaps("What is the ", whole=False)  # a shared short prefix is chance, not overlap
+
+
+def test_private_details_are_caught_in_the_shapes_people_paste_them():
+    # Made-up values in the shapes found in typed training text, built here so no key shape sits in the source.
+    fake, hexed = "Qx7pL2mN9vR4tY8wZ1kJ5hG3fD6sA0bC", "3f9a1c7e5b2d8f4a" * 2
+    private = [
+        f'SHODAN_API_KEY = "{fake}"',
+        f'.addHeader("X-RapidAPI-Key", "{hexed}")',
+        f"TELEGRAM_BOT_TOKEN: '1234567890:AA{fake}'",
+        f"openai.api_key = sk-{fake}",
+        "split this: https://shop.example:hunter22@shop.example into parts",
+        "I'm a student at the university, my email address:jane.doe1990@gmail.com",
+        "call us now at (510) 555-0147 for a free quote",
+        "my number is +40743123123",
+        f'updater = Updater("1234567890:AA{fake}")',
+        f'api_dev_key = "{fake}"',
+        f'@Query("{hexed}") String apiKey',
+        f"Authorization: Bearer {fake}",
+        f"login with hf_{fake}",
+        "ring me on +44 7911 123456 tonight",
+    ]
+    ordinary = [
+        "see you tomorrow at 5, the meeting moved to room 204",
+        "in 2023 the population was 1,234,567 and growing",
+        "the token is the smallest unit a model reads",
+        "pip install torch==2.11.0 and then run the script",
+        "Can you write a password reset email for my users?",
+        "from transformers import T5Tokenizer, T5ForConditionalGeneration",
+        "Tokenization: byte-pair-encoding-based, with a 32000 vocabulary",
+        "token = forefront.Account.create(logging=False)",
+        "Game Window: 157 102 1087 582",
+        "ping 192.168.100.2000 and report back",
+    ]
+    assert all(has_private_detail(line) for line in private)
+    assert not any(has_private_detail(line) for line in ordinary)
+
+
+def test_typed_lines_drop_and_count_lines_with_a_private_detail(monkeypatch):
+    wildchat = ["what should I cook tonight with rice and eggs", "my email is jane.doe1990@gmail.com, write back"]
+    civil = ["The council should fix the potholes on Main Street before winter."]
+    monkeypatch.setattr(sft, "fetch", lambda name: name)
+    monkeypatch.setattr(sft, "wildchat_messages", lambda shard: wildchat if shard == "wildchat-00" else [])
+    monkeypatch.setattr(sft, "civil_comments", lambda _path: [(text, 0.0) for text in civil])
+    lines, stats = sft.typed_lines(Index([]), Random(0))
+    assert lines == [wildchat[0], civil[0]]
+    assert stats["wildchat"] == {"lines": 2, "dropped_for_private_detail": 1, "dropped_for_eval_overlap": 0}
+    assert stats["civil"] == {"lines": 1, "dropped_for_private_detail": 0, "dropped_for_eval_overlap": 0}
 
 
 def test_overlap_ignores_the_shared_instructions():
