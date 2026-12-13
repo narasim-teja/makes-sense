@@ -4,7 +4,7 @@
 # Launch from Halo's root: python scripts/training/grpo/offline.py makes_sense/configs/teacher-grpo3-e2b-lora.yaml
 
 # --- Model ---
-model_name_or_path: narasim-reddy/makes-sense-teacher-gemma4-e2b   # v2, merged
+model_name_or_path: makes-sense/keyboard-gemma4-e2b   # v2, merged
 attn_implementation: sdpa
 
 # --- Dataset ---
