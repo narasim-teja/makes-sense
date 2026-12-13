@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>makes-sense | keyboard</title>
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="A 5-layer transformer in a keyboard's firmware finishes your words, fixes your slips and holds a message with a secret in it. Type at it here."
+    />
+    <link rel="icon" type="image/svg+xml" href="/src/mark.svg" />
+    <link rel="apple-touch-icon" href="/src/mark.png" />
+    <meta name="theme-color" content="#17110e" />
+  </head>
+  <body>
+    <main
+      class="page relative flex min-h-svh flex-col overflow-hidden bg-[radial-gradient(ellipse_46%_60%_at_70%_58%,var(--color-pool),var(--color-ground)_72%)] @container/page embed:min-h-0 embed:bg-ground frame:h-[1080px] frame:min-h-0 frame:w-[1920px] frame:origin-top-left frame:scale-(--frame-scale) square:w-[1080px]"
+      id="page"
+    >
+      <canvas id="scene" class="absolute inset-0 size-full cursor-grab touch-pan-y opacity-0 transition-opacity duration-700 motion-reduce:transition-none embed:hidden [&.shown]:opacity-100 [&.on-key]:cursor-pointer [&.turning]:cursor-grabbing" aria-hidden="true"></canvas>
+
+      <!-- One layout, chosen by the width the page has (style.css, .layout): stacked, or the words beside the keyboard. -->
+      <div class="layout relative px-edge py-4 wide:py-[clamp(12px,2.2vh,24px)] embed:block embed:p-4 frame:px-[72px] frame:py-[40px]" id="layout">
+        <nav class="relative flex min-h-11 flex-wrap items-center gap-x-6 gap-y-1 text-sm text-ink-soft transition-opacity duration-[260ms] [grid-area:nav] close:pointer-events-none close:opacity-0 embed:hidden hero:hidden stacked:gap-x-4" aria-label="Project">
+          <p class="mr-auto flex items-center gap-2">
+            <img class="-ml-1" src="/src/mark.svg" alt="" width="28" height="28" /><b class="mr-2 font-[680] tracking-[0.01em] text-ink [font-stretch:112%]">makes-sense</b>
+            <span id="what" class="stacked:hidden"></span>
+          </p>
+          <button class="link rec:hidden" type="button" id="sound" aria-pressed="false">Sound</button>
+          <a class="link rec:hidden" href="https://huggingface.co/spaces/makes-sense/keyboard" target="_blank" rel="noopener">How it works</a>
+          <a class="link rec:hidden" href="https://github.com/narasim-teja/halo/tree/work/makes_sense" aria-label="Source on GitHub" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z" /></svg>
+          </a>
+        </nav>
+
+        <header class="arriving relative mt-5 grid max-w-[39rem] gap-3 transition-opacity duration-[260ms] [grid-area:intro] close:pointer-events-none close:opacity-0 embed:hidden wide:mt-[clamp(8px,4vh,56px)] wide:gap-[clamp(12px,2.4vh,24px)] frame:mt-12 square:mt-6">
+          <h1 id="headline" class="text-[clamp(1.75rem,7.5cqi,2.75rem)] leading-[1.04] font-[660] tracking-[-0.022em] text-balance [font-stretch:106%] wide:text-[clamp(1.75rem,min(3.5vw,6.6vh),3.25rem)] frame:text-[3.25rem] square:text-[2.5rem]">There is a language model in this keyboard.</h1>
+          <div>
+            <p class="text-base leading-normal text-pretty wide:text-[1.0625rem] square:hidden" id="fact"></p>
+            <p class="hint mt-2 text-[0.9375rem] text-ink-soft text-pretty rec:hidden" id="hint"></p>
+          </div>
+        </header>
+
+        <!-- Where the keyboard sits: the scene fits it into this space and keeps the labels beside it. -->
+        <div class="mt-2 aspect-[10/9] min-h-0 [grid-area:bench] embed:hidden wide:mt-0 wide:aspect-auto square:aspect-auto" id="bench"></div>
+
+        <div class="arriving relative mt-2 grid max-w-[39rem] gap-6 transition-opacity duration-[260ms] [animation-delay:120ms] [grid-area:readouts] close:pointer-events-none close:opacity-0 embed:mt-0 embed:animate-none wide:mt-[clamp(16px,4.5vh,52px)] wide:gap-[clamp(12px,3vh,28px)] frame:mt-12 square:mt-6">
+          <div class="grid">
+            <span class="label" id="typist">On screen</span>
+            <div class="grid font-mono text-sm leading-[1.4] [overflow-wrap:anywhere] whitespace-pre-wrap text-ink-soft [&:not(:empty)]:mt-1" id="sent"></div>
+            <div
+              class="flex min-h-[1.3em] overflow-hidden font-mono text-[1.25rem] leading-[1.3] font-[420] tracking-[-0.02em] whitespace-pre [tab-size:4] data-held:pl-2 data-held:shadow-[inset_3px_0_0_var(--color-signal)] wide:text-[clamp(1.1rem,min(0.5rem+1.1vw,4.4vh),1.7rem)] frame:text-[1.7rem] [&.overflowing]:justify-end [&.overflowing]:mask-[linear-gradient(to_right,transparent,black_2em)]"
+              id="got-line"
+            >
+              <span id="got"></span>
+            </div>
+            <div class="mt-2 flex items-center gap-2">
+              <input
+                id="field"
+                class="hidden h-11 min-w-0 flex-1 rounded-[5px] border border-rule bg-well px-3 font-mono text-base text-ink placeholder:text-ink-soft focus:border-ink-soft focus:outline-none embed:block touch:block"
+                type="text"
+                inputmode="text"
+                enterkeyhint="send"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="Type here"
+                aria-label="Type to the keyboard"
+              />
+              <button id="accept" type="button" hidden class="h-11 shrink-0 rounded-[5px] border border-signal px-3 font-[580] text-signal-ink rec:hidden">Tab: keep</button>
+            </div>
+          </div>
+          <div class="grid gap-3 text-sm text-ink-soft wide:gap-2">
+            <div class="gauge" title="The three letters the model finds likeliest next, and how likely. On the keyboard these keys light.">
+              <span class="label">Next</span>
+              <div class="flex min-h-9 gap-2" id="next"></div>
+            </div>
+            <div class="gauge" title="The keyboard's last decision, as its firmware traces it.">
+              <span class="label">Decided</span>
+              <div class="grid min-h-12 gap-0.5 text-ink" aria-live="polite">
+                <p id="verdict"></p>
+                <p class="text-[0.8125rem] text-ink-soft" id="how"></p>
+              </div>
+            </div>
+            <div class="gauge embed:hidden frame:hidden">
+              <span class="label">Attention</span>
+              <div class="min-w-0">
+                <div class="grid gap-px font-mono" id="attention" aria-hidden="true"></div>
+                <p class="mt-1.5 text-[0.8125rem] text-pretty">Each row is one of the five layers. A brighter square means that layer used the letter above it more to guess the next key.</p>
+              </div>
+            </div>
+          </div>
+          <p class="hidden text-[0.8125rem] text-ink-soft embed:block" id="focus-note"></p>
+        </div>
+
+        <footer class="arriving relative mt-8 grid max-w-[34rem] gap-1 self-end text-[0.8125rem] leading-[1.45] text-ink-soft text-pretty transition-opacity duration-[260ms] [animation-delay:240ms] [grid-area:foot] close:opacity-0 embed:hidden hero:hidden rec:hidden wide:mt-6">
+          <p id="legend"></p>
+          <p id="handling"></p>
+        </footer>
+      </div>
+
+      <div class="pointer-events-none absolute inset-0 embed:hidden" id="callouts" aria-hidden="true">
+        <p class="label callout" id="callout-keys">Keys</p>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

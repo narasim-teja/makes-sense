@@ -1,0 +1,40 @@
+{
+  "name": "makes-sense-keyboard-web",
+  "private": true,
+  "type": "module",
+  "//": [
+    "The keyboard's own C, run in the browser as WebAssembly. From this folder:",
+    "  ./setup.sh                      once: wasi-sdk into ./wasi-sdk, and the packages",
+    "  (repo root) python -m makes_sense.firmware.web_inputs --model <student.bin> --words <words.txt>",
+    "      --guard <guard.bin> --count 15000 --out makes_sense/web/public",
+    "  bun run wasm                    public/keyboard.wasm",
+    "  bun run dev | bun run build | bun test",
+    "  bun run build:space             dist/ with relative paths, to serve from a subfolder",
+    "  bun run shots <url> <folder>    screenshots of the page, ?embed and the recording frames",
+    "  bun tools/layout.ts             src/generated/board.json from QMK (needs firmware/qmk_firmware)",
+    "Flags: ?rec records (no replay, no hints, a steady clock); ?rec=16x9 and ?rec=1x1 lay it out in a 1920x1080 or",
+    "1080x1080 frame for video; ?embed is the compact demo for an iframe."
+  ],
+  "scripts": {
+    "wasm": "./wasm/build.sh",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "bun test",
+    "shots": "bun tools/shots.ts",
+    "build:space": "tsc --noEmit && vite build --base ./"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/azeret-mono": "^5.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/bun": "^1.4.5",
+    "@types/three": "0.187.0",
+    "playwright": "^1.66.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2"
+  }
+}

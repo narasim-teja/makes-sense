@@ -1,0 +1,30 @@
+/* The page's tokens, for Tailwind: pale light is the model reading; vermilion is the keyboard acting. Static, so
+   every one is emitted: the 3D keyboard (scene.ts) reads its colours from them at run time. */
+@theme static {
+  --color-ground: oklch(16.5% 0.012 45);
+  --color-pool: oklch(21.5% 0.014 45);
+  --color-well: oklch(19% 0.012 45);
+  --color-ink: oklch(93% 0.012 70);
+  --color-ink-soft: oklch(73% 0.016 60);
+  --color-rule: oklch(36% 0.014 45);
+  --color-rule-faint: oklch(27% 0.013 45);
+  --color-signal: oklch(66% 0.21 35);
+  --color-signal-ink: oklch(73% 0.17 38);
+  --color-light: oklch(96% 0.045 85);
+
+  /* The keyboard drawn in 3D. */
+  --color-cap: oklch(90% 0.012 70);
+  --color-cap-ink: oklch(22% 0.02 45);
+  --color-cap-mod: oklch(45% 0.014 45);
+  --color-cap-mod-ink: oklch(93% 0.012 70);
+  --color-case: oklch(30% 0.014 45);
+  --color-plate: oklch(18.5% 0.012 45);
+  --color-cell: oklch(27% 0.014 50); /* one of the model's lights, off; --color-light is one fully on */
+
+  --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Azeret Mono Variable", ui-monospace, Menlo, monospace;
+  --font-mono--font-feature-settings: "liga" 0, "calt" 0; /* typed text shows each character: no "fi" joined into one */
+
+  --spacing-edge: clamp(20px, 4.5vw, 72px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

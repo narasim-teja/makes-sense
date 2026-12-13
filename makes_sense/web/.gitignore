@@ -1,0 +1,8 @@
+# Fetched, installed or built here, never committed: the WebAssembly compiler, packages, the built page, the
+# compiled keyboard and its packed inputs (makes_sense.firmware.web_inputs writes them).
+node_modules/
+wasi-sdk/
+dist/
+public/*.bin
+public/*.wasm
+src/generated/facts.json

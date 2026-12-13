@@ -1,0 +1,13 @@
+<!-- The makes-sense mark: a tick built from five weights, one pixel each, the last of them the keyboard
+     acting. On the page's dark ground the tile disappears and the tick stands alone; anywhere else the tile
+     carries it. Also the favicon. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#17110e"/>
+  <g fill="#efe9e0">
+    <rect x="4" y="16.5" width="4" height="4"/>
+    <rect x="9" y="21.5" width="4" height="4"/>
+    <rect x="14" y="16.5" width="4" height="4"/>
+    <rect x="19" y="11.5" width="4" height="4"/>
+  </g>
+  <rect x="24" y="6.5" width="4" height="4" fill="#f4562f"/>
+</svg>
