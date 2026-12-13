@@ -44,9 +44,9 @@ def test_private_details_are_caught_in_the_shapes_people_paste_them():
         f"TELEGRAM_BOT_TOKEN: '1234567890:AA{fake}'",
         f"openai.api_key = sk-{fake}",
         "split this: https://shop.example:hunter22@shop.example into parts",
-        "I'm a student at the university, my email address:jane.doe1990@gmail.com",
+        "I'm a student at the university, my email address:jane.doe@example.org",
         "call us now at (510) 555-0147 for a free quote",
-        "my number is +40743123123",
+        "my number is +1 555 0100 199",
         f'updater = Updater("1234567890:AA{fake}")',
         f'api_dev_key = "{fake}"',
         f'@Query("{hexed}") String apiKey',
@@ -71,7 +71,7 @@ def test_private_details_are_caught_in_the_shapes_people_paste_them():
 
 
 def test_typed_lines_drop_and_count_lines_with_a_private_detail(monkeypatch):
-    wildchat = ["what should I cook tonight with rice and eggs", "my email is jane.doe1990@gmail.com, write back"]
+    wildchat = ["what should I cook tonight with rice and eggs", "my email is jane.doe@example.org, write back"]
     civil = ["The council should fix the potholes on Main Street before winter."]
     monkeypatch.setattr(sft, "fetch", lambda name: name)
     monkeypatch.setattr(sft, "wildchat_messages", lambda shard: wildchat if shard == "wildchat-00" else [])
