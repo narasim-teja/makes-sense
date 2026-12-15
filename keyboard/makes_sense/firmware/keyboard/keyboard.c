@@ -157,8 +157,23 @@ static void trace_light(void) {
     kb_trace("light", shown, n ? (int32_t)(100 * chance[0]) : 0, n > 1 ? (int32_t)(100 * chance[1]) : 0);
 }
 
+// --- Steps in pieces. The engine takes a step one layer per kb_work, so a key is never held up for a whole step;
+// what a step's caller did once it finished waits in `after` for its last piece. A key that comes in between cancels
+// the step first (settle), and the view is put back to what the engine holds.
+
+enum { AFTER_NONE, AFTER_READ, AFTER_SCORE };
+static uint8_t after, scored;  // scored: the option score_step read a symbol of
+static uint16_t undo_view_end;  // view_end before a read in progress
+static bool undo_forget;        // a cancelled read leaves nothing to go back to: hold nothing
+
+static void settle(void);
+
 static void read_symbol(uint8_t symbol) {
-    ms_step(symbol, next);
+    ms_begin(symbol, next);
+    after = AFTER_READ;
+}
+
+static void finish_read(void) {
     have_next = true;
     if (view_end == text_length && text_length) {
         for (uint8_t i = 0; i < 26; i++) letters[i] = expf(next[KB_FIRST_LETTER + i]);
@@ -182,10 +197,12 @@ static bool reach(bool bos, uint16_t start, uint16_t end) {
     if (!ms_length()) {
         view_bos = bos, view_start = view_end = start;
         if (bos) {
+            undo_view_end = view_end, undo_forget = false;
             read_symbol(KB_BOS);
             return false;
         }
     }
+    undo_view_end = view_end, undo_forget = false;
     while (view_end < end) {
         char c = text[view_end++];
         if (c == ' ' && view_end - 1 > view_start && text[view_end - 2] == ' ') continue;
@@ -195,6 +212,7 @@ static bool reach(bool bos, uint16_t start, uint16_t end) {
     if (!have_next && ms_length()) {  // the scores after the last symbol were lost: read it again
         uint8_t last = view_end > view_start ? symbol_of(text[view_end - 1]) : KB_BOS;
         ms_truncate(ms_length() - 1);
+        undo_forget = true;
         read_symbol(last);
         return false;
     }
@@ -291,6 +309,7 @@ bool kb_open(const uint8_t *packed_model, const uint8_t *packed_words, const uin
 }
 
 void kb_new_line(void) {
+    settle();
     if (mode != KB_OFF) forget(true);
 }
 
@@ -323,6 +342,22 @@ static void abandon(void) {
     job = IDLE;
 }
 
+// A key came in while a step was in progress: drop the step. A read is undone in the view too; a look-ahead's job
+// cannot go on without its step, so it is stopped (every key stops it anyway).
+static void settle(void) {
+    if (!ms_busy()) return;
+    ms_cancel();
+    if (after == AFTER_READ) {
+        if (undo_forget) {
+            hold_nothing();
+        } else {
+            view_end = undo_view_end;
+        }
+        return;
+    }
+    abandon();
+}
+
 // A suggestion on screen goes away: removed by the keyboard, or already replaced by what the user did. One that
 // waits for Tab is only forgotten.
 static void drop_shown(bool remove) {
@@ -334,6 +369,7 @@ static void drop_shown(bool remove) {
 // A fix or a suggestion being worked out goes on (a suggestion appears as the new mode shows it); one already shown
 // or waiting is taken back, and the line may be suggested for again. Off forgets everything: keys pass unseen.
 void kb_set_mode(kb_mode_t to) {
+    settle();
     if (to != mode) drop_shown(true), tried = false, accepted = 0;
     if (to == KB_OFF && mode != KB_OFF) {
         abandon();
@@ -358,6 +394,7 @@ static void note_key(uint32_t now) {
 }
 
 kb_verdict_t kb_key_char(char c, uint32_t now) {
+    settle();
     if (mode == KB_OFF) return KB_PASS;
     note_key(now);
     drop_shown(false);  // the typed key replaces the selected suggestion on screen
@@ -393,6 +430,7 @@ static void take_back(void) {
 }
 
 kb_verdict_t kb_key_backspace(uint32_t now) {
+    settle();
     if (mode == KB_OFF) return KB_PASS;
     uint8_t undo = now - last_key < KB_UNDO_MS ? accepted : 0;
     note_key(now);
@@ -412,6 +450,7 @@ kb_verdict_t kb_key_backspace(uint32_t now) {
 }
 
 kb_verdict_t kb_key_tab(uint32_t now) {
+    settle();
     if (mode == KB_OFF) return KB_PASS;
     if (job == SHOWN || job == WAITING) {  // accept: the cursor goes to the suggestion's end, typing it if waiting
         if (job == SHOWN) {
@@ -448,6 +487,7 @@ static bool holds_at_enter(uint32_t now) {
 }
 
 kb_verdict_t kb_key_enter(uint32_t now) {
+    settle();
     if (mode == KB_OFF) return KB_PASS;
     if (holds_at_enter(now)) return KB_SWALLOW;
     forget(true);
@@ -456,12 +496,14 @@ kb_verdict_t kb_key_enter(uint32_t now) {
 }
 
 kb_verdict_t kb_key_enter_modified(uint32_t now) {
+    settle();
     if (mode == KB_OFF) return KB_PASS;
     if (holds_at_enter(now)) return KB_SWALLOW;
     return kb_key_other(now);
 }
 
 kb_verdict_t kb_key_other(uint32_t now) {
+    settle();
     if (mode == KB_OFF) return KB_PASS;
     note_key(now);
     drop_shown(true);
@@ -610,7 +652,8 @@ static void roll_step(uint32_t now) {
     } else {
         listing = false;  // the word in progress has ended; the rest runs free
     }
-    ms_step(pick, ahead);
+    ms_begin(pick, ahead);
+    after = AFTER_NONE;
 }
 
 // --- Fixing (Student.fix_candidates and choose_fix).
@@ -810,7 +853,12 @@ static void score_step(uint32_t now) {
         ms_truncate(base + depth);
         w = v;
     }
-    ms_step(word_symbol(options[w][depth++]), ahead);
+    ms_begin(word_symbol(options[w][depth++]), ahead);
+    after = AFTER_SCORE, scored = w;
+}
+
+static void finish_score(void) {
+    uint8_t w = scored;
     for (uint8_t i = 0; i < option_count; i++) {
         if (option_length[i] < depth || memcmp(options[i], options[w], depth)) continue;
         option_logp[i] += ahead[option_length[i] > depth ? word_symbol(options[i][depth]) : KB_SYMBOL_OF[0]];
@@ -836,6 +884,12 @@ static void fix_work(uint32_t now) {
 
 void kb_work(uint32_t now) {
     if (mode == KB_OFF || !known) return;
+    if (ms_busy()) {
+        if (!ms_part()) return;
+        if (after == AFTER_READ) finish_read();
+        if (after == AFTER_SCORE) finish_score();
+        return;
+    }
     if (job == FIXING) {
         fix_work(now);
         return;

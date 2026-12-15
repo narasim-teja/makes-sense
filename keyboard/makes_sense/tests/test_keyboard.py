@@ -379,6 +379,20 @@ def test_a_key_before_the_fix_is_decided_stops_it(desk):
     assert desk.text.startswith("say teh x")
 
 
+@pytest.mark.parametrize("calls", [1, 2, 3])
+def test_keys_that_come_in_the_middle_of_a_model_step_leave_the_keyboard_as_if_it_had_waited(desk, lib, calls):
+    # A step is taken in pieces (four calls of kb_work in the scripted model), so with fewer calls between keys every
+    # key lands in the middle of reading the one before it. Once the keyboard catches up it must hold all of "hel".
+    desk.type("say ")
+    for c in "hel":
+        desk.now += 120
+        lib.desk_char(c.encode(), desk.now)
+        lib.desk_work(desk.now, calls)
+    desk.settle(0)
+    letter, chance = (ctypes.c_uint8 * 3)(), (ctypes.c_float * 3)()
+    assert lib.kb_light_top(letter, chance) and letter[0] == ord("l") - ord("a")  # "hel" -> l; a lost letter -> e
+
+
 def test_after_a_fix_the_keyboard_reads_the_fixed_word(desk, lib):
     desk.type("say teh ")
     desk.key("backspace")

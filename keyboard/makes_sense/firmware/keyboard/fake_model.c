@@ -26,7 +26,10 @@ uint8_t ms_length(void) {
     return length;
 }
 
+void ms_cancel(void);
+
 void ms_truncate(uint8_t keep) {
+    ms_cancel();
     if (keep < length) length = keep;
 }
 
@@ -62,4 +65,30 @@ void ms_step(uint8_t symbol, float next[MS_SYMBOLS]) {
     } else {
         next[letter('e')] = logf(0.6f);
     }
+}
+
+// A step in pieces, as the engine takes it: three parts, the answer written by the last.
+static float *pending_next;
+static uint8_t pending_symbol, parts;
+static bool busy;
+
+void ms_begin(uint8_t symbol, float next[MS_SYMBOLS]) {
+    pending_symbol = symbol, pending_next = next, parts = 0, busy = true;
+    length++;
+}
+
+bool ms_part(void) {
+    if (++parts < 3) return false;
+    length--;
+    busy = false;
+    ms_step(pending_symbol, pending_next);
+    return true;
+}
+
+bool ms_busy(void) {
+    return busy;
+}
+
+void ms_cancel(void) {
+    if (busy) length--, busy = false;
 }

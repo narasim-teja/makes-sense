@@ -81,6 +81,7 @@ uint8_t ms_length(void) {
 }
 
 void ms_truncate(uint8_t keep) {
+    ms_cancel();
     if (keep < length) length = keep;
 }
 
@@ -134,15 +135,30 @@ static float silu(float x) {
     return x / (1 + expf(-x));
 }
 
-void ms_step(uint8_t symbol, float next[MS_SYMBOLS]) {
-    // Static, not on the stack: the keyboard's main stack is small.
-    static float x[MS_MAX_WIDTH], h[MS_MAX_WIDTH], q[MS_MAX_WIDTH], k[MS_MAX_WIDTH], v[MS_MAX_WIDTH];
-    static float mixed[MS_MAX_WIDTH], part[MS_MAX_WIDTH], gate[MS_MAX_HIDDEN], up[MS_MAX_HIDDEN];
-    static float weights[MS_CONTEXT];
-    uint8_t at = length++;
+// A step in progress: ms_part runs one layer of it at a time, so a keyboard can scan its keys between layers.
+// Static, not on the stack: the keyboard's main stack is small.
+static float x[MS_MAX_WIDTH], h[MS_MAX_WIDTH], q[MS_MAX_WIDTH], k[MS_MAX_WIDTH], v[MS_MAX_WIDTH];
+static float mixed[MS_MAX_WIDTH], part[MS_MAX_WIDTH], gate[MS_MAX_HIDDEN], up[MS_MAX_HIDDEN];
+static float weights[MS_CONTEXT];
+static float *step_next;
+static uint8_t at, l;
+static bool busy;
 
+void ms_begin(uint8_t symbol, float next[MS_SYMBOLS]) {
+    at = length++, l = 0, busy = true, step_next = next;
     for (uint8_t i = 0; i < width; i++) x[i] = symbols.step * symbols.numbers[symbol * width + i];
-    for (uint8_t l = 0; l < layers; l++) {
+}
+
+bool ms_busy(void) {
+    return busy;
+}
+
+void ms_cancel(void) {
+    if (busy) length = at, busy = false;
+}
+
+bool ms_part(void) {
+    if (l < layers) {
         const layer_t *layer = &stack[l];
         // Look back: each head mixes what earlier symbols left, by how well its query matches their keys.
         normalize(&layer->attention_norm, x, h);
@@ -181,7 +197,10 @@ void ms_step(uint8_t symbol, float next[MS_SYMBOLS]) {
         for (uint8_t i = 0; i < hidden; i++) gate[i] = silu(gate[i]) * up[i];
         multiply(&layer->linear[DOWN], gate, part, hidden, width);
         for (uint8_t i = 0; i < width; i++) x[i] += part[i];
+        l++;
+        return false;
     }
+    float *next = step_next;
     // Score every symbol against the final state, then turn the scores into log-probabilities.
     normalize(&final_norm, x, h);
     multiply(&symbols, h, next, width, MS_SYMBOLS);
@@ -192,4 +211,12 @@ void ms_step(uint8_t symbol, float next[MS_SYMBOLS]) {
     for (uint8_t s = 0; s < MS_SYMBOLS; s++) total += expf(next[s] - best);
     float shift = best + logf(total);
     for (uint8_t s = 0; s < MS_SYMBOLS; s++) next[s] -= shift;
+    busy = false;
+    return true;
+}
+
+void ms_step(uint8_t symbol, float next[MS_SYMBOLS]) {
+    ms_begin(symbol, next);
+    while (!ms_part()) {
+    }
 }

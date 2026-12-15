@@ -24,6 +24,14 @@ void ms_truncate(uint8_t length);
 // possible next symbol into `next`.
 void ms_step(uint8_t symbol, float next[MS_SYMBOLS]);
 
+// The same step in pieces, so a keyboard is never held up for a whole step: ms_begin starts it (ms_length() counts
+// the symbol at once), each ms_part runs one layer and is true once `next` is written. ms_cancel (and ms_truncate)
+// drops a step in progress, as if it had never begun.
+void ms_begin(uint8_t symbol, float next[MS_SYMBOLS]);
+bool ms_part(void);
+bool ms_busy(void);
+void ms_cancel(void);
+
 #ifdef MS_SCOPE
 // A build that draws the model (the web page) defines MS_SCOPE and this, which ms_step calls for every head of every
 // layer as it reads the symbol at position count - 1: the head's weight on each position 0 to count - 1, before they

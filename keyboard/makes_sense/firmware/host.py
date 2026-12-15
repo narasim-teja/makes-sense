@@ -18,7 +18,7 @@ PASS, SWALLOW = 0, 1
 OFF, GHOST_TEXT, TAB_ONLY = range(3)  # kb_mode_t
 DESK_KEYS = {"backspace": 0, "tab": 1, "enter": 2, "enter_modified": 3, "other": 4}  # desk_key_t
 KEY_MS = 120  # time between two typed keys
-SETTLE_CALLS = 2000  # calls of kb_work that finish any job: a fix reads at most a few hundred symbols
+SETTLE_CALLS = 20000  # calls of kb_work that finish any job: a fix reads at most a few hundred symbols, a step takes up to 7 calls
 
 
 def library(out_dir: Path, engine: str) -> ctypes.CDLL:
