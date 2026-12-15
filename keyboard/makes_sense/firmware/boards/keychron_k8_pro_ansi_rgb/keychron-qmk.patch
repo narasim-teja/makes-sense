@@ -1,0 +1,163 @@
+diff --git a/keyboards/keychron/common/wireless/bat_level_animation.c b/keyboards/keychron/common/wireless/bat_level_animation.c
+index 5a23b91..aef8e0e 100644
+--- a/keyboards/keychron/common/wireless/bat_level_animation.c
++++ b/keyboards/keychron/common/wireless/bat_level_animation.c
+@@ -106,7 +106,7 @@ void bat_level_animiation_start(uint8_t percentage) {
+ }
+ 
+ void bat_level_animiation_stop(void) {
+-#if !defined(LED_MATRIX_ENABLE) && !defined(RGB_MATRIX_ENABLE)
++#if !defined(LED_MATRIX_ENABLE) && !defined(RGB_MATRIX_ENABLE) && defined(INDICATOR_LED_PINS)
+     pin_t bat_lvl_led_pin_list[INDICATOR_LED_COUNT] = INDICATOR_LED_PINS;
+     for (uint8_t i = 0; i < INDICATOR_LED_COUNT; i++) {
+         gpio_write_pin(bat_lvl_led_pin_list[i], !INDICATORS_LED_PIN_ON_STATE);
+diff --git a/keyboards/keychron/common/wireless/indicator.c b/keyboards/keychron/common/wireless/indicator.c
+index 799e951..207452b 100644
+--- a/keyboards/keychron/common/wireless/indicator.c
++++ b/keyboards/keychron/common/wireless/indicator.c
+@@ -599,7 +599,9 @@ void indicator_battery_low(void) {
+                     && LED_DRIVER_ALLOW_SHUTDOWN()
+ #    endif
+                 ) {
++#    if defined(LED_MATRIX_ENABLE) || defined(RGB_MATRIX_ENABLE)
+                     indicator_disable();
++#    endif
+                 }
+             }
+         } else if ((bat_low_ind_state & 0x0F) > (LOW_BAT_LED_BLINK_TIMES)) {
+diff --git a/keyboards/keychron/common/wireless/lpm.c b/keyboards/keychron/common/wireless/lpm.c
+index 5f4d622..c0d6201 100644
+--- a/keyboards/keychron/common/wireless/lpm.c
++++ b/keyboards/keychron/common/wireless/lpm.c
+@@ -367,6 +367,7 @@ void lpm_task(void) {
+ #elif defined(RGB_MATRIX_ENABLE)
+     if (rgb_matrix_is_enabled() && !rgb_matrix_is_driver_shutdown()) return;
+ #else
++    extern bool bat_level_animiation_actived(void);
+     if (bat_level_animiation_actived()) return;
+ #endif
+ 
+diff --git a/keyboards/keychron/common/wireless/wireless.c b/keyboards/keychron/common/wireless/wireless.c
+index f5483be..c471712 100644
+--- a/keyboards/keychron/common/wireless/wireless.c
++++ b/keyboards/keychron/common/wireless/wireless.c
+@@ -687,8 +687,10 @@ bool wireless_lpm_set(uint8_t *data) {
+ 
+     // Reset backlight timeout
+     if ((get_transport() & TRANSPORT_WIRELESS) && wireless_state == WT_CONNECTED) {
++#    if defined(LED_MATRIX_ENABLE) || defined(RGB_MATRIX_ENABLE)
+         indicator_set_backlit_timeout(backlit_disable_time * 1000);
+         indicator_reset_backlit_time();
++#    endif
+ 
+ #    ifdef MOUSEKEY_ENABLE
+         // Wiggle mouse to reset bluetooth module timer
+diff --git a/keyboards/keychron/k8_pro/ansi/rgb/keyboard.json b/keyboards/keychron/k8_pro/ansi/rgb/keyboard.json
+index 11d5c5f..0153f62 100644
+--- a/keyboards/keychron/k8_pro/ansi/rgb/keyboard.json
++++ b/keyboards/keychron/k8_pro/ansi/rgb/keyboard.json
+@@ -4,33 +4,38 @@
+         "device_version": "1.1.0"
+     },
+     "features": {
+-        "rgb_matrix": true
++        "rgb_matrix": false
+     },
+     "rgb_matrix": {
+         "driver": "snled27351",
+         "sleep": true,
+         "animations": {
+-            "breathing": true,
+-            "band_spiral_val": true,
+-            "cycle_all": true,
+-            "cycle_left_right": true,
+-            "cycle_up_down": true,
+-            "rainbow_moving_chevron": true,
+-            "cycle_out_in": true,
+-            "cycle_out_in_dual": true,
+-            "cycle_pinwheel": true,
+-            "cycle_spiral": true,
+-            "dual_beacon": true,
+-            "rainbow_beacon": true,
+-            "jellybean_raindrops": true,
+-            "pixel_rain": true,
+-            "typing_heatmap": true,
+-            "digital_rain": true,
+-            "solid_reactive_simple": true,
+-            "solid_reactive_multiwide": true,
+-            "solid_reactive_multinexus": true,
+-            "splash": true,
+-            "solid_splash": true
++            "breathing": false,
++            "band_spiral_val": false,
++            "cycle_all": false,
++            "cycle_left_right": false,
++            "cycle_up_down": false,
++            "rainbow_moving_chevron": false,
++            "cycle_out_in": false,
++            "cycle_out_in_dual": false,
++            "cycle_pinwheel": false,
++            "cycle_spiral": false,
++            "dual_beacon": false,
++            "rainbow_beacon": false,
++            "jellybean_raindrops": false,
++            "pixel_rain": false,
++            "typing_heatmap": false,
++            "digital_rain": false,
++            "solid_reactive_simple": false,
++            "solid_reactive_multiwide": false,
++            "solid_reactive_multinexus": false,
++            "splash": false,
++            "solid_splash": false
++        },
++        "default": {
++            "animation": "solid_color",
++            "hue": 170,
++            "sat": 255
+         }
+     }
+-}
++}
+\ No newline at end of file
+diff --git a/keyboards/keychron/k8_pro/ansi/rgb/rules.mk b/keyboards/keychron/k8_pro/ansi/rgb/rules.mk
+index a6f3eba..0faab64 100644
+--- a/keyboards/keychron/k8_pro/ansi/rgb/rules.mk
++++ b/keyboards/keychron/k8_pro/ansi/rgb/rules.mk
+@@ -1 +1 @@
+-KEYCHRON_RGB_ENABLE = yes
++KEYCHRON_RGB_ENABLE = no
+diff --git a/keyboards/keychron/k8_pro/k8_pro.c b/keyboards/keychron/k8_pro/k8_pro.c
+index 36e3883..ae77844 100644
+--- a/keyboards/keychron/k8_pro/k8_pro.c
++++ b/keyboards/keychron/k8_pro/k8_pro.c
+@@ -62,6 +62,10 @@ void keychron_task_kb(void) {
+ 
+ #ifdef KC_BLUETOOTH_ENABLE
+ bool lpm_is_kb_idle(void) {
++#    if defined(LED_MATRIX_ENABLE) || defined(RGB_MATRIX_ENABLE)
+     return power_on_indicator_timer == 0 && !backlight_indicator_is_active();
++#    else
++    return power_on_indicator_timer == 0;
++#    endif
+ }
+ #endif
+diff --git a/keyboards/keychron/k8_pro/mcuconf.h b/keyboards/keychron/k8_pro/mcuconf.h
+index 4fe1e79..486e566 100644
+--- a/keyboards/keychron/k8_pro/mcuconf.h
++++ b/keyboards/keychron/k8_pro/mcuconf.h
+@@ -24,11 +24,13 @@
+ /* Set HCLK to 48 MHz as tradeoff of USB lowest clockand and
+  * lower power comsumption for bluetooth. Will use dynamic
+  * clock when STM32L4 is supported in ChibiOS */
++/* makes-sense: 80 MHz (16 MHz HSI16 / 1 x 10 / 2) so the model's steps are 1.67x faster. USB takes its 48 MHz
++ * from HSI48, not the PLL, so only the CPU and bus clocks change. */
+ #undef STM32_PLLM_VALUE
+-#define STM32_PLLM_VALUE 2
++#define STM32_PLLM_VALUE 1
+ 
+ #undef STM32_PLLN_VALUE
+-#define STM32_PLLN_VALUE 12
++#define STM32_PLLN_VALUE 10
+ 
+ #undef STM32_I2C_USE_I2C1
+ #define STM32_I2C_USE_I2C1 TRUE

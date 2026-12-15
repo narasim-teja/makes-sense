@@ -1,0 +1,13 @@
+name = "Keychron K8 Pro, US layout, RGB"
+qmk_keyboard = "keychron/k8_pro/ansi/rgb"
+chip = "STM32L432 (128 KB flash per Keychron's spec)"
+flash_bytes = 131072
+usable_flash_bytes = 124928   # K8 Pro keeps the last 6 KB for settings (0x0801E800, pinned in config.h)
+ram_bytes = 65536
+words = 11600                 # what fits with Bluetooth and VIA kept and the RGB matrix compiled out
+ms_per_step = 11.3
+fix_ms = 130
+suggest_ms = 170
+ms_per_step_source = "Fn + Y on a K8 Pro at 80 MHz (keychron-qmk.patch); 18.5 at Keychron's 48 MHz"
+fix_budget_ms = 400
+suggest_budget_ms = 400

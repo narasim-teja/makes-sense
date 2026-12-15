@@ -18,7 +18,9 @@ extern const uint8_t ms_model_data[], ms_words_data[], ms_guard_data[];
 #define TOGGLE_FLASH_MS 600  // how long the letters and Space show the mode Fn + Space chose
 
 static bool ready;
+#ifdef RGB_MATRIX_ENABLE  // a board without RGB still gets fixes, suggestions and the guard
 static uint8_t letter_led[26], tab_led = NO_LED, enter_led = NO_LED, space_led = NO_LED;
+#endif
 static uint16_t last_key;
 static uint32_t last_press, toggled_at;
 static bool last_down, toggled;
@@ -80,6 +82,7 @@ static void drain(void) {
 
 void ms_qmk_init(void) {
     ready = kb_open(ms_model_data, ms_words_data, ms_guard_data);
+#ifdef RGB_MATRIX_ENABLE
     memset(letter_led, NO_LED, sizeof letter_led);
     for (uint8_t row = 0; row < MATRIX_ROWS; row++) {
         for (uint8_t col = 0; col < MATRIX_COLS; col++) {
@@ -92,6 +95,7 @@ void ms_qmk_init(void) {
             if (keycode == KC_SPC) space_led = led;
         }
     }
+#endif
 }
 
 // Type out how long 64 model steps take on this chip.
@@ -165,6 +169,7 @@ void ms_qmk_work(void) {
     drain();
 }
 
+#ifdef RGB_MATRIX_ENABLE
 static void set_led(uint8_t led, uint8_t led_min, uint8_t led_max, uint8_t r, uint8_t g, uint8_t b) {
     if (led != NO_LED && led >= led_min && led < led_max) rgb_matrix_set_color(led, r, g, b);
 }
@@ -193,3 +198,4 @@ void ms_qmk_light(uint8_t led_min, uint8_t led_max) {
     if (kb_offering() && tab_led >= led_min && tab_led < led_max) rgb_matrix_set_color(tab_led, 0, 200, 255);
     if (kb_holding() && enter_led >= led_min && enter_led < led_max) rgb_matrix_set_color(enter_led, 255, 0, 0);
 }
+#endif
