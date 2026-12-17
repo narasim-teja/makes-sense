@@ -65,7 +65,9 @@ def _pseudo_words(n: int, rng: Random) -> list[str]:
 
 @pytest.fixture(scope="module")
 def lib(tmp_path_factory):
-    return library(tmp_path_factory.mktemp("parity"), "model")
+    lib = library(tmp_path_factory.mktemp("parity"), "model")
+    lib.kb_hold_window(False)  # the reference picks each window afresh; the held window is a speed-up it lacks
+    return lib
 
 
 def test_the_reader_accepts_exactly_the_listed_words(lib):

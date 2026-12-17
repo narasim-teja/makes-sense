@@ -219,6 +219,27 @@ static bool reach(bool bos, uint16_t start, uint16_t end) {
     return true;
 }
 
+// The window for text[0, end) in `room` symbols: the one the engine holds when it still fits, so it is not read again;
+// else a new one that leaves WINDOW_SLACK symbols spare, so it can stay through the next few words.
+#define WINDOW_SLACK 24
+static bool holding_window = true;
+
+void kb_hold_window(bool on) {
+    holding_window = on;
+}
+
+static void choose_window(uint16_t end, uint8_t room, bool *bos, uint16_t *start) {
+    if (!holding_window) {
+        window_of(end, room, bos, start);
+        return;
+    }
+    if (ms_length() && view_start <= end && (view_bos ? 1 : 0) + tokens(view_start, end) <= room) {
+        *bos = view_bos, *start = view_start;
+        return;
+    }
+    window_of(end, room > WINDOW_SLACK + 8 ? room - WINDOW_SLACK : room, bos, start);
+}
+
 // Let the engine hold nothing past text[end].
 static void drop_after(uint16_t end) {
     if (view_end <= end) return;
@@ -773,7 +794,7 @@ static void read_before(void) {
     for (uint8_t i = 0; i < option_count; i++) longest = option_length[i] > longest ? option_length[i] : longest;
     bool bos;
     uint16_t start;
-    window_of(word_start, FIX_ROOM(longest), &bos, &start);
+    choose_window(word_start, FIX_ROOM(longest), &bos, &start);
     if (!reach(bos, start, word_start)) return;
     if (!have_next) {
         job = IDLE;
@@ -916,7 +937,7 @@ void kb_work(uint32_t now) {
     }
     bool bos;
     uint16_t start;
-    window_of(text_length, ROLL_ROOM, &bos, &start);
+    choose_window(text_length, ROLL_ROOM, &bos, &start);
     if (!reach(bos, start, text_length)) return;
     if (job == IDLE && !tried && !holding && have_next && now - last_key >= KB_PAUSE_MS && may_suggest()) {
         start_listing(now);

@@ -33,6 +33,7 @@ def library(out_dir: Path, engine: str) -> ctypes.CDLL:
     subprocess.run([compiler, *flags, "-o", str(out), *map(str, sources), "-lm"], check=True)
     lib = ctypes.CDLL(str(out))
     lib.kb_open.argtypes = [ctypes.c_char_p] * 3
+    lib.kb_hold_window.argtypes = [ctypes.c_bool]
     lib.kb_key_char.argtypes = [ctypes.c_char, ctypes.c_uint32]
     for name in ("kb_key_backspace", "kb_key_tab", "kb_key_enter", "kb_key_enter_modified", "kb_key_other", "kb_work"):
         getattr(lib, name).argtypes = [ctypes.c_uint32]
