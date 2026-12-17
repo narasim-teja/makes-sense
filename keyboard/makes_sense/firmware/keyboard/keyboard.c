@@ -253,7 +253,9 @@ static void append(char c) {
 // Keep the message's last half when it is full, and any secret in the half it lets go.
 static void message_append(char c) {
     if (message_length == LINE) {
+#ifndef KB_NO_GUARD
         secret_seen |= kb_has_secret(message, message_length);
+#endif
         memmove(message, message + LINE / 2, LINE / 2);
         message_length = LINE / 2;
         run = run > LINE / 2 ? run - LINE / 2 : 0;
@@ -300,7 +302,12 @@ static void start_after_move(void) {
 }
 
 bool kb_open(const uint8_t *packed_model, const uint8_t *packed_words, const uint8_t *packed_guard) {
+#ifdef KB_NO_GUARD  // a build without the guard: Enter is never held
+    (void)packed_guard;
+    if (!ms_open(packed_model) || !kb_words_open(packed_words)) return false;
+#else
     if (!ms_open(packed_model) || !kb_words_open(packed_words) || !kb_guard_open(packed_guard)) return false;
+#endif
     output_head = output_count = 0;
     holding = false;
     mode = KB_GHOST_TEXT;
@@ -475,6 +482,10 @@ static bool holds_at_enter(uint32_t now) {
     drop_shown(true);
     bool again = holding && now - held_at < KB_HOLD_MS;
     holding = false;
+#ifdef KB_NO_GUARD
+    (void)again, (void)now;
+    return false;
+#else
     bool secret = secret_seen || kb_has_secret(message, message_length);
     float score = message_length ? kb_guard_score(message, message_length) : 0;
     if (!again && (secret || kb_guard_abusive(score))) {
@@ -484,6 +495,7 @@ static bool holds_at_enter(uint32_t now) {
     }
     kb_trace(again ? "send-anyway" : "send", "", (int32_t)(100 * score), known);
     return false;
+#endif
 }
 
 kb_verdict_t kb_key_enter(uint32_t now) {

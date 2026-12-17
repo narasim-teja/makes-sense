@@ -10,7 +10,10 @@
 #endif
 
 // Written by makes_sense/firmware/build.py: the packed student, word list and guard, read in place from flash.
-extern const uint8_t ms_model_data[], ms_words_data[], ms_guard_data[];
+extern const uint8_t ms_model_data[], ms_words_data[];
+#ifndef KB_NO_GUARD
+extern const uint8_t ms_guard_data[];
+#endif
 
 // A key the computer starts repeating after it has been down this long (macOS waits about 375 ms) puts text on
 // screen the keyboard never sees, so the line is forgotten.
@@ -81,7 +84,11 @@ static void drain(void) {
 }
 
 void ms_qmk_init(void) {
+#ifdef KB_NO_GUARD
+    ready = kb_open(ms_model_data, ms_words_data, NULL);
+#else
     ready = kb_open(ms_model_data, ms_words_data, ms_guard_data);
+#endif
 #ifdef RGB_MATRIX_ENABLE
     memset(letter_led, NO_LED, sizeof letter_led);
     for (uint8_t row = 0; row < MATRIX_ROWS; row++) {
