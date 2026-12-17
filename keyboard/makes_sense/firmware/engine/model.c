@@ -135,6 +135,18 @@ static float silu(float x) {
     return x / (1 + expf(-x));
 }
 
+#ifdef MS_PROFILE
+// Cycles spent in each part of a step, for a board's Fn + Y: norm, q/k/v, rope, keep, attention (with o), mlp
+// in and out, silu, output. ms_cycles() is the board's cycle counter.
+uint32_t ms_profile[8];
+extern uint32_t ms_cycles(void);
+#define PROFILE_START() uint32_t profile_at = ms_cycles()
+#define PROFILE(i) (ms_profile[i] += ms_cycles() - profile_at, profile_at = ms_cycles())
+#else
+#define PROFILE_START() (void)0
+#define PROFILE(i) (void)0
+#endif
+
 // A step in progress: ms_part runs one layer of it at a time, so a keyboard can scan its keys between layers.
 // Static, not on the stack: the keyboard's main stack is small.
 static float x[MS_MAX_WIDTH], h[MS_MAX_WIDTH], q[MS_MAX_WIDTH], k[MS_MAX_WIDTH], v[MS_MAX_WIDTH];
@@ -160,15 +172,20 @@ void ms_cancel(void) {
 bool ms_part(void) {
     if (l < layers) {
         const layer_t *layer = &stack[l];
+        PROFILE_START();
         // Look back: each head mixes what earlier symbols left, by how well its query matches their keys.
         normalize(&layer->attention_norm, x, h);
+        PROFILE(0);
         multiply(&layer->linear[Q], h, q, width, width);
         multiply(&layer->linear[K], h, k, width, width);
         multiply(&layer->linear[V], h, v, width, width);
+        PROFILE(1);
         rotate(q, at);
         rotate(k, at);
+        PROFILE(2);
         keep(k, keys[l][at], &key_scale[l][at]);
         keep(v, values[l][at], &value_scale[l][at]);
+        PROFILE(3);
         for (uint8_t head = 0; head < heads; head++) {
             uint8_t from = head * head_size;
             float best = -1e30f, total = 0;
@@ -188,19 +205,25 @@ bool ms_part(void) {
                 mixed[from + i] = sum / total;
             }
         }
+        PROFILE(4);
         multiply(&layer->linear[O], mixed, part, width, width);
         for (uint8_t i = 0; i < width; i++) x[i] += part[i];
+        PROFILE(1);
         // Think: gate and widen, bend (SiLU), narrow.
         normalize(&layer->mlp_norm, x, h);
         multiply(&layer->linear[GATE], h, gate, width, hidden);
         multiply(&layer->linear[UP], h, up, width, hidden);
+        PROFILE(5);
         for (uint8_t i = 0; i < hidden; i++) gate[i] = silu(gate[i]) * up[i];
+        PROFILE(6);
         multiply(&layer->linear[DOWN], gate, part, hidden, width);
         for (uint8_t i = 0; i < width; i++) x[i] += part[i];
+        PROFILE(5);
         l++;
         return false;
     }
     float *next = step_next;
+    PROFILE_START();
     // Score every symbol against the final state, then turn the scores into log-probabilities.
     normalize(&final_norm, x, h);
     multiply(&symbols, h, next, width, MS_SYMBOLS);
@@ -211,6 +234,7 @@ bool ms_part(void) {
     for (uint8_t s = 0; s < MS_SYMBOLS; s++) total += expf(next[s] - best);
     float shift = best + logf(total);
     for (uint8_t s = 0; s < MS_SYMBOLS; s++) next[s] -= shift;
+    PROFILE(7);
     busy = false;
     return true;
 }

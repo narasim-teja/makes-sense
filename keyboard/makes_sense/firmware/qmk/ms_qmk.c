@@ -83,7 +83,19 @@ static void drain(void) {
     }
 }
 
+#ifdef MS_PROFILE  // a board on a Cortex-M3, M4 or M7, which has the DWT cycle counter
+extern uint32_t ms_profile[8];
+uint32_t ms_cycles(void) {
+    return DWT->CYCCNT;
+}
+#endif
+
 void ms_qmk_init(void) {
+#ifdef MS_PROFILE
+    CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;  // the cycle counter, for Fn + Y's breakdown
+    DWT->CYCCNT = 0;
+    DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+#endif
 #ifdef KB_NO_GUARD
     ready = kb_open(ms_model_data, ms_words_data, NULL);
 #else
@@ -111,6 +123,9 @@ static void type_stats(void) {
     kb_key_other(timer_read32());  // the text on screen is about to change
     drain();                       // a suggestion it removes goes before the report, not after
     ms_truncate(0);
+#ifdef MS_PROFILE
+    memset(ms_profile, 0, sizeof ms_profile);
+#endif
     uint32_t start = timer_read32();
     for (uint8_t i = 0; i < 64; i++) ms_step(17 + i % 26, next);
     uint32_t took = timer_elapsed32(start);
@@ -118,6 +133,15 @@ static void type_stats(void) {
     send_string("makes-sense: 64 model steps in ");
     send_string(get_u16_str((uint16_t)took, '0'));
     send_string(" ms\n");
+#ifdef MS_PROFILE
+    // Where the time went, in tenths of a ms over the 64 steps. No spaces: some editors turn two into a period.
+    static const char *const parts[8] = {"norm=", ",qkvo=", ",rope=", ",keep=", ",attn=", ",mlp=", ",silu=", ",out="};
+    for (uint8_t i = 0; i < 8; i++) {
+        send_string(parts[i]);
+        send_string(get_u16_str((uint16_t)(ms_profile[i] / (STM32_SYSCLK / 10000)), '0'));
+    }
+    send_string("\n");
+#endif
     kb_new_line();
 }
 
