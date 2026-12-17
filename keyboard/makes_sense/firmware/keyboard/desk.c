@@ -58,10 +58,11 @@ static void apply(void) {
     }
 }
 
+// As on the keyboard (ms_qmk.c), what the keyboard types while handling a key reaches the screen before the key.
 kb_verdict_t desk_char(char c, uint32_t now) {
     kb_verdict_t verdict = kb_key_char(c, now);
-    if (verdict == KB_PASS) insert(&c, 1, 0);
     apply();
+    if (verdict == KB_PASS) insert(&c, 1, 0);
     return verdict;
 }
 

@@ -167,6 +167,20 @@ static uint16_t undo_view_end;  // view_end before a read in progress
 static bool undo_forget;        // a cancelled read leaves nothing to go back to: hold nothing
 
 static void settle(void);
+static void fix_to(uint8_t chosen);
+
+// --- Fixing ahead. Between keys the keyboard is mostly idle, so it scores the word being typed as if its space came
+// next. When the space does come, the fix is already decided (or partly scored, and goes on as the fix). `edits`
+// counts changes to the line other than typing at its end; a decision holds only while it is unchanged.
+static bool early, keep_early;      // the fix job in hand is ahead of its space; a space keeps it going
+static bool early_ready, early_fixing;
+static bool early_due;  // a fix decided ahead, waiting for its space to reach the screen before it retypes the word
+static uint8_t early_chosen;
+static uint16_t early_end;          // text_length the decision is for (the word's end)
+static uint32_t edits, early_edits;
+#ifndef EARLY_USED
+#define EARLY_USED() (void)0  // a hook for a latency harness: a decision made ahead was used at its space
+#endif
 
 static void read_symbol(uint8_t symbol) {
     ms_begin(symbol, next);
@@ -256,6 +270,7 @@ static void drop_after(uint16_t end) {
 
 // Keep the line's last half when it is full; the engine forgets its view.
 static void shorten(void) {
+    edits++;
     uint16_t drop = LINE / 2, drop_text = 0;
     for (uint16_t i = 0; i < drop; i++) drop_text += line[i] != '<' && line[i] != '>';
     memmove(line, line + drop, line_length - drop);
@@ -291,6 +306,8 @@ static void put(char c) {
 }
 
 static void clear_line(void) {
+    edits++;
+    early = false;
     line_length = text_length = 0;
     cut = false;
     job = IDLE;
@@ -366,13 +383,21 @@ void kb_light(float out[26]) {
 // Stop a fix or a suggestion being worked out: the engine forgets any look-ahead.
 static void abandon(void) {
     if (job != FIXING && job != LISTING && job != ROLLING) return;  // one shown is left for drop_shown()
+    if (keep_early && job == FIXING && early) return;                // its space came: it goes on as the fix
     ms_truncate(held());
     job = IDLE;
+    early = false;
 }
 
 // A key came in while a step was in progress: drop the step. A read is undone in the view too; a look-ahead's job
 // cannot go on without its step, so it is stopped (every key stops it anyway).
+// A fix decided ahead is typed once its space is on screen: at the next kb_work, or before the next key.
+static void type_due(void) {
+    if (early_due) early_due = false, fix_to(early_chosen);
+}
+
 static void settle(void) {
+    type_due();
     if (!ms_busy()) return;
     ms_cancel();
     if (after == AFTER_READ) {
@@ -381,6 +406,10 @@ static void settle(void) {
         } else {
             view_end = undo_view_end;
         }
+        return;
+    }
+    if (after == AFTER_SCORE) {  // undone: the job can go on from where it was (a key that stops it says so)
+        depth--;
         return;
     }
     abandon();
@@ -424,7 +453,9 @@ static void note_key(uint32_t now) {
 kb_verdict_t kb_key_char(char c, uint32_t now) {
     settle();
     if (mode == KB_OFF) return KB_PASS;
+    keep_early = c == ' ' && early_end == text_length && early_edits == edits;
     note_key(now);
+    keep_early = false;
     drop_shown(false);  // the typed key replaces the selected suggestion on screen
     message_append(c);
     if (!known) {
@@ -432,17 +463,29 @@ kb_verdict_t kb_key_char(char c, uint32_t now) {
         return KB_PASS;
     }
     if (moved && line_length == 0 && c == ' ') return KB_PASS;  // a moved line starts at a word, as windows do
+    bool for_this = c == ' ' && early_end == text_length && early_edits == edits;
     append(c);
     if (c == ' ' && line_length > 1 && line[line_length - 2] != ' ') {
-        job = FIXING;
-        phase = FIX_LOOK;
-        job_started = now;
+        if (for_this && early_ready) {
+            early_ready = false;
+            EARLY_USED();
+            abandon();  // a suggestion being worked out for the word is moot
+            early_due = early_fixing;  // not here: the space reaches the screen after what this key types
+        } else if (for_this && job == FIXING && early) {
+            early = false;  // part scored: it finishes as the fix
+        } else {
+            abandon();
+            job = FIXING;
+            phase = FIX_LOOK;
+            job_started = now;
+        }
     }
     return KB_PASS;
 }
 
 // The character before the cursor is deleted.
 static void take_back(void) {
+    edits++;
     if (message_length > run) message_length--;
     if (!known || line_length == 0) {
         forget(false);  // it reached back into text the keyboard did not see typed
@@ -755,7 +798,7 @@ static uint8_t edit_kind(const char *meant, uint8_t m) {
 
 // The typed word: listed, or not all letters, needs no fix; otherwise find the blocks its candidates are in.
 static void look(void) {
-    uint16_t end = line_length - 1, from = end;
+    uint16_t end = early ? line_length : line_length - 1, from = end;
     while (from > 0 && line[from - 1] != ' ') from--;
     job = IDLE;
     if (end - from > KB_MAX_WORD + 1) return;  // no listed word is one edit from it
@@ -767,7 +810,7 @@ static void look(void) {
     }
     option_length[0] = typed_length;
     if (kb_words_has(options[0], typed_length)) return;
-    word_start = text_length - 1 - typed_length;
+    word_start = text_length - (early ? 0 : 1) - typed_length;
     kb_words_span(options[0][0], &scan_block, &scan_end);
     option_count = 1;
     job = FIXING;
@@ -779,6 +822,7 @@ static void scan(void) {
     if (scan_block < scan_end) return;
     if (option_count == 1) {
         job = IDLE;
+        early = false;
         return;
     }
     phase = FIX_READ;
@@ -798,6 +842,7 @@ static void read_before(void) {
     if (!reach(bos, start, word_start)) return;
     if (!have_next) {
         job = IDLE;
+        early = false;
         return;
     }
     base = ms_length();
@@ -833,6 +878,7 @@ static void recase(char *word, uint8_t length) {
 
 // Replace the typed word and its space, on screen and in the line, with option `chosen` in the typed capitals.
 static void fix_to(uint8_t chosen) {
+    edits++;
     char fixed[KB_MAX_TEXT + 1];
     uint8_t length = option_length[chosen];
     memcpy(fixed, options[chosen], length);
@@ -861,6 +907,11 @@ static void decide(uint32_t now) {
     for (uint8_t i = 0; i < option_count; i++) total += expf(scores[i] - top);
     ms_truncate(base);
     job = IDLE;
+    if (early) {
+        early = false;
+        early_ready = true, early_chosen = chosen, early_fixing = chosen && 1 / total >= KB_FIX_AT;
+        return;
+    }
     char trace[2 * (KB_MAX_WORD + 1) + 2];  // typed>chosen; keeping, chosen is the typed word
     memcpy(trace, typed, typed_length);
     trace[typed_length] = '>';
@@ -916,6 +967,7 @@ static void fix_work(uint32_t now) {
 }
 
 void kb_work(uint32_t now) {
+    type_due();
     if (mode == KB_OFF || !known) return;
     if (ms_busy()) {
         if (!ms_part()) return;
@@ -933,6 +985,15 @@ void kb_work(uint32_t now) {
     }
     if (job == ROLLING) {
         roll_step(now);
+        return;
+    }
+    if (job == IDLE && line_length && in_word(line[line_length - 1]) && line[line_length - 1] != '\'' &&
+        !(early_end == text_length && early_edits == edits)) {
+        early_end = text_length, early_edits = edits, early_ready = false;
+        early = true;
+        job_started = now;
+        look();
+        if (job != FIXING) early = false;  // a listed word, or none to weigh: the space finds that at once
         return;
     }
     bool bos;
