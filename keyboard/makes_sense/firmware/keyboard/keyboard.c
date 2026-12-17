@@ -24,11 +24,18 @@ _Static_assert(KB_MAX_LISTED <= OPTIONS, "the listed completions of a word share
 // What the model reads: the line typed since Enter, `line` as typed and `text` without '<' and '>' (as rows.window
 // drops them). After a cursor key or a shortcut the line is not `known`: the cursor may sit inside a word the
 // keyboard never saw, so it neither suggests nor fixes. The next space starts a known line that is `moved`: it starts
-// at a word but not at the start of the text, so the model reads it without <s>. `cut` is true once the line has
+// at a word but not at the start of the text, so the model reads it without <s>. The word typed just before that space
+// starts the line, as context only. `cut` is true once the line has
 // outgrown LINE and lost its start.
 static char line[LINE], text[LINE];
 static uint16_t line_length, text_length;
 static bool known = true, moved, cut;
+// The letters typed on an unknown line since the cursor move, while they are all letters: at the space they become
+// the known line's first word, as context only (it may end a word the keyboard never saw, so it is never fixed).
+static char unseen[KB_MAX_WORD];
+static uint8_t unseen_length;
+static bool unseen_lost;
+static bool in_word(char c);
 static kb_mode_t mode = KB_GHOST_TEXT;
 
 // What the guard reads: the message typed since Enter, kept through cursor moves since it is still on screen. Keys
@@ -328,6 +335,7 @@ static void forget(bool after_enter) {
     clear_line();
     known = after_enter;
     moved = false;
+    unseen_length = 0, unseen_lost = false;
     if (after_enter) clear_message();
     kb_trace(after_enter ? "line-new" : "line-unknown", "", message_length, 0);
 }
@@ -459,7 +467,17 @@ kb_verdict_t kb_key_char(char c, uint32_t now) {
     drop_shown(false);  // the typed key replaces the selected suggestion on screen
     message_append(c);
     if (!known) {
-        if (c == ' ') start_after_move();
+        if (c == ' ') {
+            start_after_move();
+            if (!unseen_lost && unseen_length) {
+                for (uint8_t i = 0; i < unseen_length; i++) append(unseen[i]);
+                append(' ');
+            }
+        } else if (in_word(c) && unseen_length < sizeof unseen) {
+            unseen[unseen_length++] = c;
+        } else {
+            unseen_lost = true;
+        }
         return KB_PASS;
     }
     if (moved && line_length == 0 && c == ' ') return KB_PASS;  // a moved line starts at a word, as windows do
@@ -517,6 +535,7 @@ kb_verdict_t kb_key_backspace(uint32_t now) {
         return KB_SWALLOW;
     }
     take_back();
+    if (!known) unseen_lost = true;  // the word being typed is one the keyboard did not see all of
     return KB_PASS;
 }
 

@@ -97,15 +97,23 @@ def test_after_a_cursor_key_the_keyboard_waits_for_a_space_and_reads_on_from_the
 def test_after_a_cursor_key_a_word_is_fixed_once_the_model_has_read_a_word_before_it(desk):
     desk.key("other")
     desk.type("teh teh teh ")
-    # The first may end a word the keyboard never saw; the second starts the model's window, with nothing before
-    # it to score it by (a window that is not the start of the text never predicts its first word).
-    assert desk.text == "teh teh the "
+    # The first may end a word the keyboard never saw, so it is never fixed, but it starts the model's window as
+    # context: the second is scored after it.
+    assert desk.text == "teh the the "
 
 
 def test_a_double_space_after_a_cursor_key_does_not_start_the_window_on_a_space(desk):
     desk.key("other")
-    desk.type("a  teh ")
-    assert desk.text == "a  teh "
+    desk.type("  teh ")
+    assert desk.text == "  teh "
+
+
+def test_a_word_typed_after_a_cursor_key_and_then_deleted_is_not_kept_as_context(desk):
+    desk.key("other")
+    desk.type("tha")
+    desk.key("backspace")
+    desk.type("e teh ")
+    assert desk.text == "the teh "  # nothing before the first word the model reads, so it scores nothing
 
 
 def test_backspace_past_the_start_of_a_moved_line_makes_it_unknown_again(desk, lib):
