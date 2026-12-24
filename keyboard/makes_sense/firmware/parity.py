@@ -1,6 +1,6 @@
 """Hold the firmware's C to the Python it ports, on the same inputs: the word list, the guard, fixes and suggestions.
 
-    python -m makes_sense.firmware.parity --student <checkpoint> --words words.txt --count 15000 \
+    python -m makes_sense.firmware.parity --student <checkpoint> --words words.txt --count 15041 \
         --guard guard-A.json --hold-at 0.8553 --messages guard-mixed-seed1.jsonl rows-A.jsonl \
         --held-out complete-candidates.jsonl --student-lines lines.jsonl --items 300 --out parity.json
 

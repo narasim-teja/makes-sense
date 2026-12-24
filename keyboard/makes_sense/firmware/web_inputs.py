@@ -2,7 +2,7 @@
 about them.
 
     python -m makes_sense.firmware.web_inputs --model student.bin --words words.txt --guard guard.bin \
-        --count 15000 --out makes_sense/web/public
+        --count 15041 --out makes_sense/web/public
 
 The word list is packed exactly as build.py packs it for a board. Beside the three files in --out, --facts (by
 default src/generated/facts.json next to --out) holds their sizes and SHA-256 digests, the word count, the model's

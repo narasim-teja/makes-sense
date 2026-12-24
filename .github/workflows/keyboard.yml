@@ -1,4 +1,4 @@
-# What CLAUDE.md asks of every change to keyboard/, plus a real firmware build: the V1 has about 2 KB of flash to
+# What CLAUDE.md asks of every change to keyboard/, plus a real firmware build: the V1 has under 6 KB of flash to
 # spare, so a change can pass every test and still not fit the keyboard.
 name: keyboard
 
@@ -43,7 +43,7 @@ jobs:
       - name: Write the page's inputs
         run: >
           python3 -m makes_sense.firmware.web_inputs --model build/packed/student.bin
-          --words build/packed/words.txt --guard build/packed/guard.bin --count 15000 --out makes_sense/web/public
+          --words build/packed/words.txt --guard build/packed/guard.bin --count 15041 --out makes_sense/web/public
       - run: ./setup.sh
         working-directory: keyboard/makes_sense/web
       - run: bun run wasm

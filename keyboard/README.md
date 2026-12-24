@@ -38,14 +38,24 @@ This is the shipped model, trained once. It was the luckiest of five training
 seeds on chat completion: the mean gain over macOS there is +0.187, against
 +0.203 for this one.
 
-On the keyboard itself, a model step takes 11.2 ms, a fix lands 80 to 130 ms
-after the space, and a suggestion takes about 170 ms once typing has paused.
-The firmware uses 124,844 of 126,976 usable bytes of flash.
+On the keyboard itself, a model step takes 6.0 ms (64 steps in 387 ms). It took
+11.2 ms before [Robert Ritz's](https://huggingface.co/makes-sense/keyboard-36kb/discussions/2)
+changes, when a fix landed 80 to 130 ms after the space and a suggestion took
+about 170 ms once typing had paused. Those two have not been timed again. The
+keyboard now works a fix out while the word is being typed, so it is often ready
+at the space. The firmware uses 121,192 of 126,976 usable bytes of flash.
 
 The teacher is Gemma 4 E2B, trained with [Halo](https://github.com/whitecircle/halo)
 for the same jobs. On chat completion it went from -1.154 to +0.430 keystrokes
 per prompt. The keyboard's model is not distilled from it: adding the
 teacher's text changed nothing at 36 KB. They share the benchmark.
+
+The table comes from the Python version of the rules. The C firmware used to
+match it exactly. It now keeps the text it has already read for longer, to save
+time, so a few decisions near the line come out differently: on 2,000 held-out
+items each, 1,980 fixes and 1,955 suggestions are the same. It repairs 58.4% of
+the slips there, against 56.9% for the Python, and changes 4 correct words of
+1,018, against 3.
 
 ## What it gets wrong
 
@@ -95,7 +105,7 @@ dfu-util -a 0 -d 0483:df11 -s 0x08000000:leave -D <the built .bin>
 
 ```
 uv run python -m makes_sense.firmware.web_inputs --model build/packed/student.bin \
-    --words build/packed/words.txt --guard build/packed/guard.bin --count 15000 --out makes_sense/web/public
+    --words build/packed/words.txt --guard build/packed/guard.bin --count 15041 --out makes_sense/web/public
 cd makes_sense/web
 ./setup.sh             # once: the WebAssembly compiler and the packages
 bun run wasm && bun run dev
@@ -116,8 +126,8 @@ python -m makes_sense.eval.run --model makes-sense/keyboard-gemma4-e2b --name te
 
 | Board | Chip | State |
 |---|---|---|
-| Keychron V1, ANSI with knob | STM32L432 | Runs. 11.2 ms a model step |
-| Keychron K8 Pro, ANSI RGB | STM32L432 | Runs on [Robert Ritz's](https://huggingface.co/makes-sense/keyboard-36kb/discussions/2), 5.7 ms a step by Robert's measurement. Not merged here yet |
+| Keychron V1, ANSI with knob | STM32L432 | Runs. 6.0 ms a model step |
+| Keychron K8 Pro, ANSI RGB | STM32L432 | Runs on Robert Ritz's, 5.7 ms a step by Robert's measurement. `build.py` cannot build it yet: it needs Keychron's fork of QMK |
 | 1upkeyboards pi60 RGB | RP2040 | Builds. Never flashed or timed |
 
 A board is a folder in `makes_sense/firmware/boards/`: a `device.toml` with its
