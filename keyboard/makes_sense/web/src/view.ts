@@ -103,7 +103,7 @@ export class View {
       if (event === "fix") said = `Fixed ${quote(typed)} to ${quote(best)}, ${a}% sure; ${fixAt}.`;
       else if (best === typed.toLowerCase()) said = `Kept ${quote(typed)}. No listed word beat keeping it (${a}%).`;
       else said = `Kept ${quote(typed)}. The best fix, ${quote(best)}, reached ${a}%; ${fixAt}.`;
-      how = `Decided in ${onChip(steps)}, after the space.`;
+      how = steps ? `Decided in ${onChip(steps)}, after the space.` : "Decided while the word was being typed, before its space.";
     } else if (event === "hold") {
       said =
         detail === "secret"

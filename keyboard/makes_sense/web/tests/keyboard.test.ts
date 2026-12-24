@@ -12,7 +12,7 @@ const file = (name: string) => new Uint8Array(readFileSync(new URL(name, PUBLIC)
 const packed: Packed = { wasm: file("keyboard.wasm"), model: file("model.bin"), words: file("words.bin"), guard: file("guard.bin") };
 
 const KEY_MS = 120; // host.py's Desk: time between two keys
-const SETTLE_CALLS = 2000;
+const SETTLE_CALLS = 20000; // host.py's: a model step is several calls
 
 type Action = ["type", string] | ["key", Key] | ["settle", number];
 
@@ -143,7 +143,7 @@ test("the scope holds the last typed character's read, not a look-ahead past it"
   }
   const before = JSON.stringify(scope);
   keyboard.char("o", 5000);
-  for (let i = 0; i < 50; i++) keyboard.work(5000);
+  for (let i = 0; i < SETTLE_CALLS; i++) keyboard.work(5000);
   expect(keyboard.scope()!.chars.join("")).toBe("see you tomorro");
   expect(JSON.stringify(keyboard.scope())).not.toBe(before);
   keyboard.key("enter", 5100);
@@ -157,7 +157,7 @@ test("the replay fixes a slip, finishes a word with Tab, and has its PIN held on
   const session = new Session(
     keyboard,
     { pressed: (press) => presses.push(press), traced: (trace) => traces.push(trace), changed: () => {} },
-    11.2,
+    6.0, // device.toml's ms_per_step
     true,
   );
   const replay = new Replay((key) => session.press(key));
@@ -175,8 +175,6 @@ test("the replay fixes a slip, finishes a word with Tab, and has its PIN held on
   expect(events).toContain("send-anyway");
   expect(keyboard.field().text).toBe("the keyboard fixes the slips and finishes words: see you tomorrow \nmy pin is 4921\n");
   expect(presses.some((press) => press.by === "keyboard" && press.key === "right")).toBe(true);
-  // At the chip's pace the fix lands where the chip's do, 80 to 130 ms after the space, on a clock of 16 ms frames.
-  expect(fix.b).toBeGreaterThanOrEqual(80);
-  expect(fix.b).toBeLessThanOrEqual(160);
+  expect(fix.b).toBe(0); // at this typing speed and the chip's pace, the fix is decided before its space comes
   expect(session.now % 16).toBe(0);
 });

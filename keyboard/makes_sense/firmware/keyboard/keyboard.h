@@ -103,8 +103,8 @@ bool kb_showing(void);
 // True while Tab would put a suggestion on screen or accept the one shown.
 bool kb_offering(void);
 
-// Each decision as it is made, for a debug console. The keyboard's own does nothing; a build that wants the trace
-// defines it. `event`, `detail`, then two numbers:
+// Each decision as it is made, for a debug console or the page. A build that listens defines KB_TRACE and kb_trace;
+// in any other the calls and their text compile to nothing. `event`, `detail`, then two numbers:
 //   light        top three letters       top letter's chance %    second's %
 //   suggest      the suggestion          expected keys saved x100  ms since the last key (KB_PAUSE_MS of it waiting)
 //   silent       ""                      0                        ms since the last key
@@ -113,4 +113,10 @@ bool kb_offering(void);
 //   send, send-anyway  ""                abuse score %            line known (1) or not (0)
 //   line-new, line-unknown, line-known  ""  characters of the message the guard reads  0
 //   mode         "off", "ghost", "tab"   0                        0
+#ifdef KB_TRACE
 void kb_trace(const char *event, const char *detail, int32_t a, int32_t b);
+#else
+static inline void kb_trace(const char *event, const char *detail, int32_t a, int32_t b) {
+    (void)event, (void)detail, (void)a, (void)b;
+}
+#endif

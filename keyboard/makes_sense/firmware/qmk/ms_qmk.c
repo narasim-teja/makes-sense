@@ -5,7 +5,7 @@
 
 #include "keyboard.h"
 #include "model.h"
-#ifdef CONSOLE_ENABLE
+#ifdef KB_TRACE
 #    include "print.h"
 #endif
 
@@ -28,7 +28,7 @@ static uint16_t last_key;
 static uint32_t last_press, toggled_at;
 static bool last_down, toggled;
 
-#ifdef CONSOLE_ENABLE
+#ifdef KB_TRACE  // a debug build (build.py)
 // The keyboard's decisions on QMK's debug console (`qmk console` on the computer).
 void kb_trace(const char *event, const char *detail, int32_t a, int32_t b) {
     uprintf("ms %-12s \"%s\" %ld %ld\n", event, detail, (long)a, (long)b);  // quoted: a suggestion may end in a space

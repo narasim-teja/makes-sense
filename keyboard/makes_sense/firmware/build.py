@@ -154,6 +154,8 @@ def build(
     model_bytes = model.read_bytes()
     with (keymap / "config.h").open("a") as config:  # QMK includes the keymap's config.h in every source
         config.write("".join(f"\n#define {name} {value}" for name, value in engine_sizes(model_bytes).items()) + "\n")
+        if debug:
+            config.write("#define KB_TRACE\n")  # keyboard.h: report each decision, on QMK's console here
     word_count = device["words"] if word_count is None else word_count
     packed = {
         "ms_model_data": (model_bytes, "the exported student"),

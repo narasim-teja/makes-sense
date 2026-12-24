@@ -1,10 +1,10 @@
 #include "keyboard.h"
 
-#include <math.h>
 #include <string.h>
 
 #include "guard.h"
 #include "model.h"
+#include "ms_math.h"
 #include "secrets.h"
 #include "symbols.h"
 #include "words.h"
@@ -78,16 +78,18 @@ static char typed[KB_MAX_WORD + 1], options[OPTIONS][KB_MAX_WORD + 1];
 static uint8_t typed_length, option_length[OPTIONS], option_count, order[OPTIONS], walk, depth;
 static float option_logp[OPTIONS];
 static uint16_t word_start, scan_block, scan_end;  // word_start: where the typed word starts in `text`
+// What was decided for the typed word: the option that won (the typed word itself when it is kept), copied out since
+// a suggestion worked out before the space reuses `options`; its share of the posterior; and whether it is a fix.
+static char decided[KB_MAX_WORD + 1];
+static uint8_t decided_length;
+static float decided_share;
+static bool decided_fix;
 
 static bool holding;
 static uint32_t held_at;
 
 static kb_out_t outputs[OUTPUTS];
 static uint8_t output_head, output_count;
-
-__attribute__((weak)) void kb_trace(const char *event, const char *detail, int32_t a, int32_t b) {
-    (void)event, (void)detail, (void)a, (void)b;
-}
 
 static void emit(kb_out_kind_t kind, uint8_t count, const char *out_text) {
     if (output_count == OUTPUTS) return;  // cannot happen: at most three are queued at once
@@ -102,6 +104,10 @@ bool kb_output(kb_out_t *out) {
     *out = outputs[output_head];
     output_head = (output_head + 1) % OUTPUTS, output_count--;
     return true;
+}
+
+static float likelihood(float logp) {  // one copy of ms_exp: nothing here is called often enough to inline it
+    return ms_exp(logp);
 }
 
 static uint8_t symbol_of(char c) {
@@ -174,15 +180,14 @@ static uint16_t undo_view_end;  // view_end before a read in progress
 static bool undo_forget;        // a cancelled read leaves nothing to go back to: hold nothing
 
 static void settle(void);
-static void fix_to(uint8_t chosen);
+static void conclude(int32_t took);
 
 // --- Fixing ahead. Between keys the keyboard is mostly idle, so it scores the word being typed as if its space came
 // next. When the space does come, the fix is already decided (or partly scored, and goes on as the fix). `edits`
 // counts changes to the line other than typing at its end; a decision holds only while it is unchanged.
 static bool early, keep_early;      // the fix job in hand is ahead of its space; a space keeps it going
-static bool early_ready, early_fixing;
-static bool early_due;  // a fix decided ahead, waiting for its space to reach the screen before it retypes the word
-static uint8_t early_chosen;
+static bool early_ready;
+static bool early_due;  // a decision made ahead, waiting for its space to reach the screen before it is carried out
 static uint16_t early_end;          // text_length the decision is for (the word's end)
 static uint32_t edits, early_edits;
 #ifndef EARLY_USED
@@ -197,7 +202,7 @@ static void read_symbol(uint8_t symbol) {
 static void finish_read(void) {
     have_next = true;
     if (view_end == text_length && text_length) {
-        for (uint8_t i = 0; i < 26; i++) letters[i] = expf(next[KB_FIRST_LETTER + i]);
+        for (uint8_t i = 0; i < 26; i++) letters[i] = likelihood(next[KB_FIRST_LETTER + i]);
         trace_light();
     }
 }
@@ -399,13 +404,13 @@ static void abandon(void) {
 
 // A key came in while a step was in progress: drop the step. A read is undone in the view too; a look-ahead's job
 // cannot go on without its step, so it is stopped (every key stops it anyway).
-// A fix decided ahead is typed once its space is on screen: at the next kb_work, or before the next key.
-static void type_due(void) {
-    if (early_due) early_due = false, fix_to(early_chosen);
+// A decision made ahead is carried out once its space is on screen: at the next kb_work, or before the next key.
+static void conclude_due(void) {
+    if (early_due) early_due = false, conclude(0);
 }
 
 static void settle(void) {
-    type_due();
+    conclude_due();
     if (!ms_busy()) return;
     ms_cancel();
     if (after == AFTER_READ) {
@@ -488,9 +493,10 @@ kb_verdict_t kb_key_char(char c, uint32_t now) {
             early_ready = false;
             EARLY_USED();
             abandon();  // a suggestion being worked out for the word is moot
-            early_due = early_fixing;  // not here: the space reaches the screen after what this key types
+            early_due = true;  // not here: the space reaches the screen after what this key types
         } else if (for_this && job == FIXING && early) {
-            early = false;  // part scored: it finishes as the fix
+            early = false;  // part scored: it finishes as the fix, timed from its space
+            job_started = now;
         } else {
             abandon();
             job = FIXING;
@@ -728,7 +734,7 @@ static void roll_step(uint32_t now) {
     float allowed = 0;
     for (uint8_t s = 0; s < KB_SYMBOLS; s++) {
         if (listing && !keeps_listed(s)) continue;
-        if (listing) allowed += expf(ahead[s]);
+        if (listing) allowed += likelihood(ahead[s]);
         if (pick == KB_SYMBOLS || ahead[s] > ahead[pick]) pick = s;
     }
     char c = char_of(pick);
@@ -740,7 +746,7 @@ static void roll_step(uint32_t now) {
         finish_rolling(now);
         return;
     }
-    chance *= listing ? expf(ahead[pick]) / allowed : expf(ahead[pick]);
+    chance *= listing ? likelihood(ahead[pick]) / allowed : likelihood(ahead[pick]);
     draft[draft_length++] = c;
     if (listing && in_word(c)) {
         word[word_length++] = c;
@@ -895,12 +901,12 @@ static void recase(char *word, uint8_t length) {
     }
 }
 
-// Replace the typed word and its space, on screen and in the line, with option `chosen` in the typed capitals.
-static void fix_to(uint8_t chosen) {
+// Replace the typed word and its space, on screen and in the line, with the decided word in the typed capitals.
+static void fix(void) {
     edits++;
     char fixed[KB_MAX_TEXT + 1];
-    uint8_t length = option_length[chosen];
-    memcpy(fixed, options[chosen], length);
+    uint8_t length = decided_length;
+    memcpy(fixed, decided, length);
     recase(fixed, length);
     fixed[length] = ' ', fixed[length + 1] = 0;
     emit(KB_OUT_BACKSPACE, typed_length + 1, 0);
@@ -913,6 +919,17 @@ static void fix_to(uint8_t chosen) {
     tried = false;
 }
 
+// Report the decision, `took` ms after its space, and carry it out.
+static void conclude(int32_t took) {
+    char trace[2 * (KB_MAX_WORD + 1) + 2];  // typed>decided
+    memcpy(trace, typed, typed_length);
+    trace[typed_length] = '>';
+    memcpy(trace + typed_length + 1, decided, decided_length);
+    trace[typed_length + 1 + decided_length] = 0;
+    kb_trace(decided_fix ? "fix" : "keep", trace, (int32_t)(100 * decided_share), took);
+    if (decided_fix) fix();
+}
+
 // choose_fix: keeping weighs in KB_KEEP_WEIGHT, a candidate the weight of its kind of slip; the best one is the fix
 // when it holds at least KB_FIX_AT of the posterior.
 static void decide(uint32_t now) {
@@ -923,22 +940,18 @@ static void decide(uint32_t now) {
         scores[i] = option_logp[i] + KB_SLIP_WEIGHT[edit_kind(options[i], option_length[i])];
         if (scores[i] > top) top = scores[i], chosen = i;
     }
-    for (uint8_t i = 0; i < option_count; i++) total += expf(scores[i] - top);
+    for (uint8_t i = 0; i < option_count; i++) total += likelihood(scores[i] - top);
     ms_truncate(base);
     job = IDLE;
+    decided_length = option_length[chosen];
+    memcpy(decided, options[chosen], decided_length);
+    decided_share = 1 / total;
+    decided_fix = chosen && decided_share >= KB_FIX_AT;
     if (early) {
-        early = false;
-        early_ready = true, early_chosen = chosen, early_fixing = chosen && 1 / total >= KB_FIX_AT;
-        return;
+        early = false, early_ready = true;
+    } else {
+        conclude((int32_t)(now - job_started));
     }
-    char trace[2 * (KB_MAX_WORD + 1) + 2];  // typed>chosen; keeping, chosen is the typed word
-    memcpy(trace, typed, typed_length);
-    trace[typed_length] = '>';
-    memcpy(trace + typed_length + 1, options[chosen], option_length[chosen]);
-    trace[typed_length + 1 + option_length[chosen]] = 0;
-    bool fixing = chosen && 1 / total >= KB_FIX_AT;
-    kb_trace(fixing ? "fix" : "keep", trace, (int32_t)(100 / total), (int32_t)(now - job_started));
-    if (fixing) fix_to(chosen);
 }
 
 // One step of reading the options in order, each prefix once: read the next letter of the option in hand, then
@@ -986,7 +999,7 @@ static void fix_work(uint32_t now) {
 }
 
 void kb_work(uint32_t now) {
-    type_due();
+    conclude_due();
     if (mode == KB_OFF || !known) return;
     if (ms_busy()) {
         if (!ms_part()) return;

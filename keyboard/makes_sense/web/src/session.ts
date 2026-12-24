@@ -45,6 +45,8 @@ export class Session {
 
   /** The person pressed a key now. */
   press(key: PageKey): void {
+    // A fix decided ahead of its space is typed by the next piece of work: shown before this key, not mixed into it.
+    this.follow(() => this.keyboard.work(this.now));
     const before = this.keyboard.field();
     const showing = this.keyboard.showing;
     this.listener.pressed({ key: key.kind === "char" ? key.char : key.kind, by: "you" });
@@ -72,7 +74,11 @@ export class Session {
 
   /** One animation frame, `realMs` after the last. */
   frame(realMs: number): void {
-    const before = this.keyboard.field();
+    this.follow(() => this.run(realMs));
+  }
+
+  /** Move the clock on and let the keyboard work for one frame. */
+  private run(realMs: number): void {
     if (this.steady) {
       this.now += FRAME_MS;
       this.allowance = Math.min(this.allowance + FRAME_MS / this.msPerStep, FRAME_MS / this.msPerStep);
@@ -88,6 +94,12 @@ export class Session {
         idle = this.keyboard.work(this.now) ? 0 : idle + 1;
       }
     }
+  }
+
+  /** Do `work`, then report what the keyboard decided and pressed in it. */
+  private follow(work: () => void): void {
+    const before = this.keyboard.field();
+    work();
     const traces = this.drain();
     const fix = traces.find((trace) => trace.event === "fix");
     const after = this.keyboard.field();

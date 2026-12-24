@@ -401,6 +401,17 @@ def test_keys_that_come_in_the_middle_of_a_model_step_leave_the_keyboard_as_if_i
     assert lib.kb_light_top(letter, chance) and letter[0] == ord("l") - ord("a")  # "hel" -> l; a lost letter -> e
 
 
+def test_a_pause_before_the_space_does_not_change_the_fix(lib, packed):
+    # The fix is decided while the word is typed. The pause then looks up the listed words that start with "teh", in
+    # the buffer the fix's candidates were in: the decision must not read them.
+    words = pack_words(["say", "the", "tehran", "tehrans"])
+    desk = Desk(lib, packed[0], words, packed[2])
+    desk.type("say teh")
+    desk.settle()
+    desk.type(" ")
+    assert desk.text == "say the "
+
+
 def test_after_a_fix_the_keyboard_reads_the_fixed_word(desk, lib):
     desk.type("say teh ")
     desk.key("backspace")
