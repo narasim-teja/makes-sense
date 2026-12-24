@@ -25,6 +25,5 @@ it again and say how.
 
 ## Licence
 
-MIT, except the QMK keymap files, which are GPL like the QMK files they come
-from. See [LICENSE](LICENSE). The eval sets are cut from public datasets and
-keep their sources' licences, listed in [keyboard/](keyboard/#data).
+[Apache-2.0](LICENSE). The QMK keymaps, the built firmware and the eval sets
+have their own terms, listed in [NOTICE](NOTICE).

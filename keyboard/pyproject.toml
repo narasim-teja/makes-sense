@@ -3,6 +3,7 @@ name = "makes-sense"
 version = "0.1.0"
 description = "A language model that lives in a keyboard: its training, its benchmark and its firmware."
 requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
 dependencies = [
     "pyarrow>=24.0.0,<25.0.0",
     "pyyaml>=6.0,<7.0",

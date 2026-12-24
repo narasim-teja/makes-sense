@@ -1,0 +1,17 @@
+makes-sense
+Copyright 2026 narasim-teja
+
+The code in this repository is licensed under the Apache License, Version 2.0
+(see LICENSE), except for the following.
+
+QMK keymaps
+  keyboard/makes_sense/firmware/boards/*/keymap/keymap.c are changed copies of
+  QMK keymaps. They keep the licence in their own headers, GPL-2.0-or-later.
+
+Built firmware
+  A firmware image links this code with QMK (GPL-2.0-or-later) and ChibiOS
+  (GPL-3.0), so the image as a whole is under GPL-3.0.
+
+Eval sets
+  The items in keyboard/makes_sense/eval_sets/ come from public datasets and
+  keep the licences of their sources, listed in keyboard/README.md.
