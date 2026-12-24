@@ -68,6 +68,9 @@ uv run ruff format . && uv run ruff check . && uv run pytest
 
 ### Build the firmware
 
+QMK's build needs its command line tool (`uv tool install qmk`) and `dfu-util`
+(`brew install dfu-util` or `apt install dfu-util`).
+
 The packed model, word list and guard are in
 [makes-sense/keyboard-36kb](https://huggingface.co/makes-sense/keyboard-36kb),
 under `packed/`.
@@ -110,6 +113,12 @@ python -m makes_sense.eval.run --model makes-sense/keyboard-gemma4-e2b --name te
 ```
 
 ## Another keyboard
+
+| Board | Chip | State |
+|---|---|---|
+| Keychron V1, ANSI with knob | STM32L432 | Runs. 11.2 ms a model step |
+| Keychron K8 Pro, ANSI RGB | STM32L432 | Runs on [Robert Ritz's](https://huggingface.co/makes-sense/keyboard-36kb/discussions/2), 5.7 ms a step by Robert's measurement. Not merged here yet |
+| 1upkeyboards pi60 RGB | RP2040 | Builds. Never flashed or timed |
 
 A board is a folder in `makes_sense/firmware/boards/`: a `device.toml` with its
 flash, RAM and timings, and a QMK `keymap/`. `makes_sense.firmware.compile plan`

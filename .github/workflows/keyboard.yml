@@ -1,0 +1,76 @@
+# What CLAUDE.md asks of every change to keyboard/, plus a real firmware build: the V1 has about 2 KB of flash to
+# spare, so a change can pass every test and still not fit the keyboard.
+name: keyboard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: keyboard
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked
+      - run: uv run ruff format --check .
+      - run: uv run ruff check .
+      - run: uv run pytest
+
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: oven-sh/setup-bun@v2
+      - run: sudo apt-get update && sudo apt-get install -y zsh
+      - name: Download the packed model, word list and guard
+        run: uvx --from huggingface-hub hf download makes-sense/keyboard-36kb --include 'packed/*' --local-dir build
+      - name: Write the page's inputs
+        run: >
+          python3 -m makes_sense.firmware.web_inputs --model build/packed/student.bin
+          --words build/packed/words.txt --guard build/packed/guard.bin --count 15000 --out makes_sense/web/public
+      - run: ./setup.sh
+        working-directory: keyboard/makes_sense/web
+      - run: bun run wasm
+        working-directory: keyboard/makes_sense/web
+      - run: bun test
+        working-directory: keyboard/makes_sense/web
+      - run: bun run build
+        working-directory: keyboard/makes_sense/web
+
+  firmware:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install what QMK builds with
+        run: sudo apt-get update && sudo apt-get install -y dfu-util && uv tool install qmk
+      - name: Download the packed model, word list and guard
+        run: uvx --from huggingface-hub hf download makes-sense/keyboard-36kb --include 'packed/*' --local-dir build
+      - uses: actions/cache@v6
+        with:
+          path: |
+            keyboard/makes_sense/firmware/qmk_firmware
+            keyboard/makes_sense/firmware/toolchain
+          key: qmk-${{ runner.os }}-${{ hashFiles('keyboard/makes_sense/firmware/build.py') }}
+      - run: python3 -m makes_sense.firmware.build setup
+      - name: Build for the Keychron V1 and check that it fits
+        run: >
+          python3 -m makes_sense.firmware.build build --board keychron_v1_ansi_encoder
+          --model build/packed/student.bin --words build/packed/words.txt --guard build/packed/guard.bin
