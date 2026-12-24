@@ -5,7 +5,7 @@
   "//": [
     "The keyboard's own C, run in the browser as WebAssembly. From this folder:",
     "  ./setup.sh                      once: wasi-sdk into ./wasi-sdk, and the packages",
-    "  (repo root) python -m makes_sense.firmware.web_inputs --model <student.bin> --words <words.txt>",
+    "  (keyboard/) uv run python -m makes_sense.firmware.web_inputs --model <student.bin> --words <words.txt>",
     "      --guard <guard.bin> --count 15000 --out makes_sense/web/public",
     "  bun run wasm                    public/keyboard.wasm",
     "  bun run dev | bun run build | bun test",

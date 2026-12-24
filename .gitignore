@@ -1,0 +1,20 @@
+# Local only
+/docs/
+/private/
+CLAUDE.local.md
+.claude/settings.local.json
+.env
+.DS_Store
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Packed files downloaded from Hugging Face, and web builds
+/keyboard/build/
+
+# Firmware images and packed models, wherever they are written
+*.bin
+*.uf2
