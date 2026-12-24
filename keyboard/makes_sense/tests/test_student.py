@@ -53,8 +53,15 @@ from makes_sense.student.rows import main as rows_main
 from makes_sense.student.symbols import BOS, CONTEXT, EOS, NOTHING, SYMBOLS
 from makes_sense.student.training import StudentRun, train_student
 from makes_sense.student.tune import shortest_kept
-from makes_sense.student.wordlist import count
+from makes_sense.student.wordlist import count, rank
 from makes_sense.tasks import COMPLETE as COMPLETE_TASK
+
+
+def test_chat_words_are_listed_first_however_rare_or_typo_like_they_are():
+    counts = Counter({"the": 1_000_000, "word": 500, "omg": 400, "teh": 90, "thx": 80, "rare": 2})
+    words, dropped = rank(counts, 5, ["thx", "omg"])
+    assert words == ["thx", "omg", "the", "word", "rare"]
+    assert dropped == ["teh"]
 
 
 def test_alphabet_has_43_symbols_and_no_duplicates():
