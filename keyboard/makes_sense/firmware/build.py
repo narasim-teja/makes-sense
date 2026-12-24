@@ -38,6 +38,7 @@ KEYMAP = "makes_sense"
 SOURCES = [
     "engine/model.c",
     "engine/model.h",
+    "engine/ms_math.h",
     "keyboard/guard.c",
     "keyboard/guard.h",
     "keyboard/keyboard.c",

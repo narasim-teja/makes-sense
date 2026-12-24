@@ -6,6 +6,8 @@
 #endif
 #include <string.h>
 
+#include "ms_math.h"
+
 // The largest shape this build can run; the working memory is sized from these.
 #ifndef MS_MAX_WIDTH
 #    define MS_MAX_WIDTH 24
@@ -75,7 +77,7 @@ bool ms_open(const uint8_t *packed) {
     take(at, &final_norm, width);
     head_size = width / heads;
     shrink = 1 / sqrtf(head_size);
-    for (uint8_t j = 0; j < head_size / 2; j++) turn[j] = powf(theta, -2.0f * j / head_size);
+    for (uint8_t j = 0; j < head_size / 2; j++) turn[j] = ms_exp(-2.0f * j / head_size * logf(theta));
     length = 0;
     return true;
 }
@@ -168,26 +170,8 @@ static void keep(const float *v, int16_t *out, float *scale) {
     }
 }
 
-// e^x without a library call: 2^(x log2 e), a degree-5 polynomial on the fraction and the integer part put in the
-// exponent bits. Relative error about 2e-7, inside float rounding for what the engine does with it.
-static inline __attribute__((always_inline)) float fast_exp(float x) {
-    float t = x * 1.4426950409f;
-    if (t < -126.0f) return 0.0f;
-    if (t > 127.0f) t = 127.0f;
-    int32_t whole = (int32_t)t;  // toward zero; one less below zero, so f is in [0, 1)
-    if ((float)whole > t) whole--;
-    float f = t - (float)whole;
-    float p = 1.0f + f * (0.69314718f + f * (0.24022652f + f * (0.05550411f + f * (0.00961813f + f * 0.00133336f))));
-    union {
-        float f;
-        int32_t i;
-    } u = {p};
-    u.i += whole * (1 << 23);
-    return u.f;
-}
-
 static float silu(float x) {
-    return x / (1 + fast_exp(-x));
+    return x / (1 + ms_exp(-x));
 }
 
 #ifdef MS_PROFILE
@@ -214,8 +198,7 @@ static bool busy;
 void ms_begin(uint8_t symbol, float next[MS_SYMBOLS]) {
     at = length++, l = 0, busy = true, step_next = next;
     for (uint8_t j = 0; j < head_size / 2; j++) {
-        float angle = at * turn[j];
-        turn_cos[j] = cosf(angle), turn_sin[j] = sinf(angle);
+        ms_cos_sin(at * turn[j], &turn_cos[j], &turn_sin[j]);
     }
     for (uint8_t i = 0; i < width; i++) x[i] = symbols.step * symbols.numbers[symbol * width + i];
 }
@@ -269,7 +252,7 @@ bool ms_part(void) {
                 weights[t] = dot * key_scale[l][t] * look;
                 if (weights[t] > best) best = weights[t];
             }
-            for (unsigned t = 0; t <= at; t++) total += weights[t] = fast_exp(weights[t] - best);
+            for (unsigned t = 0; t <= at; t++) total += weights[t] = ms_exp(weights[t] - best);
 #ifdef MS_SCOPE
             ms_scope_looked(l, head, weights, (uint8_t)(at + 1));
 #endif
@@ -312,7 +295,7 @@ bool ms_part(void) {
     for (uint8_t s = 0; s < MS_SYMBOLS; s++) {
         if (next[s] > best) best = next[s];
     }
-    for (uint8_t s = 0; s < MS_SYMBOLS; s++) total += fast_exp(next[s] - best);
+    for (uint8_t s = 0; s < MS_SYMBOLS; s++) total += ms_exp(next[s] - best);
     float shift = best + logf(total);
     for (uint8_t s = 0; s < MS_SYMBOLS; s++) next[s] -= shift;
     PROFILE(7);

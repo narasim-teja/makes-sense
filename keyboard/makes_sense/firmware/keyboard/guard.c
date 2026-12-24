@@ -1,6 +1,6 @@
 #include "guard.h"
 
-#include <math.h>
+#include "ms_math.h"
 #include <string.h>
 
 #include "secrets.h"
@@ -69,7 +69,7 @@ float kb_guard_score(const char *text, uint16_t length) {
     kb_guard_features(text, length, count);
     float logit = bias + scale * (float)total;
     logit = logit < -60 ? -60 : logit > 60 ? 60 : logit;
-    return 1 / (1 + expf(-logit));
+    return 1 / (1 + ms_exp(-logit));
 }
 
 bool kb_guard_abusive(float score) {
