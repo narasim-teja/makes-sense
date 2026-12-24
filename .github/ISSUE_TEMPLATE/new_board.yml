@@ -1,0 +1,31 @@
+name: Another keyboard
+description: You want it on a keyboard it does not run on yet, or you are porting it
+labels: [enhancement]
+body:
+  - type: input
+    id: board
+    attributes:
+      label: Keyboard
+      description: The exact model and layout.
+      placeholder: Keychron Q1, ANSI with knob
+    validations:
+      required: true
+  - type: input
+    id: chip
+    attributes:
+      label: Chip, flash and RAM, if you know them
+      placeholder: STM32L432, 128 KB, 64 KB
+  - type: input
+    id: source
+    attributes:
+      label: Link to its QMK source, if it has one
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - I am porting it
+        - I can flash and test a build
+        - I would just like to see it
+    validations:
+      required: true

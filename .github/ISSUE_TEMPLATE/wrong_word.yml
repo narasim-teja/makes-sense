@@ -1,0 +1,35 @@
+name: It changed or suggested the wrong word
+description: A bad fix, a bad suggestion, or a typo it left alone
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please make up a sentence that shows it. Do not paste a real private message.
+  - type: textarea
+    id: typed
+    attributes:
+      label: What you typed
+      description: The whole line, since the words before it matter.
+      placeholder: tbh i think so
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: What the keyboard made of it
+      placeholder: th i think so
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What you expected
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - The web demo
+        - A keyboard
+    validations:
+      required: true

@@ -35,7 +35,7 @@ and a QMK keymap, and a sizing tool says how large a model your chip can hold.
 [Start here](keyboard/#another-keyboard).
 
 Ports, better models and ideas for the next object are all welcome.
-[CLAUDE.md](CLAUDE.md) is the short guide to working in this repository.
+[CONTRIBUTING.md](CONTRIBUTING.md) says how to send one.
 
 ## Licence
 
