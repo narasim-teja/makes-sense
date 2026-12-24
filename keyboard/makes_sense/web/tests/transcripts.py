@@ -1,6 +1,6 @@
 """What host.py's Desk shows after each action of some scripts, for the page's tests to hold the WebAssembly build to.
 
-    python3 -m makes_sense.web.tests.transcripts < request.json > transcripts.json   # from the repository's root
+    python3 -m makes_sense.web.tests.transcripts < request.json > transcripts.json   # from keyboard/
 
 The request names the packed model, word list and guard, and the scripts: lists of ["type", text], ["key", name]
 and ["settle", ms]. The answer is one list per script of [text, selection] after each action.

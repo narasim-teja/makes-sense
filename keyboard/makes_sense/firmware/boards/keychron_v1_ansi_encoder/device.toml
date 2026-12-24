@@ -1,4 +1,4 @@
-# A device the student is built for: what build.sh compiles and the budget its fit-check holds the firmware to.
+# A device the student is built for: what build.py compiles and the budget its fit check holds the firmware to.
 # Adding a keyboard is a folder like this one: this file and a keymap/ for its QMK target.
 
 name = "Keychron V1, US layout with knob"
@@ -7,7 +7,7 @@ chip = "STM32L432KB (Cortex-M4F, 80 MHz)"
 flash_bytes = 131072
 usable_flash_bytes = 126976   # QMK keeps the last 4 KB for settings
 ram_bytes = 65536
-words = 15000                 # the most frequent words of the list, as many as leave at least 3 KB of flash spare
+words = 15000                 # the most frequent words of the list; this build leaves 2,132 bytes of flash spare
 # Measured on the chip with the 36 KB student (S0); sizing.py scales them to larger students by multiply-adds.
 ms_per_step = 11.2            # 64 model steps in 716 ms (Fn + Y)
 fix_ms = 130                  # the slowest fix seen from the space to the fixed word (debug console)

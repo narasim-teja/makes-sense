@@ -9,7 +9,7 @@
     modal run -m makes_sense.modal_whitecircle::wc_flags --backends "base grpo2 macos student" \
         --items probes --preds preds-probe --out wc-probe                                      # on the probes
 
-Run with `-m` from the repository's root, so `makes_sense` imports as a package.
+Run with `-m` from `keyboard/`, so `makes_sense` imports as a package.
 
 Needs the Modal secret `whitecircle-secret` (WHITECIRCLE_API_KEY), and the images and volume of modal_app.py.
 """

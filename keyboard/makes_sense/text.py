@@ -25,7 +25,6 @@ _PLAIN = str.maketrans(
 )
 _TYPEABLE = re.compile(r"[ -~]*")  # printable ASCII, space to tilde
 _SPACES = re.compile(r" {2,}")
-WORD = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?")
 _FIXABLE = re.compile(r"(?:(?<=^)|(?<= ))[A-Za-z]{2,}(?= )")
 
 

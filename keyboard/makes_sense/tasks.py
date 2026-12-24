@@ -7,7 +7,6 @@ same instructions the tuned one learned from.
 from __future__ import annotations
 
 COMPLETE, FIX, GUARD = "complete", "fix", "guard"
-TASKS = (COMPLETE, FIX, GUARD)
 SKIP, KEEP = "<skip>", "<keep>"
 HOLD, SEND = "HOLD", "SEND"
 

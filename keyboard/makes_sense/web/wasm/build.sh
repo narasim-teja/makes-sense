@@ -13,4 +13,4 @@ $CC --target=wasm32-wasi -std=c11 -O2 -Wall -Wextra -Werror -mexec-model=reactor
   -I$FIRMWARE/engine -I$FIRMWARE/keyboard \
   web.c $FIRMWARE/keyboard/{keyboard,words,guard,secrets,desk}.c \
   -o ../public/keyboard.wasm || exit 1
-echo "keyboard.wasm: $(stat -f %z ../public/keyboard.wasm 2>/dev/null || stat -c %s ../public/keyboard.wasm) bytes"
+echo "keyboard.wasm: $(($(wc -c < ../public/keyboard.wasm))) bytes"
