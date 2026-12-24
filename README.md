@@ -1,27 +1,41 @@
 # <img src="brand/mark.svg" width="32" height="32" alt=""> makes-sense
 
-Small models in places where they make sense: inside the things you already
-use, doing one useful job, without an app or a cloud.
+*Small models in the right places.*
 
-The first one is a language model that lives in a keyboard. It completes
-words, fixes typos, lights the keys you are likely to press next, and stops
-you before you send a secret. Nothing is installed on the computer.
+An ongoing exploration of where small language models actually make sense,
+starting with the hardware we use every day.
 
-[Try it in the browser](https://huggingface.co/spaces/makes-sense/keyboard):
-the page runs the keyboard's own C code and weights.
+## 01 / keyboard
 
-## Projects
+[![There is a language model in this keyboard: the keys lifted off, and under them the five layers of the transformer in its firmware](keyboard/images/page.webp)](https://huggingface.co/spaces/makes-sense/keyboard)
 
-| Folder | What | State |
-|---|---|---|
-| [keyboard/](keyboard/) | A 36 KB transformer in the firmware of a Keychron V1, the Gemma 4 E2B teacher trained for the same jobs, and the benchmark that scores both | Running on a real keyboard |
+A 5-layer transformer running inside a mechanical keyboard, on the keyboard's
+own chip. The model is 36 KB. The chip has 64 KB of RAM and runs at 80 MHz.
 
-## Contributing
+It finishes your words, fixes your typos, lights the keys you are likely to
+press next, and holds Enter when it spots a secret in your message. Nothing is
+installed on the computer.
 
-Ports to other keyboards and better models are welcome. Read
-[CLAUDE.md](CLAUDE.md) first: it is short, and it is the bar a change is held
-to. Every number in a README was measured; if you change behaviour, measure
-it again and say how.
+It also beats the spell checker built into macOS on all five of our completion
+and typo-fixing tests, counted in keystrokes saved.
+
+[Writeup and live demo](https://huggingface.co/spaces/makes-sense/keyboard) ·
+[Code](keyboard/) ·
+[Model](https://huggingface.co/makes-sense/keyboard-36kb) ·
+[Evals](https://huggingface.co/datasets/makes-sense/keyboard-eval)
+
+The demo runs the keyboard's own C code and weights in your browser. The
+[keyboard folder](keyboard/) has everything behind it: the firmware, the
+training, the benchmark, and what it still gets wrong.
+
+## Put it in your keyboard
+
+It runs on a Keychron V1 today. A new board is one folder with a config file
+and a QMK keymap, and a sizing tool says how large a model your chip can hold.
+[Start here](keyboard/#another-keyboard).
+
+Ports, better models and ideas for the next object are all welcome.
+[CLAUDE.md](CLAUDE.md) is the short guide to working in this repository.
 
 ## Licence
 
