@@ -43,7 +43,7 @@ On the keyboard itself, a model step takes 6.0 ms (64 steps in 387 ms). It took
 changes, when a fix landed 80 to 130 ms after the space and a suggestion took
 about 170 ms once typing had paused. Those two have not been timed again. The
 keyboard now works a fix out while the word is being typed, so it is often ready
-at the space. The firmware uses 121,392 of 126,976 usable bytes of flash.
+at the space. The firmware uses 121,028 of 126,976 usable bytes of flash.
 
 The teacher is Gemma 4 E2B, trained with [Halo](https://github.com/whitecircle/halo)
 for the same jobs. On chat completion it went from -1.154 to +0.430 keystrokes

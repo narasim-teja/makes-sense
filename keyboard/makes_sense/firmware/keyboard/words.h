@@ -14,11 +14,10 @@ bool kb_words_has(const char *word, uint8_t length);
 // a slip are kept in it, so words that share a beginning sit next to each other.
 int kb_words_compare(const char *a, uint8_t a_length, const char *b, uint8_t b_length);
 
-// The blocks of the list that hold every word starting with `letter`, from *from up to, not including, *to.
-// Words starting with other letters may be in them too.
-void kb_words_span(char letter, uint16_t *from, uint16_t *to);
-
-// Call `visit` with every listed word of one block, each stem before the words its endings make. `word` is not
-// terminated and is overwritten after the call returns.
+// Go through every listed word that starts with `letter`, a few per call so a key is never held up: start, then call
+// kb_words_scan until it returns true, when all were visited. Words starting with other letters may be visited too.
+// Each stem comes before the words its endings make. `word` is not terminated and is overwritten after `visit`
+// returns. One scan at a time: starting another ends the one before.
 typedef void (*kb_word_visit_t)(const char *word, uint8_t length);
-void kb_words_read_block(uint16_t block, kb_word_visit_t visit);
+void kb_words_scan_start(char letter);
+bool kb_words_scan(kb_word_visit_t visit);

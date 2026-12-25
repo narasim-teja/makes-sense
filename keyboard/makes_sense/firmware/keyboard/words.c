@@ -10,6 +10,7 @@
 #define MAX_CODE 15
 #define MAX_ENDINGS 16                 // the flags are 16 bits
 #define MAX_FLAG_VALUES 255
+#define SCAN_BLOCKS 2                  // blocks read per call of kb_words_scan
 
 // A canonical Huffman table: how many codes there are of each length, and the symbols in code order.
 typedef struct {
@@ -28,6 +29,7 @@ static const uint8_t *block_index;  // 3 bytes each: the bit where a block start
 static const uint8_t *stream;
 static uint16_t stems, blocks;
 static uint8_t block_size;
+static uint16_t scan_block, scan_end;  // the blocks a scan has left
 
 static uint8_t nibble(const uint8_t *lengths, uint16_t i) {
     return i & 1 ? lengths[i >> 1] & 15 : lengths[i >> 1] >> 4;
@@ -187,13 +189,7 @@ static uint16_t first_block_after(char letter) {
     return low;
 }
 
-void kb_words_span(char letter, uint16_t *from, uint16_t *to) {
-    uint16_t starts = first_block_after((char)(letter - 1));  // the block before may hold its first words
-    *from = starts ? starts - 1 : 0;
-    *to = first_block_after(letter);
-}
-
-void kb_words_read_block(uint16_t block, kb_word_visit_t visit) {
+static void read_block(uint16_t block, kb_word_visit_t visit) {
     char word[KB_MAX_WORD];
     uint16_t flags;
     uint32_t at = block_start(block);
@@ -207,4 +203,15 @@ void kb_words_read_block(uint16_t block, kb_word_visit_t visit) {
             visit(word, length + size);
         }
     }
+}
+
+void kb_words_scan_start(char letter) {
+    uint16_t starts = first_block_after((char)(letter - 1));  // the block before may hold its first words
+    scan_block = starts ? starts - 1 : 0;
+    scan_end = first_block_after(letter);
+}
+
+bool kb_words_scan(kb_word_visit_t visit) {
+    for (uint8_t n = 0; n < SCAN_BLOCKS && scan_block < scan_end; n++) read_block(scan_block++, visit);
+    return scan_block >= scan_end;
 }
