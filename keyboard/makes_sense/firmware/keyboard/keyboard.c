@@ -9,7 +9,7 @@
 #include "symbols.h"
 #include "words.h"
 
-// The windows the model reads, as predict.py cuts them with rows.window: a suggestion looks ahead from the line in
+// The windows the model reads, as predict.py cuts them with rows.typed_window: a suggestion looks ahead from the line in
 // the room Student.rollout leaves, and a fix reads each word after the text before the typed one in the room
 // Student.fix_candidates leaves for the longest word.
 #define ROLL_ROOM (KB_CONTEXT - 1 - KB_MAX_ANSWER)
@@ -30,6 +30,7 @@ _Static_assert(KB_MAX_LISTED <= OPTIONS, "the listed completions of a word share
 static char line[LINE], text[LINE];
 static uint16_t line_length, text_length;
 static bool known = true, moved, cut;
+static uint32_t edits;  // changes to the line other than typing at its end
 // The letters typed on an unknown line since the cursor move, while they are all letters: at the space they become
 // the known line's first word, as context only (it may end a word the keyboard never saw, so it is never fixed).
 static char unseen[KB_MAX_WORD];
@@ -117,14 +118,14 @@ static uint8_t symbol_of(char c) {
 // --- The engine's view of the line.
 
 // The tokens of text[from, to): a space right after a space is folded into it.
-static uint8_t tokens(uint16_t from, uint16_t to) {
-    uint8_t n = 0;
+static uint16_t tokens(uint16_t from, uint16_t to) {
+    uint16_t n = 0;
     for (uint16_t i = from; i < to; i++) n += !(text[i] == ' ' && i > from && text[i - 1] == ' ');
     return n;
 }
 
 static uint8_t held(void) {
-    return (view_bos ? 1 : 0) + tokens(view_start, view_end);
+    return (uint8_t)((view_bos ? 1 : 0) + tokens(view_start, view_end));
 }
 
 static void hold_nothing(void) {
@@ -133,19 +134,55 @@ static void hold_nothing(void) {
     view_start = view_end = 0;
 }
 
-// rows.window of text[0, end) in `room` symbols: <s> and all of it, all of it when it fills the room exactly, or
-// its last `room` characters from the first word that starts among them.
-static void window_of(uint16_t end, uint8_t room, bool *bos, uint16_t *start) {
-    *bos = !cut && !moved && end + 1 <= room;
-    *start = 0;
-    if (end <= room) return;
-    *start = end - room;
-    for (uint16_t i = end - room; i < end; i++) {
-        if (text[i] == ' ') {
-            *start = i + 1;
-            break;
+// Whether the model reads <s> before text[start]: only at the start of a line whose start the keyboard has.
+static bool opens(uint16_t start) {
+    return !start && !cut && !moved;
+}
+
+// rows._tail: where the last `room` characters of text[0, end) start, moved on to the first word that starts among
+// them, if one does.
+static uint16_t tail(uint16_t end, uint8_t room) {
+    if (end <= room) return 0;
+    for (uint16_t i = end - room; i + 1 < end; i++) {
+        if (text[i] == ' ') return i + 1;
+    }
+    return end - room;
+}
+
+// rows.typed_window without its fallback: where the window starts while the word that starts at text[word] is typed.
+// It depends only on the text before that word, so one answer is kept until the word or the text before it changes.
+static uint16_t window_start(uint16_t word) {
+    static uint16_t start, for_word;
+    static uint32_t for_edits;
+    if (for_word == word && for_edits == edits) return start;
+    start = 0, for_word = word, for_edits = edits;
+    uint16_t n = opens(0);
+    for (uint16_t i = 0; i < word; i++) {
+        if (text[i] != ' ') {
+            n++;
+            continue;
+        }
+        n += i == start || text[i - 1] != ' ';
+        if (n > KB_WINDOW_FULL) {
+            start = tail(i + 1, KB_WINDOW_KEPT);
+            n = tokens(start, i + 1);
         }
     }
+    return start;
+}
+
+static uint16_t word_at(uint16_t end) {
+    while (end > 0 && text[end - 1] != ' ') end--;
+    return end;
+}
+
+// rows.typed_window of text[0, end) in `room` symbols: where it starts, and whether <s> opens it.
+static void window_of(uint16_t end, uint8_t room, bool *bos, uint16_t *start) {
+    *start = window_start(word_at(end));
+    *bos = opens(*start);
+    if (*bos + tokens(*start, end) <= room) return;
+    *bos = opens(0) && end + 1 <= room;
+    *start = *bos ? 0 : tail(end, room);
 }
 
 uint8_t kb_light_top(uint8_t letter[3], float chance[3]) {
@@ -183,13 +220,13 @@ static void settle(void);
 static void conclude(int32_t took);
 
 // --- Fixing ahead. Between keys the keyboard is mostly idle, so it scores the word being typed as if its space came
-// next. When the space does come, the fix is already decided (or partly scored, and goes on as the fix). `edits`
-// counts changes to the line other than typing at its end; a decision holds only while it is unchanged.
+// next. When the space does come, the fix is already decided (or partly scored, and goes on as the fix). A decision
+// holds only while `edits` is unchanged.
 static bool early, keep_early;      // the fix job in hand is ahead of its space; a space keeps it going
 static bool early_ready;
 static bool early_due;  // a decision made ahead, waiting for its space to reach the screen before it is carried out
 static uint16_t early_end;          // text_length the decision is for (the word's end)
-static uint32_t edits, early_edits;
+static uint32_t early_edits;
 #ifndef EARLY_USED
 #define EARLY_USED() (void)0  // a hook for a latency harness: a decision made ahead was used at its space
 #endif
@@ -245,27 +282,6 @@ static bool reach(bool bos, uint16_t start, uint16_t end) {
     return true;
 }
 
-// The window for text[0, end) in `room` symbols: the one the engine holds when it still fits, so it is not read again;
-// else a new one that leaves WINDOW_SLACK symbols spare, so it can stay through the next few words.
-#define WINDOW_SLACK 24
-static bool holding_window = true;
-
-void kb_hold_window(bool on) {
-    holding_window = on;
-}
-
-static void choose_window(uint16_t end, uint8_t room, bool *bos, uint16_t *start) {
-    if (!holding_window) {
-        window_of(end, room, bos, start);
-        return;
-    }
-    if (ms_length() && view_start <= end && (view_bos ? 1 : 0) + tokens(view_start, end) <= room) {
-        *bos = view_bos, *start = view_start;
-        return;
-    }
-    window_of(end, room > WINDOW_SLACK + 8 ? room - WINDOW_SLACK : room, bos, start);
-}
-
 // Let the engine hold nothing past text[end].
 static void drop_after(uint16_t end) {
     if (view_end <= end) return;
@@ -280,11 +296,16 @@ static void drop_after(uint16_t end) {
 
 // --- The line.
 
-// Keep the line's last half when it is full; the engine forgets its view.
+// Drop about the first half of a full line, up to where a window starts, so that later windows start where they would
+// have on the whole line; the engine forgets its view.
 static void shorten(void) {
+    uint16_t drop = 0, drop_text = window_start(word_at(text_length / 2));
+    if (drop_text) {
+        for (uint16_t n = 0; n < drop_text; drop++) n += line[drop] != '<' && line[drop] != '>';
+    } else {  // hardly a space in it: no window has moved
+        for (; drop < LINE / 2; drop++) drop_text += line[drop] != '<' && line[drop] != '>';
+    }
     edits++;
-    uint16_t drop = LINE / 2, drop_text = 0;
-    for (uint16_t i = 0; i < drop; i++) drop_text += line[i] != '<' && line[i] != '>';
     memmove(line, line + drop, line_length - drop);
     memmove(text, text + drop_text, text_length - drop_text);
     line_length -= drop, text_length -= drop_text;
@@ -863,7 +884,7 @@ static void read_before(void) {
     for (uint8_t i = 0; i < option_count; i++) longest = option_length[i] > longest ? option_length[i] : longest;
     bool bos;
     uint16_t start;
-    choose_window(word_start, FIX_ROOM(longest), &bos, &start);
+    window_of(word_start, FIX_ROOM(longest), &bos, &start);
     if (!reach(bos, start, word_start)) return;
     if (!have_next) {
         job = IDLE;
@@ -1030,7 +1051,7 @@ void kb_work(uint32_t now) {
     }
     bool bos;
     uint16_t start;
-    choose_window(text_length, ROLL_ROOM, &bos, &start);
+    window_of(text_length, ROLL_ROOM, &bos, &start);
     if (!reach(bos, start, text_length)) return;
     if (job == IDLE && !tried && !holding && have_next && now - last_key >= KB_PAUSE_MS && may_suggest()) {
         start_listing(now);

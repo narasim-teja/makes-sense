@@ -48,7 +48,17 @@ from makes_sense.student.predict import (
     listed_completions,
     word_in_progress,
 )
-from makes_sense.student.rows import complete_row, continuation_row, fix_row, guard_row, lm_row, lm_windows
+from makes_sense.student.rows import (
+    WINDOW_FULL,
+    WINDOW_KEPT,
+    complete_row,
+    continuation_row,
+    fix_row,
+    guard_row,
+    lm_row,
+    lm_windows,
+    typed_window,
+)
 from makes_sense.student.rows import main as rows_main
 from makes_sense.student.symbols import BOS, CONTEXT, EOS, NOTHING, SYMBOLS
 from makes_sense.student.training import StudentRun, train_student
@@ -158,6 +168,21 @@ def test_light_score_counts_the_rank_of_the_typed_key():
     always_e = lambda c: [1.0 if ch == "e" else 0.1 if ch == "a" else 0.0 for ch in LETTERS]  # noqa: E731
     report = score_light(always_e, [("th", "e"), ("th", "a"), ("th", "z")])
     assert report["top1"] == pytest.approx(1 / 3) and report["top3"] == pytest.approx(2 / 3)
+
+
+def test_the_typed_window_stays_put_until_a_word_starts_past_full():
+    line = "the quick brown fox jumps over the lazy dog and then it sleeps all day in the warm sun"
+    windows = [typed_window(line[:end], CONTEXT) for end in range(1, len(line) + 1)]
+    assert windows[0] == BOS + "t"
+    moved = [i for i in range(1, len(windows)) if not windows[i].startswith(windows[i - 1])]
+    assert moved
+    for i in moved:  # only where a word starts, once the window is full, and to a word's start
+        assert line[i] == " " and len(windows[i - 1]) + 1 > WINDOW_FULL
+        assert len(windows[i]) <= WINDOW_KEPT and line[: i + 1].endswith(" " + windows[i])
+
+
+def test_the_typed_window_is_never_empty_after_a_word_longer_than_it_keeps():
+    assert typed_window("x" * 60 + " ", CONTEXT) == "x" * (WINDOW_KEPT - 1) + " "
 
 
 def test_windows_cover_the_whole_line_at_word_starts():

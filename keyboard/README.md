@@ -28,15 +28,16 @@ prompt; fixing is keystrokes saved per 100 words at one slip in 50.
 
 | Job | Set | macOS built-in | This keyboard |
 |---|---|---|---|
-| Complete | chat | +0.039 | +0.243 |
-| Complete | commit messages | -0.494 | +0.145 |
-| Fix | chat | +1.9 | +7.0 |
+| Complete | chat | +0.039 | +0.246 |
+| Complete | commit messages | -0.494 | +0.147 |
+| Fix | chat | +1.9 | +7.2 |
 | Fix | commit messages | -8.0 | +7.0 |
-| Fix | real typos from commits | -5.5 | +3.9 |
+| Fix | real typos from commits | -5.5 | +4.0 |
 
 This is the shipped model, trained once. It was the luckiest of five training
-seeds on chat completion: the mean gain over macOS there is +0.187, against
-+0.203 for this one.
+seeds on chat completion. When the five were compared, before the last change
+to what the model reads, the mean gain over macOS was +0.187, against +0.203
+for this one.
 
 On the keyboard itself, a model step takes 6.0 ms (64 steps in 387 ms). It took
 11.2 ms before [Robert Ritz's](https://huggingface.co/makes-sense/keyboard-36kb/discussions/2)
@@ -50,12 +51,10 @@ for the same jobs. On chat completion it went from -1.154 to +0.430 keystrokes
 per prompt. The keyboard's model is not distilled from it: adding the
 teacher's text changed nothing at 36 KB. They share the benchmark.
 
-The table comes from the Python version of the rules. The C firmware used to
-match it exactly. It now keeps the text it has already read for longer, to save
-time, so a few decisions near the line come out differently: on 2,000 held-out
-items each, 1,980 fixes and 1,955 suggestions are the same. It repairs 58.4% of
-the slips there, against 56.9% for the Python, and changes 4 correct words of
-1,018, against 3.
+The table comes from the Python version of the rules, which the C firmware
+follows. On 2,000 held-out fixes and 2,000 held-out suggestions the two made the
+same decision every time. They repaired 58.5% of the slips there and changed 3
+of 1,018 correct words.
 
 ## What it gets wrong
 

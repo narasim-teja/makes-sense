@@ -29,12 +29,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from random import Random
 
 from makes_sense.eval.items import read_items
 from makes_sense.eval.score import read_preds
+from makes_sense.student.packed_words import MAX_WORD
 from makes_sense.student.symbols import BOS, COMPLETE, CONTEXT, EOS, FIX, GUARD, HOLD, NOTHING
 from makes_sense.tasks import COMPLETE as COMPLETE_TASK
 from makes_sense.tasks import FIX as FIX_TASK
@@ -42,6 +44,9 @@ from makes_sense.tasks import HOLD as HOLD_DECISION
 
 ROOM = CONTEXT - 1  # a closed row ends with the end-of-text symbol
 MAX_ANSWER = 16  # characters a suggestion may run to in a student row
+# typed_window: with this many symbols before it, the longest listed word still fits (Student.fix_candidates' room).
+WINDOW_FULL = CONTEXT - 2 - MAX_WORD
+WINDOW_KEPT = 23
 
 
 def clean(text: str) -> str:
@@ -50,11 +55,11 @@ def clean(text: str) -> str:
 
 
 def _tail(text: str, room: int) -> str:
-    """The last `room` characters of `text`, starting at a word where it had to be cut."""
+    """The last `room` characters of `text`, starting at a word where it had to be cut, if one starts among them."""
     if len(text) <= room:
         return text
     cut = text[-room:]
-    return cut[cut.find(" ") + 1 :] if " " in cut else cut
+    return cut[cut.find(" ", 0, -1) + 1 :]
 
 
 def window(text: str, room: int) -> str:
@@ -65,6 +70,29 @@ def window(text: str, room: int) -> str:
     """
     text = clean(text)
     return BOS + text if len(text) <= room - 1 else _tail(text, room)
+
+
+def _symbols(text: str) -> int:
+    """How many symbols `text` is read as: the tokenizer folds a run of spaces into one."""
+    return len(re.sub(" +", " ", text))
+
+
+def typed_window(text: str, room: int) -> str:
+    """What the keyboard reads of `text`, a line typed so far, in `room` symbols.
+
+    Reading a symbol costs the keyboard a model step, so the window's start stays put while the line grows. Only when
+    a word starts with more than WINDOW_FULL symbols held does it move, to the last WINDOW_KEPT characters. That
+    depends on the text alone, so the keyboard needs no memory of how it was typed. The word in progress never moves
+    it; one too long for the room falls back to `window`.
+    """
+    text = clean(text)
+    start = 0
+    for space in re.finditer(" ", text):
+        at = space.end()
+        if (start == 0) + _symbols(text[start:at]) > WINDOW_FULL:
+            start = at - len(_tail(text[:at], WINDOW_KEPT))
+    held = text[start:] if start else BOS + text
+    return held if (start == 0) + _symbols(text[start:]) <= room else window(text, room)
 
 
 def complete_row(context: str, suggestion: str | None) -> str:

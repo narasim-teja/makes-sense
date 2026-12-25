@@ -32,7 +32,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from makes_sense.eval.items import Item, read_items
 from makes_sense.eval.score import DEFAULT_PENALTY
 from makes_sense.student.edits import DOUBLED, EDIT_KINDS, EXTRA_NEAR, MISSING, NEAR_KEY, SWAPPED, edit_kind, one_edit
-from makes_sense.student.rows import MAX_ANSWER, clean, window
+from makes_sense.student.rows import MAX_ANSWER, clean, typed_window, window
 from makes_sense.student.symbols import BOS, COMPLETE, CONTEXT, EOS, FIX, GUARD, HOLD, NOTHING, PAD, UNK
 from makes_sense.tasks import COMPLETE as COMPLETE_TASK
 from makes_sense.tasks import FIX as FIX_TASK
@@ -277,7 +277,7 @@ class Student:
         listed = listed_completions(self.sorted_words, word) if listed_words and word else None
         if listed == []:
             return []
-        ids = self._ids(window(context, CONTEXT - 1 - MAX_ANSWER))
+        ids = self._ids(typed_window(context, CONTEXT - 1 - MAX_ANSWER))
         out, chances = [], [1.0]
         for _ in range(MAX_ANSWER + 1):  # one more step reads what follows the longest prefix
             probs = self._next(ids + out)
@@ -318,7 +318,7 @@ class Student:
             return None
         before = context[: len(context.rstrip(" ")) - len(typed)]
         words = [low, *candidates]
-        ids = self._ids(window(before, CONTEXT - 2 - max(map(len, words))))
+        ids = self._ids(typed_window(before, CONTEXT - 2 - max(map(len, words))))
         return candidates, [self._logp(ids, self._ids(w + " ")) for w in words]
 
     def fix_lm(self, context: str) -> str:

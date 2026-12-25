@@ -27,7 +27,7 @@ import torch
 
 from makes_sense.eval.items import read_items
 from makes_sense.student.predict import Student
-from makes_sense.student.rows import MAX_ANSWER, window
+from makes_sense.student.rows import MAX_ANSWER, typed_window
 from makes_sense.student.symbols import CONTEXT, SYMBOLS
 from makes_sense.tasks import COMPLETE
 
@@ -65,7 +65,7 @@ def student_lighter(student: Student) -> Lighter:
 
     @torch.no_grad()
     def light(context: str) -> list[float]:
-        ids = student.tok(window(context, CONTEXT - 1 - MAX_ANSWER), add_special_tokens=False)["input_ids"]
+        ids = student.tok(typed_window(context, CONTEXT - 1 - MAX_ANSWER), add_special_tokens=False)["input_ids"]
         probs = torch.softmax(student.model(torch.tensor([ids])).logits[0, -1], -1)
         return [float(p) for p in probs[first : first + 26]]
 

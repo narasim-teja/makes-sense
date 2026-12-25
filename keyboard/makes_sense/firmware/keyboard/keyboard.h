@@ -77,10 +77,6 @@ kb_verdict_t kb_key_other(uint32_t now);  // arrows, shortcuts, anything that mo
 // The keyboard typed Enter itself (a report it types out): the next line starts known.
 void kb_new_line(void);
 
-// Whether a fix or a suggestion may reuse the window the engine holds (the default) instead of the one
-// rows.window would pick: off, the keyboard reads exactly the reference's windows, as the parity tests need.
-void kb_hold_window(bool on);
-
 // One small piece of work (at most one model step). Call it often between keys.
 void kb_work(uint32_t now);
 

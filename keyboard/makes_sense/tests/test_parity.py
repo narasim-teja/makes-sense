@@ -29,7 +29,7 @@ from makes_sense.firmware.host import Desk, library  # noqa: E402
 from makes_sense.student import hashed_guard, packed_words  # noqa: E402
 from makes_sense.student.arch import CONFIG, tokenizer  # noqa: E402
 from makes_sense.student.predict import Student  # noqa: E402
-from makes_sense.student.rows import MAX_ANSWER, lm_row, window  # noqa: E402
+from makes_sense.student.rows import MAX_ANSWER, lm_row, typed_window  # noqa: E402
 from makes_sense.student.symbols import CONTEXT, SYMBOLS  # noqa: E402
 from makes_sense.student.tune import held_out  # noqa: E402
 from makes_sense.tasks import COMPLETE, FIX  # noqa: E402
@@ -65,9 +65,7 @@ def _pseudo_words(n: int, rng: Random) -> list[str]:
 
 @pytest.fixture(scope="module")
 def lib(tmp_path_factory):
-    lib = library(tmp_path_factory.mktemp("parity"), "model")
-    lib.kb_hold_window(False)  # the reference picks each window afresh; the held window is a speed-up it lacks
-    return lib
+    return library(tmp_path_factory.mktemp("parity"), "model")
 
 
 def test_the_reader_accepts_exactly_the_listed_words(lib):
@@ -204,7 +202,7 @@ def made_up(tmp_path_factory):
     student = Student(folder, set(words))
     packed = (model, packed_words.pack(words), hashed_guard.pack(_quiet_guard(), 0.5))
     # Typing the model reads differently from the screen: a doubled space (the tokenizer folds it) and angle
-    # brackets (rows.window drops them).
+    # brackets (rows.typed_window drops them).
     held = [
         line.replace(" ", rng.choice(["  ", " <", "> "]), 1) if i % 3 == 0 else line
         for i, line in enumerate(lines[5000:])
@@ -213,7 +211,7 @@ def made_up(tmp_path_factory):
 
 
 def test_the_keyboard_reads_the_line_as_the_tokenizer_does(lib, made_up):
-    """The letters lit after a line are the model's next-letter probabilities on rows.window of it."""
+    """The letters lit after a line are the model's next-letter probabilities on rows.typed_window of it."""
     student, packed, _, completions = made_up
     contexts = [item.context for item in completions if not item.context.endswith(" ")][:40]  # no fix to wait for
     contexts += [c.replace(" ", "   ") for c in contexts[:10]] + [c.replace(" ", " <>") for c in contexts[10:20]]
@@ -226,11 +224,31 @@ def test_the_keyboard_reads_the_line_as_the_tokenizer_does(lib, made_up):
         assert max(lit) == 0
         desk.settle(0)
         lib.kb_light(lit)
-        ids = student.tok(window(context, CONTEXT - 1 - MAX_ANSWER), add_special_tokens=False)["input_ids"]
+        ids = student.tok(typed_window(context, CONTEXT - 1 - MAX_ANSWER), add_special_tokens=False)["input_ids"]
         with torch.no_grad():
             probs = torch.softmax(student.model(torch.tensor([ids])).logits[0, -1], -1)
         letters = probs[SYMBOLS.index("a") : SYMBOLS.index("z") + 1]
         assert float((torch.tensor(list(lit)) - letters).abs().max()) < 1e-3, context
+
+
+def test_the_window_does_not_depend_on_how_the_line_was_typed(lib, made_up):
+    """Typed at once, with work between the keys, or with keys taken back, a line lights the same letters."""
+    student, packed, _, completions = made_up
+    known = sorted(student.words)[:60]  # listed words, so no fix changes the line on the way
+    line = " ".join(known)[:700]
+    lit = [(ctypes.c_float * 26)() for _ in range(3)]
+    for end in range(20, len(line), 37):
+        for shown, way in zip(lit, ("at once", "worked", "taken back"), strict=True):
+            desk = Desk(lib, *packed)
+            desk.type(line[:end], settle=way != "at once")
+            if way == "taken back":
+                desk.type("ab", settle=True)
+                desk.key("backspace")
+                desk.key("backspace")
+            desk.settle(0)
+            assert desk.text == line[:end]
+            lib.kb_light(shown)
+        assert max(abs(a - b) for other in lit[1:] for a, b in zip(lit[0], other, strict=True)) < 1e-4, line[:end]
 
 
 def test_fixes_match_the_python_but_within_engine_noise(lib, made_up):
