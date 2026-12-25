@@ -31,6 +31,9 @@ which, and say so.
   `rules.h` are written by `student/tables.py`. Do not edit them by hand.
 - **A board is a folder** in `firmware/boards/`. Nothing board-specific goes in
   `firmware/engine/` or `firmware/keyboard/`.
+- **The folder decides what is built.** Every C file in `firmware/engine/`,
+  `keyboard/` and `qmk/` goes into the firmware. C that only runs on a computer
+  goes in `firmware/desk/`.
 - **The page runs the firmware's own C** as WebAssembly. No rule is written
   again in TypeScript.
 - **Halo is a tool, not a dependency.** Training configs run in its image;

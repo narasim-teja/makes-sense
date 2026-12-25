@@ -1,7 +1,7 @@
 // For tests on a computer, not part of the firmware: run the engine on a packed model and print, for each
 // symbol read, the log-probability of every next symbol on one line.
 //
-//   cc -O2 -o model_check model.c model_check.c -lm
+//   cc -O2 -I../engine -o model_check ../engine/model.c model_check.c -lm
 //   ./model_check model.bin 1 20 31 ...
 #include <stdio.h>
 #include <stdlib.h>

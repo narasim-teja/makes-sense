@@ -151,7 +151,8 @@ nobody has timed. Without it, such a board gets no size.
 
 ```
 makes_sense/
-  firmware/    C: engine/ (the model), keyboard/ (the four jobs), qmk/ (the glue), boards/
+  firmware/    C: engine/ (the model), keyboard/ (the four jobs), qmk/ (the glue), boards/,
+               desk/ (a text field for the tests and the page, not in the firmware)
                Python: build, fit check, and parity between the C and the Python
   student/     the keyboard's model: shape, training, decision rules, word list, guard
   data/        the training data, and the check that it shares no text with the eval sets

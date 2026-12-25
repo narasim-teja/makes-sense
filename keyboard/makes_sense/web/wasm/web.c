@@ -1,5 +1,5 @@
 // The keyboard for a web page: the firmware's own C (keyboard/, engine/model.c) and the desk it types into
-// (keyboard/desk.c), built as WebAssembly, behind plain functions the page calls (src/keyboard.ts).
+// (desk/desk.c), built as WebAssembly, behind plain functions the page calls (src/keyboard.ts).
 //
 // The engine is included, not linked, so this file can read what it holds for the drawing: each layer's weights,
 // and the key and value it keeps for a position. With MS_SCOPE defined the engine reports each head's attention as

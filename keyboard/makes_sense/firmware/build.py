@@ -36,23 +36,7 @@ GCC = "14.2.rel1"
 QMK = Path(os.environ.get("MAKES_SENSE_QMK", HERE / "qmk_firmware"))
 TOOLCHAIN = Path(os.environ.get("MAKES_SENSE_TOOLCHAIN", HERE / "toolchain"))
 KEYMAP = "makes_sense"
-SOURCES = [
-    "engine/model.c",
-    "engine/model.h",
-    "engine/ms_math.h",
-    "keyboard/guard.c",
-    "keyboard/guard.h",
-    "keyboard/keyboard.c",
-    "keyboard/keyboard.h",
-    "keyboard/rules.h",
-    "keyboard/secrets.c",
-    "keyboard/secrets.h",
-    "keyboard/symbols.h",
-    "keyboard/words.c",
-    "keyboard/words.h",
-    "qmk/ms_qmk.c",
-    "qmk/ms_qmk.h",
-]
+SOURCES = ("engine", "keyboard", "qmk")  # the folders whose every C file goes into the firmware
 
 
 def _run(*args: str, cwd: Path | None = None) -> None:
@@ -154,8 +138,8 @@ def build(
     keymap.mkdir(parents=True)
     for path in (HERE / "boards" / board / "keymap").iterdir():
         shutil.copy(path, keymap)
-    for source in SOURCES:
-        shutil.copy(HERE / source, keymap)
+    for source in (path for folder in SOURCES for path in sorted((HERE / folder).glob("*.[ch]"))):
+        shutil.copy(source, keymap)
     model_bytes = model.read_bytes()
     with (keymap / "config.h").open("a") as config:  # QMK includes the keymap's config.h in every source
         config.write("".join(f"\n#define {name} {value}" for name, value in engine_sizes(model_bytes).items()) + "\n")
@@ -169,6 +153,10 @@ def build(
     }
     for name, (data, origin) in packed.items():
         (keymap / f"{name}.c").write_text(c_array(name, data, origin))
+    with (keymap / "rules.mk").open("a") as rules:
+        rules.write(
+            f"\nSRC += {' '.join(sorted(path.name for path in keymap.glob('*.c') if path.name != 'keymap.c'))}\n"
+        )
 
     env_path = f"{TOOLCHAIN / 'bin'}:{Path.home() / '.local' / 'bin'}:{os.environ['PATH']}"
     target = f"{device['qmk_keyboard']}:{KEYMAP}"

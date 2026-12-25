@@ -18,7 +18,7 @@ transformers = pytest.importorskip("transformers")
 from makes_sense.student.export import apply_quantized, pack, quantized  # noqa: E402
 from makes_sense.student.symbols import CONTEXT, SYMBOLS  # noqa: E402
 
-ENGINE = Path(__file__).parents[1] / "firmware" / "engine"
+FIRMWARE = Path(__file__).parents[1] / "firmware"
 
 
 @pytest.fixture(scope="module")
@@ -27,8 +27,9 @@ def engine(tmp_path_factory) -> Path:
     if compiler is None:
         pytest.skip("no C compiler")
     out = tmp_path_factory.mktemp("engine") / "model_check"
-    sources = [str(ENGINE / "model.c"), str(ENGINE / "model_check.c")]
-    subprocess.run([compiler, "-O2", "-Wall", "-Werror", "-o", str(out), *sources, "-lm"], check=True)
+    sources = [str(FIRMWARE / "engine" / "model.c"), str(FIRMWARE / "desk" / "model_check.c")]
+    flags = ["-O2", "-Wall", "-Werror", f"-I{FIRMWARE / 'engine'}"]
+    subprocess.run([compiler, *flags, "-o", str(out), *sources, "-lm"], check=True)
     return out
 
 

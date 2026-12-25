@@ -10,7 +10,7 @@ CC=../wasi-sdk/bin/clang
 SHAPE=($(od -An -tu1 -j5 -N4 ../public/model.bin))
 $CC --target=wasm32-wasi -std=c11 -O2 -Wall -Wextra -Werror -mexec-model=reactor -DMS_SCOPE -DKB_TRACE \
   -DMS_MAX_WIDTH=${SHAPE[1]} -DMS_MAX_LAYERS=${SHAPE[2]} -DMS_MAX_HIDDEN=${SHAPE[4]} \
-  -I$FIRMWARE/engine -I$FIRMWARE/keyboard \
-  web.c $FIRMWARE/keyboard/{keyboard,words,guard,secrets,desk}.c \
+  -I$FIRMWARE/engine -I$FIRMWARE/keyboard -I$FIRMWARE/desk \
+  web.c $FIRMWARE/keyboard/*.c $FIRMWARE/desk/desk.c \
   -o ../public/keyboard.wasm || exit 1
 echo "keyboard.wasm: $(($(wc -c < ../public/keyboard.wasm))) bytes"

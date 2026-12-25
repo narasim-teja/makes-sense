@@ -1,7 +1,7 @@
 """The keyboard's C built for this computer and driven through ctypes, for the tests and the parity checks.
 
 `library` compiles the keyboard's jobs with the real engine (`model`) or the scripted stand-in (`fake`) into a
-shared library; `Desk` is a person typing into a text field with that keyboard between them (keyboard/desk.c).
+shared library; `Desk` is a person typing into a text field with that keyboard between them (desk/desk.c).
 """
 
 from __future__ import annotations
@@ -12,8 +12,8 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).parent
-JOBS = ("keyboard/keyboard.c", "keyboard/words.c", "keyboard/guard.c", "keyboard/secrets.c", "keyboard/desk.c")
-ENGINES = {"model": "engine/model.c", "fake": "keyboard/fake_model.c"}
+INCLUDES = [HERE / "engine", HERE / "keyboard", HERE / "desk"]
+ENGINES = {"model": HERE / "engine" / "model.c", "fake": HERE / "desk" / "fake_model.c"}
 PASS, SWALLOW = 0, 1
 OFF, GHOST_TEXT, TAB_ONLY = range(3)  # kb_mode_t
 DESK_KEYS = {"backspace": 0, "tab": 1, "enter": 2, "enter_modified": 3, "other": 4}  # desk_key_t
@@ -27,8 +27,8 @@ def library(out_dir: Path, engine: str) -> ctypes.CDLL:
     if compiler is None:
         raise RuntimeError("no C compiler (cc) on PATH")
     out = out_dir / f"libkeyboard-{engine}.so"
-    sources = [HERE / s for s in (*JOBS, ENGINES[engine])]
-    includes = ["-I", str(HERE / "engine"), "-I", str(HERE / "keyboard")]
+    sources = [*sorted((HERE / "keyboard").glob("*.c")), HERE / "desk" / "desk.c", ENGINES[engine]]
+    includes = [f"-I{folder}" for folder in INCLUDES]
     # A write past an array stops the process here; on the chip it would quietly change whatever lies next to it.
     checks = ["-fsanitize=bounds", "-fsanitize-undefined-trap-on-error"]
     flags = ["-std=c11", "-O2", *checks, "-Wall", "-Wextra", "-Werror", "-shared", "-fPIC", *includes]
