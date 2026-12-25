@@ -13,14 +13,11 @@ export interface Lamp {
   level: number;
 }
 
-const FLOOR = 48; // the firmware's floor, so an unlikely third choice stays visible
-const SPAN = 255 - FLOOR;
-
 /** What the backlight shows for the keyboard as it is now. */
 export function backlight(keyboard: Keyboard): Lamp[] {
   const lamps: Lamp[] = keyboard
     .light()
-    .map(({ letter, chance }) => ({ index: keyFor(letter), tone: "light" as const, level: (FLOOR + SPAN * Math.sqrt(chance)) / 255 }));
+    .map(({ letter, level }) => ({ index: keyFor(letter), tone: "light" as const, level: level / 255 }));
   if (keyboard.offering) lamps.push({ index: keyFor("tab"), tone: "light", level: 1 });
   if (keyboard.holding) lamps.push({ index: keyFor("enter"), tone: "signal", level: 1 });
   return lamps.filter((lamp) => lamp.index >= 0);

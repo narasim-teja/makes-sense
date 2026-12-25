@@ -2,6 +2,7 @@
 // layers over it: the session's clock and what it reports, and the replay's script.
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
+import { chip } from "../src/facts";
 import { Keyboard, type Key, type Packed, type Trace } from "../src/keyboard";
 import { Replay } from "../src/replay";
 import { Session, type Press } from "../src/session";
@@ -81,12 +82,13 @@ test("the wasm build's desk shows what host.py's does, action for action", () =>
 
 test("the keyboard opens the real packed inputs and hands over the model's shape and weights", () => {
   const keyboard = new Keyboard(packed);
-  expect(keyboard.shape).toEqual({ layers: 5, width: 24, heads: 4 });
+  // The symbols are the engine's own number, held to the packed model's (byte 4 of its header).
+  expect(keyboard.shape).toEqual({ symbols: packed.model[4], layers: 5, width: 24, heads: 4 });
   const weights = keyboard.layerWeights();
   expect(weights.map((layer) => layer.length)).toEqual(Array(5).fill(4 * 24 * 24 + 3 * 24 * 64));
   for (const layer of weights) expect(new Set(layer).size).toBeGreaterThan(50);
   expect(weights[0]).not.toEqual(weights[1]);
-  expect(keyboard.symbolWeights(43).length).toBe(43 * 24);
+  expect(keyboard.symbolWeights().length).toBe(packed.model[4] * 24);
   expect(keyboard.rules).toEqual({ pauseMs: 350, holdMs: 3000, fixAt: expect.closeTo(0.9, 6) });
 });
 
@@ -94,7 +96,7 @@ test("the page's parameter count is every number of the packed model, the norms 
   const keyboard = new Keyboard(packed);
   const { layers, width } = keyboard.shape;
   const drawn = keyboard.layerWeights().reduce((sum, layer) => sum + layer.length, 0);
-  const symbols = keyboard.symbolWeights(43).length;
+  const symbols = keyboard.symbolWeights().length;
   const norms = (2 * layers + 1) * width;
   // MKS1: a 16-byte header, then each table's 4-byte step and its signed bytes: the symbols, nine per layer, the
   // final norm.
@@ -150,6 +152,40 @@ test("the scope holds the last typed character's read, not a look-ahead past it"
   expect(keyboard.scope()).toBeNull();
 });
 
+test("a suggestion's steps are those taken once typing had paused, not the word scored while it waited", () => {
+  const keyboard = new Keyboard(packed);
+  const { pauseMs } = keyboard.rules;
+  let suggested: { trace: Trace; steps: number } | undefined;
+  const session = new Session(
+    keyboard,
+    {
+      pressed: () => {},
+      traced: (trace, steps) => {
+        if (trace.event === "suggest") suggested = { trace, steps };
+      },
+      changed: () => {},
+    },
+    chip.ms_per_step,
+    true,
+  );
+  for (const char of "can you send me the docu") {
+    for (let i = 0; i < 8; i++) session.frame(16); // 128 ms a key: no pause inside the text
+    session.press({ kind: "char", char });
+  }
+  const keyAt = session.now;
+  const started = keyboard.steps;
+  let waited = 0;
+  while (!suggested && session.now < keyAt + 5000) {
+    session.frame(16);
+    if (session.now - keyAt < pauseMs) waited = keyboard.steps - started;
+  }
+  expect(waited).toBeGreaterThan(5); // while it waited, "docu" was scored ahead of its space
+  const { trace, steps } = suggested!;
+  expect(steps).toBe(trace.steps - started - waited);
+  // The keyboard's own clock agrees: at the chip's pace the steps fill the time from the pause to the suggestion.
+  expect(Math.abs(steps * chip.ms_per_step - (trace.b - pauseMs))).toBeLessThanOrEqual(2 * 16);
+});
+
 test("the replay fixes a slip, finishes a word with Tab, and has its PIN held once before it sends", () => {
   const keyboard = new Keyboard(packed);
   const traces: Trace[] = [];
@@ -157,7 +193,7 @@ test("the replay fixes a slip, finishes a word with Tab, and has its PIN held on
   const session = new Session(
     keyboard,
     { pressed: (press) => presses.push(press), traced: (trace) => traces.push(trace), changed: () => {} },
-    6.0, // device.toml's ms_per_step
+    chip.ms_per_step,
     true,
   );
   const replay = new Replay((key) => session.press(key));

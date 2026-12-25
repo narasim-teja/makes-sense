@@ -18,7 +18,8 @@ export interface Press {
 
 export interface Listener {
   pressed(press: Press): void;
-  traced(trace: Trace): void;
+  /** `steps`: the model steps it took, a suggestion's from when typing had paused, any other's from the last key. */
+  traced(trace: Trace, steps: number): void;
   changed(): void;
 }
 
@@ -30,9 +31,14 @@ export class Session {
   now = 0;
   /** The steady clock and the chip's pace, as against the real clock and the browser's. */
   steady: boolean;
-  /** Model steps taken when the person last pressed a key. */
-  stepsAtKey = 0;
   private allowance = 0;
+  /** When the person last pressed a key, and whether typing has paused since (the keyboard's own pause). */
+  private keyAt = 0;
+  private paused = false;
+  /** Model steps taken by then. */
+  private stepsAtKey = 0;
+  private stepsAtPause = 0;
+  private readonly pauseMs: number;
 
   constructor(
     readonly keyboard: Keyboard,
@@ -41,6 +47,7 @@ export class Session {
     steady: boolean,
   ) {
     this.steady = steady;
+    this.pauseMs = keyboard.rules.pauseMs;
   }
 
   /** The person pressed a key now. */
@@ -50,6 +57,8 @@ export class Session {
     const before = this.keyboard.field();
     const showing = this.keyboard.showing;
     this.listener.pressed({ key: key.kind === "char" ? key.char : key.kind, by: "you" });
+    this.keyAt = this.now;
+    this.paused = false;
     this.stepsAtKey = this.keyboard.steps;
     const passed = key.kind === "char" ? this.keyboard.char(key.char, this.now) : this.keyboard.key(key.kind, this.now);
     const after = this.keyboard.field();
@@ -80,7 +89,7 @@ export class Session {
   /** Move the clock on and let the keyboard work for one frame. */
   private run(realMs: number): void {
     if (this.steady) {
-      this.now += FRAME_MS;
+      this.advance(FRAME_MS);
       this.allowance = Math.min(this.allowance + FRAME_MS / this.msPerStep, FRAME_MS / this.msPerStep);
       for (let idle = 0; this.allowance > 0 && idle < IDLE_CALLS; ) {
         const steps = this.keyboard.work(this.now);
@@ -88,12 +97,19 @@ export class Session {
         idle = steps ? 0 : idle + 1;
       }
     } else {
-      this.now += Math.round(Math.min(realMs, 100));
+      this.advance(Math.round(Math.min(realMs, 100)));
       const until = performance.now() + LIVE_BUDGET_MS;
       for (let idle = 0; idle < IDLE_CALLS && performance.now() < until; ) {
         idle = this.keyboard.work(this.now) ? 0 : idle + 1;
       }
     }
+  }
+
+  private advance(ms: number): void {
+    this.now += ms;
+    if (this.paused || this.now - this.keyAt < this.pauseMs) return;
+    this.paused = true;
+    this.stepsAtPause = this.keyboard.steps;
   }
 
   /** Do `work`, then report what the keyboard decided and pressed in it. */
@@ -122,7 +138,9 @@ export class Session {
 
   private drain(): Trace[] {
     const traces = this.keyboard.traces();
-    for (const trace of traces) this.listener.traced(trace);
+    for (const trace of traces) {
+      this.listener.traced(trace, trace.steps - (trace.event === "suggest" ? this.stepsAtPause : this.stepsAtKey));
+    }
     return traces;
   }
 }

@@ -95,10 +95,14 @@ EXPORT(web_fix_at) float web_fix_at(void) {
 
 static uint8_t top_letters[3];
 static float top_chances[3];
+static uint8_t top_levels[3];
 
-// The likeliest next letters (0 for a), up to three; web_light_letters and web_light_chances hold them.
+// The likeliest next letters (0 for a), up to three; web_light_letters, web_light_chances and
+// web_light_levels (how bright each is lit, up to 255) hold them.
 EXPORT(web_light) uint32_t web_light(void) {
-    return kb_light_top(top_letters, top_chances);
+    uint8_t count = kb_light_top(top_letters, top_chances);
+    for (uint8_t i = 0; i < count; i++) top_levels[i] = kb_light_level(top_chances[i]);
+    return count;
 }
 
 EXPORT(web_light_letters) const uint8_t *web_light_letters(void) {
@@ -109,10 +113,18 @@ EXPORT(web_light_chances) const float *web_light_chances(void) {
     return top_chances;
 }
 
+EXPORT(web_light_levels) const uint8_t *web_light_levels(void) {
+    return top_levels;
+}
+
 // --- The model's shape and weights.
 
 EXPORT(web_width) uint32_t web_width(void) {
     return width;
+}
+
+EXPORT(web_symbols) uint32_t web_symbols(void) {
+    return MS_SYMBOLS;
 }
 
 EXPORT(web_layers) uint32_t web_layers(void) {
@@ -143,7 +155,7 @@ EXPORT(web_layer_weights_count) uint32_t web_layer_weights_count(void) {
     return layer_weights_count;
 }
 
-// The symbol table (each symbol's row, which is also how the output scores it): MS_SYMBOLS x web_width() bytes.
+// The symbol table (each symbol's row, which is also how the output scores it): web_symbols() x web_width() bytes.
 EXPORT(web_symbol_weights) const int8_t *web_symbol_weights(void) {
     return symbols.numbers;
 }

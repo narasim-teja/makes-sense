@@ -10,6 +10,11 @@ export function element(tag: string, className: string, text = ""): HTMLElement 
   return made;
 }
 
+/** Whether this browser can draw the 3D scene: three.js needs WebGL 2. */
+export function hasWebGL(): boolean {
+  return document.createElement("canvas").getContext("webgl2") !== null;
+}
+
 /** The value a CSS variable holds, for drawing outside CSS. */
 export function cssColor(name: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();

@@ -4,7 +4,7 @@
 
 import { Attention } from "./attention";
 import { $, element } from "./dom";
-import { fact, model, onChip, what, type Counts } from "./facts";
+import { fact, looks, model, onChip, what, type Counts } from "./facts";
 import type { Field, Lit, Scope, Trace } from "./keyboard";
 
 const SENT = 2; // earlier messages shown above the line
@@ -37,6 +37,7 @@ export class View {
     $("what").textContent = what;
     $("fact").textContent = fact(counts.layers);
     $("legend").textContent = model(counts);
+    $("looks").textContent = looks(counts.layers);
     this.layers = Array.from({ length: counts.layers }, (_, layer) => element("p", "label callout", `Layer ${layer + 1}`));
     $("callouts").append(...this.layers);
     this.attention = attention ? new Attention(this.layers) : null;
@@ -86,7 +87,7 @@ export class View {
     }
   }
 
-  /** A decision the keyboard traced; `steps`: model steps it took since the person's last key. */
+  /** A decision the keyboard traced, and the model steps it took (session.ts, Listener). */
   traced(trace: Trace, steps: number): void {
     const { event, detail, a } = trace;
     const fixAt = `it fixes at ${Math.round(this.rules.fixAt * 100)}% or more`;

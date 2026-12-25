@@ -28,12 +28,12 @@ export class Sound {
     return this.on;
   }
 
-  /** A key goes down `inMs` from now, pressed `by` a finger or the keyboard. */
-  key(by: By, inMs: number): void {
+  /** A key goes down now, pressed `by` a finger or the keyboard. */
+  key(by: By): void {
     const context = this.context;
     if (!this.on || !context) return;
     const voice = VOICE[by];
-    const at = context.currentTime + Math.max(0, inMs) / 1000;
+    const at = context.currentTime;
     const end = at + voice.ms / 1000;
     const out = context.createGain();
     out.gain.setValueAtTime(voice.loud, at);

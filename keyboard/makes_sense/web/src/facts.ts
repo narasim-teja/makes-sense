@@ -36,6 +36,11 @@ export const model = ({ layers, drawn, symbols, norms }: Counts) =>
   `${count(drawn + symbols + norms)} parameters in all; its symbol table (${count(symbols)}) and norms ` +
   `(${count(norms)}) are not drawn.`;
 
+/** What the attention rows are. */
+export const looks = (layers: number) =>
+  `Each row is one of the ${layers} layers. A brighter square means that layer used the letter above it more to guess ` +
+  `the next key.`;
+
 /** Model steps as time on the keyboard's chip, at its measured pace. */
 export const onChip = (steps: number) =>
   `${steps} model step${steps === 1 ? "" : "s"} (about ${Math.round(steps * chip.ms_per_step)} ms on the keyboard's chip)`;

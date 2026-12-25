@@ -3,7 +3,7 @@ import "@fontsource-variable/azeret-mono";
 import "./style.css";
 
 import { backlight } from "./backlight";
-import { $ } from "./dom";
+import { $, hasWebGL } from "./dom";
 import { chip, type Counts } from "./facts";
 import { attachField } from "./field";
 import { Keyboard, type Packed } from "./keyboard";
@@ -14,7 +14,6 @@ import { Session, type PageKey } from "./session";
 import { Sound } from "./sound";
 import { View } from "./view";
 
-const SYMBOLS = 43; // the model's symbols (keyboard/symbols.h)
 // A recording's fixed frame, laid out at this size and scaled to the window: ?rec=16x9 or ?rec=1x1.
 const FRAMES: Record<string, { width: number; height: number }> = {
   "16x9": { width: 1920, height: 1080 },
@@ -24,7 +23,8 @@ const FRAMES: Record<string, { width: number; height: number }> = {
 const flags = new URLSearchParams(location.search);
 const recording = flags.has("rec"); // a steady clock, no replay, no hints
 const frame = FRAMES[flags.get("rec") ?? ""];
-const embed = flags.has("embed"); // the compact demo for an iframe: no 3D keyboard
+// The compact demo, with no 3D keyboard: for an iframe, and for a browser that cannot draw one.
+const embed = flags.has("embed") || !hasWebGL();
 const hero = flags.has("hero"); // the writeup's first screen, in an iframe under its header: no bar, no footer
 const touch = matchMedia("(hover: none) and (pointer: coarse)").matches;
 // The 3D scene loads while the keyboard's own files do.
@@ -81,7 +81,7 @@ async function start(): Promise<void> {
   const counts: Counts = {
     layers,
     drawn: weights.reduce((sum, layer) => sum + layer.length, 0),
-    symbols: keyboard.symbolWeights(SYMBOLS).length,
+    symbols: keyboard.symbolWeights().length,
     norms: (2 * layers + 1) * width, // each layer's two RMSNorm gains, and the final one
   };
   const view = new View(keyboard.rules, counts, !embed);
@@ -96,11 +96,7 @@ async function start(): Promise<void> {
   if (sceneModule) {
     const { Scene } = await sceneModule;
     const callouts = { holder: $("callouts"), keys: $("callout-keys"), layers: view.layers };
-    try {
-      scene = new Scene($("scene") as HTMLCanvasElement, page, 2 * width, weights, callouts, hero);
-    } catch {
-      document.body.classList.add("embed"); // no WebGL here: the compact demo, not a blank space
-    }
+    scene = new Scene($("scene") as HTMLCanvasElement, page, 2 * width, weights, callouts, hero);
   }
 
   const accept = $<HTMLButtonElement>("accept");
@@ -109,9 +105,9 @@ async function start(): Promise<void> {
     {
       pressed(press) {
         scene?.press(keyFor(press.key), press.by);
-        sound.key(press.by, 0);
+        sound.key(press.by);
       },
-      traced: (trace) => view.traced(trace, trace.steps - session.stepsAtKey),
+      traced: (trace, steps) => view.traced(trace, steps),
       changed() {
         view.field(keyboard.field(), keyboard.holding);
         accept.hidden = !keyboard.offering;
@@ -219,7 +215,6 @@ async function start(): Promise<void> {
   if (embed || hero) {
     const focused = () => {
       const now = document.hasFocus();
-      document.body.classList.toggle("focused", now);
       $("focus-note").textContent = now ? "Esc leaves the demo." : "Click here, then type.";
       hint(watching);
     };

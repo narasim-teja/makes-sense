@@ -36,6 +36,8 @@ export interface Field {
 export interface Lit {
   letter: string;
   chance: number;
+  /** How bright the firmware lights it, up to 255. */
+  level: number;
 }
 
 /** What the model did with the last typed character it read. Lists per layer run first layer first. */
@@ -49,6 +51,7 @@ export interface Scope {
 }
 
 export interface Shape {
+  symbols: number;
   layers: number;
   width: number;
   heads: number;
@@ -71,7 +74,12 @@ export class Keyboard {
     // Views are made at each read: memory that grows leaves an old one detached.
     this.inputs = [this.copy(packed.model), this.copy(packed.words), this.copy(packed.guard)];
     this.reset();
-    this.shape = { layers: this.call.web_layers(), width: this.call.web_width(), heads: this.call.web_heads() };
+    this.shape = {
+      symbols: this.call.web_symbols(),
+      layers: this.call.web_layers(),
+      width: this.call.web_width(),
+      heads: this.call.web_heads(),
+    };
   }
 
   /** Start again: an empty field, the keyboard as it is when plugged in. */
@@ -128,7 +136,12 @@ export class Keyboard {
     const count = this.call.web_light();
     const letters = new Uint8Array(this.memory.buffer, this.call.web_light_letters(), 3);
     const chances = new Float32Array(this.memory.buffer, this.call.web_light_chances(), 3);
-    return Array.from({ length: count }, (_, i) => ({ letter: String.fromCharCode(97 + letters[i]), chance: chances[i] }));
+    const levels = new Uint8Array(this.memory.buffer, this.call.web_light_levels(), 3);
+    return Array.from({ length: count }, (_, i) => ({
+      letter: String.fromCharCode(97 + letters[i]),
+      chance: chances[i],
+      level: levels[i],
+    }));
   }
 
   /** The decisions traced since the last call, oldest first. */
@@ -156,8 +169,8 @@ export class Keyboard {
   }
 
   /** The symbol table, which is also the output layer. */
-  symbolWeights(symbols: number): Int8Array {
-    return new Int8Array(this.memory.buffer, this.call.web_symbol_weights(), symbols * this.shape.width).slice();
+  symbolWeights(): Int8Array {
+    return new Int8Array(this.memory.buffer, this.call.web_symbol_weights(), this.shape.symbols * this.shape.width).slice();
   }
 
   /** What the model did with the last typed character of the line, or null before one was read. */

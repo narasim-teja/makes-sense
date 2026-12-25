@@ -43,7 +43,7 @@ jobs:
       - name: Write the page's inputs
         run: >
           python3 -m makes_sense.firmware.web_inputs --model build/packed/student.bin
-          --words build/packed/words.txt --guard build/packed/guard.bin --count 15041 --out makes_sense/web/public
+          --words build/packed/words.txt --guard build/packed/guard.bin --out makes_sense/web/public
       - run: ./setup.sh
         working-directory: keyboard/makes_sense/web
       - run: bun run wasm

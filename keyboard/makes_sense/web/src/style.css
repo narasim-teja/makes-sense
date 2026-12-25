@@ -27,7 +27,6 @@
 @custom-variant square (:where(.square) &);
 @custom-variant touch (:where(.touch) &);
 @custom-variant close (:where(.close) &);
-@custom-variant focused (:where(.focused) &);
 
 @layer base {
   html {
