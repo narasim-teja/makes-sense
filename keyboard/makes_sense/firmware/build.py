@@ -5,13 +5,13 @@
         --words words.txt --guard guard.bin [--debug] [--word-count N]
 
 `setup` fetches QMK at QMK_COMMIT (with only the submodules that commit names) and ARM's GNU toolchain into this
-folder; neither is part of the repository. `build` writes the packed model, the board's share of the word list
-(device.toml's `words`, most frequent first) and the packed guard as C; puts the board's keymap and the keyboard's
-sources in a QMK keymap folder; builds it; and holds the result to the board's device.toml: the firmware's flash
-(code, constants and initial data) must fit the usable flash, and its RAM (data, zeroed memory and the fixed
-stacks) must fit the chip's RAM. `--debug` adds QMK's console, on which the keyboard prints each decision it makes
-(`qmk console` reads it), to any board; `--word-count` lets such a build give up words for it. It never flashes a
-keyboard.
+folder; neither is part of the repository, and each gets its name only once whole. `build` writes the packed model,
+the board's share of the word list (device.toml's `words`, most frequent first) and the packed guard as C; puts the
+board's keymap and the keyboard's sources in a QMK keymap folder; builds it; and holds the result to the
+board's device.toml: the firmware's flash (code, constants and initial data) must fit the usable flash, and its RAM
+(data, zeroed memory and the fixed stacks) must fit the chip's RAM. `--debug` adds QMK's console, on which the
+keyboard prints each decision it makes (`qmk console` reads it), to any board; `--word-count` lets such a build give
+up words for it. It never flashes a keyboard.
 """
 
 from __future__ import annotations
@@ -25,6 +25,7 @@ import subprocess
 import sys
 import tomllib
 import urllib.request
+from collections.abc import Callable
 from pathlib import Path
 
 from makes_sense.student import packed_words
@@ -54,39 +55,48 @@ SOURCES = [
 ]
 
 
-def _run(*args: str, cwd: Path | None = None, log: Path | None = None) -> None:
-    if log is None:
-        subprocess.run(args, cwd=cwd, check=True)
+def _run(*args: str, cwd: Path | None = None) -> None:
+    subprocess.run(args, cwd=cwd, check=True)
+
+
+def _install(folder: Path, fill: Callable[[Path], None]) -> None:
+    """Make `folder` with `fill`, unless it is there. It gets its name only once whole, so a setup that was stopped
+    leaves nothing that looks ready."""
+    if folder.exists():
         return
-    with log.open("w") as out:
-        result = subprocess.run(args, cwd=cwd, stdout=out, stderr=subprocess.STDOUT)
-    if result.returncode:
-        raise SystemExit(f"{' '.join(args)} failed; see {log}")
+    partial = folder.with_name(f"{folder.name}.partial")
+    if partial.exists():
+        shutil.rmtree(partial)
+    partial.mkdir(parents=True)
+    fill(partial)
+    partial.rename(folder)
+
+
+def _fetch_qmk(folder: Path) -> None:
+    _run("git", "init", "-q", cwd=folder)
+    _run("git", "remote", "add", "origin", "https://github.com/qmk/qmk_firmware.git", cwd=folder)
+    _run("git", "fetch", "-q", "--depth", "1", "origin", QMK_COMMIT, cwd=folder)
+    _run("git", "checkout", "-q", "FETCH_HEAD", cwd=folder)
+    _run("git", "submodule", "update", "-q", "--init", "--recursive", "--depth", "1", cwd=folder)
+
+
+def _fetch_toolchain(folder: Path) -> None:
+    host = {
+        ("Darwin", "arm64"): "darwin-arm64",
+        ("Darwin", "x86_64"): "darwin-x86_64",
+        ("Linux", "x86_64"): "x86_64",
+        ("Linux", "aarch64"): "aarch64",
+    }[(platform.system(), platform.machine())]
+    name = f"arm-gnu-toolchain-{GCC}-{host}-arm-none-eabi.tar.xz"
+    archive = folder / name
+    urllib.request.urlretrieve(f"https://developer.arm.com/-/media/Files/downloads/gnu/{GCC}/binrel/{name}", archive)
+    _run("tar", "xf", str(archive), "-C", str(folder), "--strip-components", "1")
+    archive.unlink()
 
 
 def setup() -> None:
-    if not QMK.exists():
-        QMK.mkdir(parents=True)
-        _run("git", "init", "-q", cwd=QMK)
-        _run("git", "remote", "add", "origin", "https://github.com/qmk/qmk_firmware.git", cwd=QMK)
-        _run("git", "fetch", "-q", "--depth", "1", "origin", QMK_COMMIT, cwd=QMK)
-        _run("git", "checkout", "-q", "FETCH_HEAD", cwd=QMK)
-        _run("git", "submodule", "update", "-q", "--init", "--recursive", "--depth", "1", cwd=QMK)
-    if not TOOLCHAIN.exists():
-        host = {
-            ("Darwin", "arm64"): "darwin-arm64",
-            ("Darwin", "x86_64"): "darwin-x86_64",
-            ("Linux", "x86_64"): "x86_64",
-            ("Linux", "aarch64"): "aarch64",
-        }[(platform.system(), platform.machine())]
-        name = f"arm-gnu-toolchain-{GCC}-{host}-arm-none-eabi.tar.xz"
-        archive = HERE / name
-        urllib.request.urlretrieve(
-            f"https://developer.arm.com/-/media/Files/downloads/gnu/{GCC}/binrel/{name}", archive
-        )
-        TOOLCHAIN.mkdir()
-        _run("tar", "xf", str(archive), "-C", str(TOOLCHAIN), "--strip-components", "1")
-        archive.unlink()
+    _install(QMK, _fetch_qmk)
+    _install(TOOLCHAIN, _fetch_toolchain)
     sys.stdout.write(f"ready: QMK at {QMK}, toolchain at {TOOLCHAIN}\n")
 
 
@@ -120,12 +130,7 @@ def c_array(name: str, packed: bytes, origin: str) -> str:
 
 def packed_word_list(words: Path, count: int) -> bytes:
     """The first `count` words of words.txt (most frequent first), packed as the keyboard reads them."""
-    if count < 1:
-        raise SystemExit(f"the word count must be at least 1, not {count}")
-    listed = words.read_text().split()[:count]
-    if len(listed) < count:
-        raise SystemExit(f"{words} holds {len(listed)} words, not the {count} asked for")
-    return packed_words.pack(listed)
+    return packed_words.pack(packed_words.first_words(words, count))
 
 
 def engine_sizes(model: bytes) -> dict[str, int]:

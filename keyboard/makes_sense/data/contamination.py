@@ -1,6 +1,6 @@
 """Overlap between training text and eval text: any run of 8 words in common, and identical whole messages.
 
-    python -m makes_sense.data.contamination --train train/*.jsonl --eval eval_sets
+    python -m makes_sense.data.contamination --train train/sft.jsonl train/student-*.jsonl --eval eval_sets
 
 Text is compared lower-cased with punctuation dropped, so text that differs only in case or commas still counts
 as the same. Identical text counts only between whole messages or lines (guard messages, source lines): two
@@ -18,6 +18,9 @@ import re
 import sys
 from collections.abc import Iterable
 from pathlib import Path
+
+from makes_sense import jsonl
+from makes_sense.tasks import GUARD, read_prompt
 
 WORDS = 8
 SHARED_START = 32  # characters of a line's start that another text may not begin with
@@ -66,23 +69,29 @@ class Starts:
 
 
 def row_texts(row: dict) -> list[tuple[str, bool]]:
-    """The typed text of an SFT row or a benchmark item, each with whether it is a whole message.
+    """The typed text of a training row or a benchmark item, each with whether it is a whole message or line.
 
-    An SFT row's text is what sits inside its <text> tags (then with its answer); the task instructions are
-    left out, since every row and every eval prompt shares them. Only guard messages are whole: completion and
-    fix contexts are prefixes of a line.
+    A chat row's text is what sits inside its <text> tags (then with its answer); the task instructions are left
+    out, since every row and every eval prompt shares them, but they say which task it is: the published SFT rows
+    hold nothing else that does. Guard messages and the student's lines are whole; completion and fix contexts are
+    prefixes of a line. A row of any other shape is an error, since its text would go unchecked.
     """
     if "prompt" in row:
-        user, answer = row["prompt"][0]["content"], row["prompt"][-1]["content"]
-        typed = user.rsplit("<text>", 1)[-1].rsplit("</text>", 1)[0]  # the instructions name the tags too
-        return [(typed, True)] if row.get("task") == "guard" else [(typed, False), (typed + answer, False)]
-    if row.get("task") == "guard":
-        return [(row["context"], True)]
-    return [(row["context"], False), (row["context"] + row["truth"], False)]
+        task, typed = read_prompt(row["prompt"][0]["content"])
+        answers = [message["content"] for message in row["prompt"][1:]]
+    elif "context" in row and "truth" in row:
+        task, typed, answers = row.get("task"), row["context"], [row["truth"]]
+    elif "line" in row:
+        return [(row["line"], True)]
+    elif "text" in row and ("hold" in row or "target" in row):  # a guard message with its label
+        return [(row["text"], True)]
+    else:
+        raise ValueError(f"no known kind of row holds just the fields {sorted(row)}")
+    return [(typed, True)] if task == GUARD else [(typed, False), *((typed + answer, False) for answer in answers)]
 
 
 def _read(paths: Iterable[Path]) -> list[dict]:
-    return [json.loads(line) for path in paths for line in path.read_text().splitlines() if line.strip()]
+    return [row for path in paths for row in jsonl.read(path)]
 
 
 def main(argv: list[str] | None = None) -> None:

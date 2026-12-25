@@ -9,7 +9,7 @@ Backends:
   openai  any OpenAI-compatible chat server (vLLM serves base and tuned Gemma this way), greedy decoding; on
           `guard` it also records `p_hold`, the model's probability of HOLD against SEND at its first token.
   macos   the spell checker built into macOS: its automatic correction for `fix`, its word completion for
-          `complete` (inside a word only; it offers nothing after a space).
+          `complete` (inside a word only; it offers nothing after a space). Needs `uv sync --extra macos`.
   qmk     QMK's default autocorrect dictionary, what keyboards ship today: `fix` only, silent on `complete`.
   regex   a rule-based secret scanner (secrets.py): `guard` only, holding what it finds a secret in.
 """
@@ -17,22 +17,18 @@ Backends:
 from __future__ import annotations
 
 import argparse
-import json
 import math
 import sys
-import time
-import urllib.request
 from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from makes_sense import chat, jsonl
 from makes_sense.eval import qmk
 from makes_sense.eval.items import Item, read_items
 from makes_sense.eval.secrets import has_secret
 from makes_sense.tasks import FIX, GUARD, HOLD, SEND, last_word, messages, read_reply
 
-MAX_TOKENS = 24
-RETRIES = 3
 TOP_LOGPROBS = 20  # vLLM's default ceiling
 
 
@@ -68,34 +64,14 @@ def openai_backend(
     """(reply, P(HOLD) on guard items, else None) from a chat server, greedy, one request per item."""
 
     def ask(item: Item) -> tuple[str, float | None]:
-        body = {
-            "model": model,
-            "messages": messages(item.task, item.context),
-            "temperature": 0.0,
-            "max_tokens": MAX_TOKENS,
-            "seed": seed,
-        }
-        if item.task == GUARD:
-            body |= {"logprobs": True, "top_logprobs": TOP_LOGPROBS}
-        request = urllib.request.Request(
-            f"{base_url.rstrip('/')}/chat/completions",
-            data=json.dumps(body).encode(),
-            headers={"Content-Type": "application/json"},
-        )
-        for attempt in range(RETRIES):
-            try:
-                with urllib.request.urlopen(request, timeout=120) as response:
-                    choice = json.load(response)["choices"][0]
-                reply = choice["message"]["content"] or ""
-                if item.task != GUARD:
-                    return reply, None
-                tokens = [t for t in choice["logprobs"]["content"] if t["token"].strip()]
-                return reply, hold_probability(tokens[0]["top_logprobs"]) if tokens else 0.5
-            except OSError:
-                if attempt == RETRIES - 1:
-                    raise
-                time.sleep(2**attempt)
-        raise AssertionError("unreachable")
+        guard = {"logprobs": True, "top_logprobs": TOP_LOGPROBS} if item.task == GUARD else {}
+        prompt = messages(item.task, item.context)
+        (choice,) = chat.choices(base_url, model, prompt, timeout=120, temperature=0.0, seed=seed, **guard)
+        reply = choice["message"]["content"] or ""
+        if item.task != GUARD:
+            return reply, None
+        tokens = [t for t in choice["logprobs"]["content"] if t["token"].strip()]
+        return reply, hold_probability(tokens[0]["top_logprobs"]) if tokens else 0.5
 
     def run(items: Sequence[Item]) -> list[tuple[str, float | None]]:
         with ThreadPoolExecutor(workers) as pool:
@@ -135,15 +111,12 @@ def write_predictions(
     items: Sequence[Item], replies: Sequence[str], scores: Sequence[float | None], out: Path
 ) -> None:
     """One row per item: its reply, what the keyboard would do with it, and P(HOLD) where the backend gave one."""
-    with out.open("w") as f:
-        for item, reply, p_hold in zip(items, replies, scores, strict=True):
-            row = {
-                "id": item.id,
-                "task": item.task,
-                "reply": reply,
-                "output": read_reply(item.task, item.context, reply),
-            }
-            f.write(json.dumps(row if p_hold is None else row | {"p_hold": p_hold}) + "\n")
+    rows = []
+    for item, reply, p_hold in zip(items, replies, scores, strict=True):
+        output = read_reply(item.task, item.context, reply)
+        row = {"id": item.id, "task": item.task, "reply": reply, "output": output}
+        rows.append(row if p_hold is None else row | {"p_hold": p_hold})
+    jsonl.write(out, rows)
 
 
 def main(argv: list[str] | None = None) -> None:

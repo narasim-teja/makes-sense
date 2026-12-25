@@ -5,8 +5,9 @@
 Reads `student-lines.jsonl` and `student-guard.jsonl`, which the training builder (data/sft.py) set aside before
 any teacher step took a line, so no teacher has trained on them. Each line gives one completion cut and one
 just-typed word (a slip in SLIP_SHARE of them), and stays as a plain language-model line. Writes `inputs.jsonl`:
-items with their truth (student A's labels), which `predict --backend openai` answers with a teacher (students B
-and C), and `lines.jsonl`, the plain lines every student shares.
+items with their truth (student A's labels) and the `line` each was cut from (for rows.py --hold-out), which
+`predict --backend openai` answers with a teacher (students B and C), and `lines.jsonl`, the plain lines every
+student shares.
 """
 
 from __future__ import annotations
@@ -18,14 +19,11 @@ from dataclasses import asdict
 from pathlib import Path
 from random import Random
 
+from makes_sense import jsonl
 from makes_sense.eval.items import Item, complete_item, fix_item
 from makes_sense.tasks import GUARD, HOLD, SEND
 
 SLIP_SHARE = 0.3
-
-
-def _read(path: Path) -> list[dict]:
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -37,25 +35,19 @@ def main(argv: list[str] | None = None) -> None:
 
     args.out.mkdir(parents=True, exist_ok=True)
     rng = Random(args.seed)
-    lines = [row["line"] for row in _read(args.train / "student-lines.jsonl")]
-    items: list[Item] = []
+    lines = [row["line"] for row in jsonl.read(args.train / "student-lines.jsonl")]
+    items: list[tuple[Item, str]] = []  # each with its line; a guard message is a line of its own
     for line in lines:
         if item := complete_item(line, rng, f"student:complete:{len(items)}", "typed"):
-            items.append(item)
+            items.append((item, line))
         if item := fix_item(line, rng, f"student:fix:{len(items)}", "typed", slip_share=SLIP_SHARE):
-            items.append(item)
-    guard = _read(args.train / "student-guard.jsonl")
-    items += [
-        Item(f"student:guard:{i}", GUARD, "guard", m["text"], HOLD if m["hold"] else SEND, "", m["kind"])
-        for i, m in enumerate(guard)
-    ]
-    with (args.out / "inputs.jsonl").open("w") as f:
-        for item in items:
-            f.write(json.dumps(asdict(item)) + "\n")
-    with (args.out / "lines.jsonl").open("w") as f:
-        for line in lines:
-            f.write(json.dumps({"line": line}) + "\n")
-    counts = {task: sum(i.task == task for i in items) for task in ("complete", "fix", "guard")}
+            items.append((item, line))
+    for i, m in enumerate(jsonl.read(args.train / "student-guard.jsonl")):
+        truth = HOLD if m["hold"] else SEND
+        items.append((Item(f"student:guard:{i}", GUARD, "guard", m["text"], truth, "", m["kind"]), m["text"]))
+    jsonl.write(args.out / "inputs.jsonl", (asdict(item) | {"line": line} for item, line in items))
+    jsonl.write(args.out / "lines.jsonl", ({"line": line} for line in lines))
+    counts = {task: sum(item.task == task for item, _ in items) for task in ("complete", "fix", "guard")}
     sys.stdout.write(json.dumps({"inputs": counts, "lines": len(lines)}) + "\n")
 
 

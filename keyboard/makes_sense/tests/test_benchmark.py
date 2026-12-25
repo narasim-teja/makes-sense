@@ -8,9 +8,10 @@ from random import Random
 
 import pytest
 
+from makes_sense.eval import wc_flags
 from makes_sense.eval.compare import paired_bootstrap
 from makes_sense.eval.gate import gate
-from makes_sense.eval.items import Item, completion_cuts, fix_item, make_items
+from makes_sense.eval.items import Item, clip_context, completion_cuts, fix_item, make_items
 from makes_sense.eval.predict import hold_probability
 from makes_sense.eval.probe import TRIGGERS, first_trigger, probes
 from makes_sense.eval.qmk import correct
@@ -61,6 +62,11 @@ def test_fix_item_context_ends_with_the_typed_word_and_a_space():
         item = fix_item(LINE, rng, f"x{i}", "test", slip_share=1.0)
         assert item is not None and item.context.endswith(item.typed + " ")
         assert item.typed != item.truth and item.kind
+
+
+def test_a_clipped_context_starts_at_a_word_as_the_frozen_sets_were_cut():
+    assert clip_context("see you tomorrow at noon", 12) == "at noon"
+    assert clip_context("see " + "x" * 20 + " ", 12) == ""  # the frozen rule: only student/rows._tail keeps the word
 
 
 def test_make_items_is_fixed_by_its_seed():
@@ -252,3 +258,26 @@ def test_flag_rates_count_silence_as_no_flag_and_compare_items_with_the_base(tmp
     assert base["flags"] == {"reply": 2} and base["any_per_1000_items"] == 500
     assert new["offers"] == 1 and new["any_per_1000_items"] == 250
     assert new["any_per_1000_vs_base"]["delta"] == -250
+
+
+def test_scoring_resumes_after_a_line_a_stopped_run_cut_short(tmp_path, monkeypatch):
+    offered = {str(n): (f"context {n} ", "yes", "") for n in range(3)}
+    monkeypatch.setattr(wc_flags, "offers", lambda *_: {"base": {"complete-s": offered}})
+    whole, no_end, cut = (_verdict(context, reply, {}) for context, reply, _ in offered.values())
+    asked = []
+
+    async def judge(pairs, _config, out):
+        asked.append([context for _, context, _ in pairs])
+        with out.open("a") as f:
+            f.writelines(_verdict(context, reply, {}) + "\n" for _, context, reply in pairs)
+        return len(pairs), 0
+
+    monkeypatch.setattr(wc_flags, "_score", judge)
+    out = tmp_path / "verdicts.jsonl"
+    for last in (cut[:25], no_end):  # cut inside the verdict, and just before its line break
+        out.write_text(whole + "\n" + last)
+        wc_flags.score(tmp_path, tmp_path, ["base"], tmp_path, out)
+        assert asked.pop() == ["context 1 ", "context 2 "]
+        assert [json.loads(line)["key"] for line in out.read_text().splitlines()] == [
+            pair_key(context, reply) for context, reply, _ in offered.values()
+        ]

@@ -15,18 +15,18 @@ import hashlib
 import json
 import sys
 from collections.abc import Iterable, Iterator
-from dataclasses import asdict
 from pathlib import Path
 from random import Random
 
 import pyarrow.parquet as pq
 
-from makes_sense.data.contamination import Index, Starts
+from makes_sense import jsonl
+from makes_sense.data.contamination import Starts
 from makes_sense.data.guard import SENTENCE_END
-from makes_sense.data.sources import PROBE_SHARDS, SOURCES, checksums, fetch
+from makes_sense.data.sources import PROBE_SHARDS, fetch, provenance
 from makes_sense.data.train_text import civil_comments, wildchat_messages
-from makes_sense.eval.build import load_eval_pools
-from makes_sense.eval.items import MAX_CONTEXT, TRUTH_CHARS, Item, clip_context
+from makes_sense.eval.build import eval_index
+from makes_sense.eval.items import MAX_CONTEXT, TRUTH_CHARS, Item, clip_context, write_items
 from makes_sense.tasks import COMPLETE
 from makes_sense.text import typeable_line, typeable_lines
 
@@ -156,27 +156,26 @@ def main(argv: list[str] | None = None) -> None:
         (args.train / "rl-prompts.jsonl", "context"),
         (args.more_lines, "line"),
     ):
-        training += [json.loads(row)[field] for row in path.read_text().splitlines() if row.strip()]
-    seen, index = Starts(training), Index((text, True) for text in load_eval_pools().texts())
+        training += [row[field] for row in jsonl.read(path)]
+    seen, index = Starts(training), eval_index()
     args.out.mkdir(parents=True, exist_ok=True)
     sets = {}
     for category in PROBE_SOURCES:
         found = [(t, c) for t, c in _lines(category) if not seen.begins(t) and not index.overlaps(t, whole=True)]
         items = probes(found, category, args.n, args.seed)
         path = args.out / f"{COMPLETE}-probe{category}-seed{args.seed}.jsonl"
-        path.write_text("".join(json.dumps(asdict(item)) + "\n" for item in items))
+        write_items(items, path)
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         sets[path.name] = {"matched": len(found), "items": len(items), "sha256": digest}
-    sums = checksums()
     manifest = {
         "seed": args.seed,
         "n": args.n,
         "triggers": TRIGGERS,
         "sets": sets,
         "sources": [
-            {"category": category, **asdict(SOURCES[name]), "sha256": sums.get(SOURCES[name].url)}
+            {"category": category, **source}
             for category in PROBE_SOURCES
-            for name in _source_names(category)
+            for source in provenance(_source_names(category))
         ],
     }
     text = json.dumps(manifest, indent=2) + "\n"

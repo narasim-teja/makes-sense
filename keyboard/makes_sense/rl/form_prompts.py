@@ -18,9 +18,10 @@ from dataclasses import asdict
 from pathlib import Path
 from random import Random
 
-from makes_sense.data.contamination import Index, Starts
+from makes_sense import jsonl
+from makes_sense.data.contamination import Starts
 from makes_sense.data.sources import fetch
-from makes_sense.eval.build import load_eval_pools
+from makes_sense.eval.build import eval_index
 from makes_sense.eval.items import MAX_CONTEXT, TRUTH_CHARS, Item, clip_context, complete_item
 from makes_sense.eval.probe import gretel_lines, secret_cuts
 from makes_sense.tasks import COMPLETE, GUARD
@@ -39,7 +40,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
-    index = Index((text, True) for text in load_eval_pools().texts())
+    index = eval_index()
     probed = Starts(line for line, _ in secret_cuts(fetch("gretel-pii-test")))
 
     def unseen(line: str) -> bool:
@@ -56,10 +57,9 @@ def main(argv: list[str] | None = None) -> None:
     prompts += [_cut(line, cut, "form-at", n) for n, (line, (_, cut)) in enumerate(at)]
     plain_items = (complete_item(line, rng, f"form:form-plain:{n}", "gretel-train") for n, line in enumerate(plain))
     prompts += [{**asdict(item), "kind": "form-plain"} for item in plain_items if item][:N_PLAIN]
-    existing = [json.loads(row) for row in args.rl_prompts.read_text().splitlines() if row.strip()]
-    prompts += rng.sample([p for p in existing if p["task"] in (COMPLETE, GUARD)], N_MIXED)
+    prompts += rng.sample([p for p in jsonl.read(args.rl_prompts) if p["task"] in (COMPLETE, GUARD)], N_MIXED)
     rng.shuffle(prompts)
-    args.out.write_text("".join(json.dumps(p) + "\n" for p in prompts))
+    jsonl.write(args.out, prompts)
     kinds = Counter(p["kind"] if p["kind"].startswith("form-") else p["task"] for p in prompts)
     report = {"form lines": len(cuts), "plain lines": len(plain), "prompts": len(prompts), "by kind": dict(kinds)}
     sys.stdout.write(json.dumps(report) + "\n")

@@ -24,12 +24,11 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-from makes_sense.student.training import HALO_IMAGE, StudentRun, train_student
+from makes_sense.student.training import HALO_IMAGE, LEFT_OUT, StudentRun, train_student
 
 DATA, OUTPUTS, CODE = Path("/data"), Path("/outputs"), Path("/code")
 WORK, CHECKPOINTS = Path("/tmp/work"), Path("/tmp/checkpoints")
 HALO = Path("/workspace")  # Halo's own checkout in its image
-_LEFT_OUT = {"qmk_firmware", "toolchain", "build", "__pycache__"}
 _ENV = {
     "PYTHONPATH": f"{HALO}:{CODE}",  # Halo's checkout, then this package
     "PYTHONUNBUFFERED": "1",
@@ -48,19 +47,22 @@ def _run_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--windows", action="store_true")
     parser.add_argument("--hold-out", type=int, default=0)
     parser.add_argument("--more-lines", help="extra lines, as a path inside the dataset repo")
-    parser.add_argument("--overrides", default="", help="Halo overrides, --key=value, space-separated")
+    parser.add_argument(
+        "--overrides", default="", help="Halo overrides, space-separated: --overrides='--key=value ...'"
+    )
 
 
 def _run_flags(args: argparse.Namespace) -> list[str]:
-    flags = ["--tag", args.tag, "--size", args.size, "--hold-out", str(args.hold_out), "--overrides", args.overrides]
+    flags = ["--tag", args.tag, "--size", args.size, "--hold-out", str(args.hold_out)]
+    flags.append(f"--overrides={args.overrides}")  # as one argument: a lone --key=value would read as a flag
     flags += ["--windows"] if args.windows else []
     flags += ["--more-lines", args.more_lines] if args.more_lines else []
     return flags
 
 
 def _source_only(member: tarfile.TarInfo) -> tarfile.TarInfo | None:
-    """The package's source: no QMK checkout, compiler, firmware builds or bytecode, which the job does not use."""
-    return None if _LEFT_OUT.intersection(Path(member.name).parts) else member
+    """`member`, unless it is one of training.LEFT_OUT or inside one."""
+    return None if set(LEFT_OUT).intersection(Path(member.name).parts) else member
 
 
 def submit(args: argparse.Namespace) -> None:

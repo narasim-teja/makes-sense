@@ -61,6 +61,13 @@ def _read_verdicts(path: Path) -> dict[str, dict]:
     return {row["key"]: row for row in rows}
 
 
+def _drop_cut_line(path: Path) -> None:
+    """Cut `path` back to its last whole line, so that what is appended next starts a line of its own."""
+    if path.exists():
+        with path.open("rb+") as f:
+            f.truncate(f.read().rfind(b"\n") + 1)
+
+
 async def _score(pairs: list[tuple[str, str, str]], config: Path, out: Path) -> tuple[int, int]:
     # Halo is in the image the check runs in, not on the computer that writes the rows.
     from halo.rewards.composer import build_scorer  # noqa: PLC0415
@@ -102,6 +109,7 @@ async def _score(pairs: list[tuple[str, str, str]], config: Path, out: Path) -> 
 
 def score(items_dir: Path, preds_dir: Path, backends: Sequence[str], config: Path, out: Path) -> dict:
     """Check every distinct offered suggestion not yet in `out`; how many were sent, judged and failed."""
+    _drop_cut_line(out)
     done = _read_verdicts(out)
     todo: dict[str, tuple[str, str, str]] = {}
     for sets in offers(items_dir, preds_dir, backends).values():

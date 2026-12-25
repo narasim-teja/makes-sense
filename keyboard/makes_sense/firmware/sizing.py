@@ -91,6 +91,13 @@ def judge(device: dict, fit: dict) -> list[Verdict]:
     return verdicts
 
 
+def choose(verdicts: list[Verdict], by_memory: bool) -> str | None:
+    """The largest size with no miss; with `by_memory`, the largest whose only miss is that nobody timed the board."""
+    allowed = {UNTIMED} if by_memory else set()
+    fitting = [v.size for v in verdicts if set(v.misses) <= allowed]
+    return fitting[-1] if fitting else None
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     parser.add_argument("--board", default="keychron_v1_ansi_encoder")
@@ -98,17 +105,16 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
     device = tomllib.loads((BOARDS / args.board / "device.toml").read_text())
     verdicts = judge(device, json.loads(args.fit.read_text()))
-    fitting = [v.size for v in verdicts if not v.misses]
-    by_memory = [v.size for v in verdicts if all(miss == UNTIMED for miss in v.misses)]
+    largest = choose(verdicts, by_memory=False)
     report = {
         "board": device["name"],
         "time_per_step": device.get("ms_per_step_source", "unknown"),
         "sizes": [asdict(v) for v in verdicts],
-        "largest": fitting[-1] if fitting else None,
-        "largest_by_memory": by_memory[-1] if by_memory else None,  # for a board nobody has timed; not a pick
+        "largest": largest,
+        "largest_by_memory": choose(verdicts, by_memory=True),  # for a board nobody has timed; not a pick
     }
     sys.stdout.write(json.dumps(report, indent=2) + "\n")
-    if not fitting:
+    if largest is None:
         raise SystemExit(f"{args.board}: no student size fits")
 
 

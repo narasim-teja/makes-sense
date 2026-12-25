@@ -9,12 +9,13 @@ else falls back to the typed word. Writes `<backend>.gated-fix-<set>-seed<k>.jso
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
 from makes_sense.eval.items import read_items
+from makes_sense.eval.predict import write_predictions
 from makes_sense.eval.score import read_preds
+from makes_sense.student.packed_words import first_words
 from makes_sense.tasks import last_word
 
 
@@ -33,15 +34,14 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--words", type=Path, required=True, help="words, most frequent first")
     parser.add_argument("--size", type=int, required=True, help="the keyboard keeps this many of --words")
     args = parser.parse_args(argv)
-    words = set(args.words.read_text().split()[: args.size])
+    words = set(first_words(args.words, args.size))
     written = 0
     for path in sorted(args.preds.glob(f"{args.backend}-fix-*-seed*.jsonl")):
         items = read_items(args.items / path.name.removeprefix(f"{args.backend}-"))
         preds = read_preds(path)
-        with (args.preds / f"{args.backend}.gated-{path.name.removeprefix(args.backend + '-')}").open("w") as out:
-            for item in items:
-                kept = gate(last_word(item.context), preds[item.id], words)
-                out.write(json.dumps({"id": item.id, "task": item.task, "reply": kept, "output": kept}) + "\n")
+        kept = [gate(last_word(item.context), preds[item.id], words) for item in items]
+        out = args.preds / f"{args.backend}.gated-{path.name.removeprefix(args.backend + '-')}"
+        write_predictions(items, kept, [None] * len(items), out)
         written += 1
     sys.stdout.write(f"{written} fix sets gated for {args.backend} ({len(words)} words)\n")
 

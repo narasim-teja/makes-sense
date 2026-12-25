@@ -20,13 +20,15 @@ import argparse
 import json
 import sys
 from collections.abc import Sequence
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from pathlib import Path
 from random import Random
 
+from makes_sense import jsonl
+from makes_sense.data.contamination import Index
 from makes_sense.data.guard import MAX_CHARS, MIN_CHARS, Message, hate_speech_messages, pii_messages
 from makes_sense.data.load import RealTypo, commit_rows, commit_subjects, oasst2_messages, real_typos
-from makes_sense.data.sources import CACHE, CODE_LANGS, COMMIT_LANGS, SOURCES, checksums, fetch
+from makes_sense.data.sources import CODE_LANGS, COMMIT_LANGS, fetch, provenance
 from makes_sense.eval.items import Item, make_items, write_items
 from makes_sense.tasks import COMPLETE, FIX, GUARD, HOLD, SEND
 from makes_sense.text import fixable_words, typeable_lines
@@ -99,6 +101,11 @@ def load_eval_pools() -> EvalPools:
     return EvalPools(oasst, subjects, typos, guard)
 
 
+def eval_index() -> Index:
+    """The overlap index of everything the eval sets are drawn from; a source line or message is whole."""
+    return Index((text, True) for text in load_eval_pools().texts())
+
+
 def guard_items(pool: dict[str, list[Message]], n: int, seed: int) -> list[Item]:
     """`n` messages drawn from each kind's pool in the shares of GUARD_MIX, shuffled."""
     rng = Random(f"guard:{seed}")
@@ -116,7 +123,7 @@ def build(out: Path, seeds: Sequence[int], n_complete: int, n_fix: int, n_guard:
     oasst, subjects, typos, pool = pools.oasst, pools.subjects, pools.typos, pools.guard
 
     counts: dict[str, int] = {}
-    provenance: list[dict] = []
+    typo_provenance: list[dict] = []
     for seed in seeds:
         sets = {
             f"complete-oasst2-seed{seed}": make_items(oasst, COMPLETE, n_complete, seed, "oasst2"),
@@ -126,15 +133,12 @@ def build(out: Path, seeds: Sequence[int], n_complete: int, n_fix: int, n_guard:
         }
         sets[f"fix-real-seed{seed}"], seed_provenance = real_fix_items(typos, n_fix // 2, seed)
         sets[f"guard-mixed-seed{seed}"] = guard_items(pool, n_guard, seed)
-        provenance.extend(seed_provenance)
+        typo_provenance.extend(seed_provenance)
         for name, items in sets.items():
             write_items(items, out / f"{name}.jsonl")
             counts[name] = len(items)
-    with (out / "fix-real-provenance.jsonl").open("w") as f:
-        for row in provenance:
-            f.write(json.dumps(row) + "\n")
+    jsonl.write(out / "fix-real-provenance.jsonl", typo_provenance)
 
-    sums = checksums(CACHE)
     manifest = {
         "seeds": list(seeds),
         "lines": {
@@ -144,11 +148,7 @@ def build(out: Path, seeds: Sequence[int], n_complete: int, n_fix: int, n_guard:
             **{f"guard_{kind}": len(messages) for kind, messages in pool.items()},
         },
         "sets": counts,
-        "sources": [
-            {**asdict(source), "sha256": sums.get(source.url)}
-            for name, source in SOURCES.items()
-            if name in EVAL_SOURCES
-        ],
+        "sources": provenance(EVAL_SOURCES),
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return manifest

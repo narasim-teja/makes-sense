@@ -12,6 +12,8 @@
     modal run makes_sense/modal_app.py::score --model google/gemma-4-E2B-it --name base --sets 'guard-*'   # one task
     modal run makes_sense/modal_app.py::judge --model google/gemma-4-E2B-it --name base   # eval/run.py, no server
     modal run makes_sense/modal_app.py::grpo_sample
+    modal run makes_sense/modal_app.py::grpo_sample --model <teacher> --prompts rl-prompts-forms.jsonl \
+        --out grpo-v3.jsonl
     modal run -m makes_sense.modal_whitecircle::wc_score   # or modal_app.py::keys_only
     modal run makes_sense/modal_app.py::grpo
     modal run makes_sense/modal_app.py::keep_tasks                 # v2: completion and guard groups only
@@ -32,16 +34,15 @@
     modal run makes_sense/modal_app.py::student_train --student LM --name S2 --size S2 --windows --hold-out 2000 \
         --overrides "--max_steps=12000 --learning_rate=1.5e-3"           # one point of the size curve
 
-Training runs the Halo inside Halo's 1.3.1 image, the release `base_commit` is on, with this package and its
-configs added beside it; nothing in Halo itself is changed. Serving uses Halo's vLLM image of the same release.
-Every step has a time limit well under what a stuck run would cost; the budget is $25 of Modal credit, checked with
-`modal billing summary` before each launch. Files live on the Modal volume `halo-runs`, mounted at /mnt/halo. Needs the Modal secret `huggingface-secret`; the
-White Circle step is its own app (modal_whitecircle.py), so this one runs without `whitecircle-secret`.
+Training runs the Halo inside Halo's 1.3.1 image, with this package and its configs added beside it; nothing in Halo
+itself is changed. Serving uses Halo's vLLM image of the same release. Every step has a time limit, so a stuck run
+stops. Files live on the Modal volume `halo-runs`, mounted at /mnt/halo. Needs the Modal secret
+`huggingface-secret`; the White Circle step is its own app (modal_whitecircle.py), so this one runs without
+`whitecircle-secret`.
 """
 
 from __future__ import annotations
 
-import json
 import subprocess
 import time
 import urllib.request
@@ -49,8 +50,9 @@ from pathlib import Path
 
 import modal
 
+from makes_sense import jsonl
 from makes_sense.base_model import BASE_MODEL, BASE_REVISION
-from makes_sense.student.training import HALO_IMAGE, StudentRun, run_command, train_student
+from makes_sense.student.training import HALO_IMAGE, LEFT_OUT, StudentRun, run_command, train_student
 
 VLLM_IMAGE = "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1"
 GPU = "H100!"  # "!" keeps Modal from upgrading to an H200, so the hardware we report is the hardware we ran
@@ -71,6 +73,7 @@ _env = {
     "HF_XET_HIGH_PERFORMANCE": "1",  # faster Hub downloads (Modal's model-weights guide)
 }
 _package = Path(__file__).parent
+_left_out = [f"**/{name}" for name in LEFT_OUT]
 
 halo_image = (
     modal.Image.from_registry(HALO_IMAGE)
@@ -84,7 +87,7 @@ halo_image = (
             "HALO_DATA_ROOT": ROOT,
         }
     )
-    .add_local_dir(_package, f"{CODE}/makes_sense", ignore=["**/__pycache__", "tests"])
+    .add_local_dir(_package, f"{CODE}/makes_sense", ignore=_left_out)
 )
 vllm_image = (
     modal.Image.from_registry(VLLM_IMAGE)
@@ -92,8 +95,9 @@ vllm_image = (
     # The image's PYTHONPATH loads Halo's vLLM patches first; Modal's client goes into the image's own packages.
     .run_commands(f"python3 -m pip install --no-cache-dir 'modal=={modal.__version__}'")
     .env({**_env, "VLLM_SERVER_DEV_MODE": "0"})
-    .add_local_dir(_package, f"{CODE}/makes_sense", ignore=["**/__pycache__", "tests"])
-    .add_local_python_source("makes_sense")  # this file imports makes_sense.base_model when the container starts
+    .add_local_dir(_package, f"{CODE}/makes_sense", ignore=_left_out)
+    # This file imports makes_sense when the container starts: its Python files, less what is left out above.
+    .add_local_python_source("makes_sense", ignore=["**/*", "!**/*.py", *_left_out])
 )
 
 
@@ -164,8 +168,8 @@ def score(model: str, name: str, seed: int = 0, sets: str = "*") -> str:
 
 @app.function(image=halo_image, gpu=GPU, volumes={ROOT: volume}, secrets=secrets, timeout=90 * 60)
 def judge(model: str, name: str, items: str = "", out: str = "preds-judge") -> None:
-    """The judges' command (eval/run.py) in Halo's own image, on the shipped eval sets or <WORK>/<items>:
-    predictions go to <WORK>/<out>."""
+    """Score `model` with eval/run.py in Halo's own image, on the shipped eval sets or <WORK>/<items>: predictions go
+    to <WORK>/<out>."""
     sets = ["--items", f"{WORK}/{items}"] if items else []
     try:
         run_command(
@@ -266,8 +270,15 @@ def merge(adapter: str) -> str:
 
 
 @app.function(image=vllm_image, gpu=GPU, volumes={ROOT: volume}, secrets=secrets, timeout=60 * 60)
-def grpo_sample(model: str = f"{ROOT}/checkpoints/teacher-sft-e2b-lora-merged", seed: int = 0) -> None:
-    """Sample the SFT teacher's answers to the RL prompts and reward them in keystrokes (grpo.jsonl)."""
+def grpo_sample(
+    model: str = f"{ROOT}/checkpoints/teacher-sft-e2b-lora-merged",
+    seed: int = 0,
+    prompts: str = "rl-prompts.jsonl",
+    out: str = "grpo.jsonl",
+    keep_tied: str = "",
+) -> None:
+    """Sample a teacher's answers to the RL prompts of train/`prompts` and reward them in keystrokes, into
+    train/`out`; `keep_tied` names the tasks (comma-separated) whose tied groups are kept (rl/sample.py)."""
     server = _serve(model, seed)
     try:
         train = f"{WORK}/train"
@@ -276,15 +287,17 @@ def grpo_sample(model: str = f"{ROOT}/checkpoints/teacher-sft-e2b-lora-merged", 
             "-m",
             "makes_sense.rl.sample",
             "--prompts",
-            f"{train}/rl-prompts.jsonl",
+            f"{train}/{prompts}",
             "--base-url",
             f"http://localhost:{PORT}/v1",
             "--model",
             "m",
             "--seed",
             str(seed),
+            "--keep-tied",
+            keep_tied,
             "--out",
-            f"{train}/grpo.jsonl",
+            f"{train}/{out}",
             cwd=CODE,
         )
     finally:
@@ -305,11 +318,10 @@ def keep_tasks(tasks: str = "complete,guard", out: str = "grpo-final-complete-gu
     """The groups of grpo-final.jsonl whose task is in `tasks` (comma-separated), written to train/`out`."""
     train = Path(WORK, "train")
     chosen = set(tasks.split(","))
-    lines = [line for line in (train / "grpo-final.jsonl").read_text().splitlines() if line.strip()]
-    kept = [line for line in lines if json.loads(line)["task"] in chosen]
-    (train / out).write_text("".join(line + "\n" for line in kept))
+    rows = jsonl.read(train / "grpo-final.jsonl")
+    kept = jsonl.write(train / out, (row for row in rows if row["task"] in chosen))
     volume.commit()
-    return f"{len(kept)} of {len(lines)} groups -> {out}"
+    return f"{kept} of {len(rows)} groups -> {out}"
 
 
 @app.function(image=halo_image, gpu=GPU, volumes={ROOT: volume}, secrets=secrets, timeout=3 * 3600)

@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 from random import Random
 
+from makes_sense import jsonl
 from makes_sense.eval.items import read_items
 from makes_sense.eval.score import read_preds
 from makes_sense.student.rows import MAX_ANSWER, clean, continuation_row
@@ -44,14 +45,14 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
     texts = continuations(read_items(args.inputs), read_preds(args.preds), args.truth)
     Random(args.seed).shuffle(texts)
-    written = 0
-    with args.out.open("w") as f:
-        for text in texts:
-            size = len(continuation_row(text))
-            if args.chars is not None and written + size > args.chars:
-                break
-            f.write(json.dumps({"continuation": text}) + "\n")
-            written += size
+    rows, written = [], 0
+    for text in texts:
+        size = len(continuation_row(text))
+        if args.chars is not None and written + size > args.chars:
+            break
+        rows.append({"continuation": text})
+        written += size
+    jsonl.write(args.out, rows)
     sys.stdout.write(json.dumps({"offers": len(texts), "characters": written, "out": str(args.out)}) + "\n")
 
 

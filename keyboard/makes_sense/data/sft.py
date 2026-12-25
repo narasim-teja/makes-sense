@@ -24,17 +24,17 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from collections.abc import Iterable, Sequence
-from dataclasses import asdict
+from collections.abc import Sequence
 from pathlib import Path
 from random import Random
 
+from makes_sense import jsonl
 from makes_sense.data.contamination import Index
 from makes_sense.data.guard import MAX_CHARS, MIN_CHARS, Message
 from makes_sense.data.private_details import has_private_detail
-from makes_sense.data.sources import SOURCES, WILDCHAT_SHARDS, checksums, fetch
+from makes_sense.data.sources import WILDCHAT_SHARDS, fetch, provenance
 from makes_sense.data.train_text import CLEAN, civil_comments, civil_guard_messages, gretel_messages, wildchat_messages
-from makes_sense.eval.build import GUARD_MIX, load_eval_pools
+from makes_sense.eval.build import GUARD_MIX, eval_index
 from makes_sense.eval.items import complete_item, fix_item
 from makes_sense.tasks import COMPLETE, FIX, GUARD, HOLD, KEEP, SEND, training_row
 from makes_sense.text import typeable_lines
@@ -57,15 +57,6 @@ def completion_target(truth: str, words: int = TARGET_WORDS) -> str:
         elif char != " ":
             inside = True
     return truth
-
-
-def _write(rows: Iterable[dict], path: Path) -> int:
-    count = 0
-    with path.open("w") as f:
-        for row in rows:
-            f.write(json.dumps(row) + "\n")
-            count += 1
-    return count
 
 
 def typed_lines(index: Index, rng: Random) -> tuple[list[str], dict]:
@@ -136,7 +127,7 @@ def build(
 ) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     rng = Random(seed)
-    index = Index((text, True) for text in load_eval_pools().texts())  # source lines are whole
+    index = eval_index()
     typed, typed_stats = typed_lines(index, rng)
     rng.shuffle(typed)
     # Set aside before SFT takes any line: RL prompts, then the student's own lines, which no teacher trains on.
@@ -165,24 +156,23 @@ def build(
     guards = [training_row(GUARD, m.text, HOLD if m.hold else SEND, m.kind, "guard") for m in messages_[:n_guard]]
     prompts = rl_prompts(rl_lines, messages_[n_guard : n_guard + n_rl // 2], n_rl, rng)
     student_guard = [{"text": m.text, "hold": m.hold, "kind": m.kind} for m in messages_[n_guard + n_rl // 2 :]]
-    sums = checksums()
     report = {
         "seed": seed,
         "rows": {
-            "complete-candidates": _write(candidates, out / "complete-candidates.jsonl"),
-            "complete-pass1": _write(
-                (training_row(COMPLETE, c["context"], c["target"], "target", "typed") for c in candidates),
+            "complete-candidates": jsonl.write(out / "complete-candidates.jsonl", candidates),
+            "complete-pass1": jsonl.write(
                 out / "complete-pass1.jsonl",
+                (training_row(COMPLETE, c["context"], c["target"], "target", "typed") for c in candidates),
             ),
-            "fix": _write(fixes, out / "fix.jsonl"),
-            "guard": _write(guards, out / "guard.jsonl"),
-            "rl-prompts": _write(prompts, out / "rl-prompts.jsonl"),
-            "student-lines": _write(({"line": line} for line in student_lines), out / "student-lines.jsonl"),
-            "student-guard": _write(student_guard, out / "student-guard.jsonl"),
+            "fix": jsonl.write(out / "fix.jsonl", fixes),
+            "guard": jsonl.write(out / "guard.jsonl", guards),
+            "rl-prompts": jsonl.write(out / "rl-prompts.jsonl", prompts),
+            "student-lines": jsonl.write(out / "student-lines.jsonl", ({"line": line} for line in student_lines)),
+            "student-guard": jsonl.write(out / "student-guard.jsonl", student_guard),
         },
         "typed_lines": typed_stats,
         "guard_pool": guard_pool,
-        "sources": [{**asdict(SOURCES[name]), "sha256": sums.get(SOURCES[name].url)} for name in TRAIN_SOURCES],
+        "sources": provenance(TRAIN_SOURCES),
     }
     (out / "build.json").write_text(json.dumps(report, indent=2) + "\n")
     return report

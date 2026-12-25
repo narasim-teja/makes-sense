@@ -1,8 +1,8 @@
 """A chat checkpoint answering benchmark items in-process with transformers: greedy, batched, on one GPU.
 
-The judged backend, since Halo's training image holds no inference server. It sends the same chat messages as
-the `openai` backend of predict.py and reads P(HOLD) the same way, from the top log-probs of the first reply
-token that is not blank.
+What run.py scores a model with, since Halo's training image holds no inference server. It sends the same chat
+messages as the `openai` backend of predict.py and reads P(HOLD) the same way, from the top log-probs of the first
+reply token that is not blank.
 """
 
 from __future__ import annotations
@@ -13,8 +13,9 @@ from collections.abc import Sequence
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from makes_sense.chat import MAX_TOKENS
 from makes_sense.eval.items import Item
-from makes_sense.eval.predict import MAX_TOKENS, TOP_LOGPROBS, hold_probability
+from makes_sense.eval.predict import TOP_LOGPROBS, hold_probability
 from makes_sense.tasks import GUARD, messages
 
 BATCH = 64

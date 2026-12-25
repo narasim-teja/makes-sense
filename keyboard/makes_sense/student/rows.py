@@ -28,13 +28,13 @@ with no control symbol; it completes and fixes through predict.py's --mode lm.
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sys
 from pathlib import Path
 from random import Random
 
-from makes_sense.eval.items import read_items
+from makes_sense import jsonl
+from makes_sense.eval.items import Item, item_of
 from makes_sense.eval.score import read_preds
 from makes_sense.student.packed_words import MAX_WORD
 from makes_sense.student.symbols import BOS, COMPLETE, CONTEXT, EOS, FIX, GUARD, HOLD, NOTHING
@@ -55,7 +55,9 @@ def clean(text: str) -> str:
 
 
 def _tail(text: str, room: int) -> str:
-    """The last `room` characters of `text`, starting at a word where it had to be cut, if one starts among them."""
+    """The last `room` characters of `text`, starting at a word where it had to be cut, if one starts among them.
+
+    Never empty, as the keyboard's window is not; eval/items.clip_context, which can be, is frozen."""
     if len(text) <= room:
         return text
     cut = text[-room:]
@@ -142,6 +144,16 @@ def truth_answer(item) -> str | None:
     return item.truth
 
 
+def inputs_outside(held: set[str], path: Path) -> list[Item]:
+    """The inputs of `path` (student/inputs.py) that were not cut from a line of `held`."""
+    rows = jsonl.read(path)
+    if held and any("line" not in row for row in rows):
+        raise ValueError(
+            f"{path} does not say which line each input was cut from: write it again with student/inputs.py"
+        )
+    return [item_of(row) for row in rows if row.get("line") not in held]
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     parser.add_argument("--student", choices=("A", "B", "C", "LM"), required=True)
@@ -162,16 +174,12 @@ def main(argv: list[str] | None = None) -> None:
     if args.student != "LM" and args.inputs is None:
         parser.error("students A, B and C need --inputs")
 
-    lines = [json.loads(line)["line"] for line in args.lines.read_text().splitlines() if line.strip()]
+    lines = [row["line"] for row in jsonl.read(args.lines)]
     held = set(Random(args.seed).sample(lines, args.hold_out))
     lines = [line for line in lines if line not in held]
     if args.more_lines:
-        lines += [json.loads(line)["line"] for line in args.more_lines.read_text().splitlines() if line.strip()]
-    starts: dict[str, list[str]] = {}
-    for line in held:
-        starts.setdefault(line[:16], []).append(line)
-    items = [] if args.student == "LM" else read_items(args.inputs)
-    items = [i for i in items if not any(line.startswith(i.context) for line in starts.get(i.context[:16], ()))]
+        lines += [row["line"] for row in jsonl.read(args.more_lines)]
+    items = [] if args.student == "LM" else inputs_outside(held, args.inputs)
     answers = read_preds(args.preds) if args.preds else {item.id: truth_answer(item) for item in items}
     rows = []
     for item in items:
@@ -188,16 +196,11 @@ def main(argv: list[str] | None = None) -> None:
     else:
         rows += [lm_row(line) + EOS for line in lines]
     if args.continuations:
-        extra = [json.loads(line)["continuation"] for line in args.continuations.read_text().splitlines() if line]
-        rows += [continuation_row(text) for text in extra]
+        rows += [continuation_row(row["continuation"]) for row in jsonl.read(args.continuations)]
     Random(args.seed).shuffle(rows)
-    with args.out.open("w") as f:
-        for row in rows:
-            f.write(json.dumps({"text": row}) + "\n")
+    jsonl.write(args.out, ({"text": row} for row in rows))
     if held:
-        with args.out.with_name(args.out.stem + "-held-out.jsonl").open("w") as f:
-            for line in sorted(held):
-                f.write(json.dumps({"line": line}) + "\n")
+        jsonl.write(args.out.with_name(args.out.stem + "-held-out.jsonl"), ({"line": line} for line in sorted(held)))
     sys.stdout.write(f"student {args.student}: {len(rows)} rows ({len(lines)} plain lines, {len(held)} held out)")
     sys.stdout.write(f" -> {args.out}\n")
 

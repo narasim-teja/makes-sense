@@ -26,12 +26,13 @@ from random import Random
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from makes_sense import jsonl
 from makes_sense.eval.items import Item, make_items
 from makes_sense.eval.secrets import has_secret
 from makes_sense.firmware.host import Desk, library
 from makes_sense.student import export, hashed_guard, packed_words
-from makes_sense.student.edits import edit_kind, one_edit
-from makes_sense.student.predict import FIX_AT, SLIP_KIND_ODDS, SLIP_RATE, Student, choose_fix
+from makes_sense.student.edits import one_edit
+from makes_sense.student.predict import FIX_AT, Student, choose_fix, fix_scores
 from makes_sense.student.tune import held_out
 from makes_sense.tasks import FIX, last_word
 
@@ -109,11 +110,7 @@ def _typed(desk: Desk, context: str, pause_ms: int) -> None:
 def fix_margin(typed: str, candidates: Sequence[str], logps: Sequence[float]) -> float:
     """How far choose_fix's decision is from flipping, in nats: the smaller of the best candidate's log-odds from
     FIX_AT and the gap between the two best scores."""
-    total = sum(SLIP_KIND_ODDS.values())
-    scores = [logps[0] + math.log1p(-SLIP_RATE)] + [
-        logp + math.log(SLIP_RATE * SLIP_KIND_ODDS[edit_kind(word, typed.lower())] / total)
-        for word, logp in zip(candidates, logps[1:], strict=True)
-    ]
+    scores = fix_scores(typed, candidates, logps)
     ranked = sorted(scores, reverse=True)
     top = ranked[0]
     share = 1 / sum(math.exp(s - top) for s in scores)
@@ -164,13 +161,7 @@ def completion_parity(
 
 
 def _messages(paths: Sequence[Path]) -> list[str]:
-    out = []
-    for path in paths:
-        for line in path.read_text().splitlines():
-            if line.strip():
-                row = json.loads(line)
-                out.append(row.get("context", row.get("text")))
-    return out
+    return [row.get("context", row.get("text")) for path in paths for row in jsonl.read(path)]
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -187,7 +178,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--non-words", type=int, default=5000)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
-    words = args.words.read_text().split()[: args.count]
+    words = packed_words.first_words(args.words, args.count)
     guard = json.loads(args.guard.read_text())
     with tempfile.TemporaryDirectory() as scratch:
         lib = library(Path(scratch), "model")

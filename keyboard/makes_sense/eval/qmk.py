@@ -8,10 +8,9 @@ QMK replaces the typo with the fix as soon as it is typed.
 from __future__ import annotations
 
 import re
-import urllib.request
 from pathlib import Path
 
-from makes_sense.data.sources import CACHE
+from makes_sense.data.sources import CACHE, fetch_url
 
 QMK_COMMIT = "261e936c14c7b732a2fd6c9bd2a5ac4f405a987f"
 URL = f"https://raw.githubusercontent.com/qmk/qmk_firmware/{QMK_COMMIT}/quantum/process_keycode/autocorrect_data_default.h"
@@ -20,10 +19,7 @@ _ENTRY = re.compile(r"^//\s+(\S+)\s+->\s+(\S+)\s*$")
 
 def dictionary(cache: Path = CACHE) -> list[tuple[str, str]]:
     """(typo, fix) for every single-word entry of QMK's default dictionary."""
-    path = cache / "qmk" / f"autocorrect_data_default-{QMK_COMMIT[:12]}.h"
-    if not path.exists():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        urllib.request.urlretrieve(URL, path)
+    path = fetch_url(URL, cache / "qmk" / f"autocorrect_data_default-{QMK_COMMIT[:12]}.h", cache)
     entries = [match.groups() for line in path.read_text().splitlines() if (match := _ENTRY.match(line))]
     return [(typo, fix) for typo, fix in entries if ":" not in typo.strip(":")]  # ":the:the:" spans two words
 

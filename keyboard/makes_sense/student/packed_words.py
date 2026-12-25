@@ -35,6 +35,17 @@ LETTER_TABLES = 2 * (len(ALPHABET) + 1)  # by the letter before, for the first l
 _LISTABLE = re.compile(r"[a-z][a-z']*")
 
 
+def first_words(words: Path, count: int) -> list[str]:
+    """The first `count` words of words.txt (most frequent first). A shorter list is refused, so that no keyboard or
+    score holds fewer words than it is said to."""
+    if count < 1:
+        raise SystemExit(f"the word count must be at least 1, not {count}")
+    listed = words.read_text().split()[:count]
+    if len(listed) < count:
+        raise SystemExit(f"{words} holds {len(listed)} words, not the {count} asked for")
+    return listed
+
+
 def stems_of(words: Iterable[str]) -> dict[str, int]:
     """Each stem, sorted, with a bit per ending (as ENDINGS orders them) for each stem + ending also listed.
 
@@ -182,7 +193,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--count", type=int, help="keep only the most frequent this many")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
-    words = args.words.read_text().split()[: args.count]
+    words = args.words.read_text().split() if args.count is None else first_words(args.words, args.count)
     packed = pack(words)
     args.out.write_bytes(packed)
     sys.stdout.write(f"{len(words):,} words in {len(packed):,} bytes -> {args.out}\n")

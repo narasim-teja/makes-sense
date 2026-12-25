@@ -29,13 +29,6 @@ from makes_sense.student import export
 from makes_sense.student.training import HOLD_OUT, RECIPES, WARMUP_STEPS
 
 
-def choose(verdicts: list[sizing.Verdict], by_memory: bool) -> str | None:
-    """The largest size with no miss; with `by_memory`, the largest whose only miss is that nobody timed the board."""
-    allowed = {sizing.UNTIMED} if by_memory else set()
-    fitting = [v.size for v in verdicts if set(v.misses) <= allowed]
-    return fitting[-1] if fitting else None
-
-
 def train_command(size: str, dataset: str, bucket: str) -> list[str]:
     """The hf_jobs.py command that trains a `size` student with the size curve's recipe."""
     steps, rate = RECIPES[size]
@@ -53,7 +46,7 @@ def plan(args: argparse.Namespace) -> None:
     verdicts = sizing.judge(device, fit)
     for v in verdicts:
         sys.stdout.write(f"{v.size}: flash {v.flash_bytes:,}, RAM {v.ram_bytes:,}; {'; '.join(v.misses) or 'fits'}\n")
-    size = choose(verdicts, args.by_memory)
+    size = sizing.choose(verdicts, args.by_memory)
     if size is None:
         raise SystemExit(f"{args.board}: no student size fits" + ("" if args.by_memory else " (see --by-memory)"))
     sys.stdout.write(

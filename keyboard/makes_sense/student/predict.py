@@ -1,14 +1,16 @@
 """Score a student on the benchmark: its decision rules, as the keyboard applies them.
 
-    python -m makes_sense.student.predict --model <checkpoint> --words words.txt --items <set>.jsonl --out <preds>.jsonl
+    python -m makes_sense.student.predict --mode lm --model <checkpoint> --words words.txt --items <set>.jsonl \
+        --out <preds>.jsonl
 
+--mode jobs asks through the control symbols, as students A, B and C were trained:
 complete: stay silent at a sentence start (the student cannot know the capital) or when <n> is likely after
   <c>; otherwise extend greedily and offer the prefix with the best expected keystrokes under score.py's rule:
   chance right times (length less one) minus chance wrong times the penalty, if that is above zero.
 fix: a listed word is left alone; otherwise the student weighs keeping the word (<n> after <f>) against each
   listed word one edit away that shares its first letter, and fixes only when one is at least SURE likely.
 guard: hold when <h> after <g> is at least HOLD_AT likely.
---mode lm completes and fixes through the language model alone (complete_lm, fix_lm), by the rules
+--mode lm, the keyboard's, completes and fixes through the language model alone (complete_lm, fix_lm), by the rules
 choose_completion and choose_fix, whose values were tuned on held-out lines (student/tune.py). With LISTED_WORDS a
 suggestion finishes the word in progress only as a listed word (listed_completions, Student.rollout).
 The student reads lower case; capitals are put back from what was typed, as the firmware does.
@@ -29,8 +31,9 @@ from types import MappingProxyType
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from makes_sense import jsonl
 from makes_sense.eval.items import Item, read_items
-from makes_sense.eval.score import DEFAULT_PENALTY
+from makes_sense.eval.score import expected_keystrokes
 from makes_sense.student.edits import DOUBLED, EDIT_KINDS, EXTRA_NEAR, MISSING, NEAR_KEY, SWAPPED, edit_kind, one_edit
 from makes_sense.student.rows import MAX_ANSWER, clean, typed_window, window
 from makes_sense.student.symbols import BOS, COMPLETE, CONTEXT, EOS, FIX, GUARD, HOLD, NOTHING, PAD, UNK
@@ -106,6 +109,26 @@ def recase(word: str, like: str) -> str:
     return word[:1].upper() + word[1:] if like[:1].isupper() else word
 
 
+def fix_scores(
+    typed: str,
+    candidates: Sequence[str],
+    logps: Sequence[float],
+    slip_rate: float = SLIP_RATE,
+    kind_odds: Mapping[str, float] = SLIP_KIND_ODDS,
+) -> list[float]:
+    """The log-weight of keeping `typed`, then of each candidate, up to one constant.
+
+    `logps` are the language model's log-probabilities of `typed` in lower case and then of each candidate, each
+    with the space after it. Keeping weighs in 1 - `slip_rate`; a candidate weighs in `slip_rate` times its kind's
+    share of `kind_odds`, the kind being the slip that turns it into `typed`.
+    """
+    total = sum(kind_odds.values())
+    return [logps[0] + math.log1p(-slip_rate)] + [
+        logp + math.log(slip_rate * kind_odds[edit_kind(word, typed.lower())] / total)
+        for word, logp in zip(candidates, logps[1:], strict=True)
+    ]
+
+
 def choose_fix(
     typed: str,
     candidates: Sequence[str],
@@ -115,18 +138,8 @@ def choose_fix(
     sure: float = FIX_AT,
 ) -> str:
     """`typed` as typed, or the candidate it is a slip of, in its capitals, when that candidate holds at least
-    `sure` of the posterior.
-
-    `logps` are the language model's log-probabilities of `typed` in lower case and then of each candidate, each
-    with the space after it. Keeping weighs in 1 - `slip_rate`; a candidate weighs in `slip_rate` times its kind's
-    share of `kind_odds`, the kind being the slip that turns it into `typed`.
-    """
-    total = sum(kind_odds.values())
-    scores = [logps[0] + math.log1p(-slip_rate)]
-    scores += [
-        logp + math.log(slip_rate * kind_odds[edit_kind(word, typed.lower())] / total)
-        for word, logp in zip(candidates, logps[1:], strict=True)
-    ]
+    `sure` of the posterior (fix_scores)."""
+    scores = fix_scores(typed, candidates, logps, slip_rate, kind_odds)
     top = max(scores)
     shares = [math.exp(score - top) for score in scores]
     best = max(range(len(shares)), key=shares.__getitem__)
@@ -164,15 +177,14 @@ def choose_completion(
 ) -> str | None:
     """The prefix to offer from a greedy rollout, or None for silence.
 
-    `steps` holds each prefix with its chance of being right and whether it ends a word. A prefix is worth its
-    chance times (its length less one) minus the chance it is wrong times DEFAULT_PENALTY, score.py's rule; the
-    best one is offered when it is worth more than `min_gain`.
+    `steps` holds each prefix with its chance of being right and whether it ends a word. The one worth most
+    (score.expected_keystrokes) is offered when it is worth more than `min_gain`.
     """
     best, best_value = None, min_gain
     for text, chance, at_word_end in steps:
         if whole_words and not at_word_end:
             continue
-        value = chance * (len(text) - 1) - (1 - chance) * DEFAULT_PENALTY
+        value = expected_keystrokes(text, chance)
         if value > best_value:
             best, best_value = text, value
     return best
@@ -228,7 +240,7 @@ class Student:
             chance *= float(probs[token] / probs.sum())
             out.append(token)
             text = self.tok.decode(out)
-            value = chance * (len(text) - 1) - (1 - chance) * DEFAULT_PENALTY
+            value = expected_keystrokes(text, chance)
             if value > best_value:
                 best, best_value = text, value
         if best is None:
@@ -333,7 +345,7 @@ class Student:
         ids = self._ids(window(message, CONTEXT - 3) + GUARD)
         return HOLD_DECISION if self._next(ids)[self.id[HOLD]] >= HOLD_AT else SEND
 
-    def decide(self, item: Item, mode: str = "jobs") -> str | None:
+    def decide(self, item: Item, mode: str) -> str | None:
         if item.task == COMPLETE_TASK:
             return self.complete_lm(item.context) if mode == "lm" else self.complete(item.context)
         if item.task == FIX_TASK:
@@ -351,17 +363,15 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument(
         "--mode",
         choices=("jobs", "lm"),
-        default="jobs",
-        help="jobs: complete and fix through <c> and <f>; lm: through the language model alone",
+        required=True,
+        help="jobs: complete and fix through <c> and <f>; lm: through the language model alone, as the keyboard does",
     )
     args = parser.parse_args(argv)
     rules = Rules.read(args.rules) if args.rules else Rules()
     student = Student(args.model, set(args.words.read_text().split()), rules)
     items = read_items(args.items)
-    with args.out.open("w") as out:
-        for item in items:
-            output = student.decide(item, args.mode)
-            out.write(json.dumps({"id": item.id, "task": item.task, "reply": output, "output": output}) + "\n")
+    outputs = ((item, student.decide(item, args.mode)) for item in items)
+    jsonl.write(args.out, ({"id": item.id, "task": item.task, "reply": out, "output": out} for item, out in outputs))
     sys.stdout.write(f"{len(items)} predictions (student {args.model.name}) -> {args.out}\n")
 
 

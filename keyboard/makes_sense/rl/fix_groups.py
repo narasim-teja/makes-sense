@@ -15,6 +15,8 @@ import sys
 from pathlib import Path
 from random import Random
 
+from makes_sense import jsonl
+
 PER_SIDE = 300  # groups of each kind: slipped and clean, teaching and tied
 
 
@@ -40,9 +42,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
-    rows = [json.loads(line) for line in args.groups.read_text().splitlines() if line.strip()]
-    chosen = balance([r for r in rows if r["task"] == "fix"], args.per_side, args.seed)
-    args.out.write_text("".join(json.dumps(r) + "\n" for r in chosen))
+    chosen = balance([r for r in jsonl.read(args.groups) if r["task"] == "fix"], args.per_side, args.seed)
+    jsonl.write(args.out, chosen)
     counts = {
         f"{'slipped' if slipped else 'clean'} {'tied' if tied else 'teaching'}": sum(
             bool(r["kind"]) == slipped and (len(set(r["rewards"])) == 1) == tied for r in chosen

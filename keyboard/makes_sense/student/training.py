@@ -12,7 +12,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-HALO_IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.1"  # the release base_commit is on
+HALO_IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.1"
 STUDENT_CONFIG = Path(__file__).resolve().parent.parent / "configs" / "student-scratch.yaml"
 # Steps and peak learning rate per size (student/arch.SIZES), as the size curve trained them: batch 512, 500 warm-up
 # steps, each line covered whole (--windows), 2,000 lines held out for tuning the rules.
@@ -24,6 +24,20 @@ RECIPES = {
     "S4": (12_000, 1e-3),
 }
 WARMUP_STEPS, HOLD_OUT = 500, 2000
+# Files and folders, by name anywhere in this package, that no launcher uploads with it: what is fetched, installed,
+# built or cached on this computer (firmware/build.py, web/setup.sh), and the tests.
+LEFT_OUT = (
+    "__pycache__",
+    "tests",
+    "qmk_firmware",
+    "qmk_firmware.partial",
+    "toolchain",
+    "toolchain.partial",
+    "build",
+    "node_modules",
+    "wasi-sdk",
+    "dist",
+)
 _DATASET = re.compile(r"^dataset: \S+", re.MULTILINE)
 
 

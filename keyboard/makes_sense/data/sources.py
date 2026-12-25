@@ -10,7 +10,8 @@ import hashlib
 import json
 import os
 import urllib.request
-from dataclasses import dataclass
+from collections.abc import Iterable
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 CACHE = Path(os.environ.get("MAKES_SENSE_CACHE", Path.home() / ".cache" / "makes_sense"))
@@ -116,25 +117,35 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def fetch(name: str, cache: Path = CACHE) -> Path:
-    """The local copy of source `name`, downloaded once and checked against its recorded sha256."""
-    source = SOURCES[name]
-    path = cache / name / source.url.rsplit("/", 1)[-1]
+def fetch_url(url: str, path: Path, cache: Path = CACHE) -> Path:
+    """`path`, downloaded once from `url`, whole or not at all, and checked against its sha256 recorded in `cache`."""
     sums_path = cache / "sums.json"
     sums = json.loads(sums_path.read_text()) if sums_path.exists() else {}
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         partial = path.with_suffix(path.suffix + ".partial")
-        urllib.request.urlretrieve(source.url, partial)
+        urllib.request.urlretrieve(url, partial)
         partial.rename(path)
     digest = _sha256(path)
-    if sums.setdefault(source.url, digest) != digest:
-        raise RuntimeError(f"{path} does not match the sha256 first recorded for {source.url}; delete it to refetch")
+    if sums.setdefault(url, digest) != digest:
+        raise RuntimeError(f"{path} does not match the sha256 first recorded for {url}; delete it to refetch")
     sums_path.write_text(json.dumps(sums, indent=2, sort_keys=True) + "\n")
     return path
+
+
+def fetch(name: str, cache: Path = CACHE) -> Path:
+    """The local copy of source `name` (fetch_url)."""
+    url = SOURCES[name].url
+    return fetch_url(url, cache / name / url.rsplit("/", 1)[-1], cache)
 
 
 def checksums(cache: Path = CACHE) -> dict[str, str]:
     """The sha256 of every source file downloaded so far, by URL."""
     sums_path = cache / "sums.json"
     return json.loads(sums_path.read_text()) if sums_path.exists() else {}
+
+
+def provenance(names: Iterable[str], cache: Path = CACHE) -> list[dict]:
+    """What a built file says of each source it was made from: name, URL, license, citation and sha256."""
+    sums = checksums(cache)
+    return [{**asdict(SOURCES[name]), "sha256": sums.get(SOURCES[name].url)} for name in names]

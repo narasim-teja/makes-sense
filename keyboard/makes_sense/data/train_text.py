@@ -12,9 +12,8 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
-from makes_sense.data.guard import MAX_CHARS, MIN_CHARS, SENTENCE_END, Message
+from makes_sense.data.guard import SENTENCE_END, Message, sendable
 from makes_sense.data.load import TYPED_MAX_CHARS
-from makes_sense.text import typeable_line
 
 TOXIC, CLEAN = 0.8, 0.05  # Civil Comments toxicity: held at or above TOXIC, sent at or below CLEAN
 GRETEL_SECRETS = frozenset(
@@ -55,15 +54,10 @@ def civil_comments(path: Path) -> Iterator[tuple[str, float]]:
         yield row["text"] or "", row["toxicity"]
 
 
-def _message(raw: str) -> str | None:
-    line = typeable_line(raw.replace("\n", " "))
-    return line if line is not None and MIN_CHARS <= len(line) <= MAX_CHARS else None
-
-
 def civil_guard_messages(path: Path) -> Iterator[Message]:
     """Comments rated toxic (held) or clearly not (sent); the uncertain middle is not used."""
     for text, toxicity in civil_comments(path):
-        message = _message(text)
+        message = sendable(text)
         if message is None:
             continue
         if toxicity >= TOXIC:
@@ -77,7 +71,7 @@ def gretel_messages(path: Path) -> Iterator[Message]:
     for row in pq.read_table(path, columns=["text", "entities"]).to_pylist():
         entities = ast.literal_eval(row["entities"]) if isinstance(row["entities"], str) else row["entities"]
         for piece in SENTENCE_END.split(row["text"]):
-            message = _message(piece)
+            message = sendable(piece)
             if message is None:
                 continue
             types = {t for entity in entities or [] if entity["entity"] in message for t in entity.get("types", [])}

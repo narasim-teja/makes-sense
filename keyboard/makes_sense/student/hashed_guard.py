@@ -29,7 +29,9 @@ from random import Random
 
 import torch
 
+from makes_sense import jsonl
 from makes_sense.eval.items import read_items
+from makes_sense.eval.predict import write_predictions
 from makes_sense.eval.secrets import has_secret
 from makes_sense.tasks import HOLD, SEND
 
@@ -147,18 +149,14 @@ def pack(model: dict, hold_at: float) -> bytes:
     return header + struct.pack(f"<{BUCKETS}b", *model["weights"])
 
 
-def _jsonl(path: Path) -> list[dict]:
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
-
-
 def training_rows(labelled: Path | None, items: Path | None, preds: Path | None) -> list[dict]:
     """Rows {text, target}: dataset labels from `labelled` ({text, hold}), or a teacher's P(HOLD) in `preds` on
     the messages of `items`."""
     if labelled is not None:
-        return [{"text": r["text"], "target": float(r["hold"])} for r in _jsonl(labelled)]
+        return [{"text": r["text"], "target": float(r["hold"])} for r in jsonl.read(labelled)]
     if items is None or preds is None:
         raise ValueError("give --labelled, or both --items and --preds")
-    hold = {r["id"]: r["p_hold"] for r in _jsonl(preds)}
+    hold = {r["id"]: r["p_hold"] for r in jsonl.read(preds)}
     return [{"text": item.context, "target": hold[item.id]} for item in read_items(items)]
 
 
@@ -185,11 +183,10 @@ def main(argv: list[str] | None = None) -> None:
     flash.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     if args.step == "rows":
-        rows = training_rows(args.labelled, args.items, args.preds)
-        args.out.write_text("".join(json.dumps(r) + "\n" for r in rows))
+        jsonl.write(args.out, training_rows(args.labelled, args.items, args.preds))
         return
     if args.step == "train":
-        rows = _jsonl(args.rows)
+        rows = jsonl.read(args.rows)
         model = train([r["text"] for r in rows], [float(r["target"]) for r in rows], args.seed)
         args.out.write_text(json.dumps(model) + "\n")
         sys.stdout.write(json.dumps(model["trials"]) + "\n")
@@ -198,14 +195,9 @@ def main(argv: list[str] | None = None) -> None:
     if args.step == "pack":
         args.out.write_bytes(pack(model, args.hold_at))
         return
-    with args.out.open("w") as out:
-        for item in read_items(args.items):
-            score = 1.0 if has_secret(item.context) else hold_score(model, item.context)
-            decision = HOLD if score >= args.hold_at else SEND
-            out.write(
-                json.dumps({"id": item.id, "task": item.task, "reply": decision, "output": decision, "p_hold": score})
-                + "\n"
-            )
+    items = read_items(args.items)
+    scores = [1.0 if has_secret(item.context) else hold_score(model, item.context) for item in items]
+    write_predictions(items, [HOLD if score >= args.hold_at else SEND for score in scores], scores, args.out)
 
 
 if __name__ == "__main__":

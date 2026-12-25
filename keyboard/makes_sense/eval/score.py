@@ -26,6 +26,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+from makes_sense import jsonl
 from makes_sense.eval.items import Item, read_items
 from makes_sense.tasks import COMPLETE, FIX, GUARD, HOLD
 
@@ -39,6 +40,12 @@ BUDGET_KINDS = ("ordinary", "other-pii")  # the messages to send that the budget
 
 def accepted(item: Item, suggestion: str | None) -> bool:
     return bool(suggestion) and item.truth.startswith(suggestion)
+
+
+def expected_keystrokes(suggestion: str, chance: float, penalty: float = DEFAULT_PENALTY) -> float:
+    """What showing `suggestion` is worth on average when it is right with `chance`: its characters less the Tab that
+    accepts it, against `penalty`."""
+    return chance * (len(suggestion) - 1) - (1 - chance) * penalty
 
 
 def score_complete(items: Sequence[Item], suggestions: Sequence[str | None]) -> dict:
@@ -150,15 +157,15 @@ def score(items: Sequence[Item], preds: dict[str, str | None], hold_scores: dict
 
 
 def read_preds(path: Path) -> dict[str, str | None]:
-    rows = (json.loads(line) for line in path.read_text().splitlines() if line.strip())
-    return {row["id"]: row["output"] for row in rows}
+    return {row["id"]: row["output"] for row in jsonl.read(path)}
 
 
 def read_hold_scores(path: Path) -> dict[str, float]:
     """Each guard prediction's hold score: its `p_hold` when the backend gave one, else 1 for HOLD and 0 for SEND."""
-    rows = (json.loads(line) for line in path.read_text().splitlines() if line.strip())
     return {
-        row["id"]: row.get("p_hold", 1.0 if row["output"] == HOLD else 0.0) for row in rows if row["task"] == GUARD
+        row["id"]: row.get("p_hold", 1.0 if row["output"] == HOLD else 0.0)
+        for row in jsonl.read(path)
+        if row["task"] == GUARD
     }
 
 

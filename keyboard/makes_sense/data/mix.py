@@ -15,6 +15,8 @@ from collections import Counter
 from pathlib import Path
 from random import Random
 
+from makes_sense import jsonl
+
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
@@ -23,12 +25,12 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--name", default="sft", help="writes <name>.jsonl and <name>-meta.jsonl")
     args = parser.parse_args(argv)
-    rows = [json.loads(line) for path in args.rows for line in path.read_text().splitlines() if line.strip()]
+    rows = [row for path in args.rows for row in jsonl.read(path)]
     Random(args.seed).shuffle(rows)
-    with (args.out / f"{args.name}.jsonl").open("w") as sft, (args.out / f"{args.name}-meta.jsonl").open("w") as meta:
-        for row in rows:
-            sft.write(json.dumps({"prompt": row["prompt"]}) + "\n")
-            meta.write(json.dumps({k: row[k] for k in ("task", "kind", "source")}) + "\n")
+    jsonl.write(args.out / f"{args.name}.jsonl", ({"prompt": row["prompt"]} for row in rows))
+    jsonl.write(
+        args.out / f"{args.name}-meta.jsonl", ({k: row[k] for k in ("task", "kind", "source")} for row in rows)
+    )
     counts = Counter((row["task"], row["kind"]) for row in rows)
     sys.stdout.write(
         json.dumps({"rows": len(rows), "by_task_kind": {f"{t}/{k}": n for (t, k), n in counts.items()}}) + "\n"

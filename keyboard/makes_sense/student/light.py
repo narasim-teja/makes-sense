@@ -25,6 +25,7 @@ from pathlib import Path
 
 import torch
 
+from makes_sense import jsonl
 from makes_sense.eval.items import read_items
 from makes_sense.student.predict import Student
 from makes_sense.student.rows import MAX_ANSWER, typed_window
@@ -157,7 +158,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     ranked = args.words.read_text().split()
-    lines = [json.loads(line)["line"] for line in args.lines.read_text().splitlines() if line.strip()]
+    lines = [row["line"] for row in jsonl.read(args.lines)]
     strokes = keystrokes(args.items)
     student = student_lighter(Student(args.model, set(ranked)))
     prefix = prefix_lighter(ranked)

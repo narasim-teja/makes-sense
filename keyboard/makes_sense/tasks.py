@@ -42,6 +42,15 @@ def messages(task: str, context: str) -> list[dict[str, str]]:
     return [{"role": "user", "content": f"{INSTRUCTIONS[task]}\n\n<text>{context}</text>"}]
 
 
+def read_prompt(content: str) -> tuple[str, str]:
+    """The task and the typed text of a user message that `messages` wrote."""
+    for task, instructions in INSTRUCTIONS.items():
+        start, end = f"{instructions}\n\n<text>", "</text>"
+        if content.startswith(start) and content.endswith(end):
+            return task, content[len(start) : -len(end)]
+    raise ValueError(f"not a prompt of this benchmark's tasks: {content[:80]!r}")
+
+
 def training_row(task: str, context: str, answer: str, kind: str, source: str) -> dict:
     """An SFT row: the benchmark's own messages with the answer the model should give, and what it is."""
     return {

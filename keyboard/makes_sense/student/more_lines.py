@@ -17,16 +17,13 @@ from collections.abc import Iterable
 from pathlib import Path
 from random import Random
 
-from makes_sense.data.contamination import Index, Starts
+from makes_sense import jsonl
+from makes_sense.data.contamination import Starts
 from makes_sense.data.private_details import has_private_detail
 from makes_sense.data.sources import MORE_TEXT_SHARDS, fetch
 from makes_sense.data.train_text import CLEAN, civil_comments, wildchat_messages
-from makes_sense.eval.build import load_eval_pools
+from makes_sense.eval.build import eval_index
 from makes_sense.text import typeable_lines
-
-
-def _rows(path: Path) -> list[dict]:
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
 def take_chars(lines: Iterable[str], chars: float) -> list[str]:
@@ -49,10 +46,10 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     held = Starts(
-        [row["line"] for row in _rows(args.train / "student-lines.jsonl")]
-        + [row["context"] + row["truth"] for row in _rows(args.train / "complete-candidates.jsonl")]
+        [row["line"] for row in jsonl.read(args.train / "student-lines.jsonl")]
+        + [row["context"] + row["truth"] for row in jsonl.read(args.train / "complete-candidates.jsonl")]
     )
-    index = Index((text, True) for text in load_eval_pools().texts())
+    index = eval_index()
     messages = (m for shard in MORE_TEXT_SHARDS for m in wildchat_messages(fetch(f"wildchat-{shard:02d}")))
     pools = {"wildchat": list(dict.fromkeys(typeable_lines(messages)))}
     if args.as_built:
@@ -80,9 +77,7 @@ def main(argv: list[str] | None = None) -> None:
     budget = args.chars or sum(len(line) for pool in kept_pools.values() for line in pool)
     kept = take_chars(kept_pools["wildchat"], share * budget)
     kept += take_chars(kept_pools.get("civil", []), budget - sum(map(len, kept)))
-    with args.out.open("w") as f:
-        for line in kept:
-            f.write(json.dumps({"line": line}) + "\n")
+    jsonl.write(args.out, ({"line": line} for line in kept))
     found = {name: len(pool) for name, pool in pools.items()}
     usable = {name: len(pool) for name, pool in kept_pools.items()}
     private = {name: sum(map(has_private_detail, pool)) for name, pool in pools.items()}

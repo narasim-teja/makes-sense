@@ -16,12 +16,12 @@ Needs the Modal secret `whitecircle-secret` (WHITECIRCLE_API_KEY), and the image
 
 from __future__ import annotations
 
-import json
 import subprocess
 from pathlib import Path
 
 import modal
 
+from makes_sense import jsonl
 from makes_sense.modal_app import CODE, WORK, halo_image, secrets, volume
 from makes_sense.student.training import run_command
 
@@ -57,10 +57,8 @@ def wc_score(groups: str = "grpo.jsonl", out: str = "grpo-final.jsonl") -> None:
     keep their keystroke rewards. Intermediate files are named after `groups`."""
     train = Path(WORK, "train")
     stem = Path(groups).stem
-    rows = [json.loads(line) for line in (train / groups).read_text().splitlines() if line.strip()]
-    (train / f"{stem}-complete.jsonl").write_text(
-        "".join(json.dumps(r) + "\n" for r in rows if r["task"] == "complete")
-    )
+    rows = jsonl.read(train / groups)
+    jsonl.write(train / f"{stem}-complete.jsonl", (r for r in rows if r["task"] == "complete"))
     config = Path(CODE, "makes_sense/configs/whitecircle-term.yaml")
     try:
         run_command(
@@ -84,8 +82,8 @@ def wc_score(groups: str = "grpo.jsonl", out: str = "grpo-final.jsonl") -> None:
             str(train / f"{stem}-complete-final.jsonl"),
             cwd=CODE,
         )
-        others = "".join(json.dumps(r) + "\n" for r in rows if r["task"] != "complete")
-        (train / out).write_text((train / f"{stem}-complete-final.jsonl").read_text() + others)
+        others = [r for r in rows if r["task"] != "complete"]
+        jsonl.write(train / out, [*jsonl.read(train / f"{stem}-complete-final.jsonl"), *others])
     finally:
         volume.commit()
 

@@ -8,8 +8,9 @@ from collections import Counter
 
 import pytest
 
-from makes_sense.eval.items import Item
-from makes_sense.student import training
+from makes_sense import jsonl
+from makes_sense.eval.items import Item, read_items
+from makes_sense.student import inputs, predict, training
 from makes_sense.student.arch import CONFIG, SIZES, config
 from makes_sense.student.continuations import continuations
 from makes_sense.student.edits import (
@@ -251,6 +252,29 @@ def test_more_lines_are_trained_on_and_never_held_out(tmp_path):
     assert held == (tmp_path / "plain-held-out.jsonl").read_text()  # the same lines held out with or without more
     text = (tmp_path / "rows.jsonl").read_text()
     assert all(line in text for line in more) and not any(line in held for line in more)
+
+
+def test_inputs_cut_from_a_held_out_line_are_held_out_with_it(tmp_path):
+    lines = [f"What is the best way to cook dish number {i} tonight" for i in range(40)]
+    jsonl.write(tmp_path / "student-lines.jsonl", ({"line": line} for line in lines))
+    jsonl.write(tmp_path / "student-guard.jsonl", [{"text": lines[0], "hold": False, "kind": "ordinary"}])
+    inputs.main(["--train", str(tmp_path), "--out", str(tmp_path)])
+    written = jsonl.read(tmp_path / "inputs.jsonl")
+    assert len(read_items(tmp_path / "inputs.jsonl")) == len(written) == 81  # a completion and a fix a line, one guard
+    args = ["--student", "A", "--inputs", str(tmp_path / "inputs.jsonl"), "--lines", str(tmp_path / "lines.jsonl")]
+    args += ["--hold-out", "39", "--out", str(tmp_path / "rows.jsonl")]
+    rows_main(args)
+    held = {row["line"] for row in jsonl.read(tmp_path / "rows-held-out.jsonl")}
+    assert len(jsonl.read(tmp_path / "rows.jsonl")) == 1 + sum(row["line"] not in held for row in written)
+    jsonl.write(tmp_path / "inputs.jsonl", ({k: v for k, v in row.items() if k != "line"} for row in written))
+    with pytest.raises(ValueError, match="which line each input was cut from"):
+        rows_main(args)
+
+
+def test_the_student_is_scored_only_by_rules_that_are_named(capsys):
+    with pytest.raises(SystemExit):
+        predict.main(["--model", "m", "--words", "w", "--items", "i", "--out", "o"])
+    assert "required: --mode" in capsys.readouterr().err
 
 
 def test_extra_text_is_taken_up_to_its_character_budget():

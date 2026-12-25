@@ -9,13 +9,13 @@ separate stretch of typing; a context never reaches back past its line's start.
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from collections.abc import Iterable, Sequence
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 from random import Random
 
+from makes_sense import jsonl
 from makes_sense.eval.slips import slip
 from makes_sense.tasks import COMPLETE, FIX
 from makes_sense.text import fixable_words, typeable_lines
@@ -37,7 +37,11 @@ class Item:
 
 
 def clip_context(context: str, max_context: int) -> str:
-    """The last `max_context` characters of `context`, starting at a word if it had to be cut."""
+    """The last `max_context` characters of `context`, starting at a word if it had to be cut.
+
+    Nothing is left when the cut falls inside a last word that a space follows, unlike in student/rows._tail. The
+    eval sets are frozen, and rebuilding them must give the same items, so this rule stays as it is.
+    """
     if len(context) <= max_context:
         return context
     clipped = context[-max_context:]
@@ -106,13 +110,16 @@ def make_items(lines: Sequence[str], task: str, n: int, seed: int, source: str) 
 
 
 def write_items(items: Iterable[Item], path: Path) -> None:
-    with path.open("w") as out:
-        for item in items:
-            out.write(json.dumps(asdict(item)) + "\n")
+    jsonl.write(path, map(asdict, items))
+
+
+def item_of(row: dict) -> Item:
+    """The item `row` holds; a row may say more than an item does, as student/inputs.py's do."""
+    return Item(**{field.name: row[field.name] for field in fields(Item) if field.name in row})
 
 
 def read_items(path: Path) -> list[Item]:
-    return [Item(**json.loads(line)) for line in path.read_text().splitlines() if line.strip()]
+    return [item_of(row) for row in jsonl.read(path)]
 
 
 def main(argv: list[str] | None = None) -> None:

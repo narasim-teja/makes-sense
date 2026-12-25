@@ -9,8 +9,8 @@ import pytest
 torch = pytest.importorskip("torch")
 transformers = pytest.importorskip("transformers")
 
-from makes_sense.firmware.compile import choose, train_command  # noqa: E402
-from makes_sense.firmware.sizing import BOARDS, UNTIMED, engine_ram, judge, packed_bytes  # noqa: E402
+from makes_sense.firmware.compile import train_command  # noqa: E402
+from makes_sense.firmware.sizing import BOARDS, UNTIMED, choose, engine_ram, judge, packed_bytes  # noqa: E402
 from makes_sense.student import export  # noqa: E402
 from makes_sense.student.arch import SIZES, config  # noqa: E402
 from makes_sense.student.training import RECIPES  # noqa: E402
