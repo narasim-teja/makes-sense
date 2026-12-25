@@ -35,9 +35,8 @@ prompt; fixing is keystrokes saved per 100 words at one slip in 50.
 | Fix | real typos from commits | -5.5 | +4.0 |
 
 This is the shipped model, trained once. It was the luckiest of five training
-seeds on chat completion. When the five were compared, before the last change
-to what the model reads, the mean gain over macOS was +0.187, against +0.203
-for this one.
+seeds on chat completion: the mean gain over macOS there is +0.189, against
++0.207 for this one.
 
 On the keyboard itself, a model step takes 6.0 ms (64 steps in 387 ms). It took
 11.2 ms before [Robert Ritz's](https://huggingface.co/makes-sense/keyboard-36kb/discussions/2)
