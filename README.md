@@ -39,5 +39,5 @@ Ports, better models and ideas for the next object are all welcome.
 
 ## Licence
 
-[Apache-2.0](LICENSE). The QMK keymaps, the built firmware and the eval sets
-have their own terms, listed in [NOTICE](NOTICE).
+[Apache-2.0](LICENSE). The QMK keymaps, the patch to Keychron's QMK, the built
+firmware and the eval sets have their own terms, listed in [NOTICE](NOTICE).

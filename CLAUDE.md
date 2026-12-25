@@ -53,11 +53,15 @@ In `keyboard/` (Python through `uv`, never `pip`):
 uv run ruff format . && uv run ruff check . && uv run pytest
 ```
 
-In `keyboard/makes_sense/web/` (JavaScript through `bun`, never `npm`):
+In `keyboard/makes_sense/web/` (JavaScript through `bun`, never `npm`), once the
+page is set up ("Run the page" in `keyboard/README.md`):
 
 ```
-bun test && bun run build
+bun run wasm && bun test && bun run build
 ```
+
+`bun run wasm` builds the C the page and its tests run. Without it they run the
+last build, whatever the C says now.
 
 All of these pass before a change is done.
 

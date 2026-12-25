@@ -5,9 +5,13 @@ flash_bytes = 131072
 usable_flash_bytes = 124928   # K8 Pro keeps the last 6 KB for settings (0x0801E800, pinned in config.h)
 ram_bytes = 65536
 words = 11600                 # what fits with Bluetooth and VIA kept and the RGB matrix compiled out
-ms_per_step = 11.3
+# Fn + Y on a K8 Pro at 80 MHz: 64 model steps in 365 ms, down from 723 ms (11.3 a step) before commit 992f66d, whose
+# message has the measurement. It was taken shortly before that commit's last change to the engine, and the engine has
+# changed since; the K8 Pro has not been timed again.
+ms_per_step = 5.7
+# The next two are from before that commit, when a step took 11.3 ms, and are the same as the V1's. Not timed again since.
 fix_ms = 130
 suggest_ms = 170
-ms_per_step_source = "Fn + Y on a K8 Pro at 80 MHz (keychron-qmk.patch); 18.5 at Keychron's 48 MHz"
+ms_per_step_source = "Fn + Y on a K8 Pro at 80 MHz (keychron-qmk.patch): 64 steps in 365 ms; fix and suggestion times are from 11.3 ms a step"
 fix_budget_ms = 400
 suggest_budget_ms = 400

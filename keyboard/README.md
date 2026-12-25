@@ -10,8 +10,8 @@ is an STM32L432: 80 MHz, 128 KB of flash, 64 KB of RAM.
 
 - **Complete.** Pause, and it types the rest of the word as selected text.
   Tab keeps it; typing on replaces it.
-- **Fix.** When a space ends a word that is not on the list, it weighs the
-  listed words one edit away and retypes the word if one of them wins.
+- **Fix.** While you type a word that is not on the list, it weighs the listed
+  words one edit away. If one of them wins, it retypes the word at the space.
 - **Light.** The backlight shows the three letters most likely to come next.
 - **Guard.** Enter is held once on a message that holds a secret or reads as
   abuse. A second Enter sends it.
@@ -68,11 +68,21 @@ of 1,018 correct words.
 ## Run it
 
 Everything runs from this folder. You need `uv`, and a C compiler for the
-tests.
+tests. The page also needs `bun` and `zsh`.
 
 ```
 uv sync
 uv run ruff format . && uv run ruff check . && uv run pytest
+```
+
+### Download the packed model
+
+The firmware and the page both carry the packed model, word list and guard from
+[makes-sense/keyboard-36kb](https://huggingface.co/makes-sense/keyboard-36kb).
+This puts them in `build/packed/`. `uv sync` has installed `hf`.
+
+```
+uv run hf download makes-sense/keyboard-36kb --include 'packed/*' --local-dir build
 ```
 
 ### Build the firmware
@@ -80,12 +90,7 @@ uv run ruff format . && uv run ruff check . && uv run pytest
 QMK's build needs its command line tool (`uv tool install qmk`) and `dfu-util`
 (`brew install dfu-util` or `apt install dfu-util`).
 
-The packed model, word list and guard are in
-[makes-sense/keyboard-36kb](https://huggingface.co/makes-sense/keyboard-36kb),
-under `packed/`.
-
 ```
-hf download makes-sense/keyboard-36kb --include 'packed/*' --local-dir build
 uv run python -m makes_sense.firmware.build setup      # once: QMK and the ARM compiler
 uv run python -m makes_sense.firmware.build build --board keychron_v1_ansi_encoder \
     --model build/packed/student.bin --words build/packed/words.txt --guard build/packed/guard.bin
@@ -104,7 +109,7 @@ dfu-util -a 0 -d 0483:df11 -s 0x08000000:leave -D <the built .bin>
 
 ```
 uv run python -m makes_sense.firmware.web_inputs --model build/packed/student.bin \
-    --words build/packed/words.txt --guard build/packed/guard.bin --count 15041 --out makes_sense/web/public
+    --words build/packed/words.txt --guard build/packed/guard.bin --out makes_sense/web/public
 cd makes_sense/web
 ./setup.sh             # once: the WebAssembly compiler and the packages
 bun run wasm && bun run dev
@@ -126,12 +131,22 @@ python -m makes_sense.eval.run --model makes-sense/keyboard-gemma4-e2b --name te
 | Board | Chip | State |
 |---|---|---|
 | Keychron V1, ANSI with knob | STM32L432 | Runs. 6.0 ms a model step |
-| Keychron K8 Pro, ANSI RGB | STM32L432 | Runs on Robert Ritz's, 5.7 ms a step by Robert's measurement. `build.py` cannot build it yet: it needs Keychron's fork of QMK |
+| Keychron K8 Pro, ANSI RGB | STM32L432 | Runs on Robert Ritz's, 5.7 ms a step by Robert's measurement. Its letter lights are off: with them, the model does not fit. `build.py` cannot build it yet: it needs Keychron's fork of QMK |
 | 1upkeyboards pi60 RGB | RP2040 | Builds. Never flashed or timed |
 
 A board is a folder in `makes_sense/firmware/boards/`: a `device.toml` with its
-flash, RAM and timings, and a QMK `keymap/`. `makes_sense.firmware.compile plan`
-says which size of model fits it.
+flash, RAM and timings, and a QMK `keymap/`.
+
+`compile plan` builds the board once and says which size of model fits it. It
+needs the packed files and the firmware `setup` above.
+
+```
+uv run python -m makes_sense.firmware.compile plan --board 1upkeyboards_pi60_rgb --by-memory \
+    --s0 build/packed/student.bin --words build/packed/words.txt --guard build/packed/guard.bin
+```
+
+`--board` is the name of the board's folder. `--by-memory` is for a board
+nobody has timed. Without it, such a board gets no size.
 
 ## Layout
 

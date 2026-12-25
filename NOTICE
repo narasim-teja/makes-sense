@@ -8,6 +8,12 @@ QMK keymaps
   keyboard/makes_sense/firmware/boards/*/keymap/keymap.c are changed copies of
   QMK keymaps. They keep the licence in their own headers, GPL-2.0-or-later.
 
+Keychron's QMK source
+  keyboard/makes_sense/firmware/boards/keychron_k8_pro_ansi_rgb/keychron-qmk.patch
+  contains and changes parts of Keychron's fork of QMK
+  (https://github.com/Keychron/qmk_firmware). It keeps the licence of the
+  source files it changes, GPL-2.0-or-later.
+
 Built firmware
   A firmware image links this code with QMK (GPL-2.0-or-later) and ChibiOS
   (GPL-3.0), so the image as a whole is under GPL-3.0.

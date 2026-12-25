@@ -21,9 +21,16 @@ uv sync
 uv run ruff format . && uv run ruff check . && uv run pytest
 ```
 
-If you touched the C or the page, also run `bun test && bun run build` in
-`keyboard/makes_sense/web/`. The [keyboard README](keyboard/README.md#run-the-page)
-has the setup.
+If you touched the C or the page, set the page up first, as the
+[keyboard README](keyboard/README.md#run-the-page) says. Then, in
+`keyboard/makes_sense/web/`:
+
+```
+bun run wasm && bun test && bun run build
+```
+
+`bun run wasm` builds the C the page and its tests run. Without it they run the
+last build, not your change.
 
 GitHub runs the same checks, and builds the Keychron V1 firmware to see that it
 still fits. The V1 has 5,584 bytes of flash to spare, so say so if your change
