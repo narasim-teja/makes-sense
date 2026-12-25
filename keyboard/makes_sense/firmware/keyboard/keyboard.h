@@ -17,12 +17,12 @@
 // without looking can type a suggestion nobody saw, so Backspace as the next key soon after takes all of it back,
 // and the line is not suggested for again. Shift+Tab is never an accept.
 //
-// Fixing: when a space ends a word the list does not hold, the keyboard weighs the listed words one edit away;
-// if one wins, it types Backspace over the word and its space, then the word it meant and the space. A key typed
-// before it has decided stops it.
+// Fixing: while a word the list does not hold is typed, the keyboard weighs the listed words one edit away. If one
+// wins, then once a space ends the word it types Backspace over both, then the word it meant and the space. A key
+// typed after the space, before it has decided, stops it.
 //
 // Cursor keys and shortcuts: the keyboard cannot see where the cursor went, so it stops suggesting and fixing until
-// the next space, and then reads only what is typed after it.
+// the next space. The word before that space is context only; what is typed after it is read as usual.
 //
 // Guard: Enter on a message the secret scanner or the abuse classifier holds is swallowed once; a second Enter
 // soon after sends it anyway. The guard reads everything typed since Enter, cursor moves included, since it is still
@@ -89,6 +89,9 @@ void kb_light(float letters[26]);
 // The likeliest next letters (0 for a), up to three, likeliest first, and their chances; how many there are (0
 // when nothing is known).
 uint8_t kb_light_top(uint8_t letter[3], float chance[3]);
+
+// How bright a letter with this chance is lit, up to 255: never so dim that an unlikely third choice is lost.
+uint8_t kb_light_level(float chance);
 
 // True while a message is held at Enter.
 bool kb_holding(void);

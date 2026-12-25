@@ -75,6 +75,8 @@ def pack(model, parts: list[tuple[str, float, torch.Tensor]]) -> bytes:
         raise ValueError(
             f"MKS1 holds each size in one byte, and this student has {sizes}: score it with --dequantized"
         )
+    if c.hidden_size % 4 or c.intermediate_size % 4:
+        raise ValueError(f"the firmware multiplies four numbers at a time, and this student has {sizes}")
     header = b"MKS1" + bytes([*sizes, 0, 0]) + struct.pack("<f", theta(c))
     return header + b"".join(struct.pack("<f", step) + numbers.numpy().tobytes() for _, step, numbers in parts)
 

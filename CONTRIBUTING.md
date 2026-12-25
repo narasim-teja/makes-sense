@@ -26,7 +26,7 @@ If you touched the C or the page, also run `bun test && bun run build` in
 has the setup.
 
 GitHub runs the same checks, and builds the Keychron V1 firmware to see that it
-still fits. The V1 has 5,784 bytes of flash to spare, so say so if your change
+still fits. The V1 has 5,584 bytes of flash to spare, so say so if your change
 adds code.
 
 Keep one change to a pull request. A port and a speed-up are two.

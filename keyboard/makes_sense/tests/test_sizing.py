@@ -16,8 +16,8 @@ from makes_sense.student.arch import SIZES, config  # noqa: E402
 from makes_sense.student.training import RECIPES  # noqa: E402
 
 KEYCHRON = tomllib.loads((BOARDS / "keychron_v1_ansi_encoder" / "device.toml").read_text())
-# The Keychron's shipping build with the S0 student (build.py's fit report), and a build of the same firmware
-# whose engine was sized for 6 layers of MLP width 96: its RAM was 57,460 bytes.
+# An early build of the Keychron's firmware with the S0 student (build.py's fit report), and a build of the same
+# firmware whose engine was sized for 6 layers of MLP width 96: its RAM was 57,460 bytes.
 FIT = {"model_bytes": 36_060, "flash_bytes": 124_736, "ram_bytes": 50_476}
 MEASURED_RAM_6_LAYERS_96 = 57_460
 PI60 = tomllib.loads((BOARDS / "1upkeyboards_pi60_rgb" / "device.toml").read_text())
@@ -32,6 +32,12 @@ def test_packed_bytes_are_what_the_exporter_writes(size):
     model = transformers.LlamaForCausalLM(transformers.LlamaConfig(**config(size)))
     width, layers, _, hidden = SIZES[size]
     assert packed_bytes(width, layers, hidden) == len(export.pack(model, export.quantized(model)))
+
+
+def test_a_student_whose_rows_do_not_split_into_fours_is_refused():
+    model = transformers.LlamaForCausalLM(transformers.LlamaConfig(**{**config("S0"), "intermediate_size": 62}))
+    with pytest.raises(ValueError, match="four numbers at a time"):
+        export.pack(model, export.quantized(model))
 
 
 def test_engine_memory_follows_the_shape_a_build_measured():

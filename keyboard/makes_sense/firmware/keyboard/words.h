@@ -10,6 +10,10 @@ bool kb_words_open(const uint8_t *packed);
 // Whether `word` (lower-case letters and apostrophes, `length` of them) is listed.
 bool kb_words_has(const char *word, uint8_t length);
 
+// Alphabetical order, as memcmp gives it, for words that are not terminated: below, at or above 0. The candidates of
+// a slip are kept in it, so words that share a beginning sit next to each other.
+int kb_words_compare(const char *a, uint8_t a_length, const char *b, uint8_t b_length);
+
 // The blocks of the list that hold every word starting with `letter`, from *from up to, not including, *to.
 // Words starting with other letters may be in them too.
 void kb_words_span(char letter, uint16_t *from, uint16_t *to);

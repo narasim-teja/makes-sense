@@ -29,7 +29,9 @@ def library(out_dir: Path, engine: str) -> ctypes.CDLL:
     out = out_dir / f"libkeyboard-{engine}.so"
     sources = [HERE / s for s in (*JOBS, ENGINES[engine])]
     includes = ["-I", str(HERE / "engine"), "-I", str(HERE / "keyboard")]
-    flags = ["-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-shared", "-fPIC", *includes]
+    # A write past an array stops the process here; on the chip it would quietly change whatever lies next to it.
+    checks = ["-fsanitize=bounds", "-fsanitize-undefined-trap-on-error"]
+    flags = ["-std=c11", "-O2", *checks, "-Wall", "-Wextra", "-Werror", "-shared", "-fPIC", *includes]
     subprocess.run([compiler, *flags, "-o", str(out), *map(str, sources), "-lm"], check=True)
     lib = ctypes.CDLL(str(out))
     lib.kb_open.argtypes = [ctypes.c_char_p] * 3

@@ -61,10 +61,10 @@ def test_backspace_removes_only_the_suggestion(desk):
     assert desk.text == "say hel"
 
 
-def test_no_suggestion_when_the_model_is_unsure_or_a_sentence_starts(desk):
-    desk.type("say goo")
+def test_no_suggestion_where_a_sentence_starts(desk):
+    desk.type("Done, ")  # the scripted model is as sure of "hello" after ", " as after ". "
     desk.settle()
-    assert desk.text == "say goo"
+    assert desk.text == "Done, hello"
     desk.key("enter")
     desk.type("Done. ")
     desk.settle()
@@ -198,6 +198,30 @@ def test_a_secret_in_the_half_of_a_long_message_it_lets_go_still_holds_enter(des
     assert desk.key("enter") == SWALLOW
 
 
+def test_a_hold_ends_after_a_while_or_at_the_next_key(desk):
+    desk.type("my pin is 4821")
+    assert desk.key("enter") == SWALLOW
+    desk.settle(5000)
+    assert desk.key("enter") == SWALLOW  # too late to mean "send it anyway"
+    desk.type("5")
+    assert desk.key("enter") == SWALLOW
+
+
+def test_nothing_is_suggested_while_a_message_is_held(desk, lib):
+    desk.type("my pin is 4821 say hel")
+    assert desk.key("enter") == SWALLOW
+    desk.settle()
+    assert lib.kb_holding() and desk.text == "my pin is 4821 say hel"
+
+
+def test_the_guard_reads_the_message_as_a_fix_left_it(desk):
+    desk.type("teh pin is teh ")
+    for _ in range(4):
+        desk.key("backspace")
+    desk.type("4821")
+    assert desk.text == "the pin is 4821" and desk.key("enter") == SWALLOW
+
+
 def test_a_modified_enter_is_guarded_but_does_not_start_a_new_line_or_message(desk, lib):
     desk.type("my pin is 4821")
     assert desk.key("enter_modified") == SWALLOW
@@ -211,6 +235,13 @@ def test_a_modified_enter_is_guarded_but_does_not_start_a_new_line_or_message(de
 def test_turning_the_keyboard_off_forgets_a_secret(desk, lib):
     desk.type("my pin is 4821")
     lib.kb_set_mode(OFF)
+    lib.kb_set_mode(GHOST_TEXT)
+    assert desk.key("enter") == PASS
+
+
+def test_nothing_typed_while_the_keyboard_is_off_is_read(desk, lib):
+    lib.kb_set_mode(OFF)
+    desk.type("my pin is 4821")
     lib.kb_set_mode(GHOST_TEXT)
     assert desk.key("enter") == PASS
 
@@ -237,6 +268,15 @@ def test_tab_only_backspace_right_after_an_accept_takes_all_of_it_back(desk, lib
     desk.key("backspace")
     desk.type("p")
     assert desk.text == "say help"
+
+
+def test_tab_only_backspace_after_a_held_enter_deletes_one_character(desk, lib):
+    lib.kb_set_mode(TAB_ONLY)
+    desk.type("my pin is 4821 hel")
+    desk.settle()
+    desk.key("tab")
+    assert desk.key("enter") == SWALLOW
+    assert desk.key("backspace") == PASS and desk.text == "my pin is 4821 hell"
 
 
 def test_tab_only_tab_right_after_an_accept_goes_to_the_computer(desk, lib):
@@ -410,6 +450,46 @@ def test_a_pause_before_the_space_does_not_change_the_fix(lib, packed):
     desk.settle()
     desk.type(" ")
     assert desk.text == "say the "
+
+
+def test_a_fix_decided_ahead_lands_before_the_next_key(desk):
+    desk.type("say teh")
+    desk.settle(0)
+    desk.type(" x", settle=False)
+    assert desk.text == "say the x"
+
+
+def test_a_fix_decided_ahead_is_dropped_when_the_word_changes(desk):
+    desk.type("say teh")
+    desk.settle(0)
+    desk.key("backspace")
+    desk.key("backspace")
+    desk.type("ea ", settle=False)
+    desk.settle(0)
+    assert desk.text == "say tea "
+
+
+@pytest.mark.parametrize("typed", ["say teh< ", "say teh<> ", "say <teh> "])
+def test_an_angle_bracket_ends_a_fix_decided_ahead(desk, typed):
+    desk.type(typed)  # the model never reads "<" and ">", but the word on screen is not "teh" any more
+    assert desk.text == typed
+
+
+@pytest.mark.parametrize("before", range(505, 513))
+def test_a_slip_is_fixed_where_the_line_memory_runs_out(desk, before):
+    desk.type(("word " * 110)[: before - 1] + " ", settle=False)
+    desk.settle(0)
+    desk.type("teh say hel")
+    desk.settle()
+    assert desk.text.endswith(" the say hello")
+
+
+def test_opening_the_keyboard_again_forgets_a_fix_that_waits(lib, packed):
+    Desk(lib, *packed).type("say teh")
+    lib.kb_key_char(b" ", 10_000)  # its fix is decided, and waits for the space to reach the screen
+    desk = Desk(lib, *packed)
+    desk.type("hi")
+    assert desk.text == "hi"
 
 
 def test_after_a_fix_the_keyboard_reads_the_fixed_word(desk, lib):

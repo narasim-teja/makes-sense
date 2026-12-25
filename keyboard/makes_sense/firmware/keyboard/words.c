@@ -127,7 +127,7 @@ static uint8_t stems_in(uint16_t block) {
     return left < block_size ? (uint8_t)left : block_size;
 }
 
-static int compare(const char *a, uint8_t a_length, const char *b, uint8_t b_length) {
+int kb_words_compare(const char *a, uint8_t a_length, const char *b, uint8_t b_length) {
     int order = memcmp(a, b, a_length < b_length ? a_length : b_length);
     return order ? order : (int)a_length - (int)b_length;
 }
@@ -140,7 +140,7 @@ static bool find_stem(const char *stem, uint8_t length, uint16_t *flags) {
         uint16_t middle = (low + high + 1) / 2;
         uint32_t at = block_start(middle);
         uint8_t got = read_stem(&at, true, word, flags);
-        if (compare(word, got, stem, length) <= 0) {
+        if (kb_words_compare(word, got, stem, length) <= 0) {
             low = middle;
         } else {
             high = middle - 1;
@@ -149,7 +149,7 @@ static bool find_stem(const char *stem, uint8_t length, uint16_t *flags) {
     uint32_t at = block_start(low);
     for (uint8_t i = 0, n = stems_in(low); i < n; i++) {
         uint8_t got = read_stem(&at, i == 0, word, flags);
-        int order = compare(word, got, stem, length);
+        int order = kb_words_compare(word, got, stem, length);
         if (order >= 0) return order == 0;
     }
     return false;

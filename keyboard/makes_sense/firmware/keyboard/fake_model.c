@@ -3,6 +3,7 @@
 // read so far, the likeliest next symbol is:
 //
 //   "hel" -> l, "hell" -> o, "hello" -> end of text  (so "say hel" is completed to "say hello")
+//   ". " or ", " -> h, then e, then l  (so a sentence is not started for the user, but ", " is followed by "hello")
 //   "t" -> h, "th" -> e, "the" -> space              (so "the" is far likelier than any slip of it)
 //   anything else -> e, at 0.6
 //
@@ -37,14 +38,22 @@ static uint8_t letter(char c) {
     return KB_FIRST_LETTER + (c - 'a');
 }
 
-// Whether the symbols read end with `word`, read as letters.
-static bool ends_with(const char *word) {
-    uint8_t n = (uint8_t)strlen(word);
+// Whether the symbols read end with `text`.
+static bool ends_with(const char *text) {
+    uint8_t n = (uint8_t)strlen(text);
     if (n > length) return false;
     for (uint8_t i = 0; i < n; i++) {
-        if (read[length - n + i] != letter(word[i])) return false;
+        if (read[length - n + i] != KB_SYMBOL_OF[text[i] - ' ']) return false;
     }
     return true;
+}
+
+// Whether the symbols read end with a full stop or a comma, a space, then `word`.
+static bool after_mark(const char *word) {
+    uint8_t n = (uint8_t)strlen(word);
+    if (!ends_with(word) || length < n + 2 || read[length - n - 1] != KB_SYMBOL_OF[0]) return false;
+    uint8_t mark = read[length - n - 2];
+    return mark == KB_SYMBOL_OF['.' - ' '] || mark == KB_SYMBOL_OF[',' - ' '];
 }
 
 void ms_step(uint8_t symbol, float next[MS_SYMBOLS]) {
@@ -55,6 +64,12 @@ void ms_step(uint8_t symbol, float next[MS_SYMBOLS]) {
     } else if (ends_with("hell")) {
         next[letter('o')] = logf(0.98f);
     } else if (ends_with("hel")) {
+        next[letter('l')] = logf(0.98f);
+    } else if (after_mark("")) {
+        next[letter('h')] = logf(0.98f);
+    } else if (after_mark("h")) {
+        next[letter('e')] = logf(0.98f);
+    } else if (after_mark("he")) {
         next[letter('l')] = logf(0.98f);
     } else if (ends_with("the")) {
         next[KB_SYMBOL_OF[0]] = logf(0.9f);

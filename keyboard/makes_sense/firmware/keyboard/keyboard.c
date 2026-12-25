@@ -1,5 +1,6 @@
 #include "keyboard.h"
 
+#include <math.h>
 #include <string.h>
 
 #include "guard.h"
@@ -9,8 +10,8 @@
 #include "symbols.h"
 #include "words.h"
 
-// The windows the model reads, as predict.py cuts them with rows.typed_window: a suggestion looks ahead from the line in
-// the room Student.rollout leaves, and a fix reads each word after the text before the typed one in the room
+// The windows the model reads, as predict.py cuts them with rows.typed_window: a suggestion looks ahead from the line
+// in the room Student.rollout leaves, and a fix reads each word after the text before the typed one in the room
 // Student.fix_candidates leaves for the longest word.
 #define ROLL_ROOM (KB_CONTEXT - 1 - KB_MAX_ANSWER)
 #define FIX_ROOM(longest) (KB_CONTEXT - 2 - (longest))
@@ -37,6 +38,15 @@ static char unseen[KB_MAX_WORD];
 static uint8_t unseen_length;
 static bool unseen_lost;
 static bool in_word(char c);
+
+static bool is_capital(char c) {
+    return c >= 'A' && c <= 'Z';
+}
+
+static char lower(char c) {
+    return is_capital(c) ? (char)(c - 'A' + 'a') : c;
+}
+
 static kb_mode_t mode = KB_GHOST_TEXT;
 
 // What the guard reads: the message typed since Enter, kept through cursor moves since it is still on screen. Keys
@@ -198,6 +208,10 @@ uint8_t kb_light_top(uint8_t letter[3], float chance[3]) {
     return n;
 }
 
+uint8_t kb_light_level(float chance) {
+    return (uint8_t)(48 + 207 * sqrtf(chance));
+}
+
 static void trace_light(void) {
     uint8_t top[3];
     float chance[3];
@@ -225,11 +239,16 @@ static void conclude(int32_t took);
 static bool early, keep_early;      // the fix job in hand is ahead of its space; a space keeps it going
 static bool early_ready;
 static bool early_due;  // a decision made ahead, waiting for its space to reach the screen before it is carried out
-static uint16_t early_end;          // text_length the decision is for (the word's end)
+static uint16_t early_end;          // line_length the decision is for (the word's end)
 static uint32_t early_edits;
 #ifndef EARLY_USED
 #define EARLY_USED() (void)0  // a hook for a latency harness: a decision made ahead was used at its space
 #endif
+
+// Whether the fix decided or being scored ahead is for the word the line ends with, as it is on screen now.
+static bool early_fits(void) {
+    return early_end == line_length && early_edits == edits;
+}
 
 static void read_symbol(uint8_t symbol) {
     ms_begin(symbol, next);
@@ -340,7 +359,7 @@ static void put(char c) {
 
 static void clear_line(void) {
     edits++;
-    early = false;
+    early = early_ready = early_due = false;
     line_length = text_length = 0;
     cut = false;
     job = IDLE;
@@ -423,13 +442,13 @@ static void abandon(void) {
     early = false;
 }
 
-// A key came in while a step was in progress: drop the step. A read is undone in the view too; a look-ahead's job
-// cannot go on without its step, so it is stopped (every key stops it anyway).
 // A decision made ahead is carried out once its space is on screen: at the next kb_work, or before the next key.
 static void conclude_due(void) {
     if (early_due) early_due = false, conclude(0);
 }
 
+// A key came in while a step was in progress: drop the step. A read is undone in the view too; a look-ahead's job
+// cannot go on without its step, so it is stopped (every key stops it anyway).
 static void settle(void) {
     conclude_due();
     if (!ms_busy()) return;
@@ -487,7 +506,8 @@ static void note_key(uint32_t now) {
 kb_verdict_t kb_key_char(char c, uint32_t now) {
     settle();
     if (mode == KB_OFF) return KB_PASS;
-    keep_early = c == ' ' && early_end == text_length && early_edits == edits;
+    bool ahead = c == ' ' && early_fits();
+    keep_early = ahead;
     note_key(now);
     keep_early = false;
     drop_shown(false);  // the typed key replaces the selected suggestion on screen
@@ -507,15 +527,15 @@ kb_verdict_t kb_key_char(char c, uint32_t now) {
         return KB_PASS;
     }
     if (moved && line_length == 0 && c == ' ') return KB_PASS;  // a moved line starts at a word, as windows do
-    bool for_this = c == ' ' && early_end == text_length && early_edits == edits;
     append(c);
+    ahead = ahead && early_edits == edits;  // a full line was just shortened: the decision's places in it are gone
     if (c == ' ' && line_length > 1 && line[line_length - 2] != ' ') {
-        if (for_this && early_ready) {
+        if (ahead && early_ready) {
             early_ready = false;
             EARLY_USED();
             abandon();  // a suggestion being worked out for the word is moot
             early_due = true;  // not here: the space reaches the screen after what this key types
-        } else if (for_this && job == FIXING && early) {
+        } else if (ahead && job == FIXING && early) {
             early = false;  // part scored: it finishes as the fix, timed from its space
             job_started = now;
         } else {
@@ -600,6 +620,7 @@ static bool holds_at_enter(uint32_t now) {
     float score = message_length ? kb_guard_score(message, message_length) : 0;
     if (!again && (secret || kb_guard_abusive(score))) {
         holding = true, held_at = now, last_key = now;
+        accepted = 0;  // Backspace is no longer the key right after an accept
         kb_trace("hold", secret ? "secret" : "abuse", (int32_t)(100 * score), known);
         return true;
     }
@@ -657,7 +678,7 @@ static char char_of(uint8_t symbol) {
 }
 
 static bool in_word(char c) {
-    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '\'';
+    return (c >= 'a' && c <= 'z') || is_capital(c) || c == '\'';
 }
 
 static void start_rolling(void) {
@@ -702,8 +723,7 @@ static void start_listing(uint32_t now) {
     }
     word_length = (uint8_t)(text_length - from);
     for (uint8_t i = 0; i < word_length; i++) {
-        char c = text[from + i];
-        word[i] = c >= 'A' && c <= 'Z' ? (char)(c - 'A' + 'a') : c;
+        word[i] = lower(text[from + i]);
     }
     listed_count = 0, listed_over = false;
     kb_words_span(word[0], &scan_block, &scan_end);
@@ -780,47 +800,11 @@ static void roll_step(uint32_t now) {
 
 // --- Fixing (Student.fix_candidates and choose_fix).
 
-static int compare(const char *a, uint8_t a_length, const char *b, uint8_t b_length) {
-    int found = memcmp(a, b, a_length < b_length ? a_length : b_length);
-    return found ? found : (int)a_length - (int)b_length;
-}
-
-// Whether `word` is one deletion, insertion, substitution or swap of neighbours away from the typed word.
-static bool one_edit_away(const char *word, uint8_t length) {
-    const char *low = options[0];
-    uint8_t n = option_length[0], at = 0, shorter = n < length ? n : length;
-    while (at < shorter && low[at] == word[at]) at++;
-    if (length == n) {
-        if (at == n) return false;
-        if (!memcmp(low + at + 1, word + at + 1, n - at - 1)) return true;
-        return at + 1 < n && low[at] == word[at + 1] && low[at + 1] == word[at] &&
-               !memcmp(low + at + 2, word + at + 2, n - at - 2);
-    }
-    if (length == n + 1) return !memcmp(low + at, word + at + 1, n - at);
-    if (length + 1 == n) return !memcmp(low + at + 1, word + at, length - at);
-    return false;
-}
-
-// A listed word from the scan: kept, in order, when it shares the typed word's first letter, is one edit away and
-// is at least KB_MIN_FIX_LETTERS long.
-static void consider(const char *word, uint8_t length) {
-    if (length < KB_MIN_FIX_LETTERS || word[0] != options[0][0] || !one_edit_away(word, length)) return;
-    if (option_count == OPTIONS) return;
-    uint8_t at = option_count++;
-    while (at > 1 && compare(options[at - 1], option_length[at - 1], word, length) > 0) {
-        memcpy(options[at], options[at - 1], option_length[at - 1]);
-        option_length[at] = option_length[at - 1];
-        at--;
-    }
-    memcpy(options[at], word, length);
-    option_length[at] = length;
-}
-
 static bool touches(char a, char b) {  // two letters' keys are next to each other
     return a >= 'a' && a <= 'z' && b >= 'a' && b <= 'z' && (KB_NEIGHBOURS[a - 'a'] >> (b - 'a') & 1);
 }
 
-// edits.edit_kind: the slip that turns `meant` into the typed word.
+// edits.edit_kind: the slip that turns `meant` into the typed word, or KB_EDIT_KINDS when no single one does.
 static uint8_t edit_kind(const char *meant, uint8_t m) {
     const char *low = options[0];
     uint8_t t = option_length[0], at = 0, shorter = m < t ? m : t;
@@ -835,11 +819,29 @@ static uint8_t edit_kind(const char *meant, uint8_t m) {
         }
     }
     if (t + 1 == m && !memcmp(low + at, meant + at + 1, t - at)) return KB_MISSING;
-    // Every candidate is one edit away, so all that is left is an extra letter in the typed word.
-    char extra = low[at];
-    if (at && extra == low[at - 1]) return KB_DOUBLED;
-    bool near = (at && touches(low[at - 1], extra)) || (at + 1 < t && touches(low[at + 1], extra));
-    return near ? KB_EXTRA_NEAR : KB_EXTRA_FAR;
+    if (t == m + 1 && !memcmp(low + at + 1, meant + at, m - at)) {
+        char extra = low[at];
+        if (at && extra == low[at - 1]) return KB_DOUBLED;
+        bool near = (at && touches(low[at - 1], extra)) || (at + 1 < t && touches(low[at + 1], extra));
+        return near ? KB_EXTRA_NEAR : KB_EXTRA_FAR;
+    }
+    return KB_EDIT_KINDS;
+}
+
+// A listed word from the scan: kept, in order, when it shares the typed word's first letter, is one edit away and
+// is at least KB_MIN_FIX_LETTERS long.
+static void consider(const char *word, uint8_t length) {
+    if (length < KB_MIN_FIX_LETTERS || word[0] != options[0][0]) return;
+    if (edit_kind(word, length) == KB_EDIT_KINDS) return;
+    if (option_count == OPTIONS) return;
+    uint8_t at = option_count++;
+    while (at > 1 && kb_words_compare(options[at - 1], option_length[at - 1], word, length) > 0) {
+        memcpy(options[at], options[at - 1], option_length[at - 1]);
+        option_length[at] = option_length[at - 1];
+        at--;
+    }
+    memcpy(options[at], word, length);
+    option_length[at] = length;
 }
 
 // The typed word: listed, or not all letters, needs no fix; otherwise find the blocks its candidates are in.
@@ -851,8 +853,8 @@ static void look(void) {
     typed_length = (uint8_t)(end - from);
     for (uint8_t i = 0; i < typed_length; i++) {
         char c = typed[i] = line[from + i];
-        if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'))) return;
-        options[0][i] = c >= 'A' && c <= 'Z' ? (char)(c - 'A' + 'a') : c;
+        if (!in_word(c) || c == '\'') return;
+        options[0][i] = lower(c);
     }
     option_length[0] = typed_length;
     if (kb_words_has(options[0], typed_length)) return;
@@ -896,7 +898,7 @@ static void read_before(void) {
         uint8_t at = i;
         for (; at > 0; at--) {
             uint8_t before = order[at - 1];
-            if (compare(options[before], option_length[before], options[i], option_length[i]) < 0) break;
+            if (kb_words_compare(options[before], option_length[before], options[i], option_length[i]) < 0) break;
             order[at] = before;
         }
         order[at] = i;
@@ -914,9 +916,9 @@ static uint8_t shared(uint8_t a, uint8_t b) {
 
 static void recase(char *word, uint8_t length) {
     bool all_capitals = typed_length > 1;
-    for (uint8_t i = 0; i < typed_length; i++) all_capitals &= typed[i] >= 'A' && typed[i] <= 'Z';
+    for (uint8_t i = 0; i < typed_length; i++) all_capitals &= is_capital(typed[i]);
     for (uint8_t i = 0; i < length; i++) {
-        if ((all_capitals || (i == 0 && typed[0] >= 'A' && typed[0] <= 'Z')) && word[i] >= 'a' && word[i] <= 'z') {
+        if ((all_capitals || (i == 0 && is_capital(typed[0]))) && word[i] >= 'a' && word[i] <= 'z') {
             word[i] = (char)(word[i] - 'a' + 'A');
         }
     }
@@ -1041,8 +1043,8 @@ void kb_work(uint32_t now) {
         return;
     }
     if (job == IDLE && line_length && in_word(line[line_length - 1]) && line[line_length - 1] != '\'' &&
-        !(early_end == text_length && early_edits == edits)) {
-        early_end = text_length, early_edits = edits, early_ready = false;
+        !early_fits()) {
+        early_end = line_length, early_edits = edits, early_ready = false;
         early = true;
         job_started = now;
         look();

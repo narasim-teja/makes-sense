@@ -1,6 +1,5 @@
 #include "ms_qmk.h"
 
-#include <math.h>
 #include <string.h>
 
 #include "keyboard.h"
@@ -34,6 +33,23 @@ void kb_trace(const char *event, const char *detail, int32_t a, int32_t b) {
     uprintf("ms %-12s \"%s\" %ld %ld\n", event, detail, (long)a, (long)b);  // quoted: a suggestion may end in a space
 }
 #endif
+
+// Keys that change no text and move no cursor: the volume knob and the media, brightness and backlight keys.
+static bool beside_the_text(uint16_t keycode) {
+    switch (keycode) {
+        case KC_MUTE:
+        case KC_VOLU:
+        case KC_VOLD:
+        case KC_MNXT:
+        case KC_MPRV:
+        case KC_MSTP:
+        case KC_MPLY:
+        case KC_BRIU:
+        case KC_BRID:
+            return true;
+    }
+    return IS_QK_LIGHTING(keycode);
+}
 
 static char typed_char(uint16_t keycode, bool shift) {
     switch (keycode) {
@@ -176,6 +192,7 @@ bool ms_qmk_key(uint16_t keycode, keyrecord_t *record) {
     }
     if (!ready || !kb_enabled()) return true;
     if (keycode == KC_LSFT || keycode == KC_RSFT || IS_QK_MOMENTARY(keycode)) return true;  // part of typing
+    if (beside_the_text(keycode)) return true;
     kb_verdict_t verdict;
     uint8_t mods = get_mods();
     if (keycode == KC_ENT) {
@@ -222,7 +239,7 @@ void ms_qmk_light(uint8_t led_min, uint8_t led_max) {
     if (n) {
         for (uint8_t i = 0; i < 26; i++) set_led(letter_led[i], led_min, led_max, 0, 0, 0);
         for (uint8_t r = 0; r < n; r++) {
-            uint8_t v = (uint8_t)(48 + 207 * sqrtf(chance[r]));  // a floor keeps an unlikely third choice visible
+            uint8_t v = kb_light_level(chance[r]);
             set_led(letter_led[top[r]], led_min, led_max, v, v, v);
         }
     }

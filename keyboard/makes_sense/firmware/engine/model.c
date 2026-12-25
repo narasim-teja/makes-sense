@@ -59,6 +59,7 @@ bool ms_open(const uint8_t *packed) {
     width = packed[5], layers = packed[6], heads = packed[7], hidden = packed[8];
     if (packed[4] != MS_SYMBOLS || packed[9] != MS_CONTEXT) return false;
     if (width > MS_MAX_WIDTH || layers > MS_MAX_LAYERS || hidden > MS_MAX_HIDDEN) return false;
+    if (width % 4 || hidden % 4) return false;  // multiply takes a row's numbers four at a time
     if (!heads || width % heads || (width / heads) % 2) return false;
     float theta;
     memcpy(&theta, packed + 12, 4);
@@ -102,8 +103,8 @@ static void normalize(const table_t *gain, const float *x, float *out) {
 // out = weights x x, weights stored a row per output. x is rounded to 16 bits under one scale, so the sums are integer
 // multiply-adds: on a Cortex-M4 two per instruction (SXTB16 spreads four weight bytes into two pairs, SMLAD adds the
 // two products), elsewhere the same integers in plain C, so a computer gets the keyboard's numbers exactly.
-static int16_t xq[MS_MAX_HIDDEN] __attribute__((aligned(4)));
-typedef uint32_t __attribute__((may_alias)) word_t;  // four weight bytes as one load (ms_open checks alignment)  // x in the order SXTB16 pairs it: 0 2 1 3, 4 6 5 7...
+static int16_t xq[MS_MAX_HIDDEN] __attribute__((aligned(4)));  // x in the order SXTB16 pairs it: 0 2 1 3, 4 6 5 7...
+typedef uint32_t __attribute__((may_alias)) word_t;  // four weight bytes as one load (ms_open checks alignment)
 
 static int16_t round16(float v) {
     return (int16_t)(v + (v < 0 ? -0.5f : 0.5f));
@@ -175,7 +176,7 @@ static float silu(float x) {
 }
 
 #ifdef MS_PROFILE
-// Cycles spent in each part of a step, for a board's Fn + Y: norm, q/k/v, rope, keep, attention (with o), mlp
+// Cycles spent in each part of a step, for a board's Fn + Y: norm, q/k/v and o, rope, keep, attention, mlp
 // in and out, silu, output. ms_cycles() is the board's cycle counter.
 uint32_t ms_profile[8];
 extern uint32_t ms_cycles(void);
