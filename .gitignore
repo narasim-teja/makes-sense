@@ -17,4 +17,5 @@ __pycache__/
 
 # Firmware images and packed models, wherever they are written
 *.bin
+*.bin.partial
 *.uf2
