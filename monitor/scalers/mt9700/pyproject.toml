@@ -1,0 +1,22 @@
+[project]
+name = "mt9700"
+version = "0.1.0"
+description = "The MediaTek/MStar MT9700 scaler: register addressing and the OSD engine"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mt9700"]
