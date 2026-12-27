@@ -1,0 +1,30 @@
+{
+  "name": "makes-sense-monitor-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "wasm": "./wasm/build.sh",
+    "dev": "vite",
+    "check": "biome check . && tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/bun": "^1.4.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6"
+  }
+}

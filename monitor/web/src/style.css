@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* The page in the writeup's frame (hero.ts). */
+@custom-variant hero (:where(.hero) &);
+
+/* The keyboard's page's bench (keyboard/makes_sense/web/src/style.css): a dim room with one lit object in it. Pale light is the
+   model; vermilion is a hand on the world, the press being held on it, and nothing else. */
+@theme {
+  --color-*: initial;
+  --color-ground: oklch(16.5% 0.012 45);
+  --color-ink: oklch(93% 0.012 70);
+  --color-soft: oklch(75% 0.016 60);
+  --color-rule: oklch(36% 0.014 45);
+  --color-key: oklch(27% 0.014 45);
+  --color-key-lit: oklch(33% 0.016 45);
+  --color-signal: oklch(66% 0.21 35);
+  --color-signal-ink: oklch(16% 0.03 40);
+
+  /* the object: read by scene.ts */
+  --color-case: oklch(35% 0.012 45);
+  --color-plate: oklch(25% 0.012 55);
+  --color-cell: oklch(33% 0.016 55);
+  --color-light: oklch(97% 0.045 85);
+  --color-pcb: oklch(36% 0.03 65);
+  --color-component: oklch(47% 0.02 60);
+  --color-chip: oklch(20% 0.01 45);
+  --color-pin: oklch(86% 0.04 80);
+
+  --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-arrive: arrive 800ms var(--ease-out) backwards;
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ground);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    scrollbar-color: var(--color-rule) var(--color-ground);
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-ground);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+}
+
+/* The page is one screen: the bar, the bench the monitor stands on, the words under it. */
+@utility page {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 100svh;
+  padding: clamp(10px, 2vh, 22px) clamp(20px, 4.5vw, 72px) clamp(16px, 3.4vh, 36px);
+  background: radial-gradient(
+    ellipse 62% 58% at 50% 44%,
+    color-mix(in oklch, var(--color-ground), var(--spill, var(--color-ground)) 16%),
+    var(--color-ground) 78%
+  );
+}

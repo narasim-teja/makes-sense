@@ -1,0 +1,8 @@
+# Installed or built here, never committed: packages, the built page, and the constants hp_m27f.page writes for the C.
+node_modules/
+dist/
+wasm/chip.h
+
+# What the page serves is kept: the model as the monitor holds it, so the page and a build of the monitor's image need no
+# download. public/world.wasm, the monitor's C for the browser, is kept beside it.
+!public/model.bin
