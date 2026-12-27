@@ -1,0 +1,32 @@
+name: Another monitor
+description: You want the worlds on a monitor they do not run on yet, or you are porting them
+labels: [enhancement]
+body:
+  - type: input
+    id: monitor
+    attributes:
+      label: Monitor
+      description: The exact model, and the panel's size in pixels.
+      placeholder: HP M24f, 1920 x 1080
+    validations:
+      required: true
+  - type: input
+    id: scaler
+    attributes:
+      label: Scaler chip, if you know it
+      placeholder: MediaTek MT9700
+  - type: textarea
+    id: found
+    attributes:
+      label: What you have found so far
+      description: What `probes/bin/i2cscan` lists, whether its flash can be read, how you would restore it. Do not attach the firmware. It belongs to the monitor's maker.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - I am porting it
+        - I can test a build, and I have a way to restore my monitor
+        - I would just like to see it
+    validations:
+      required: true

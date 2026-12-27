@@ -1,8 +1,8 @@
 # Working in this repository
 
-Small models that run inside ordinary devices. One folder per project; so far
-`keyboard/`. This file is for anyone changing the code, person or agent.
-`AGENTS.md` is a link to it.
+Small models that run inside ordinary devices. One folder per project:
+`keyboard/` and `monitor/`. This file is for anyone changing the code, person
+or agent. `AGENTS.md` is a link to it.
 
 ## The rule for every change
 
@@ -40,6 +40,27 @@ which, and say so.
   nothing here imports it.
 - **One module, one job.** A file's first lines say what it is for.
 
+## How the monitor project is built
+
+- **Python is the reference, C follows it.** `tiles/tiles/` holds the worlds,
+  the model and its integers; `tiles/c/` is the same in C. Tests hold every
+  word of the state and every cell of the picture equal.
+- **The shared C knows no display.** What it asks of one is in
+  `tiles/c/display.h`, and nothing else. `displays/hp_m27f/`, `displays/example/`
+  and `web/wasm/` each write it once. A new display is a new folder, not a change to `tiles/`.
+- **`chip.h` is generated.** Every address and constant the C uses is written
+  from the Python that defines it (`tiles/tiles/chip/header.py`). Do not edit it
+  by hand.
+- **The stub keeps its bytes.** They are the ones that have run on the monitor,
+  and a test pins them (`displays/hp_m27f/hp_m27f/stub.py` says why).
+- **The CPU tools know no monitor.** `cpu/aeon/` is the AEON R2 and
+  `scalers/mt9700/` the scaler chip. What belongs to one monitor's firmware
+  lives in `displays/<maker>_<model>/`.
+- **The instruction table is the only place encodings live.** The decoder and
+  the assembler both read `cpu/aeon/aeon/isa.py`.
+- **The page runs the monitor's own C** as WebAssembly. No rule is written
+  again in TypeScript.
+
 ## Measuring
 
 - Every number in a README or a comment was measured. When you add one, say
@@ -66,6 +87,28 @@ bun run wasm && bun test && bun run build
 `bun run wasm` builds the C the page and its tests run. Without it they run the
 last build, whatever the C says now.
 
+In each Python package of `monitor/` (`cpu/aeon`, `scalers/mt9700`, `tiles`,
+`displays/hp_m27f`):
+
+```
+uv run ruff format . && uv run ruff check . && uv run pytest
+```
+
+In `monitor/web/`:
+
+```
+bun run check && bun test && bun run build
+```
+
+In `monitor/probes/` (macOS only; neither command reaches a monitor):
+
+```
+./build.sh && ./test.sh
+```
+
+After a change to the monitor's C or its model, write what the page serves again
+("Rebuild what it serves" in `monitor/web/README.md`).
+
 All of these pass before a change is done.
 
 ## Commits
@@ -78,5 +121,9 @@ says what changed, the body why.
 
 - **Flash a keyboard** unless its owner asked for it in that conversation. A
   build is safe; a flash replaces what someone types on.
+- **Write to a monitor**, its flash or its registers, unless its owner asked for
+  it in that conversation and can restore it. A bad write can brick it.
 - **Commit** unless asked.
-- Commit training text, trained models, QMK, the compiler or built firmware.
+- Commit training text, trained models, QMK, a compiler, built firmware or a
+  monitor's firmware dump. The one model kept here is the monitor's, in
+  `monitor/web/public/`: it is what the page serves.

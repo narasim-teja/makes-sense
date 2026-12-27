@@ -18,6 +18,19 @@ Built firmware
   A firmware image links this code with QMK (GPL-2.0-or-later) and ChibiOS
   (GPL-3.0), so the image as a whole is under GPL-3.0.
 
+Monitor firmware
+  The HP M27f's firmware belongs to HP and is not in this repository. An image
+  built with monitor/displays/hp_m27f contains it and is not ours to license.
+
+Monitor probes
+  monitor/probes/logic/isp.swift follows the framing of flashrom's
+  mstarddc_spi, which is GPL-2.0. It is written anew from what the protocol
+  does; no code is copied.
+
+AEON R2 encodings
+  monitor/cpu/aeon states the instruction set's encodings in its own notation.
+  Its sources, AEONR2CONS and ghidra-aeon, are named in aeon/isa.py.
+
 Eval sets
   The items in keyboard/makes_sense/eval_sets/ come from public datasets and
   keep the licences of their sources, listed in keyboard/README.md.
