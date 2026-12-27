@@ -93,9 +93,9 @@ export function App({ coming }: { coming: Promise<Stage> }) {
             ) : (
               <>
                 <p>
-                  {sizes.parameters.toLocaleString("en")} learned numbers run it on the monitor’s own chip,{" "}
-                  {sizes.stepsPerSecond} steps a second: the weather, what grows, what every animal does. Here they run
-                  in your browser.
+                  A {Math.round(sizes.parameters / 1000)}K-parameter world model running on the monitor’s own chip at
+                  345 MHz, with just 22 KB of RAM for the model and its world. It has learned how weather, plants and
+                  animals evolve. Here, the same model runs in your browser.
                 </p>
                 {state.solid ? (
                   stage && (

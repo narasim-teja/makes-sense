@@ -42,7 +42,6 @@ def sizes(p: ecointeger.Params) -> dict:
     return {
         "parameters": _weights(p) + sum(len(layer.rq.b) for layer in p.layers.values()),
         "stepMs": STEP_MS,
-        "stepsPerSecond": 1000 // STEP_MS,
     }
 
 

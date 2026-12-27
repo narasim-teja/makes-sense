@@ -1,5 +1,4 @@
 {
   "parameters": 104611,
-  "stepMs": 250,
-  "stepsPerSecond": 4
+  "stepMs": 250
 }
