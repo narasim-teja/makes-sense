@@ -30,17 +30,17 @@ training, the benchmark, and what it still gets wrong.
 
 ## 02 / monitor
 
-[![There is a small living world in this monitor: mountains, a lake, deer and a fox, drawn in pixels behind the glass](monitor/images/page.webp)](https://huggingface.co/spaces/makes-sense/monitor)
+[![There is a small living world in this monitor: the monitor pulled apart at sunset, its glass, land, water, mountains and sky, then the chip and the four boards of the model](monitor/images/open.webp)](https://huggingface.co/spaces/makes-sense/monitor)
 
-Four small worlds living inside a monitor, on the monitor's own chip. A learned
-model of 104,611 numbers decides the weather, what grows and what every animal
-does, about four times a second, and the monitor draws it with the hardware
-meant for its menu. The model and its world fit in 22 KB of RAM, on a chip
-running at 345 MHz.
+A 105K-parameter world model running inside a monitor, on the monitor's own
+chip. The model and its world fit in 22 KB of RAM. The chip runs at 345 MHz.
 
-It runs on one HP M27f today. The page runs the monitor's own C code and
-weights in your browser, and opens the monitor down to a pixel for every
-weight.
+Four small worlds live in there. The model decides the weather, what grows and
+what every animal does, about four times a second, and the monitor draws it with
+the hardware meant for its menu. Nothing is added to the monitor.
+
+It runs on an HP M27f today. The page runs the monitor's own C code and weights
+in your browser, and opens the monitor down to a pixel for every weight.
 
 [Writeup and live demo](https://huggingface.co/spaces/makes-sense/monitor) ·
 [Code](monitor/) ·
