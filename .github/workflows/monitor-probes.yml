@@ -1,5 +1,6 @@
 # The macOS tools that talk to a monitor (monitor/probes). Their logic is tested on a pretended monitor, which needs no Mac:
-# on Linux, with the oldest Swift they are kept to. Only building the tools themselves needs macOS.
+# on Linux, with the oldest Swift they are kept to. Building the tools needs macOS. GitHub often has no Mac free and then calls it
+# a failure, so that job runs only when asked (Run workflow); build.sh does the same on your own Mac.
 name: monitor probes
 
 # Not for a change of words alone.
@@ -9,6 +10,7 @@ on:
     paths: &code [monitor/probes/**, .github/workflows/monitor-probes.yml, "!**/*.md"]
   pull_request:
     paths: *code
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -27,6 +29,7 @@ jobs:
       - run: monitor/probes/test.sh
 
   build:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-15
     timeout-minutes: 15
     steps:
