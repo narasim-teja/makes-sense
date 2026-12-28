@@ -40,11 +40,13 @@ model and the world it keeps take 22 KB of its RAM. The whole program takes 30 K
 plus about 1 KB of the firmware's own stack while it runs. One frame of the picture
 would take 130 KB at a byte a pixel, which is why it is drawn in tiles.
 
-We found no public compiler for the CPU. [`cpu/aeon/`](cpu/aeon/) is what we built
-instead: a disassembler, an assembler and an emulator from one table of the
+When we started we found no public compiler for the CPU, so we built our own tools in
+[`cpu/aeon/`](cpu/aeon/): a disassembler, an assembler and an emulator from one table of the
 instruction set, and C compiled with GCC's OpenRISC backend and translated for the
 AEON. Read with it, all 20,117 jumps in the firmware's main code land on the start
-of an instruction.
+of an instruction. There is now also
+[mstar-monitor-firmware](https://github.com/JonathanNakandala/mstar-monitor-firmware),
+a separate project for other MStar monitors with an LLVM compiler for this CPU.
 
 ![The four worlds on the HP M27f itself: the snowfield under an aurora, the mountains in rain, the island and the desert by day](images/worlds.webp)
 
