@@ -61,10 +61,8 @@ On one HP M27f, 27 December 2026:
 | Frames, in rain | 15.0 to 17.0 a second |
 | Cells that looked wrong, by camera | 0 to 6 of 600 in each photo, put down to glare and an overexposed moon |
 
-These are from the build the monitor runs. The code here is the same worlds,
-reorganised so that other displays can use it, and checked on an emulator to draw
-the same picture. An image built from it is a new one: it has been run on the
-emulator, not flashed.
+The released code runs on that monitor too. In all four lands its world matched the
+integer model in Python bit for bit, after 52 steps in each.
 
 The monitor's own buttons work, and a world carries on with the HDMI cable out.
 

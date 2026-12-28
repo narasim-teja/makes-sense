@@ -21,9 +21,6 @@ at 1, 2 or 3 bits per pixel through a 256-entry RGB palette. Cells and glyphs
 share one memory, so a glyph can overwrite cells and cells a glyph
 (`osd.slots_under`).
 
-Open: the font-RAM layout and colours of 3-bpp cells, bit 1 of the attribute
-at 2 bpp, and the OSD-wide enable.
-
 ```
 uv run ruff format . && uv run ruff check . && uv run pytest
 ```

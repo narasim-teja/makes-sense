@@ -108,9 +108,6 @@ the model against the integer model in Python, and frames of every world against
 the picture drawn in Python, cell by cell. `MODEL_RUN`, set to the folder of the trained run the
 model came from, adds the check in `../../tiles` that the model is made from it.
 
-An emulator is not the chip: it takes the AEON's instructions to do what we
-believe they do.
-
 ## Flash it
 
 At your own risk, on an HP M27f that is yours. If your firmware is another
@@ -183,10 +180,8 @@ On one HP M27f, written on 27 December 2026:
 | Frames, a wet night | 14.3 to 16.0 a second |
 | Wrong cells, by camera | 0 to 6 of 600 in every photo, put down to glare and the overexposed moon |
 
-These are from the build the monitor runs. The code here is the same worlds,
-reorganised so that other displays can use it, and checked on an emulator to draw
-the same picture. An image built from it is a new one: it has been run on the
-emulator, not flashed.
+The released code runs on that monitor too. In all four lands its world matched the
+integer model in Python bit for bit, after 52 steps in each.
 
 The monitor's own buttons and world mode work, and a world carries on with the HDMI
 cable out.

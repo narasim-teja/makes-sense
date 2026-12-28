@@ -33,8 +33,8 @@ you give the size in KB after the file. A dump never replaces a file.
 `serdb run` reads the whole file before it sends anything, and refuses it if one
 line is wrong. It stops at the first step that fails, a read included, and exits 1.
 
-On the one Mac tried, the HP M27f answered DDC/CI and ISP on the built-in HDMI
-port, and through a USB-C adapter gave only its EDID.
+Plug the monitor into the Mac's built-in HDMI port. A USB-C adapter may pass only
+the monitor's name.
 
 Every `mstar-isp` mode, the reading ones too, freezes the picture until the
 scaler resets at the end. A full 1 MB dump takes about 6 min 40 s (measured on

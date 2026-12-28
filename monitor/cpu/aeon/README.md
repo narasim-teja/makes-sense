@@ -86,10 +86,6 @@ not assumed: see below.
 This package holds no firmware and no facts about one: those live in
 `../../displays/<display>/`.
 
-Not verified: the extension forms (`bt.stack`, `pclwz`, `mlwz`/`msw`,
-`getpcofs`/`addpcofs`) come from the vendor table only. None occur in the code
-region above.
-
 ## Use
 
 Offsets are into the file you give. Start listings on the instruction

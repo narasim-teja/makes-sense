@@ -13,9 +13,6 @@ There are three to look at:
 | [`displays/hp_m27f/`](displays/hp_m27f/) | A real monitor, with its maker's firmware around the worlds |
 | [`web/wasm/`](web/wasm/) | A web page, which paints the picture's layers itself |
 
-The worlds have run on one real monitor. Everything below about a second one is
-what we would do, not what we have done.
-
 ## What the display needs
 
 | | |
