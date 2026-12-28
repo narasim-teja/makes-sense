@@ -2,12 +2,13 @@
 # repository. The chip's program is compiled in the container monitor/cpu/aeon/toolchain/Dockerfile describes.
 name: monitor
 
+# Not for a change of words or pictures alone.
 on:
   push:
     branches: [main]
-    paths: [monitor/**, brand/**, keyboard/makes_sense/web/setup.sh, .github/workflows/monitor.yml]
+    paths: &code [monitor/**, brand/**, keyboard/makes_sense/web/setup.sh, .github/workflows/monitor.yml, "!**/*.md", "!**/images/**"]
   pull_request:
-    paths: [monitor/**, brand/**, keyboard/makes_sense/web/setup.sh, .github/workflows/monitor.yml]
+    paths: *code
 
 permissions:
   contents: read

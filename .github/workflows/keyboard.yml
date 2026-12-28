@@ -2,10 +2,13 @@
 # spare, so a change can pass every test and still not fit the keyboard.
 name: keyboard
 
+# Not for a change of words or pictures alone.
 on:
   push:
     branches: [main]
+    paths: &code [keyboard/**, brand/**, .github/workflows/keyboard.yml, "!**/*.md", "!**/images/**"]
   pull_request:
+    paths: *code
 
 permissions:
   contents: read
