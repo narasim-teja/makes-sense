@@ -58,8 +58,13 @@ struct Registers {
             close()
             guard send(sync) else { throw Failure("SERDB sync refused") }
         }
-        let select = (0..<3).map { UInt8(0x80 + 2 * $0 + ((channel >> $0) & 1)) }
-        for byte in select + [0x53, 0x7F, 0x35, 0x71] where !send([byte]) {
+        var setup: [UInt8] = []
+        for bit in 0..<3 {  // the channel's three bits, each its own byte
+            let on = (channel >> bit) & 1
+            setup.append(UInt8(0x80 + 2 * bit + on))
+        }
+        setup += [0x53, 0x7F, 0x35, 0x71]
+        for byte in setup where !send([byte]) {
             throw Failure(String(format: "SERDB setup refused at byte 0x%02X: no register was read or written", byte))
         }
     }
