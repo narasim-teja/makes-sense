@@ -1,0 +1,34 @@
+# The macOS tools that talk to a monitor (monitor/probes). Their logic is tested on a pretended monitor, which needs no Mac:
+# on Linux, with the oldest Swift they are kept to. Only building the tools themselves needs macOS.
+name: monitor probes
+
+# Not for a change of words alone.
+on:
+  push:
+    branches: [main]
+    paths: &code [monitor/probes/**, .github/workflows/monitor-probes.yml, "!**/*.md"]
+  pull_request:
+    paths: *code
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    container: swift:6.1
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: monitor/probes/test.sh
+
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: monitor/probes/build.sh

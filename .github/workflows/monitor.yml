@@ -6,7 +6,7 @@ name: monitor
 on:
   push:
     branches: [main]
-    paths: &code [monitor/**, brand/**, keyboard/makes_sense/web/setup.sh, .github/workflows/monitor.yml, "!**/*.md", "!**/images/**"]
+    paths: &code [monitor/**, brand/**, keyboard/makes_sense/web/setup.sh, .github/workflows/monitor.yml, "!monitor/probes/**", "!**/*.md", "!**/images/**"]
   pull_request:
     paths: *code
 
@@ -61,11 +61,3 @@ jobs:
           bun run wasm
           bun test
       - run: bun run build
-
-  probes:
-    runs-on: macos-15
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-      - run: monitor/probes/build.sh
-      - run: monitor/probes/test.sh
